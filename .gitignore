@@ -1,0 +1,20 @@
+# Godot
+.godot/
+/build/
+/tools/godot/
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Map pipeline raw downloads
+/tools/mapgen/cache/
+
+# OS / editors
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
