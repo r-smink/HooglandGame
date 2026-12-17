@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://ui/hud.gd" id="1"]
 [ext_resource type="PackedScene" path="res://ui/minimap.tscn" id="2"]
 [ext_resource type="Script" path="res://ui/location_label.gd" id="3"]
+[ext_resource type="PackedScene" path="res://economy/wallet_display.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://economy/fuel_gauge.tscn" id="21"]
 
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1")
@@ -94,3 +96,9 @@ max_value = 1.0
 step = 0.001
 value = 1.0
 show_percentage = false
+
+[node name="WalletDisplay" parent="Root" instance=ExtResource("20")]
+layout_mode = 1
+
+[node name="FuelGauge" parent="Root" instance=ExtResource("21")]
+layout_mode = 1

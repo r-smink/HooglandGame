@@ -14,11 +14,9 @@ signal inventory_changed(item: StringName, count: float)
 signal flag_set(flag: StringName)
 ## Something happened that a mission can wait for, see docs/GAMEPLAY.md.
 signal game_event(event: StringName, data: Dictionary)
+signal person_talked(person_id: StringName)
 ## Short text at the top of the screen.
 signal message_requested(text: String)
-## Lines are dictionaries with who and text. Emits dialogue_finished when the player is done.
-signal dialogue_requested(lines: Array)
-signal dialogue_finished
 ## Adds, moves or removes a mark on the minimap. An infinite position removes it.
 signal blip_changed(id: StringName, position: Vector3, color: Color)
 signal mission_started(mission_id: StringName)

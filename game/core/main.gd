@@ -5,11 +5,16 @@ const GENERATED: String = "res://world/generated"
 const FADE_SECONDS: float = 0.5
 ## Below this height something fell out of the world.
 const FALL_LIMIT: float = -8.0
+## The game keeps the graphics card free while another window is used.
+const BACKGROUND_FPS: int = 15
 
 ## Replaces the generated world in tests.
 @export var test_level: PackedScene = null
 
 var _is_travelling: bool = false
+var _homes: HomeManager = null
+var _missions: Missions = null
+var _is_automated: bool = false
 var _last_place: Transform3D = Transform3D.IDENTITY
 
 @onready var _title_card: Control = %TitleCard
@@ -21,7 +26,11 @@ var _last_place: Transform3D = Transform3D.IDENTITY
 @onready var _vehicle: RaycastVehicle = %Hatchback
 @onready var _world: GameWorld = %World
 @onready var _hud: Hud = %Hud
+@onready var _economy: Economy = %Economy
 @onready var _teleport_menu: TeleportMenu = %TeleportMenu
+@onready var _pause_menu: PauseMenu = %PauseMenu
+@onready var _tractor: RaycastVehicle = %Tractor
+@onready var _vehicles: Array[RaycastVehicle] = [_vehicle, _tractor]
 
 
 func _ready() -> void:
@@ -33,7 +42,10 @@ func _ready() -> void:
 	EventBus.player_exited_vehicle.connect(func(_left: RaycastVehicle) -> void: _hud.follow(_player, _camera))
 
 	var options := LaunchOptions.from_args(OS.get_cmdline_user_args())
-	if not options.is_automated():
+	_pause_menu.new_game_requested.connect(_on_new_game_requested)
+	_pause_menu.quit_requested.connect(_on_quit_requested)
+	_is_automated = options.is_automated()
+	if not _is_automated:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 	if test_level != null:
@@ -42,16 +54,62 @@ func _ready() -> void:
 		add_child(test_level.instantiate())
 		_title_card.hide()
 	elif _world.info != null:
-		await _enter_world(options.place)
+		_add_gameplay()
+		await _enter_world(options)
+		if not options.home.is_empty():
+			await _homes.enter(options.home)
+			if not options.home_spot.is_empty():
+				var spot := _homes.get_spot(options.home, options.home_spot)
+				_player.teleport(spot.origin, spot.basis.get_euler().y)
+				_camera.yaw = spot.basis.get_euler().y
+		if _missions.book.by_id.has(options.mission):
+			_missions.start_mission(_missions.book.by_id[options.mission])
 	if options.is_automated():
 		var run := AutomatedRun.new()
 		run.options = options
 		run.player = _player
-		run.vehicle = _vehicle
+		run.vehicle = _tractor if options.tractor else _vehicle
 		add_child(run)
 
 
-func _enter_world(place_index: int) -> void:
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and not _is_automated:
+		Engine.max_fps = BACKGROUND_FPS
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		Engine.max_fps = 0
+
+
+## People, homes, farm and missions only make sense on the real map.
+func _add_gameplay() -> void:
+	_homes = preload("res://homes/home_manager.tscn").instantiate()
+	_homes.player = _player
+	add_child(_homes)
+	var people: PeopleManager = preload("res://people/people_manager.tscn").instantiate()
+	people.player = _player
+	add_child(people)
+	var farm: Farm = preload("res://farm/farm.tscn").instantiate()
+	farm.player = _player
+	farm.tractor = _tractor
+	add_child(farm)
+	_missions = preload("res://missions/missions.tscn").instantiate()
+	_missions.player = _player
+	_missions.people = people
+	_missions.homes = _homes
+	_missions.vehicles = _vehicles
+	add_child(_missions)
+
+
+func _on_new_game_requested() -> void:
+	_economy.start_new_game()
+	get_tree().reload_current_scene()
+
+
+func _on_quit_requested() -> void:
+	_economy.save_game.save()
+	get_tree().quit()
+
+
+func _enter_world(options: LaunchOptions) -> void:
 	var info := _world.info
 	_hud.setup_map(load(GENERATED.path_join("minimap.png")), info.minimap_bounds,
 			StreetIndex.load_from(GENERATED.path_join("streets.json")))
@@ -65,8 +123,28 @@ func _enter_world(place_index: int) -> void:
 	_world.streamer.chunk_loaded.connect(_on_chunks_changed)
 	_world.streamer.chunk_unloaded.connect(_on_chunks_changed)
 	_world.streamer.load_progress.connect(_on_load_progress)
-	var start := info.places[clampi(place_index, 0, info.places.size() - 1)]
-	await _travel(Transform3D(Basis(Vector3.UP, start.yaw), start.position))
+	var start := info.places[clampi(options.place, 0, info.places.size() - 1)]
+	var saved := _economy.save_game.get_player_start()
+	if WorldPoints.has_point(options.point):
+		await _travel(WorldPoints.resolve(options.point))
+	elif saved.origin.is_finite():
+		await _continue_game(saved)
+	else:
+		await _travel(Transform3D(Basis(Vector3.UP, start.yaw), start.position))
+
+
+## Like _travel(), but every vehicle goes to where it was saved.
+func _continue_game(at: Transform3D) -> void:
+	_is_travelling = true
+	_last_place = at
+	_set_active(false)
+	if await _world.streamer.load_around(at.origin):
+		_player.teleport(at.origin + Vector3.UP * 0.2, at.basis.get_euler().y)
+		_economy.save_game.place_vehicles(_world.streamer)
+		_camera.yaw = at.basis.get_euler().y
+	_set_active(true)
+	_is_travelling = false
+	_hide_title_card()
 
 
 func _on_place_selected(place: Dictionary) -> void:
@@ -89,6 +167,10 @@ func _travel(place: Transform3D) -> void:
 		_camera.yaw = place.basis.get_euler().y
 	_set_active(true)
 	_is_travelling = false
+	_hide_title_card()
+
+
+func _hide_title_card() -> void:
 	var tween := create_tween()
 	tween.tween_property(_title_card, "modulate:a", 0.0, FADE_SECONDS)
 	tween.tween_callback(_title_card.hide)
@@ -97,7 +179,9 @@ func _travel(place: Transform3D) -> void:
 func _set_active(active: bool) -> void:
 	var mode := Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
 	_player.process_mode = mode
-	_vehicle.process_mode = mode
+	for vehicle in _vehicles:
+		vehicle.process_mode = mode
+	_update_parked_vehicles()
 
 
 func _physics_process(_delta: float) -> void:
@@ -109,16 +193,24 @@ func _on_load_progress(done: int, total: int) -> void:
 	_loading.text = "%s %d%%" % [tr("LOADING"), roundi(100.0 * done / maxi(total, 1))]
 
 
-## A parked car must not fall when the ground below it is unloaded.
 func _on_chunks_changed(_chunk: Vector2i) -> void:
-	if not _vehicle.has_driver:
-		_vehicle.freeze = not _world.streamer.is_ground_ready(_vehicle.global_position)
-	else:
-		_vehicle.freeze = false
+	_update_parked_vehicles()
+
+
+func _process(_delta: float) -> void:
+	if _world == null:
+		return
+	for vehicle in _vehicles:
+		var at := Vector3.INF if vehicle.has_driver else vehicle.global_position
+		EventBus.blip_changed.emit(StringName(vehicle.name), at, Color(0.95, 0.95, 0.95))
+
+
+## A parked vehicle must not fall when the ground below it is not loaded.
+func _update_parked_vehicles() -> void:
+	for vehicle in _vehicles:
+		vehicle.freeze = not vehicle.has_driver and not _world.streamer.is_ground_ready(vehicle.global_position)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("release_mouse"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	elif event is InputEventMouseButton and event.is_pressed():
+	if event is InputEventMouseButton and event.is_pressed():
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

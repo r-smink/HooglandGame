@@ -21,3 +21,9 @@
 | 17 | The generated world is not in git, `tools/build_world.ps1` makes it | About 75 MB that can be regenerated. |
 | 18 | M2 and a large part of M3 were built together | Asked for by the user: all streets, signs and the character at once. |
 | 19 | The teleport menu (F1) is in every build | Makes testing the map easy. Limit it to debug builds before a release. |
+| 20 | Missions, farm, economy, homes and people were built before M3 was closed | Asked for by the user. |
+| 21 | Friends of the user are in the game with first name, nickname and home, and the pump is called Peut, without logo (deviates from "no real brands or persons") | Asked for by the user. Tone rules are in `docs/GAMEPLAY.md`. Names and homes are in `people/data/friends.json`, `homes/homes.json`, the mission files and `world/points.json`. Ask the friends before sharing the game. |
+| 22 | Mission and people texts are plain Dutch in JSON, not translation keys | 84 missions are easier to write and read this way. The interface still uses keys. |
+| 23 | Interiors are built 300 m above the real house | Real multi-storey homes without loading another scene. The minimap stays right. |
+| 24 | De Bik 2C is placed at 1C | 2C is not in the address register (BAG). Change `door_kenn` in `world/points.json`. |
+| 25 | The game drops to 15 fps while its window is not used | Keeps the graphics card free for other programs. |

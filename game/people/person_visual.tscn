@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://people/person_visual.gd" id="1_vslj8"]
+
+[node name="PersonVisual" type="Node3D" unique_id=1573623411]
+script = ExtResource("1_vslj8")
+
+[node name="Hips" type="Node3D" parent="." unique_id=1155262371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips" unique_id=809601232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.95, 0)
+
+[node name="Spine" type="Node3D" parent="Hips" unique_id=1814241756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06999999, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips/Spine" unique_id=54028802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.02, 0)
+
+[node name="Head" type="Node3D" parent="Hips/Spine" unique_id=385972483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips/Spine/Head" unique_id=998434962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.53, 0)
+
+[node name="Eyes" type="MeshInstance3D" parent="Hips/Spine/Head" unique_id=1668138306]
+
+[node name="Hair" type="MeshInstance3D" parent="Hips/Spine/Head" unique_id=584597694]
+
+[node name="Hat" type="MeshInstance3D" parent="Hips/Spine/Head" unique_id=1549261612]
+
+[node name="Glasses" type="MeshInstance3D" parent="Hips/Spine/Head" unique_id=385488978]
+
+[node name="Beard" type="MeshInstance3D" parent="Hips/Spine/Head" unique_id=1732018594]
+
+[node name="ArmRight" type="Node3D" parent="Hips/Spine" unique_id=2094834525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.192, 0.43500006, 0.005)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips/Spine/ArmRight" unique_id=739327716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.455, 0)
+
+[node name="ForearmRight" type="Node3D" parent="Hips/Spine/ArmRight" unique_id=229058450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0109999925, -0.31000006, 0.007)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips/Spine/ArmRight/ForearmRight" unique_id=87870037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.145, 0)
+
+[node name="ArmLeft" type="Node3D" parent="Hips/Spine" unique_id=2072226108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.192, 0.43500006, 0.005)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips/Spine/ArmLeft" unique_id=1016032042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.455, 0)
+
+[node name="ForearmLeft" type="Node3D" parent="Hips/Spine/ArmLeft" unique_id=165171589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0109999925, -0.31000006, 0.007)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips/Spine/ArmLeft/ForearmLeft" unique_id=1707560469]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.145, 0)
+
+[node name="ThighRight" type="Node3D" parent="Hips" unique_id=566553313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.078, -0.050000012, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips/ThighRight" unique_id=1683749864]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+
+[node name="ShinRight" type="Node3D" parent="Hips/ThighRight" unique_id=1846879950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.39999998, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips/ThighRight/ShinRight" unique_id=1006778125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="FootRight" type="Node3D" parent="Hips/ThighRight/ShinRight" unique_id=748044375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.385, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips/ThighRight/ShinRight/FootRight" unique_id=353170393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.115, 0)
+
+[node name="ThighLeft" type="Node3D" parent="Hips" unique_id=656271691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.078, -0.050000012, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips/ThighLeft" unique_id=1873974632]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+
+[node name="ShinLeft" type="Node3D" parent="Hips/ThighLeft" unique_id=1864065348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.39999998, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips/ThighLeft/ShinLeft" unique_id=42499306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="FootLeft" type="Node3D" parent="Hips/ThighLeft/ShinLeft" unique_id=1535416611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.385, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips/ThighLeft/ShinLeft/FootLeft" unique_id=1482583302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.115, 0)
+
+[node name="Mat" type="MeshInstance3D" parent="." unique_id=950807784]

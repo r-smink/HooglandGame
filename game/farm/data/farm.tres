@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="FarmData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://farm/farm_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+work_width = 3.2
+cut_ahead = 2.2
+min_work_speed = 0.4
+work_speed_kmh = 15.0
+grass_per_m2 = 1.0
+maize_kg_per_m2 = 0.8
+grain_kg_per_m2 = 0.6
+regrow_seconds = 600.0
+trailer_kg = 500.0
+milk_liters = 25.0
+milk_seconds = 4.0
+milk_press_seconds = 0.5
+milk_refill_seconds = 300.0
+milk_reach = 2.6
+tank_prices = Dictionary[StringName, float]({
+&"milk": 0.6
+})
+coop_prices = Dictionary[StringName, float]({
+&"grass": 0.12,
+&"maize": 0.18,
+&"grain": 0.24
+})
+walk_speed = 0.55
+hurry_speed = 2.6
+vehicle_stop = 11.0
+view_distance = 620.0
+plant_distance = 105.0
+detail_distance = 30.0
+low_detail_distance = 20.0
+herd_active_distance = 150.0

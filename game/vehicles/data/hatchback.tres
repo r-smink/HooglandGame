@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1")
 display_name = "Polderini 1.2"
+type_id = &"car"
 mass = 1150.0
 body_size = Vector3(1.72, 1.45, 3.9)
 center_of_mass = Vector3(0, 0.42, -0.1)
@@ -19,6 +20,11 @@ rear_drive_share = 0.5
 brake_force = 13000.0
 air_drag = 0.35
 engine_brake_force = 900.0
+fuel_type = &"petrol"
+fuel_capacity = 45.0
+fuel_per_km = 1.0
+start_fuel = 14.0
+empty_speed_kmh = 8.0
 front_grip = 1.5
 rear_grip = 1.55
 handbrake_grip = 0.6

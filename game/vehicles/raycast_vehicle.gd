@@ -3,6 +3,9 @@ extends RigidBody3D
 ## Arcade vehicle. Each wheel is a ray with a spring and a simple friction model.
 ## A driver (player or AI) sets throttle, brake, steer and handbrake. Forward is -Z.
 
+## Emitted for every tenth of a liter, and when the tank gets empty.
+signal fuel_changed
+
 const REVERSE_SWITCH_SPEED: float = 1.0
 const SLIP_MIN_SPEED: float = 4.0
 ## Below this height the vehicle lies in a ditch or in water.
@@ -16,6 +19,13 @@ var brake: float = 0.0
 ## -1 is full left, 1 is full right.
 var steer: float = 0.0
 var handbrake: bool = false
+## Set from the vehicle data, and by the pump or a saved game.
+var fuel_liters: float = 0.0:
+	set(value):
+		var before := fuel_liters
+		fuel_liters = clampf(value, 0.0, data.fuel_capacity)
+		if floori(before * 10.0) != floori(fuel_liters * 10.0) or (fuel_liters <= 0.0) != (before <= 0.0):
+			fuel_changed.emit()
 var has_driver: bool = false:
 	set(value):
 		has_driver = value
@@ -37,6 +47,7 @@ var _safe_pose_age: float = 0.0
 
 func _ready() -> void:
 	mass = data.mass
+	fuel_liters = data.start_fuel
 	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
 	center_of_mass = data.center_of_mass
 	linear_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
@@ -64,6 +75,7 @@ func _ready() -> void:
 	_query.collision_mask = PhysicsLayers.WORLD | PhysicsLayers.VEHICLES | PhysicsLayers.PROPS
 	_query.exclude = [get_rid()]
 	_door.interacted.connect(_on_door_interacted)
+	EventBus.player_entered_vehicle.connect(_on_player_entered)
 	_safe_pose = global_transform
 
 
@@ -88,6 +100,27 @@ func get_grounded_wheel_count() -> int:
 		if wheel.is_grounded:
 			count += 1
 	return count
+
+
+## Returns how many liters fitted.
+func add_fuel(liters: float) -> float:
+	var added := clampf(liters, 0.0, data.fuel_capacity - fuel_liters)
+	fuel_liters += added
+	return added
+
+
+func get_fuel_ratio() -> float:
+	return fuel_liters / data.fuel_capacity if data.fuel_capacity > 0.0 else 1.0
+
+
+## An empty vehicle still drives at walking pace. Without a tank it never gets empty.
+func is_out_of_fuel() -> bool:
+	return data.fuel_capacity > 0.0 and fuel_liters <= 0.0
+
+
+func _use_fuel(delta: float) -> void:
+	if has_driver and data.fuel_capacity > 0.0:
+		fuel_liters -= linear_velocity.length() * delta / 1000.0 * data.fuel_per_km
 
 
 func release_controls() -> void:
@@ -130,6 +163,7 @@ func _physics_process(delta: float) -> void:
 	var forward_speed := get_forward_speed()
 	_update_steering(forward_speed, delta)
 	_update_drift(delta)
+	_use_fuel(delta)
 
 	var space := get_world_3d().direct_space_state
 	for wheel in _wheels:
@@ -176,10 +210,12 @@ func _update_drift(delta: float) -> void:
 
 func _get_drive_force(forward_speed: float) -> float:
 	if throttle > 0.0 and forward_speed > -REVERSE_SWITCH_SPEED:
-		var ratio := clampf(forward_speed * 3.6 / data.top_speed_kmh, 0.0, 1.0)
+		var top_speed := data.empty_speed_kmh if is_out_of_fuel() else data.top_speed_kmh
+		var ratio := clampf(forward_speed * 3.6 / top_speed, 0.0, 1.0)
 		return throttle * data.engine_force * (1.0 - ratio * ratio)
 	if brake > 0.0 and throttle <= 0.0 and forward_speed < REVERSE_SWITCH_SPEED:
-		var ratio := clampf(-forward_speed * 3.6 / data.reverse_speed_kmh, 0.0, 1.0)
+		var top_speed := data.empty_speed_kmh if is_out_of_fuel() else data.reverse_speed_kmh
+		var ratio := clampf(-forward_speed * 3.6 / top_speed, 0.0, 1.0)
 		return -brake * data.engine_force * 0.7 * (1.0 - ratio * ratio)
 	return 0.0
 
@@ -192,6 +228,8 @@ func _get_brake_force(forward_speed: float) -> float:
 	if throttle > 0.0 and forward_speed <= -REVERSE_SWITCH_SPEED:
 		return throttle * data.brake_force
 	if throttle <= 0.0 and brake <= 0.0:
+		return data.engine_brake_force
+	if is_out_of_fuel() and absf(forward_speed) * 3.6 > data.empty_speed_kmh:
 		return data.engine_brake_force
 	return 0.0
 
@@ -240,3 +278,8 @@ func _apply_air_control() -> void:
 
 func _on_door_interacted(player: Player) -> void:
 	player.enter_vehicle(self)
+
+
+func _on_player_entered(entered: RaycastVehicle) -> void:
+	if entered == self:
+		EventBus.game_event.emit(&"vehicle_entered", {"vehicle": data.type_id})

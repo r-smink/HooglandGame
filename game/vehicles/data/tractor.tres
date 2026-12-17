@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="VehicleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://vehicles/vehicle_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+type_id = &"tractor"
+display_name = "Boerman 75"
+mass = 3600.0
+body_size = Vector3(2.2, 2.7, 4.2)
+center_of_mass = Vector3(0, 0.62, 0.1)
+seats = 1
+has_radio = true
+damage_sensitivity = 0.4
+camera_distance = 8.5
+engine_force = 13000.0
+top_speed_kmh = 47.0
+reverse_speed_kmh = 16.0
+rear_drive_share = 0.6
+brake_force = 26000.0
+air_drag = 1.0
+engine_brake_force = 7000.0
+fuel_type = &"diesel"
+fuel_capacity = 80.0
+fuel_per_km = 2.0
+start_fuel = 16.0
+empty_speed_kmh = 8.0
+front_grip = 1.5
+rear_grip = 1.6
+handbrake_grip = 0.9
+handbrake_force = 14000.0
+drift_recovery_time = 0.3
+lateral_response = 0.6
+max_steer_degrees = 42.0
+steer_acceleration = 8.0
+steer_speed = 2.6
+steer_return_speed = 4.5
+suspension_length = 0.22
+suspension_frequency = 2.15
+suspension_damping = 0.6
+anti_roll = 60000.0
+roll_reduction = 0.85
+air_control = 0.0

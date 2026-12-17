@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://farm/shaders/crop.gdshader" id="1_jboqg"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_jboqg")
+shader_parameter/grid = null
+shader_parameter/grid_axis = null
+shader_parameter/draw_begin = null
+shader_parameter/draw_end = null
+shader_parameter/stubble = 0.14
+shader_parameter/stubble_color = Color(0.8, 0.68, 0.38, 1)
+shader_parameter/plant_height = 0.9
+shader_parameter/sway = 0.12
+shader_parameter/has_sheet = null
+shader_parameter/clear_radius = null

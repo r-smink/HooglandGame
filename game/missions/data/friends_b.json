@@ -1,0 +1,658 @@
+{"missions": [
+  {
+    "id": "vanleeuwen_01",
+    "chain": "vanleeuwen",
+    "order": 1,
+    "title": "Kale uit Nieuwland",
+    "summary": "Een Engelse bestelbon zorgt voor een berg boerenkool in de straat van Colin.",
+    "requires": ["story_06"],
+    "start": {"person": "colin"},
+    "reward": {"euros": 80},
+    "intro": [
+      {"who": "colin", "text": "Boone! Weet jij wat 'kale' betekent in het Engels?"},
+      {"who": "boone", "text": "Geen idee. In Hoogland is het gewoon jouw bijnaam."},
+      {"who": "colin", "text": "Boerenkool. Dat weet ik sinds vanmorgen. Iemand zette 'Kale, Nieuwland' op een bestelbon."},
+      {"who": "boone", "text": "En nu?"},
+      {"who": "colin", "text": "Nu staan er drie kratten boerenkool in de wijk. Drie! Help je even rapen?"}
+    ],
+    "steps": [
+      {"type": "collect", "text": "Zoek de 3 kratten boerenkool in de straten rond Colin", "item": "kale_crate", "at": [[-212.1, -1720.1], [-132.1, -1744.5], [-120.6, -1782.7]], "label": "Krat boerenkool", "lines": [
+        {"who": "colin", "text": "Volg je neus langs de Waterspin en de Waterspringstaart."}
+      ]},
+      {"type": "deliver", "text": "Breng één krat naar de keuken van Colin en Cherly", "item": "kale_crate", "count": 1, "at": "home_vanleeuwen_kitchen", "radius": 4},
+      {"type": "talk", "text": "Praat met Cherly", "person": "cherly", "lines": [
+        {"who": "cherly", "text": "Eén krat is stamppot. Drie kratten is een levenswerk."},
+        {"who": "boone", "text": "Ik kan de rest naar de supermarkt in Hoogland brengen."},
+        {"who": "cherly", "text": "Graag. En zeg erbij dat Kale geen groente is, maar een mens."},
+        {"who": "colin", "text": "Een mens met voorlopig genoeg boerenkool."}
+      ]},
+      {"type": "deliver", "text": "Breng de andere 2 kratten naar de supermarkt aan de Hamseweg", "item": "kale_crate", "count": 2, "at": "supermarket_door", "radius": 6, "lines": [
+        {"who": "boone", "text": "Van Nieuwland naar de Hamseweg. Deze kool ziet meer van Amersfoort dan menig toerist."}
+      ]}
+    ],
+    "outro": [
+      {"who": "Vakkenvuller Daan", "text": "Mooie kool! Op de bon staat 'van Kale'. Is dat een merk?"},
+      {"who": "boone", "text": "Nee, dat is een vriend."},
+      {"who": "Vakkenvuller Daan", "text": "Dan hang ik er een bordje bij: boerenkool van een vriend."}
+    ]
+  },
+  {
+    "id": "vanleeuwen_02",
+    "chain": "vanleeuwen",
+    "order": 2,
+    "title": "Rondweg of N199",
+    "summary": "Cherly zweert bij de Rondweg Noord, Colin bij de N199. Boone rijdt ze allebei.",
+    "start": {"person": "cherly"},
+    "reward": {"euros": 120},
+    "intro": [
+      {"who": "cherly", "text": "Boone, jij moet scheidsrechter zijn. Colin en ik hebben een weddenschap met een landkaart."},
+      {"who": "colin", "text": "De N199 is de snelste weg tussen hier en Hoogland. Dat voelt iedereen."},
+      {"who": "cherly", "text": "Voelen is geen meten. Ik zeg de Rondweg Noord."},
+      {"who": "boone", "text": "En wie mag dat uitzoeken?"},
+      {"who": "cherly", "text": "Degene met de auto en de stopwatch. Heen via mij, terug via Colin."}
+    ],
+    "steps": [
+      {"type": "goto", "text": "Ga met de auto op de Waterspin klaarstaan", "at": [-177, -1834], "radius": 8, "vehicle": "car"},
+      {"type": "race", "text": "Rij de route van Cherly over de Rondweg Noord naar de Peut", "points": [[34.5, -1880.8], [306.7, -1750.7], [471.6, -1511.3], [502.3, -1274.3], [599.1, -1046.9], [659.8, -866.2], [377.5, -825.1], [329.2, -616.6], [260.0, -331.4], [104.2, -81.9], [-61.8, 157.0], [-137.1, 341]], "seconds": 300, "vehicle": "car", "radius": 14, "lines": [
+        {"who": "cherly", "text": "Daar ga je! Via de Rondweg Noord, en dan de Zevenhuizerstraat af."}
+      ]},
+      {"type": "event", "text": "Koop 2 saucijzenbroodjes bij de Peut", "event": "bought", "count": 2, "match": {"item": "sausage_roll"}, "sum": "count", "lines": [
+        {"who": "boone", "text": "Een eerlijke jury heeft iets te eten nodig. En de deelnemers ook."}
+      ]},
+      {"type": "goto", "text": "Stap weer in de auto bij de Peut", "at": [-137.1, 341], "radius": 10, "vehicle": "car"},
+      {"type": "race", "text": "Rij de route van Colin over de N199 terug naar Nieuwland", "points": [[-266.2, 588.1], [-444.2, 521.7], [-485.4, 224.9], [-555.7, -66.7], [-559.9, -364.5], [-544.2, -655.8], [-598.8, -908.0], [-676.5, -1190.1], [-712.1, -1483.0], [-506.7, -1573.3], [-338.1, -1742.4], [-175.5, -1831.8]], "seconds": 300, "vehicle": "car", "radius": 16, "lines": [
+        {"who": "colin", "text": "En nu de koningsroute. Gewoon rechtdoor en vertrouwen hebben."}
+      ]},
+      {"type": "deliver", "text": "Leg de saucijzenbroodjes op tafel voor de uitslag", "item": "sausage_roll", "count": 2, "at": "home_vanleeuwen_table", "radius": 4}
+    ],
+    "outro": [
+      {"who": "cherly", "text": "En? Wie heeft er gewonnen?"},
+      {"who": "boone", "text": "Ik heb alles opgeteld. Het scheelt ongeveer één saucijzenbroodje."},
+      {"who": "colin", "text": "Gelijkspel dus. Dan had ik bijna gelijk."},
+      {"who": "cherly", "text": "Bijna gelijk is precies wat ik van de N199 verwachtte."}
+    ]
+  },
+  {
+    "id": "vanleeuwen_03",
+    "chain": "vanleeuwen",
+    "order": 3,
+    "title": "Pannenkoeken van ver",
+    "summary": "Colin wil pannenkoeken met melk die nog weet hoe de koe heet.",
+    "start": {"person": "colin"},
+    "reward": {"euros": 130, "items": {"cookies": 1}},
+    "intro": [
+      {"who": "colin", "text": "Cherly en ik willen pannenkoeken bakken. Echte. Met melk die nog weet hoe de koe heet."},
+      {"who": "boone", "text": "Dan zit je goed. Mijn koeien stellen zich altijd netjes voor."},
+      {"who": "colin", "text": "Tien liter melk en wat eieren, lukt dat?"},
+      {"who": "boone", "text": "Tien liter? Hoeveel pannenkoeken worden dat?"},
+      {"who": "colin", "text": "Dat zien we wel als het beslag op is."}
+    ],
+    "steps": [
+      {"type": "event", "text": "Melk de koeien op je boerderij: 40 liter", "event": "cow_milked", "count": 40, "sum": "liters", "lines": [
+        {"who": "boone", "text": "Veertig liter melken, tien voor Colin. De rest is voor mijn eigen melktank."}
+      ]},
+      {"type": "collect", "text": "Raap de eieren rond het erf", "item": "egg", "at": [[-1179, 759], [-1189, 779], [-1199, 749]], "label": "Ei", "lines": [
+        {"who": "boone", "text": "Oom Teun zei altijd: een ei ligt nooit waar je het zoekt. Dus zoek ik ernaast."}
+      ]},
+      {"type": "deliver", "text": "Breng 10 liter melk naar de keuken in Nieuwland", "item": "milk", "count": 10, "at": "home_vanleeuwen_kitchen", "radius": 4},
+      {"type": "deliver", "text": "Leg de eieren op het aanrecht", "item": "egg", "count": 3, "at": "home_vanleeuwen_kitchen", "radius": 4},
+      {"type": "work", "text": "Bak de eerste stapel pannenkoeken", "at": "home_vanleeuwen_kitchen", "seconds": 10, "label": "Pannenkoeken bakken", "radius": 4, "lines": [
+        {"who": "colin", "text": "De eerste mislukt altijd. Die is voor de kok."},
+        {"who": "boone", "text": "En wie is de kok?"},
+        {"who": "colin", "text": "Jij, sinds tien tellen."}
+      ]},
+      {"type": "talk", "text": "Laat Cherly proeven", "person": "cherly", "lines": [
+        {"who": "cherly", "text": "Mmm! Deze smaakt naar weiland, maar dan lekker."},
+        {"who": "boone", "text": "Dat is de melk van de koe met de meeste praatjes."},
+        {"who": "cherly", "text": "Zeg haar maar dat ze een tien krijgt. Met stroop."}
+      ]}
+    ],
+    "outro": [
+      {"who": "colin", "text": "Drieëntwintig pannenkoeken. En eentje aan het plafond."},
+      {"who": "boone", "text": "Die telt ook. Hoogste pannenkoek van Nieuwland."}
+    ]
+  },
+  {
+    "id": "vanleeuwen_04",
+    "chain": "vanleeuwen",
+    "order": 4,
+    "title": "De waterdierentuin",
+    "summary": "Cherly maakt een speurtocht langs straten die naar waterdiertjes heten.",
+    "start": {"person": "cherly"},
+    "reward": {"euros": 100},
+    "intro": [
+      {"who": "cherly", "text": "Is het je opgevallen? Wij wonen in een dierentuin."},
+      {"who": "boone", "text": "Ik zie anders alleen maar voordeuren."},
+      {"who": "cherly", "text": "Waterspin, Watervlo, Posthoornslak, Waterjuffer. En wij zitten op de Waterschorpioen!"},
+      {"who": "cherly", "text": "Ik heb voor de buurtkinderen een speurtocht gemaakt. De map met vraagbordjes ligt op tafel."},
+      {"who": "boone", "text": "Geef maar mee. Ik hang ze op, zolang ze niet bijten."}
+    ],
+    "steps": [
+      {"type": "collect", "text": "Pak de map met vraagbordjes van tafel", "item": "quiz_folder", "at": "home_vanleeuwen_table", "label": "Map met vraagbordjes"},
+      {"type": "work", "text": "Hang een bordje op bij de Waterspin", "at": [-212.1, -1720.1], "seconds": 5, "label": "Bordje ophangen", "radius": 3, "lines": [
+        {"who": "cherly", "text": "Vraag één: hoeveel poten heeft een waterspin?"},
+        {"who": "boone", "text": "Acht. En hij neemt zijn eigen luchtbel mee."}
+      ]},
+      {"type": "work", "text": "Hang een bordje op bij de Watervlo", "at": [-244.1, -1695.3], "seconds": 5, "label": "Bordje ophangen", "radius": 3, "lines": [
+        {"who": "cherly", "text": "Vraag twee: is een watervlo een vlo?"},
+        {"who": "boone", "text": "Strikvraag! Het is een heel klein kreeftje."}
+      ]},
+      {"type": "work", "text": "Hang een bordje op bij de Posthoornslak", "at": [-324.4, -1760.7], "seconds": 5, "label": "Bordje ophangen", "radius": 3, "lines": [
+        {"who": "cherly", "text": "Vraag drie: wie neemt zijn huis mee op vakantie?"},
+        {"who": "boone", "text": "De posthoornslak. En de halve camping."}
+      ]},
+      {"type": "work", "text": "Hang een bordje op bij de Waterjuffer", "at": [-303, -1884.3], "seconds": 5, "label": "Bordje ophangen", "radius": 3, "lines": [
+        {"who": "cherly", "text": "Laatste vraag: hoe houdt een waterjuffer haar vleugels als ze zit?"},
+        {"who": "boone", "text": "Netjes opgevouwen. Een echte juffer."}
+      ]},
+      {"type": "goto", "text": "Ga te voet naar de start bij de Watervlo", "at": [-244, -1695], "radius": 6, "vehicle": "foot", "lines": [
+        {"who": "boone", "text": "Nu nog proeflopen. Een speurtocht moet je zelf kunnen halen."}
+      ]},
+      {"type": "race", "text": "Loop de speurtocht zelf, binnen de tijd", "points": [[-320.7, -1759.5], [-290.9, -1851.5], [-241.6, -1901.3], [-174.4, -1873.9], [-175.5, -1831.8]], "seconds": 210, "vehicle": "foot", "radius": 8, "lines": [
+        {"who": "cherly", "text": "Doe maar alsof je net een zak snoep op hebt. Dan heb je het juiste tempo."}
+      ]},
+      {"type": "deliver", "text": "Leg de lege map terug op tafel", "item": "quiz_folder", "count": 1, "at": "home_vanleeuwen_table", "radius": 4},
+      {"type": "talk", "text": "Vertel Cherly hoe het ging", "person": "cherly", "lines": [
+        {"who": "boone", "text": "Alles hangt, en de route klopt. Ik heb vier dieren geleerd en ben nu buiten adem."},
+        {"who": "cherly", "text": "Dan ben je geslaagd als waterdier."},
+        {"who": "colin", "text": "Welke ben jij dan, Boone?"},
+        {"who": "boone", "text": "De poldersnoek. Rustig, trouw en dol op lunch."}
+      ]}
+    ],
+    "outro": [
+      {"who": "cherly", "text": "Hier, het speurtochtdiploma. Je bent de eerste die het krijgt."},
+      {"who": "boone", "text": "Dat komt boven de melktank te hangen."}
+    ]
+  },
+  {
+    "id": "vanleeuwen_05",
+    "chain": "vanleeuwen",
+    "order": 5,
+    "title": "Nieuwland gaat naar de boer",
+    "summary": "Colin en Cherly nemen hun buurt mee voor een picknick op de boerderij.",
+    "start": {"person": "colin"},
+    "reward": {"euros": 200, "items": {"coffee": 2}},
+    "intro": [
+      {"who": "colin", "text": "Boone, we hebben een plan. Een groot plan. Met rieten manden."},
+      {"who": "cherly", "text": "De buurt wil een keer picknicken in de polder. Bij een echte boer."},
+      {"who": "boone", "text": "Bij mij? Ik heb gras, koeien en twee stoelen."},
+      {"who": "colin", "text": "Perfect. Maai een mooi veld, leg wat hooibalen neer, en wij brengen de buurt."},
+      {"who": "cherly", "text": "Haal jij koffie en koekjes? Dan doen wij de rest. Echt waar."}
+    ],
+    "steps": [
+      {"type": "goto", "text": "Rij naar de supermarkt aan de Hamseweg", "at": "supermarket_door", "radius": 8, "vehicle": "any"},
+      {"type": "event", "text": "Koop 4 koffie in de supermarkt", "event": "bought", "count": 4, "match": {"item": "coffee"}, "sum": "count"},
+      {"type": "event", "text": "Koop 3 pakken koekjes in de supermarkt", "event": "bought", "count": 3, "match": {"item": "cookies"}, "sum": "count", "lines": [
+        {"who": "boone", "text": "Drie pakken. Eén voor de buurt, één voor onderweg en één voor de zekerheid."}
+      ]},
+      {"type": "event", "text": "Maai 300 m2 gras met de tractor voor het picknickveld", "event": "grass_mown", "count": 300, "sum": "m2", "lines": [
+        {"who": "boone", "text": "Nu naar de boerderij. Een picknick in gras tot je knieën is meer een zoektocht."}
+      ]},
+      {"type": "collect", "text": "Haal 4 hooibalen van het grasveld", "item": "hay_bale", "at": [[-1236, 639], [-1226, 659], [-1206, 639], [-1196, 659]], "label": "Hooibaal"},
+      {"type": "deliver", "text": "Leg de hooibalen bij de koeienwei als zitplaatsen", "item": "hay_bale", "count": 4, "at": [-1175, 740], "radius": 5, "lines": [
+        {"who": "boone", "text": "Eerste rang, uitzicht op de koeien."}
+      ]},
+      {"type": "deliver", "text": "Zet de koffie klaar op het erf", "item": "coffee", "count": 4, "at": "farm_yard", "radius": 4},
+      {"type": "deliver", "text": "Zet de koekjes klaar op het erf", "item": "cookies", "count": 3, "at": "farm_yard", "radius": 4},
+      {"type": "work", "text": "Hang het bord 'Welkom Nieuwland' op bij het erf", "at": [-1189, 779], "seconds": 8, "label": "Welkomstbord ophangen", "radius": 3, "lines": [
+        {"who": "Buurtkinderen", "text": "Daar zijn de koeien! Mag die ene mee naar huis?"},
+        {"who": "boone", "text": "Dan moet je wel een heel grote keuken hebben."}
+      ]},
+      {"type": "goto", "text": "De picknick was een feest! Rij terug naar Nieuwland", "at": [-177, -1834], "radius": 8, "vehicle": "car", "lines": [
+        {"who": "boone", "text": "Alle koekjes op, alle koeien geaaid. Tijd om de foto's te bekijken."}
+      ]},
+      {"type": "goto", "text": "Schuif aan op de bank bij Colin en Cherly", "at": "home_vanleeuwen_sofa", "radius": 4, "vehicle": "foot"},
+      {"type": "talk", "text": "Bekijk de foto's met Cherly", "person": "cherly", "lines": [
+        {"who": "cherly", "text": "Kijk, hier lacht iedereen. Zelfs de koe."},
+        {"who": "boone", "text": "Die lachte omdat ze het laatste plukje klaver had."},
+        {"who": "colin", "text": "En deze foto is voor bij jou aan de muur: de hele Waterschorpioen op het hooi."}
+      ]}
+    ],
+    "outro": [
+      {"who": "colin", "text": "De buurt heeft voor je ingezameld, voor de boerderij."},
+      {"who": "cherly", "text": "En ze willen weten wanneer de volgende is."},
+      {"who": "boone", "text": "Zodra het gras weer lang is. Bij mij duurt dat ongeveer tot dinsdag."}
+    ]
+  },
+  {
+    "id": "smink_bik_01",
+    "chain": "smink_bik",
+    "order": 1,
+    "title": "Getekend: Roy",
+    "summary": "Pakketbezorger Bas zoekt ene Ed. Roy zet voor alle namen een handtekening.",
+    "requires": ["story_06"],
+    "start": {"person": "roy"},
+    "reward": {"euros": 75},
+    "intro": [
+      {"who": "roy", "text": "Boone, ik heb een probleem. Er zijn pakketjes voor Ed."},
+      {"who": "boone", "text": "Maar jij bent toch Ed?"},
+      {"who": "roy", "text": "Ja, maar ik tekende met Roy. Toen zei Bas van de pakketdienst: dan zijn ze niet voor u."},
+      {"who": "boone", "text": "En waar zijn ze nu?"},
+      {"who": "roy", "text": "Ergens bij de buren. Bas had het op een briefje gezet, en dat is de polder in gewaaid."}
+    ],
+    "steps": [
+      {"type": "collect", "text": "Zoek 3 pakketjes op De Bik, De Koop en Het Fortuyn", "item": "parcel", "at": [[-241.1, 714.6], [-287.8, 861.2], [-268.2, 938.6]], "label": "Pakketje voor Ed", "lines": [
+        {"who": "Pakketbezorger Bas", "text": "Ik heb ze netjes neergezet! Denk ik. Het was een lange straat met veel bochten."}
+      ]},
+      {"type": "deliver", "text": "Leg de pakketjes bij Roy op tafel", "item": "parcel", "count": 3, "at": "home_smink_bik_table", "radius": 4},
+      {"type": "work", "text": "Zet de handtekening van Ed op de bonnetjes", "at": "home_smink_bik_table", "seconds": 5, "label": "Tekenen als Ed", "radius": 4, "lines": [
+        {"who": "roy", "text": "Schrijf jij het maar voor. Als ik het doe, wordt het toch weer Roy."}
+      ]},
+      {"type": "talk", "text": "Vraag Michelle wat er in de pakketjes zit", "person": "michelle", "lines": [
+        {"who": "michelle", "text": "Die heb ik besteld. Het is een verrassing voor Roy."},
+        {"who": "roy", "text": "Voor mij? Er staat toch Ed op?"},
+        {"who": "michelle", "text": "Maak nou maar open. Het zijn naambordjes: eentje met Roy en eentje met Ed."},
+        {"who": "boone", "text": "En het derde pakketje?"},
+        {"who": "michelle", "text": "Schroefjes."}
+      ]}
+    ],
+    "outro": [
+      {"who": "roy", "text": "Twee bordjes naast één deur. Nu denkt Bas dat we met z'n drieën wonen."},
+      {"who": "boone", "text": "Dan zijn de pakketjes in ieder geval altijd voor iemand."}
+    ]
+  },
+  {
+    "id": "smink_bik_02",
+    "chain": "smink_bik",
+    "order": 2,
+    "title": "Boodschappen in raadsels",
+    "summary": "Michelle schrijft haar boodschappenlijst in raadsels, want gewoon is ook maar gewoon.",
+    "start": {"person": "michelle"},
+    "reward": {"euros": 95},
+    "intro": [
+      {"who": "michelle", "text": "Boone, ga jij langs de supermarkt? Ik heb een lijstje."},
+      {"who": "boone", "text": "Geef maar. Hé, wacht. Hier staat: 'Ik ben rond en geel en de muis is mijn fan.'"},
+      {"who": "michelle", "text": "Klopt. Een gewoon lijstje kan iedereen."},
+      {"who": "roy", "text": "Vorige keer kwam ik thuis met een citroen en een tennisbal."},
+      {"who": "michelle", "text": "Creatief, maar niet lekker op brood."}
+    ],
+    "steps": [
+      {"type": "goto", "text": "Ga naar de supermarkt aan de Hamseweg", "at": "supermarket_door", "radius": 8, "vehicle": "any"},
+      {"type": "event", "text": "Koop: rond en geel, en de muis is mijn fan", "event": "bought", "count": 1, "match": {"item": "cheese"}, "sum": "count", "lines": [
+        {"who": "boone", "text": "Rond, geel, muis. Dat moet wel kaas zijn."}
+      ]},
+      {"type": "event", "text": "Koop 2 keer: ik begon als graan en eindig met hagelslag", "event": "bought", "count": 2, "match": {"item": "bread"}, "sum": "count", "lines": [
+        {"who": "boone", "text": "Begonnen als graan... Brood! Als boer mag ik die niet fout hebben."}
+      ]},
+      {"type": "event", "text": "Koop: ik zit in de trommel, maar nooit lang", "event": "bought", "count": 1, "match": {"item": "cookies"}, "sum": "count", "lines": [
+        {"who": "boone", "text": "In de trommel, nooit lang. Koekjes. Dat weet ik uit eigen ervaring."}
+      ]},
+      {"type": "deliver", "text": "Breng de kaas naar de keuken van Michelle", "item": "cheese", "count": 1, "at": "home_smink_bik_kitchen", "radius": 4, "lines": [
+        {"who": "boone", "text": "Alles geraden. Nu maar hopen dat het geen strikvragen waren."}
+      ]},
+      {"type": "deliver", "text": "Leg het brood erbij", "item": "bread", "count": 2, "at": "home_smink_bik_kitchen", "radius": 4},
+      {"type": "deliver", "text": "Leg de koekjes in de trommel", "item": "cookies", "count": 1, "at": "home_smink_bik_kitchen", "radius": 4},
+      {"type": "talk", "text": "Laat Michelle de boodschappen nakijken", "person": "michelle", "lines": [
+        {"who": "michelle", "text": "Kaas, brood, koekjes. Alles goed! Eindelijk iemand die mij begrijpt."},
+        {"who": "roy", "text": "De tennisbal was ook rond en geel."},
+        {"who": "michelle", "text": "En wat vond de muis daarvan, Ed?"}
+      ]}
+    ],
+    "outro": [
+      {"who": "michelle", "text": "Nog één raadsel: het is warm, er zit kaas in en het is voor jou."},
+      {"who": "boone", "text": "Een tosti! Dit is het beste lijstje dat ik ooit heb gehad."}
+    ]
+  },
+  {
+    "id": "smink_bik_03",
+    "chain": "smink_bik",
+    "order": 3,
+    "title": "Past dat?",
+    "summary": "Roy wil weten of een tractor de bocht op De Bik haalt. Puur uit interesse.",
+    "start": {"person": "roy"},
+    "reward": {"euros": 130},
+    "intro": [
+      {"who": "roy", "text": "Stel, je rijdt met een tractor over De Bik. Haal je dan de bocht?"},
+      {"who": "boone", "text": "Waarom zou ik met een tractor over De Bik rijden?"},
+      {"who": "roy", "text": "Omdat ik het nu al drie dagen wil weten."},
+      {"who": "boone", "text": "Dat is een goede reden. Ik haal de tractor."},
+      {"who": "roy", "text": "Tank hem wel even bij de Peut. Een lege tractor past nergens."}
+    ],
+    "steps": [
+      {"type": "goto", "text": "Ga naar de tractor op de boerderij", "at": "farm_tractor", "radius": 8, "vehicle": "any"},
+      {"type": "goto", "text": "Stap in de tractor", "at": "farm_tractor", "radius": 20, "vehicle": "tractor"},
+      {"type": "goto", "text": "Rij met de tractor naar de Peut aan de Zevenhuizerstraat", "at": "peut_pump", "radius": 9, "vehicle": "tractor", "lines": [
+        {"who": "boone", "text": "Rustig aan, dan blijft het uitzicht langer."}
+      ]},
+      {"type": "event", "text": "Tank de tractor bij de Peut", "event": "fuel_bought", "count": 1, "match": {"vehicle": "tractor"}},
+      {"type": "goto", "text": "Rij De Bik in, langs het huis van Kenn", "at": [-276.7, 732.8], "radius": 7, "vehicle": "tractor", "lines": [
+        {"who": "boone", "text": "Volgetankt en wel. Op naar De Bik, voor de wetenschap."}
+      ]},
+      {"type": "goto", "text": "Neem de bocht op De Bik", "at": [-383.3, 782.8], "radius": 7, "vehicle": "tractor", "lines": [
+        {"who": "kenn", "text": "Boone? Er rijdt een tractor langs mijn raam."},
+        {"who": "boone", "text": "Dat klopt, Kenn. Ik leg het later uit. Of Ed doet het."}
+      ]},
+      {"type": "goto", "text": "Stop voor de deur van Roy en Michelle", "at": [-425.1, 851], "radius": 7, "vehicle": "tractor", "lines": [
+        {"who": "roy", "text": "Ja! Nee! Ja! Doorrijden, hij past, hij past!"}
+      ]},
+      {"type": "talk", "text": "Deel de uitslag met Roy", "person": "roy", "lines": [
+        {"who": "boone", "text": "Het past. Met aan beide kanten nog ruimte voor een kop koffie."},
+        {"who": "roy", "text": "Ik wist het! Michelle, hij past!"},
+        {"who": "michelle", "text": "Fijn, Roy. Waar gaan we deze kennis voor gebruiken?"},
+        {"who": "roy", "text": "Daar kom ik nog op terug."}
+      ]}
+    ],
+    "outro": [
+      {"who": "roy", "text": "Hier, voor de brandstof en de wetenschap."},
+      {"who": "boone", "text": "Zeg maar als je wilt weten of er ook een hooiwagen door de bocht past."},
+      {"who": "michelle", "text": "Zeg dat nou niet, Boone. Dat wil hij nu ook weten."}
+    ]
+  },
+  {
+    "id": "smink_bik_04",
+    "chain": "smink_bik",
+    "order": 4,
+    "title": "Bloemen voor de bocht",
+    "summary": "Michelle wil bloemen in de straat en Alesha kiest de plekken.",
+    "start": {"person": "michelle"},
+    "reward": {"euros": 120},
+    "intro": [
+      {"who": "michelle", "text": "Sinds die tractor kijkt iedereen naar onze bocht. Dan mag hij ook mooi zijn."},
+      {"who": "boone", "text": "Wat had je in gedachten? Een standbeeld van Roy?"},
+      {"who": "michelle", "text": "Bloemen. Drie bossen, gewoon uit de supermarkt of van de Peut."},
+      {"who": "michelle", "text": "Vraag Alesha verderop in de straat waar ze moeten komen. We doen het samen."},
+      {"who": "boone", "text": "Komt goed. En als ik krap zit, verkoop ik eerst wat melk."}
+    ],
+    "steps": [
+      {"type": "event", "text": "Koop 3 bossen bloemen bij de supermarkt of de Peut", "event": "bought", "count": 3, "match": {"item": "flowers"}, "sum": "count"},
+      {"type": "talk", "text": "Vraag Alesha op De Bik waar de bloemen moeten komen", "person": "alesha", "lines": [
+        {"who": "alesha", "text": "Eén bij het begin, één halverwege en één in de bocht. Dan loop je van bloem naar bloem."},
+        {"who": "kenn", "text": "En eentje voor ons raam?"},
+        {"who": "alesha", "text": "Dat is het begin, Kenn. Daar heb ik al aan gedacht."},
+        {"who": "boone", "text": "Dit is geen straat meer, dit is een bloemencorso."}
+      ]},
+      {"type": "deliver", "text": "Zet de eerste bos aan het begin van de straat", "item": "flowers", "count": 1, "at": [-312.3, 751], "radius": 4},
+      {"type": "deliver", "text": "Zet de tweede bos halverwege", "item": "flowers", "count": 1, "at": [-348, 769.1], "radius": 4},
+      {"type": "deliver", "text": "Zet de derde bos in de bocht", "item": "flowers", "count": 1, "at": [-404.2, 816.9], "radius": 4},
+      {"type": "collect", "text": "Haal de gieter uit de keuken van Michelle", "item": "watering_can", "at": "home_smink_bik_kitchen", "label": "Gieter", "lines": [
+        {"who": "michelle", "text": "De gieter staat in de keuken. Hij lekt een beetje, dus loop vlot."}
+      ]},
+      {"type": "work", "text": "Geef de bloemen in de bocht water", "at": [-404.2, 816.9], "seconds": 5, "label": "Water geven", "radius": 3},
+      {"type": "work", "text": "Geef de bloemen halverwege water", "at": [-348, 769.1], "seconds": 5, "label": "Water geven", "radius": 3},
+      {"type": "work", "text": "Geef de bloemen aan het begin water", "at": [-312.3, 751], "seconds": 5, "label": "Water geven", "radius": 3},
+      {"type": "deliver", "text": "Breng de gieter terug naar Michelle", "item": "watering_can", "count": 1, "at": "home_smink_bik_kitchen", "radius": 4, "lines": [
+        {"who": "boone", "text": "Zo. Nu nog een buitje op zijn tijd, en dat is in Hoogland nooit een probleem."}
+      ]}
+    ],
+    "outro": [
+      {"who": "michelle", "text": "Prachtig! Ik zag net al twee mensen langzamer lopen."},
+      {"who": "roy", "text": "Dat was ik. Twee keer."},
+      {"who": "boone", "text": "Dus Roy vindt het mooi, en Ed ook."}
+    ]
+  },
+  {
+    "id": "smink_bik_05",
+    "chain": "smink_bik",
+    "order": 5,
+    "title": "De Grote Prijs van De Bik",
+    "summary": "Hooibalen, een startstreep en een tractor: Roy heeft eindelijk een plan voor zijn kennis.",
+    "start": {"person": "roy"},
+    "reward": {"euros": 200, "items": {"cheese": 1}},
+    "intro": [
+      {"who": "roy", "text": "Weet je nog dat de tractor paste? Ik weet nu waarvoor."},
+      {"who": "michelle", "text": "Ga even zitten, Boone. Hij heeft een tekening gemaakt."},
+      {"who": "roy", "text": "De Grote Prijs van De Bik! Eén ronde: de straat uit, heel De Koop rond en weer terug."},
+      {"who": "boone", "text": "En wie doen er mee?"},
+      {"who": "roy", "text": "Jij. Tegen de klok. Kenn en ik zijn het publiek. Met hooibalen, want dat hoort zo."}
+    ],
+    "steps": [
+      {"type": "event", "text": "Maai 250 m2 gras op de boerderij voor vers hooi", "event": "grass_mown", "count": 250, "sum": "m2", "lines": [
+        {"who": "boone", "text": "Elke echte race begint met een maaiende boer. Dat weet niemand, maar het is zo."}
+      ]},
+      {"type": "collect", "text": "Haal 4 hooibalen van het grasveld", "item": "hay_bale", "at": [[-1236, 639], [-1226, 659], [-1206, 639], [-1196, 659]], "label": "Hooibaal"},
+      {"type": "goto", "text": "Rij met de tractor naar De Bik", "at": [-276.7, 732.8], "radius": 8, "vehicle": "tractor", "lines": [
+        {"who": "boone", "text": "Hooi aan boord. Volgende halte: het circuit."}
+      ]},
+      {"type": "deliver", "text": "Leg 2 hooibalen bij de start", "item": "hay_bale", "count": 2, "at": [-276.7, 732.8], "radius": 5},
+      {"type": "deliver", "text": "Leg 2 hooibalen als tribune in de bocht", "item": "hay_bale", "count": 2, "at": [-383.3, 782.8], "radius": 5},
+      {"type": "talk", "text": "Vraag Kenn of het publiek er klaar voor is", "person": "kenn", "lines": [
+        {"who": "kenn", "text": "Het publiek is er klaar voor. We zijn met weinig, maar we klinken als veel."},
+        {"who": "alesha", "text": "Ik doe de wave. In mijn eentje is dat gewoon zwaaien."},
+        {"who": "kenn", "text": "Onthoud: De Koop helemaal rond, en niet stoppen bij de supermarkt."}
+      ]},
+      {"type": "goto", "text": "Ga met de tractor aan de start staan", "at": [-276.7, 732.8], "radius": 8, "vehicle": "tractor"},
+      {"type": "race", "text": "Rij de Grote Prijs: De Koop rond en terug naar De Bik", "points": [[-192.4, 737.5], [-212.0, 822.5], [-308.0, 888.4], [-325.2, 1002.1], [-295.9, 1104.0], [-199.2, 1149.0], [-104.4, 1096.0], [-29.4, 1044.0], [-56.0, 933.1], [-112.8, 840.4], [-184.9, 751.1], [-275.2, 736.0]], "seconds": 250, "vehicle": "tractor", "radius": 10, "lines": [
+        {"who": "roy", "text": "Drie, twee, een... boer!"}
+      ]},
+      {"type": "talk", "text": "Haal je prijs op bij Roy", "person": "roy", "lines": [
+        {"who": "roy", "text": "Wat een race! Vooral het stuk waar je bijna dertig reed!"},
+        {"who": "boone", "text": "Ik voelde de wind in mijn pet."},
+        {"who": "michelle", "text": "En de uitslag, Roy?"},
+        {"who": "roy", "text": "Boone eerste. Ed tweede. Roy derde. Het hele podium in één straat."}
+      ]}
+    ],
+    "outro": [
+      {"who": "michelle", "text": "Hij heeft zichzelf twee keer op het podium gezet zonder mee te rijden."},
+      {"who": "boone", "text": "Dat is ook een talent."},
+      {"who": "roy", "text": "Volgende keer doe ik echt mee. Als Roy én als Ed."}
+    ]
+  },
+  {
+    "id": "kenn_01",
+    "chain": "kenn",
+    "order": 1,
+    "title": "Bedankt, Mark!",
+    "summary": "Het dorp hangt vol bedankbriefjes voor Mark. Kenn zou graag ook eens bedankt worden.",
+    "requires": ["story_06"],
+    "start": {"person": "kenn"},
+    "reward": {"euros": 80},
+    "intro": [
+      {"who": "kenn", "text": "Boone, hoe heet ik?"},
+      {"who": "boone", "text": "Dat is een strikvraag, Mark."},
+      {"who": "kenn", "text": "Zie je! Ik heb een weggewaaide partytent teruggebracht, en nu hangt overal 'Bedankt, Mark!'"},
+      {"who": "boone", "text": "Dat is toch aardig?"},
+      {"who": "kenn", "text": "Heel aardig. Voor Mark. Ik heb stickers met 'Kenn' erop. Plak jij die eroverheen?"}
+    ],
+    "steps": [
+      {"type": "collect", "text": "Pak het stickervel van tafel", "item": "name_stickers", "at": "home_kenn_table", "label": "Stickervel met Kenn"},
+      {"type": "work", "text": "Plak een sticker op het briefje aan de Lakenkoperstraat", "at": [-75.7, 731.1], "seconds": 5, "label": "Sticker plakken", "radius": 3},
+      {"type": "work", "text": "Plak een sticker op het briefje aan de Engweg", "at": [244.7, 265.5], "seconds": 5, "label": "Sticker plakken", "radius": 3, "lines": [
+        {"who": "boone", "text": "Eentje gedaan. Deze schrijver had zelfs een tent bij Mark getekend."}
+      ]},
+      {"type": "work", "text": "Plak een sticker op het briefje aan de Kerklaan", "at": [453.1, -344.8], "seconds": 5, "label": "Sticker plakken", "radius": 3, "lines": [
+        {"who": "Buurvrouw Toos", "text": "Wat doe jij daar met dat briefje van Mark?"},
+        {"who": "boone", "text": "Verbeteren, Toos. Hij heet Kenn."},
+        {"who": "Buurvrouw Toos", "text": "O! Dan bestel ik meteen een taart met zijn echte naam."}
+      ]},
+      {"type": "deliver", "text": "Breng de rest van de stickers terug naar Kenn", "item": "name_stickers", "count": 1, "at": "home_kenn_table", "radius": 4},
+      {"type": "talk", "text": "Vertel Alesha dat het gelukt is", "person": "alesha", "lines": [
+        {"who": "boone", "text": "Alle briefjes kloppen weer. Heel Hoogland weet nu dat hij Kenn heet."},
+        {"who": "alesha", "text": "Wat lief van je. Mark, kom eens! Boone is terug!"},
+        {"who": "kenn", "text": "Alesha..."},
+        {"who": "alesha", "text": "Grapje, Kenn. Eentje mag er toch wel?"}
+      ]}
+    ],
+    "outro": [
+      {"who": "kenn", "text": "Er is net een taart bezorgd. Er staat 'Bedankt, Ken'. Met één n."},
+      {"who": "boone", "text": "We komen in de buurt."},
+      {"who": "kenn", "text": "Pak een stuk, voordat er iemand Mark van maakt."}
+    ]
+  },
+  {
+    "id": "kenn_02",
+    "chain": "kenn",
+    "order": 2,
+    "title": "Soep van de hele straat",
+    "summary": "Alesha maakt soep waar iedereen iets aan toevoegt, behalve vis.",
+    "start": {"person": "alesha"},
+    "reward": {"euros": 100, "items": {"bread": 1}},
+    "intro": [
+      {"who": "alesha", "text": "Boone, ik maak soep van de hele straat."},
+      {"who": "boone", "text": "Van straatstenen?"},
+      {"who": "alesha", "text": "Van de buren! Michelle heeft wortels, en Wouter boven de supermarkt heeft uien."},
+      {"who": "boone", "text": "Van Wouter krijg je vast vis."},
+      {"who": "alesha", "text": "Dat zei Kenn ook al. Haal de uien, en neem meteen een brood en een kaas mee."}
+    ],
+    "steps": [
+      {"type": "talk", "text": "Vraag Michelle op De Bik om de wortels", "person": "michelle", "lines": [
+        {"who": "michelle", "text": "Voor de soep? Neem de hele bos mee. Hij ligt op het aanrecht."},
+        {"who": "roy", "text": "Zeg maar dat ze van Roy én van Ed zijn. Dan hebben we twee kommen verdiend."}
+      ]},
+      {"type": "collect", "text": "Pak de wortels van het aanrecht", "item": "carrots", "at": "home_smink_bik_kitchen", "label": "Bos wortels"},
+      {"type": "talk", "text": "Vraag Wouter boven de supermarkt om uien", "person": "wouter", "lines": [
+        {"who": "boone", "text": "Wouter, ik kom iets halen voor de soep van Alesha."},
+        {"who": "wouter", "text": "Laat me raden. Iedereen denkt dat ik vis meegeef."},
+        {"who": "boone", "text": "Ik zei niks, Vis."},
+        {"who": "wouter", "text": "Uien. Ze liggen op tafel. En zeg maar dat ik graag een kom kom halen."}
+      ]},
+      {"type": "collect", "text": "Pak de uien bij Wouter van tafel", "item": "onions", "at": "home_degraaf_table", "label": "Zakje uien"},
+      {"type": "event", "text": "Koop een brood in de supermarkt beneden", "event": "bought", "count": 1, "match": {"item": "bread"}, "sum": "count"},
+      {"type": "event", "text": "Koop een kaas in de supermarkt", "event": "bought", "count": 1, "match": {"item": "cheese"}, "sum": "count"},
+      {"type": "deliver", "text": "Breng de wortels naar de keuken van Alesha", "item": "carrots", "count": 1, "at": "home_kenn_kitchen", "radius": 4},
+      {"type": "deliver", "text": "Leg de uien erbij", "item": "onions", "count": 1, "at": "home_kenn_kitchen", "radius": 4},
+      {"type": "deliver", "text": "Leg het brood op het aanrecht", "item": "bread", "count": 1, "at": "home_kenn_kitchen", "radius": 4},
+      {"type": "deliver", "text": "Leg de kaas op het aanrecht", "item": "cheese", "count": 1, "at": "home_kenn_kitchen", "radius": 4},
+      {"type": "work", "text": "Roer de soep tot hij klaar is", "at": "home_kenn_kitchen", "seconds": 10, "label": "Soep roeren", "radius": 4, "lines": [
+        {"who": "alesha", "text": "Rustig roeren. Het is soep, geen betonmolen."},
+        {"who": "boone", "text": "Ik ken maar één snelheid, maar ik doe mijn best."}
+      ]}
+    ],
+    "outro": [
+      {"who": "alesha", "text": "Proef eens. Wat mist er nog?"},
+      {"who": "boone", "text": "Niks. Misschien een grotere kom."},
+      {"who": "kenn", "text": "Ik bel Wouter. Die mag een lepel meenemen. Maar geen vis!"}
+    ]
+  },
+  {
+    "id": "kenn_03",
+    "chain": "kenn",
+    "order": 3,
+    "title": "De melkronde van Mark",
+    "summary": "Kenn bedenkt een ouderwetse melkronde. Boone mag het werk doen.",
+    "start": {"person": "kenn"},
+    "reward": {"euros": 140},
+    "intro": [
+      {"who": "kenn", "text": "Vroeger kwam de melkboer gewoon aan de deur. Waarom eigenlijk niet meer?"},
+      {"who": "boone", "text": "Omdat de melkboer ook wel eens wilde uitslapen."},
+      {"who": "kenn", "text": "Wij doen het één ochtend. Jij melkt, jij brengt, en ik heb de naam bedacht: Kenns Melkronde."},
+      {"who": "boone", "text": "En wat doe jij?"},
+      {"who": "kenn", "text": "Ik heb de naam bedacht. Dat zei ik net."}
+    ],
+    "steps": [
+      {"type": "event", "text": "Melk 40 liter bij je koeien op de boerderij", "event": "cow_milked", "count": 40, "sum": "liters", "lines": [
+        {"who": "boone", "text": "Goedemorgen dames. Vandaag gaan jullie aan huis bezorgen."}
+      ]},
+      {"type": "deliver", "text": "Breng 5 liter melk naar Rick en Esmee op De Koop", "item": "milk", "count": 5, "at": "door_smink_koop", "radius": 5},
+      {"type": "deliver", "text": "Breng 5 liter melk naar Roy en Michelle op De Bik", "item": "milk", "count": 5, "at": "door_smink_bik", "radius": 5, "lines": [
+        {"who": "boone", "text": "Eén adres gedaan. Nu vijf liter voor Roy, en die moet hij eerlijk delen met Ed."}
+      ]},
+      {"type": "deliver", "text": "Breng 5 liter melk naar Wouter boven de supermarkt", "item": "milk", "count": 5, "at": "door_degraaf", "radius": 5, "lines": [
+        {"who": "boone", "text": "Melk bezorgen boven een supermarkt. Dat is pas ondernemen."}
+      ]},
+      {"type": "deliver", "text": "Breng de laatste 5 liter naar de keuken van Kenn", "item": "milk", "count": 5, "at": "home_kenn_kitchen", "radius": 4, "lines": [
+        {"who": "boone", "text": "Hé, er hangt hier een briefje voor de melkboer. Dat neem ik mee voor Kenn."}
+      ]},
+      {"type": "talk", "text": "Vertel Kenn hoe de ronde ging", "person": "kenn", "lines": [
+        {"who": "boone", "text": "Iedereen blij. En er hing een briefje bij de laatste deur."},
+        {"who": "kenn", "text": "Een bedankje? Lees voor!"},
+        {"who": "boone", "text": "'Heerlijke melk. Groetjes aan Mark.'"},
+        {"who": "alesha", "text": "Ik zeg niks. Ik drink gewoon mijn melk."}
+      ]}
+    ],
+    "outro": [
+      {"who": "kenn", "text": "Mooi werk. Morgen weer?"},
+      {"who": "boone", "text": "Morgen mag jij melken."},
+      {"who": "kenn", "text": "Eén ochtend was eigenlijk heel bijzonder. Laten we het zo houden."}
+    ]
+  },
+  {
+    "id": "kenn_04",
+    "chain": "kenn",
+    "order": 4,
+    "title": "Licht op De Bik",
+    "summary": "Alesha wil lampjes in de straat. Daar horen een aggregaat en een jerrycan van de Peut bij.",
+    "start": {"person": "alesha"},
+    "reward": {"euros": 130},
+    "intro": [
+      {"who": "alesha", "text": "Er komt een straatfeest op De Bik! En een straatfeest heeft lampjes nodig."},
+      {"who": "kenn", "text": "Ik heb ze al uit de knoop gehaald. Dat was een avondvullend programma."},
+      {"who": "alesha", "text": "De slingers liggen op de bank. We lenen een aggregaat, maar de tank is leeg."},
+      {"who": "boone", "text": "Dan haal ik een jerrycan bij de Peut."},
+      {"who": "alesha", "text": "Graag. En niet op de slingers gaan zitten, dan begint Kenn weer opnieuw."}
+    ],
+    "steps": [
+      {"type": "collect", "text": "Pak de lampjes van de bank", "item": "string_lights", "at": "home_kenn_sofa", "label": "Lampjes"},
+      {"type": "goto", "text": "Ga naar de Peut aan de Zevenhuizerstraat", "at": "peut_pump", "radius": 9, "vehicle": "any"},
+      {"type": "event", "text": "Koop een volle jerrycan bij de Peut", "event": "bought", "count": 1, "match": {"item": "jerrycan"}, "sum": "count", "lines": [
+        {"who": "Pompbediende Gerrit", "text": "Voor een feestje op De Bik? Dan krijg je er een glimlach bij. Gratis."}
+      ]},
+      {"type": "deliver", "text": "Breng de jerrycan naar het aggregaat op De Bik", "item": "jerrycan", "count": 1, "at": [-348, 769.1], "radius": 5},
+      {"type": "deliver", "text": "Breng de lampjes naar het begin van de straat", "item": "string_lights", "count": 1, "at": [-312.3, 751], "radius": 4},
+      {"type": "work", "text": "Hang de eerste slinger op", "at": [-312.3, 751], "seconds": 6, "label": "Lampjes ophangen", "radius": 3},
+      {"type": "work", "text": "Hang de tweede slinger op bij de bocht", "at": [-383.3, 782.8], "seconds": 6, "label": "Lampjes ophangen", "radius": 3, "lines": [
+        {"who": "roy", "text": "Iets hoger! Nee, lager! Ja, zo hing het net ook al."}
+      ]},
+      {"type": "work", "text": "Start het aggregaat", "at": [-348, 769.1], "seconds": 5, "label": "Aggregaat starten", "radius": 3, "lines": [
+        {"who": "boone", "text": "Daar gaan we. Een, twee, drie..."}
+      ]},
+      {"type": "talk", "text": "Vraag Alesha of het mooi is", "person": "alesha", "lines": [
+        {"who": "alesha", "text": "Kijk nou, de hele straat straalt!"},
+        {"who": "kenn", "text": "Je kunt het vast zien vanuit Nieuwland."},
+        {"who": "boone", "text": "Mijn koeien denken straks dat het al ochtend is."},
+        {"who": "alesha", "text": "Dan heb je in ieder geval vroeg melk."}
+      ]}
+    ],
+    "outro": [
+      {"who": "alesha", "text": "Dank je, Boone. Nu nog een datum, een programma en iets te eten."},
+      {"who": "boone", "text": "Dus alleen het feest nog."},
+      {"who": "kenn", "text": "Precies. Het moeilijkste hebben we gehad: de knoop."}
+    ]
+  },
+  {
+    "id": "kenn_05",
+    "chain": "kenn",
+    "order": 5,
+    "title": "Straatfeest op De Bik",
+    "summary": "Maïs, hooibalen en buren: De Bik viert feest, en iedereen leert eindelijk hoe Kenn heet.",
+    "requires": ["story_12"],
+    "start": {"person": "kenn"},
+    "reward": {"euros": 200, "items": {"cookies": 2, "cheese": 1}},
+    "intro": [
+      {"who": "kenn", "text": "Het is zover, Boone. Het straatfeest! Roy doet de aankondigingen. Ed ook."},
+      {"who": "alesha", "text": "En Michelle maakt de borden. Op rijm, natuurlijk."},
+      {"who": "boone", "text": "En wat mag ik doen?"},
+      {"who": "kenn", "text": "Maïs voor popcorn!"},
+      {"who": "boone", "text": "Voermaïs poft niet, Kenn. Maar je kunt er prachtige slingers van maken."},
+      {"who": "alesha", "text": "Maïsslingers! Nog beter. En hooibalen om op te zitten, graag."}
+    ],
+    "steps": [
+      {"type": "event", "text": "Oogst 100 kg maïs op je maïsveld", "event": "crop_harvested", "count": 100, "match": {"crop": "maize"}, "sum": "kg", "lines": [
+        {"who": "boone", "text": "Het maïsveld ligt ten noorden van de boerderij. Daar gaan we."}
+      ]},
+      {"type": "collect", "text": "Haal 3 hooibalen van het grasveld", "item": "hay_bale", "at": [[-1236, 639], [-1226, 659], [-1206, 639]], "label": "Hooibaal"},
+      {"type": "deliver", "text": "Zet de hooibalen neer op De Bik", "item": "hay_bale", "count": 3, "at": [-348, 769.1], "radius": 5, "lines": [
+        {"who": "boone", "text": "Drie banken van hooi. Ze prikken een beetje, dan blijft iedereen dansen."}
+      ]},
+      {"type": "deliver", "text": "Breng 30 kg maïs naar het begin van de straat", "item": "maize", "count": 30, "at": [-312.3, 751], "radius": 5},
+      {"type": "work", "text": "Maak er maïsslingers van en hang ze op", "at": [-312.3, 751], "seconds": 8, "label": "Maïsslingers maken", "radius": 3, "lines": [
+        {"who": "Buurvrouw Toos", "text": "Wat mooi! Is dat voor Mark?"},
+        {"who": "boone", "text": "Voor Kenn, Toos. Met twee n'en."}
+      ]},
+      {"type": "event", "text": "Koop 4 pakken koekjes bij de supermarkt of de Peut", "event": "bought", "count": 4, "match": {"item": "cookies"}, "sum": "count"},
+      {"type": "deliver", "text": "Zet de koekjes op tafel bij Kenn en Alesha", "item": "cookies", "count": 4, "at": "home_kenn_table", "radius": 4},
+      {"type": "talk", "text": "Haal het welkomstbord op bij Michelle", "person": "michelle", "lines": [
+        {"who": "michelle", "text": "Het is een spandoek geworden. 'Welkom in de straat, kom vroeg en blijf laat!'"},
+        {"who": "boone", "text": "En wat staat er op de achterkant?"},
+        {"who": "michelle", "text": "Dat is een verrassing voor Kenn. Het ligt op tafel, neem maar mee."}
+      ]},
+      {"type": "collect", "text": "Pak het spandoek van tafel", "item": "banner", "at": "home_smink_bik_table", "label": "Spandoek"},
+      {"type": "deliver", "text": "Breng het spandoek naar het huis van Kenn", "item": "banner", "count": 1, "at": [-276.7, 732.8], "radius": 5},
+      {"type": "work", "text": "Hang het spandoek op in de straat", "at": [-276.7, 732.8], "seconds": 8, "label": "Spandoek ophangen", "radius": 4, "lines": [
+        {"who": "roy", "text": "Trek maar strak, Boone! Het hele dorp moet het kunnen lezen!"}
+      ]},
+      {"type": "talk", "text": "Vertel Kenn wat er op de achterkant staat", "person": "kenn", "lines": [
+        {"who": "boone", "text": "Op de achterkant staat: 'Het feest van Kenn!' Met twee n'en."},
+        {"who": "kenn", "text": "Eindelijk! Helemaal goed geschreven!"},
+        {"who": "alesha", "text": "Er staat nog iets onder, in kleine letters."},
+        {"who": "boone", "text": "'Met dank aan Mark.'"},
+        {"who": "kenn", "text": "Weet je wat? Vanavond mag het. Vanavond ben ik ze allebei."}
+      ]}
+    ],
+    "outro": [
+      {"who": "roy", "text": "Een straat waar Roy ook Ed is, en Kenn ook Mark. We zijn met veel meer dan ik dacht!"},
+      {"who": "michelle", "text": "Daarom waren de koekjes zo snel op."},
+      {"who": "kenn", "text": "Op De Bik, en op Boone! Neem wat mee voor thuis."},
+      {"who": "boone", "text": "Mooiste feest van Hoogland. En ik heb maar één naam nodig gehad."}
+    ]
+  }
+]}

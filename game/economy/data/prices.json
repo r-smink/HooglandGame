@@ -1,0 +1,15 @@
+{
+  "fuel_prices": {"petrol": 2.09, "diesel": 1.79, "red_diesel": 1.09},
+  "liters_per_second": 4.0,
+  "jerrycan_liters": 10.0,
+  "goods": {
+    "coffee": 2.50, "sausage_roll": 3.50, "bread": 2.80, "cheese": 6.00,
+    "flowers": 8.00, "cookies": 2.20, "jerrycan": 15.00
+  },
+  "shops": {
+    "peut": ["coffee", "sausage_roll", "cookies", "flowers", "jerrycan"],
+    "supermarket": ["bread", "cheese", "coffee", "sausage_roll", "cookies", "flowers", "jerrycan"]
+  },
+  "food": ["coffee", "sausage_roll", "bread", "cheese"],
+  "food_seconds": 60.0
+}

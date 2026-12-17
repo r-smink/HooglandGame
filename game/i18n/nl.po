@@ -24,10 +24,14 @@ msgstr ""
 "Spatie - Springen / handrem\n"
 "E - In- en uitstappen\n"
 "R - Auto rechtzetten\n"
+"T - Tanken vanuit de auto\n"
+"G - Iets eten\n"
+"Tab - Lijst met missies\n"
+"Backspace - Missie stoppen\n"
 "V - Camera-afstand\n"
 "F1 - Ga naar een plek\n"
 "F3 - Prestaties\n"
-"Esc - Muis loslaten\n"
+"Esc - Menu\n"
 "H - Deze hulp verbergen"
 
 msgid "DEBUG_OVERLAY"
@@ -44,3 +48,237 @@ msgstr "Hoogland wordt geladen..."
 
 msgid "TELEPORT_TITLE"
 msgstr "Ga naar"
+
+msgid "PROMPT_START_MISSION"
+msgstr "E - Missie: %s"
+
+msgid "MISSION_DONE"
+msgstr "Missie voltooid"
+
+msgid "MISSION_FAILED"
+msgstr "Missie mislukt"
+
+msgid "MISSION_TOO_LATE"
+msgstr "Je was te laat. Probeer het nog eens."
+
+msgid "MISSION_CANCELLED"
+msgstr "Gestopt. Je kunt hem later opnieuw doen."
+
+msgid "RACE_AGAIN"
+msgstr "Te laat! Begin opnieuw bij het eerste punt."
+
+msgid "NEED_FOOT"
+msgstr "Stap eerst uit."
+
+msgid "NEED_CAR"
+msgstr "Hiervoor heb je de auto nodig."
+
+msgid "NEED_TRACTOR"
+msgstr "Hiervoor heb je de tractor nodig."
+
+msgid "NOT_ENOUGH_ITEMS"
+msgstr "Je hebt er nog niet genoeg: %d van %d."
+
+msgid "NO_MISSIONS"
+msgstr "Er zijn nu geen missies."
+
+msgid "MISSION_LOG"
+msgstr "Missies"
+
+msgid "DIALOGUE_SKIP"
+msgstr "E - Verder"
+
+msgid "MENU_RESUME"
+msgstr "Verder spelen"
+
+msgid "MENU_NEW_GAME"
+msgstr "Nieuw spel"
+
+msgid "MENU_NEW_GAME_SURE"
+msgstr "Zeker weten? Alles begint opnieuw"
+
+msgid "MENU_QUIT"
+msgstr "Opslaan en afsluiten"
+
+msgid "FUEL_PETROL"
+msgstr "Benzine"
+
+msgid "FUEL_DIESEL"
+msgstr "Diesel"
+
+msgid "FUEL_RED_DIESEL"
+msgstr "Rode diesel"
+
+msgid "FUEL_EMPTY"
+msgstr "De tank is leeg. Stapvoets kom je nog wel bij Peut."
+
+msgid "FUEL_LOW"
+msgstr "Je tank is bijna leeg. Tank bij Peut aan de Zevenhuizerstraat."
+
+msgid "PUMP_PROMPT"
+msgstr "E - Tanken"
+
+msgid "PUMP_PROMPT_FUEL"
+msgstr "%s - %s tanken (vasthouden)"
+
+msgid "PUMP_PROMPT_JERRYCAN"
+msgstr "E - Jerrycan vullen"
+
+msgid "PUMP_RUNNING"
+msgstr "%s   %s   %s"
+
+msgid "PUMP_NO_VEHICLE"
+msgstr "Zet eerst je auto of tractor naast de pomp"
+
+msgid "PUMP_FULL"
+msgstr "De tank is vol"
+
+msgid "PUMP_NO_MONEY"
+msgstr "Je geld is op"
+
+msgid "PUMP_RED_HINT"
+msgstr "Rode diesel? Die is alleen voor echte boeren."
+
+msgid "JERRYCAN_REASON"
+msgstr "Jerrycan diesel"
+
+msgid "JERRYCAN_FILLED"
+msgstr "De jerrycan is vol. Giet hem leeg in de tractor."
+
+msgid "JERRYCAN_TOO_EXPENSIVE"
+msgstr "Een volle jerrycan kost %s"
+
+msgid "JERRYCAN_POUR"
+msgstr "E - Jerrycan legen in de tractor"
+
+msgid "JERRYCAN_POURED"
+msgstr "%s diesel in de tank"
+
+msgid "PROMPT_SHOP"
+msgstr "E - Winkelen"
+
+msgid "SHOP_PEUT"
+msgstr "Kiosk van Peut"
+
+msgid "SHOP_SUPERMARKET"
+msgstr "Supermarkt"
+
+msgid "SHOP_BALANCE"
+msgstr "Je hebt %s"
+
+msgid "SHOP_BOUGHT"
+msgstr "Gekocht: %s"
+
+msgid "SHOP_TOO_EXPENSIVE"
+msgstr "Daar heb je te weinig geld voor"
+
+msgid "SHOP_OWNED"
+msgstr "(je hebt er %d)"
+
+msgid "SHOP_CLOSE"
+msgstr "Sluiten"
+
+msgid "ITEM_COFFEE"
+msgstr "Koffie"
+
+msgid "ITEM_SAUSAGE_ROLL"
+msgstr "Worstenbroodje"
+
+msgid "ITEM_BREAD"
+msgstr "Brood"
+
+msgid "ITEM_CHEESE"
+msgstr "Kaas"
+
+msgid "ITEM_FLOWERS"
+msgstr "Bos bloemen"
+
+msgid "ITEM_COOKIES"
+msgstr "Koekjes"
+
+msgid "ITEM_JERRYCAN"
+msgstr "Jerrycan"
+
+msgid "FOOD_EATEN"
+msgstr "%s: een minuut lang volle energie"
+
+msgid "FOOD_NONE"
+msgstr "Je hebt niets te eten. Koop iets bij Peut of in de supermarkt."
+
+msgid "PROMPT_ENTER_HOME"
+msgstr "E - Naar binnen"
+
+msgid "PROMPT_ENTER_SHOP"
+msgstr "E - Winkel in"
+
+msgid "PROMPT_LEAVE_HOME"
+msgstr "E - Naar buiten"
+
+msgid "SHOP_SIGN_COUNTER"
+msgstr "Kassa"
+
+msgid "SHOP_SIGN_FRUIT"
+msgstr "Groente en fruit"
+
+msgid "SHOP_SIGN_BREAD"
+msgstr "Vers brood"
+
+msgid "SHOP_SIGN_DAIRY"
+msgstr "Melk en kaas"
+
+msgid "PROMPT_TALK"
+msgstr "E - Praat"
+
+msgid "PROMPT_MILK"
+msgstr "E - Melken (ingedrukt houden)"
+
+msgid "PROMPT_COW_EMPTY"
+msgstr "Al gemolken, kom later terug"
+
+msgid "PROMPT_SELL"
+msgstr "E - Verkopen"
+
+msgid "FARM_MILKING"
+msgstr "Melken %d%%"
+
+msgid "FARM_MILKED"
+msgstr "%d liter melk erbij, je hebt nu %d liter"
+
+msgid "FARM_COW_EMPTY"
+msgstr "Deze koe is al gemolken, kom over een paar minuten terug"
+
+msgid "FARM_SIGN_MILK"
+msgstr "Melk"
+
+msgid "FARM_SIGN_COOP"
+msgstr "Coöperatie"
+
+msgid "FARM_SOLD"
+msgstr "Verkocht: %s voor € %s"
+
+msgid "FARM_SOLD_REASON"
+msgstr "Verkocht"
+
+msgid "FARM_AMOUNT_MILK"
+msgstr "%d liter melk"
+
+msgid "FARM_AMOUNT_GRASS"
+msgstr "%d m2 gras"
+
+msgid "FARM_AMOUNT_MAIZE"
+msgstr "%d kg maïs"
+
+msgid "FARM_AMOUNT_GRAIN"
+msgstr "%d kg graan"
+
+msgid "FARM_NO_MILK"
+msgstr "Je hebt geen melk om te verkopen"
+
+msgid "FARM_NO_HARVEST"
+msgstr "Je hebt geen gras, maïs of graan om te verkopen"
+
+msgid "FARM_MOWING_LOCKED"
+msgstr "Dit gras mag je nog niet maaien, volg eerst het verhaal"
+
+msgid "FARM_HARVEST_LOCKED"
+msgstr "Dit gewas is nog niet rijp, volg eerst het verhaal"

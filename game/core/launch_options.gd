@@ -4,6 +4,10 @@ extends RefCounted
 ##
 ## --smoke-test         quit with code 0 after the main scene has run for a moment
 ## --screenshot=<path>  save a screenshot and quit
+## --at=<point name>     start at a point of points.json, with the car beside the player
+## --home=<household>    start inside a home, add /<spot> for a place in it
+## --mission=<id>        start with this mission
+## --tractor             use the tractor for --drive
 ## --walk               run forward first, for use with the other options
 ## --benchmark          measure the frame rate without vsync and quit
 ## --place=<number>     start at this place of world.json
@@ -14,6 +18,11 @@ var benchmark: bool = false
 var drive: bool = false
 var walk: bool = false
 var place: int = 0
+var point: String = ""
+var home: StringName = &""
+var home_spot: String = ""
+var mission: StringName = &""
+var tractor: bool = false
 var screenshot_path: String = ""
 
 
@@ -28,6 +37,16 @@ static func from_args(args: PackedStringArray) -> LaunchOptions:
 			options.drive = true
 		elif arg == "--walk":
 			options.walk = true
+		elif arg.begins_with("--at="):
+			options.point = arg.trim_prefix("--at=")
+		elif arg.begins_with("--home="):
+			var parts := arg.trim_prefix("--home=").split("/")
+			options.home = StringName(parts[0])
+			options.home_spot = parts[1] if parts.size() > 1 else ""
+		elif arg.begins_with("--mission="):
+			options.mission = StringName(arg.trim_prefix("--mission="))
+		elif arg == "--tractor":
+			options.tractor = true
 		elif arg.begins_with("--place="):
 			options.place = arg.trim_prefix("--place=").to_int()
 		elif arg.begins_with("--screenshot="):

@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://farm/shaders/crop_block.gdshader" id="1_g6uri"]
+[ext_resource type="Texture2D" path="res://world/textures/macro_noise.png" id="2_4pki0"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_g6uri")
+shader_parameter/macro_texture = ExtResource("2_4pki0")
+shader_parameter/grid = null
+shader_parameter/grid_axis = null
+shader_parameter/draw_begin = null
+shader_parameter/plant_height = 2.15
+shader_parameter/top_color = Color(0.4, 0.5, 0.17, 1)
+shader_parameter/side_color = Color(0.16, 0.25, 0.08, 1)

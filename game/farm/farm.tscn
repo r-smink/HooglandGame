@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://farm/farm.gd" id="1"]
+[ext_resource type="Script" path="res://farm/farm_stand.gd" id="2"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="3"]
+[ext_resource type="Resource" path="res://farm/data/farm.tres" id="4"]
+[ext_resource type="ArrayMesh" path="res://farm/meshes/milk_tank.res" id="5"]
+[ext_resource type="ArrayMesh" path="res://farm/meshes/coop.res" id="6"]
+
+[sub_resource type="BoxShape3D" id="tank_shape"]
+size = Vector3(2.9, 2.1, 1.6)
+
+[sub_resource type="BoxShape3D" id="coop_shape"]
+size = Vector3(3.8, 3, 2.6)
+
+[sub_resource type="BoxShape3D" id="tank_zone"]
+size = Vector3(5, 2.4, 4.6)
+
+[sub_resource type="BoxShape3D" id="coop_zone"]
+size = Vector3(6, 2.4, 5)
+
+[node name="Farm" type="Node3D"]
+script = ExtResource("1")
+settings = ExtResource("4")
+
+[node name="MilkTank" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("2")
+kind = "tank"
+
+[node name="Mesh" type="MeshInstance3D" parent="MilkTank"]
+mesh = ExtResource("5")
+
+[node name="Body" type="StaticBody3D" parent="MilkTank"]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="MilkTank/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("tank_shape")
+
+[node name="Sign" type="Label3D" parent="MilkTank"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.15, 1.35, -0.78)
+pixel_size = 0.004
+text = "FARM_SIGN_MILK"
+font_size = 96
+outline_size = 0
+modulate = Color(0.1, 0.25, 0.45, 1)
+
+[node name="Zone" type="Area3D" parent="MilkTank"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -0.4)
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("3")
+prompt_key = "PROMPT_SELL"
+
+[node name="Shape" type="CollisionShape3D" parent="MilkTank/Zone"]
+shape = SubResource("tank_zone")
+
+[node name="Coop" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("2")
+kind = "coop"
+
+[node name="Mesh" type="MeshInstance3D" parent="Coop"]
+mesh = ExtResource("6")
+
+[node name="Body" type="StaticBody3D" parent="Coop"]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Coop/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.45)
+shape = SubResource("coop_shape")
+
+[node name="Sign" type="Label3D" parent="Coop"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 2.2, -1.03)
+pixel_size = 0.0034
+text = "FARM_SIGN_COOP"
+font_size = 96
+outline_size = 0
+modulate = Color(0.14, 0.27, 0.2, 1)
+
+[node name="Zone" type="Area3D" parent="Coop"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -1.6)
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("3")
+prompt_key = "PROMPT_SELL"
+
+[node name="Shape" type="CollisionShape3D" parent="Coop/Zone"]
+shape = SubResource("coop_zone")

@@ -11,12 +11,16 @@ extends Control
 
 const ARROW: PackedVector2Array = [Vector2(0, -13), Vector2(9, 11), Vector2(0, 5), Vector2(-9, 11)]
 
+const BLIP_MARGIN: float = 13.0
+
 var _target: Node3D = null
 var _camera: Node3D = null
 var _bounds: Rect2 = Rect2(0, 0, 1, 1)
 var _radius: float = slow_radius
 var _angle: float = 0.0
 var _heading: float = 0.0
+var _blip_positions: Dictionary[StringName, Vector3] = {}
+var _blip_colors: Dictionary[StringName, Color] = {}
 
 @onready var _map: ColorRect = %Map
 @onready var _marks: Control = %Marks
@@ -25,6 +29,7 @@ var _heading: float = 0.0
 
 func _ready() -> void:
 	_marks.draw.connect(_draw_marks)
+	EventBus.blip_changed.connect(_on_blip_changed)
 
 
 ## Sets the map image and the area in meters that it covers: x, z of the corner and size.
@@ -63,8 +68,30 @@ func _process(delta: float) -> void:
 	_marks.queue_redraw()
 
 
+func _on_blip_changed(id: StringName, at: Vector3, color: Color) -> void:
+	if at.is_finite():
+		_blip_positions[id] = at
+		_blip_colors[id] = color
+	else:
+		_blip_positions.erase(id)
+		_blip_colors.erase(id)
+
+
+## Marks outside the map stay on its edge, so they show the direction.
+func _draw_blips(middle: Vector2) -> void:
+	if _target == null:
+		return
+	var from := _target.global_position
+	for id in _blip_positions:
+		var offset := Vector2(_blip_positions[id].x - from.x, _blip_positions[id].z - from.z).rotated(-_angle)
+		var at := middle + (offset * middle.x / _radius).limit_length(middle.x - BLIP_MARGIN)
+		_marks.draw_circle(at, 9.5 if id == &"goal" else 7.5, Color(0.03, 0.03, 0.03))
+		_marks.draw_circle(at, 7.5 if id == &"goal" else 5.5, _blip_colors[id])
+
+
 func _draw_marks() -> void:
 	var middle := _marks.size * 0.5
+	_draw_blips(middle)
 	var north := middle + Vector2.UP.rotated(-_angle) * (middle.x - 15.0)
 	_marks.draw_circle(north, 13.0, Color(0.02, 0.03, 0.03))
 	var font := get_theme_default_font()

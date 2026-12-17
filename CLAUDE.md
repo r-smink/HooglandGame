@@ -6,7 +6,7 @@ Goal: a playable, stable, fun vertical slice that grows per milestone.
 Windows build, target 60 fps at 1080p on a GTX 1660 class GPU.
 "Works and feels good" beats "many half finished features".
 
-**Current milestone: M3 (world visuals). M2 is built and waits for the user's feedback.** Status is in `docs/PROGRESS.md`.
+**Current milestone: M3 (world visuals). Missions, farm, economy and homes are built early and wait for the user's feedback.** Status is in `docs/PROGRESS.md`.
 
 ## Tech stack
 - Godot 4.8 (pinned, local in `tools/godot/`), GDScript, Jolt Physics, Forward+
@@ -19,7 +19,8 @@ Windows build, target 60 fps at 1080p on a GTX 1660 class GPU.
 - All checks: `powershell -ExecutionPolicy Bypass -File tools\run_tests.ps1`
 - Windows build: `powershell -ExecutionPolicy Bypass -File tools\build_windows.ps1` (add `-DebugBuild` for debug tools)
 - Run from source: `tools\godot\Godot_v4.8-stable_win64.exe --path game`
-- Screenshot: append `-- --place=1 --screenshot=C:/path/shot.png`
+- Screenshot: append `-- --place=1 --screenshot=C:/path/shot.png`. More start options (`--home=`, `--mission=`, `--at=`) are in `game/core/launch_options.gd`
+- Gameplay contract (missions, events, people): `docs/GAMEPLAY.md`
 
 ## Conventions
 - Code, file names and comments in English. In-game text in Dutch through keys in `game/i18n/nl.po`.

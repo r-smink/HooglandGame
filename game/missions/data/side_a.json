@@ -1,0 +1,1100 @@
+{
+ "missions": [
+  {
+   "id": "side_01",
+   "chain": "side",
+   "order": 1,
+   "title": "Broodjes op de stoep",
+   "summary": "De bakfiets van bakker Bertus heeft een lekke band. Boone brengt de broodjes rond.",
+   "requires": ["story_02"],
+   "start": {"person": "va_bertus"},
+   "reward": {"euros": 40},
+   "intro": [
+    {"who": "va_bertus", "text": "Boone! Mijn bakfiets staat lek en het halve dorp wacht op ontbijt."},
+    {"who": "boone", "text": "En nu wil je mijn auto?"},
+    {"who": "va_bertus", "text": "Jou erbij natuurlijk. Iemand moet aanbellen."}
+   ],
+   "outro": [
+    {"who": "va_kees", "text": "Bertus vergeet altijd mijn krentenbol. Zeg maar dat ik het opschrijf."},
+    {"who": "boone", "text": "Hoeveel staan er al op die lijst?"},
+    {"who": "va_kees", "text": "Sinds 1994? Tweehonderdzes."}
+   ],
+   "steps": [
+    {
+     "type": "collect",
+     "text": "Pak de drie broodzakken bij Bertus",
+     "item": "bread_bag",
+     "label": "Broodzak",
+     "at": [[437, -433], [431, -433], [434, -437]]
+    },
+    {
+     "type": "deliver",
+     "text": "Breng een broodzak naar de Kerklaan",
+     "item": "bread_bag",
+     "at": [326, -371],
+     "radius": 6
+    },
+    {
+     "type": "deliver",
+     "text": "Breng een broodzak naar de Eikenlaan",
+     "item": "bread_bag",
+     "at": [308, -245],
+     "radius": 6,
+     "lines": [{"who": "boone", "text": "Nog warm ook. Niet aan ruiken, Boone. Gewoon doorrijden."}]
+    },
+    {
+     "type": "deliver",
+     "text": "Breng de laatste broodzak naar Kees in de Breelandhof",
+     "item": "bread_bag",
+     "at": [9, -198],
+     "radius": 6
+    },
+    {
+     "type": "talk",
+     "text": "Praat met Kees",
+     "person": "va_kees",
+     "lines": [
+      {"who": "va_kees", "text": "Ah, de bezorging! Netjes op de stoep, niet in de heg. Jij kan wat."},
+      {"who": "boone", "text": "Drie adressen en ik heb zelf al trek."}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "side_02",
+   "chain": "side",
+   "order": 2,
+   "title": "De klok loopt achter",
+   "summary": "De kerkklok loopt zeven minuten achter. Dat moet voor twaalven goed staan.",
+   "requires": ["story_02"],
+   "start": {"person": "va_harm"},
+   "reward": {"euros": 35},
+   "seconds": 540,
+   "intro": [
+    {"who": "va_harm", "text": "Ramp, Boone. De klok loopt zeven minuten achter en het is bijna twaalf uur."},
+    {"who": "boone", "text": "Heeft iemand dat gemerkt?"},
+    {"who": "va_harm", "text": "Riet. Dus ja, iedereen."},
+    {"who": "va_harm", "text": "Jij smeert het raderwerk, ik hou de ladder vast. Van een afstandje."}
+   ],
+   "outro": [
+    {"who": "va_harm", "text": "Hoor je dat? Precies op tijd. Dat is muziek."},
+    {"who": "boone", "text": "Ik hoor alleen nog gepiep."},
+    {"who": "va_harm", "text": "Dat gaat over. Bij mij duurde het drie jaar."}
+   ],
+   "steps": [
+    {
+     "type": "work",
+     "text": "Smeer het raderwerk van de klok",
+     "at": [502.5, -335.1],
+     "seconds": 7,
+     "label": "Raderwerk smeren"
+    },
+    {
+     "type": "goto",
+     "text": "Loop naar de Kerklaan en luister of je de klok hoort",
+     "at": [280, -378],
+     "radius": 7,
+     "vehicle": "foot",
+     "lines": [{"who": "va_harm", "text": "Loop jij naar de Kerklaan? Als Riet knikt, is het goed."}]
+    },
+    {
+     "type": "talk",
+     "text": "Vraag Riet of de klok goed klinkt",
+     "person": "va_riet",
+     "lines": [
+      {"who": "va_riet", "text": "Hij slaat wel, maar nu loopt hij drie minuten voor."},
+      {"who": "boone", "text": "Hoe weet u dat zo precies?"},
+      {"who": "va_riet", "text": "Mijn aardappels liegen niet, jongen."}
+     ]
+    },
+    {
+     "type": "work",
+     "text": "Zet de klok drie minuten terug",
+     "at": [502.5, -335.1],
+     "seconds": 6,
+     "label": "Klok bijstellen"
+    },
+    {
+     "type": "talk",
+     "text": "Vertel Harm dat de klok goed staat",
+     "person": "va_harm",
+     "lines": [
+      {"who": "boone", "text": "Gelijk met de aardappels van Riet."},
+      {"who": "va_harm", "text": "Nauwkeuriger bestaat niet."}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "side_03",
+   "chain": "side",
+   "order": 3,
+   "title": "Minoes is zoek",
+   "summary": "De kat van Riet is al sinds gisteravond weg. Er is maar een ding dat helpt: kaas.",
+   "requires": ["story_02"],
+   "start": {"person": "va_riet"},
+   "reward": {"euros": 45},
+   "intro": [
+    {"who": "va_riet", "text": "Minoes is weg! Ze kwam niet eens voor haar ontbijt. En ook niet voor haar tweede."},
+    {"who": "boone", "text": "Hoe ziet ze eruit?"},
+    {"who": "va_riet", "text": "Grijs, rond en beledigd."},
+    {"who": "va_riet", "text": "Zoek naar plukjes haar. Ze verliest genoeg om een trui van te breien."}
+   ],
+   "outro": [
+    {"who": "va_riet", "text": "Daar is ze! En ze ruikt naar oude kaas. Wat heb je gedaan?"},
+    {"who": "boone", "text": "Onderhandeld."},
+    {"who": "va_riet", "text": "Hier, voor de moeite. Minoes betaalt zelf nooit iets."}
+   ],
+   "steps": [
+    {
+     "type": "collect",
+     "text": "Zoek drie plukjes kattenhaar tussen de Kerklaan en de Berkenlaan",
+     "item": "cat_hair",
+     "label": "Plukje kattenhaar",
+     "at": [[300, -374], [340, -300], [322, -235]]
+    },
+    {
+     "type": "event",
+     "text": "Koop een stuk kaas in de supermarkt aan de Hamseweg of bij Peut",
+     "event": "bought",
+     "match": {"item": "cheese"},
+     "lines": [{"who": "boone", "text": "Het spoor houdt op bij een boom. Tijd voor plan B. De B van belegen."}]
+    },
+    {
+     "type": "deliver",
+     "text": "Leg de kaas onder de boom aan de Berkenlaan",
+     "item": "cheese",
+     "at": [322, -209],
+     "radius": 5
+    },
+    {
+     "type": "work",
+     "text": "Lok Minoes uit de boom",
+     "at": [322, -209],
+     "seconds": 7,
+     "label": "Minoes lokken",
+     "lines": [{"who": "boone", "text": "Poes, poes. Kaas, kaas."}, {"who": "Minoes", "text": "Mrauw."}]
+    },
+    {
+     "type": "talk",
+     "text": "Vertel Riet het goede nieuws",
+     "person": "va_riet",
+     "lines": [
+      {"who": "boone", "text": "Ze zat in een boom en loopt nu zelf naar huis. Met de staart omhoog."},
+      {"who": "va_riet", "text": "Ja, zo is ze. Altijd doen alsof het haar eigen idee was."}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "side_04",
+   "chain": "side",
+   "order": 4,
+   "title": "Rondje Hoogland",
+   "summary": "Gijs beweert dat niemand de oude rondetijd van zijn opa haalt.",
+   "requires": ["story_02"],
+   "start": {"person": "va_gijs"},
+   "reward": {"euros": 60},
+   "intro": [
+    {"who": "va_gijs", "text": "Zie je deze stopwatch? Van mijn opa. Zijn rondje Hoogland is nooit verbeterd."},
+    {"who": "boone", "text": "Met wat voor auto?"},
+    {"who": "va_gijs", "text": "Een bestelbusje vol eieren. Niet eentje stuk."},
+    {"who": "va_gijs", "text": "Start op de Zevenhuizerstraat. En netjes rijden, het is een dorp."}
+   ],
+   "outro": [
+    {"who": "va_gijs", "text": "Niet te geloven. Sneller dan opa!"},
+    {"who": "boone", "text": "Ik had ook geen eieren bij me."},
+    {"who": "va_gijs", "text": "Dat zet ik er met kleine lettertjes bij. Hier, je prijzengeld."}
+   ],
+   "steps": [
+    {
+     "type": "goto",
+     "text": "Rijd met de auto naar de start op de Zevenhuizerstraat",
+     "at": [-44, 107],
+     "radius": 9,
+     "vehicle": "car"
+    },
+    {
+     "type": "race",
+     "text": "Rijd het rondje Hoogland binnen de tijd",
+     "points": [
+      [-39.1, 109.0],
+      [189.9, 80.1],
+      [414.4, 51.9],
+      [461.5, -257.9],
+      [246.5, -389.5],
+      [-70.1, -388.5],
+      [-276.4, -206.6],
+      [-255.4, 91.7],
+      [-39.1, 109.0]
+     ],
+     "seconds": 270,
+     "vehicle": "car",
+     "radius": 10,
+     "lines": [{"who": "va_gijs", "text": "Ik hoor je door de telefoon. Drie, twee, een... gas! Maar beschaafd."}]
+    },
+    {
+     "type": "work",
+     "text": "Schrijf je tijd op",
+     "at": [-44, 107],
+     "seconds": 3,
+     "label": "Tijd opschrijven",
+     "radius": 7
+    }
+   ]
+  },
+  {
+   "id": "side_05",
+   "chain": "side",
+   "order": 5,
+   "title": "Kantine in nood",
+   "summary": "Straks is het rust en de kantine heeft geen saucijzenbroodje meer.",
+   "requires": ["story_02"],
+   "start": {"person": "va_truus"},
+   "reward": {"euros": 65},
+   "intro": [
+    {"who": "va_truus", "text": "Boone, code rood. Straks is het rust en ik heb alleen nog augurken."},
+    {"who": "boone", "text": "Hoeveel man komt er?"},
+    {"who": "va_truus", "text": "Tweeentwintig spelers en een scheids. Die scheids eet voor drie."},
+    {"who": "va_truus", "text": "Haal vier saucijzenbroodjes. Dan snij ik ze heel, heel klein."}
+   ],
+   "outro": [
+    {"who": "va_truus", "text": "Uitverkocht! En niemand die klaagde. Nou ja, een. Maar die klaagt altijd."},
+    {"who": "boone", "text": "De scheids?"},
+    {"who": "va_truus", "text": "De scheids. Hier, je onkosten en wat extra voor de redding."}
+   ],
+   "steps": [
+    {
+     "type": "event",
+     "text": "Koop vier saucijzenbroodjes bij Peut aan de Zevenhuizerstraat of in de supermarkt",
+     "event": "bought",
+     "sum": "count",
+     "count": 4,
+     "match": {"item": "sausage_roll"}
+    },
+    {
+     "type": "deliver",
+     "text": "Breng de saucijzenbroodjes naar de kantine",
+     "item": "sausage_roll",
+     "count": 4,
+     "at": [247, 287],
+     "radius": 8
+    },
+    {
+     "type": "work",
+     "text": "Warm de broodjes op in de oven",
+     "at": [250, 290],
+     "seconds": 8,
+     "label": "Broodjes opwarmen",
+     "lines": [{"who": "va_truus", "text": "Oven op tweehonderd. En afblijven, ik heb ze geteld."}]
+    },
+    {
+     "type": "work",
+     "text": "Verkoop de broodjes achter de bar",
+     "at": [240, 290],
+     "seconds": 8,
+     "label": "Broodjes verkopen",
+     "lines": [{"who": "Scheids", "text": "Voor mij drie stukjes. Nee, vier. Ik heb veel gefloten."}]
+    },
+    {
+     "type": "talk",
+     "text": "Tel met Truus de kas",
+     "person": "va_truus",
+     "lines": [
+      {"who": "va_truus", "text": "Even kijken. Alles klopt, behalve een augurk."},
+      {"who": "boone", "text": "Die lag er zo verlaten bij."}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "side_06",
+   "chain": "side",
+   "order": 6,
+   "title": "Post uit 1987",
+   "summary": "Kees vindt achter zijn kast een stapel kaarten die nooit zijn bezorgd.",
+   "requires": ["story_02"],
+   "start": {"person": "va_kees"},
+   "reward": {"euros": 60},
+   "intro": [
+    {"who": "va_kees", "text": "Ik schaam me dood. Achter mijn kast lag een stapeltje post. Uit 1987."},
+    {"who": "boone", "text": "Nou ja, dat kan gebeuren."},
+    {"who": "va_kees", "text": "Niet bij mij! En toen ik het raam opendeed, waaiden ze ook nog weg."},
+    {"who": "va_kees", "text": "Help me ze te bezorgen. Beter laat dan nooit."}
+   ],
+   "outro": [
+    {"who": "va_kees", "text": "Alles bezorgd. Nu kan ik eindelijk echt met pensioen."},
+    {"who": "boone", "text": "En wat stond er op jouw kaart?"},
+    {"who": "va_kees", "text": "'Kees, je vergeet mijn post.' Van Riet. Ze had gewoon gelijk."}
+   ],
+   "steps": [
+    {
+     "type": "collect",
+     "text": "Raap de vier weggewaaide kaarten op rond de Breelandhof",
+     "item": "postcard",
+     "label": "Oude ansichtkaart",
+     "at": [[20, -190], [4, -184], [0, -99], [-19, -48]]
+    },
+    {
+     "type": "deliver",
+     "text": "Bezorg de kaart uit Texel aan de Schothorsterlaan",
+     "item": "postcard",
+     "at": [159, 1222],
+     "radius": 7,
+     "lines": [{"who": "boone", "text": "'Het weer is prachtig, tot volgende week.' Dat wordt even schrikken."}]
+    },
+    {
+     "type": "deliver",
+     "text": "Bezorg de kaart voor de bakker aan de Kloosterlaan",
+     "item": "postcard",
+     "at": [437, -432],
+     "radius": 7
+    },
+    {
+     "type": "talk",
+     "text": "Lees de kaart voor aan Bertus",
+     "person": "va_bertus",
+     "lines": [
+      {"who": "boone", "text": "'Beste bakker, mag ik zondag twaalf krentenbollen?'"},
+      {"who": "va_bertus", "text": "Uit 1987? Dan leg ik ze even in de oven. Zijn ze zo weer vers."}
+     ]
+    },
+    {
+     "type": "deliver",
+     "text": "Bezorg de kaart voor Riet aan de Kerklaan",
+     "item": "postcard",
+     "at": [279, -377],
+     "radius": 7
+    },
+    {
+     "type": "talk",
+     "text": "Praat met Riet",
+     "person": "va_riet",
+     "lines": [
+      {"who": "va_riet", "text": "Een uitnodiging voor een dansavond! Van wie?"},
+      {"who": "boone", "text": "Dat is niet meer te lezen."},
+      {"who": "va_riet", "text": "Jammer. Ik heb de schoenen nog."}
+     ]
+    },
+    {
+     "type": "deliver",
+     "text": "Breng Kees zijn eigen kaart",
+     "item": "postcard",
+     "at": [9, -198],
+     "radius": 6,
+     "lines": [{"who": "boone", "text": "Deze laatste is voor Kees zelf. Afgestempeld in Hoogland."}]
+    }
+   ]
+  },
+  {
+   "id": "side_07",
+   "chain": "side",
+   "order": 7,
+   "title": "Riets tuin",
+   "summary": "Riet wil de mooiste tuin van de straat, maar haar tuin werkt nog niet mee.",
+   "requires": ["story_02"],
+   "start": {"person": "va_riet"},
+   "reward": {"euros": 65},
+   "intro": [
+    {"who": "va_riet", "text": "Morgen komt de tuinkeuring. En mijn tuin lijkt op een weiland."},
+    {"who": "boone", "text": "Daar is niks mis mee."},
+    {"who": "va_riet", "text": "Nee, jij vindt dat mooi. De jury niet."},
+    {"who": "va_riet", "text": "Eerst wieden. Alles wat op sla lijkt, mag blijven."}
+   ],
+   "outro": [
+    {"who": "va_riet", "text": "Prachtig! Nu nog mijn kabouter erbij. He... waar is mijn kabouter?"},
+    {"who": "boone", "text": "Misschien is hij een blokje om."},
+    {"who": "va_riet", "text": "Kabouters lopen niet, Boone. Dit is verdacht."}
+   ],
+   "steps": [
+    {"type": "work", "text": "Wied het onkruid", "at": [270, -388], "seconds": 9, "label": "Onkruid wieden"},
+    {
+     "type": "work",
+     "text": "Schep een perkje uit",
+     "at": [281, -386],
+     "seconds": 8,
+     "label": "Scheppen",
+     "lines": [{"who": "va_riet", "text": "Dat was dus wel sla. Geeft niet, ik hou meer van andijvie."}]
+    },
+    {
+     "type": "event",
+     "text": "Koop twee bossen bloemen in de supermarkt of bij Peut",
+     "event": "bought",
+     "sum": "count",
+     "count": 2,
+     "match": {"item": "flowers"}
+    },
+    {
+     "type": "deliver",
+     "text": "Breng de bloemen naar Riet",
+     "item": "flowers",
+     "count": 2,
+     "at": [279, -377],
+     "radius": 7
+    },
+    {"type": "work", "text": "Zet de bloemen in het perkje", "at": [281, -386], "seconds": 8, "label": "Planten"},
+    {
+     "type": "work",
+     "text": "Geef de tuin water",
+     "at": [270, -388],
+     "seconds": 6,
+     "label": "Water geven",
+     "lines": [{"who": "va_riet", "text": "Rustig gieten. Het is een tuin, geen zwembad."}]
+    }
+   ]
+  },
+  {
+   "id": "side_08",
+   "chain": "side",
+   "order": 8,
+   "title": "Melk voor groep vier",
+   "summary": "De klas van juf Anneke denkt dat melk uit een pak groeit. Dat kan beter.",
+   "requires": ["story_05"],
+   "start": {"person": "va_anneke"},
+   "reward": {"euros": 80},
+   "intro": [
+    {"who": "va_anneke", "text": "Boone, ik vroeg de klas waar melk vandaan komt. 'Uit schap vier,' zeiden ze."},
+    {"who": "boone", "text": "Dat doet een boer pijn."},
+    {"who": "va_anneke", "text": "Breng jij echte melk? Dertig liter, rechtstreeks van de koe."},
+    {"who": "boone", "text": "Ik vraag het de dames in de wei."}
+   ],
+   "outro": [
+    {"who": "va_anneke", "text": "Dertig melksnorren op een rij. Mooiste klassenfoto ooit."},
+    {"who": "boone", "text": "En weten ze nu waar het vandaan komt?"},
+    {"who": "va_anneke", "text": "Ja. Van Boone. We zijn er bijna."}
+   ],
+   "steps": [
+    {"type": "event", "text": "Melk twee koeien", "event": "cow_milked", "count": 2},
+    {
+     "type": "deliver",
+     "text": "Breng 30 liter melk naar de basisschool in Hoogland",
+     "item": "milk",
+     "count": 30,
+     "at": [233, 32],
+     "radius": 8,
+     "lines": [{"who": "boone", "text": "Niet verkopen nu. Deze is voor de klas."}]
+    },
+    {
+     "type": "work",
+     "text": "Schenk de bekers vol",
+     "at": [226, 26],
+     "seconds": 9,
+     "label": "Melk inschenken",
+     "lines": [
+      {"who": "De klas", "text": "Ha boer Boone! Hij is nog warm!"},
+      {"who": "va_anneke", "text": "Een voor een. En niet blazen, het is geen soep."}
+     ]
+    },
+    {
+     "type": "talk",
+     "text": "Beantwoord de vragen van de klas",
+     "person": "va_anneke",
+     "lines": [
+      {"who": "va_anneke", "text": "De klas wil weten: geeft een bruine koe chocolademelk?"},
+      {"who": "boone", "text": "Alleen op zondag."},
+      {"who": "va_anneke", "text": "Boone! Dat schrijven ze nu dus allemaal op."}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "side_09",
+   "chain": "side",
+   "order": 9,
+   "title": "De kabouteropstand",
+   "summary": "De tuinkabouters van Hoogland zijn verdwenen en duiken op de gekste plekken op.",
+   "requires": ["story_05"],
+   "start": {"person": "va_riet"},
+   "reward": {"euros": 85},
+   "intro": [
+    {"who": "va_riet", "text": "Het is niet alleen mijn kabouter. De hele straat is kabouterloos!"},
+    {"who": "boone", "text": "Een bende?"},
+    {"who": "va_riet", "text": "Of een vakbond. Iemand zag er een aan de Eikenlaan staan. Hij keek tevreden."},
+    {"who": "va_riet", "text": "Breng ze thuis, Boone. Alle zes."}
+   ],
+   "outro": [
+    {"who": "va_riet", "text": "Daar zijn ze weer. En wat zien ze er goed uit! Is dat lippenstift?"},
+    {"who": "boone", "text": "Buitenlak. Weerbestendig."},
+    {"who": "va_riet", "text": "Zeg maar tegen Kees dat mijn tuinhek ook nog een likje kan gebruiken."}
+   ],
+   "steps": [
+    {
+     "type": "collect",
+     "text": "Vind de zes tuinkabouters in het dorp",
+     "item": "gnome",
+     "label": "Tuinkabouter",
+     "at": [[308, -246], [388, -494], [130, -414], [203, -102], [204, 80], [7, -165]]
+    },
+    {
+     "type": "talk",
+     "text": "Vraag Kees waarom er verse verf op de kabouters zit",
+     "person": "va_kees",
+     "lines": [
+      {"who": "boone", "text": "Kees, deze kabouter is nog nat. En jij hebt een blauwe neus."},
+      {"who": "va_kees", "text": "Goed, ik beken. Ze waren zo verbleekt. Ik wilde iedereen verrassen."},
+      {"who": "va_kees", "text": "Ze moesten buiten drogen en toen wist ik niet meer waar ik ze had gezet."}
+     ]
+    },
+    {
+     "type": "work",
+     "text": "Help Kees de laatste mutsjes rood te verven",
+     "at": [8, -195],
+     "seconds": 10,
+     "label": "Kabouters verven"
+    },
+    {
+     "type": "deliver",
+     "text": "Breng de zes kabouters naar Riet",
+     "item": "gnome",
+     "count": 6,
+     "at": [279, -377],
+     "radius": 7,
+     "lines": [{"who": "va_kees", "text": "Rijd voorzichtig. Nummer vier is nog een beetje plakkerig."}]
+    }
+   ]
+  },
+  {
+   "id": "side_10",
+   "chain": "side",
+   "order": 10,
+   "title": "Soep op wielen",
+   "summary": "Samira kookt soep voor het buurtfeest in Schothorst. Hij moet heet aankomen.",
+   "requires": ["story_05"],
+   "start": {"person": "va_samira"},
+   "reward": {"euros": 90},
+   "intro": [
+    {"who": "va_samira", "text": "Twintig liter linzensoep, Boone. Heet. En het feest is in Schothorst."},
+    {"who": "boone", "text": "Kan die pan dicht?"},
+    {"who": "va_samira", "text": "Bijna. Dat 'bijna' is precies het probleem."},
+    {"who": "va_samira", "text": "Rijd vlot, maar rem alsof er een taart op de achterbank staat."}
+   ],
+   "outro": [
+    {"who": "va_gijs", "text": "Nog gloeiend heet! En er zit maar een klein beetje op je achterbank."},
+    {"who": "boone", "text": "Dat is een luchtje. Gratis."},
+    {"who": "va_gijs", "text": "Samira heeft je geld al gestuurd. Neem ook een kom, je hebt het verdiend."}
+   ],
+   "steps": [
+    {
+     "type": "collect",
+     "text": "Pak de soeppan bij Samira",
+     "item": "soup_pan",
+     "label": "Soeppan",
+     "at": [7, -1497]
+    },
+    {
+     "type": "goto",
+     "text": "Zet de pan in de auto en rijd naar de Zeldertsedreef",
+     "at": [4, -1489],
+     "radius": 9,
+     "vehicle": "car"
+    },
+    {
+     "type": "race",
+     "text": "Breng de soep naar Schothorst voordat hij koud is",
+     "points": [
+      [2.7, -1485.2],
+      [-144.6, -1291.4],
+      [-362.8, -1062.4],
+      [-557.9, -787.8],
+      [-578.5, -346.9],
+      [-522.2, 124.3],
+      [-459.2, 599.4],
+      [-123.7, 830.5],
+      [-0.6, 1280.4],
+      [396.7, 1179.6]
+     ],
+     "seconds": 430,
+     "vehicle": "car",
+     "radius": 12,
+     "lines": [{"who": "va_samira", "text": "Rijd door Hoogland, dat is het kortst. En niet over de drempels vliegen!"}]
+    },
+    {
+     "type": "deliver",
+     "text": "Geef de soep af bij Gijs op het buurtfeest",
+     "item": "soup_pan",
+     "at": [395, 1184],
+     "radius": 9
+    },
+    {
+     "type": "talk",
+     "text": "Laat Gijs proeven",
+     "person": "va_gijs",
+     "lines": [
+      {"who": "va_gijs", "text": "Mmm. Hier zit komijn in. Of motorolie. Nee, komijn."},
+      {"who": "boone", "text": "Gelukkig weet jij het verschil. Ongeveer."}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "side_11",
+   "chain": "side",
+   "order": 11,
+   "title": "Het schoolfeest",
+   "summary": "Juf Anneke heeft een springkussen besteld, maar niemand die het oppompt.",
+   "requires": ["story_05"],
+   "start": {"person": "va_anneke"},
+   "reward": {"euros": 95},
+   "intro": [
+    {"who": "va_anneke", "text": "Schoolfeest! Slingers, koekjes, springkussen. Alleen staat er nog niks."},
+    {"who": "boone", "text": "Wanneer begint het?"},
+    {"who": "va_anneke", "text": "Dat is nou precies de vraag waar ik bang voor was."},
+    {
+     "who": "va_anneke",
+     "text": "De verhuurder wil 15 euro borg. Schiet jij het voor? Je krijgt alles terug, met een bonus."
+    }
+   ],
+   "outro": [
+    {
+     "who": "va_anneke",
+     "text": "Wat een feest! Het springkussen moest alleen even dicht. Iemand sprong te enthousiast."
+    },
+    {"who": "boone", "text": "Ik zei toch dat het een test was."},
+    {"who": "va_anneke", "text": "Een test van drie kwartier. Hier, je borg en een dikke bonus."}
+   ],
+   "steps": [
+    {"type": "pay", "text": "Betaal 15 euro borg voor het springkussen. Te weinig? Verkoop wat melk", "euros": 15},
+    {
+     "type": "collect",
+     "text": "Zoek de vier slingers rond de school",
+     "item": "garland",
+     "label": "Slinger",
+     "at": [[247, 35], [214, 40], [234, 12], [218, 19]],
+     "lines": [{"who": "va_anneke", "text": "De slingers liggen nog waar ze vorig jaar zijn neergewaaid."}]
+    },
+    {
+     "type": "event",
+     "text": "Koop drie pakken koekjes in de supermarkt of bij Peut",
+     "event": "bought",
+     "sum": "count",
+     "count": 3,
+     "match": {"item": "cookies"}
+    },
+    {
+     "type": "deliver",
+     "text": "Breng de koekjes naar de school",
+     "item": "cookies",
+     "count": 3,
+     "at": [233, 32],
+     "radius": 8
+    },
+    {
+     "type": "deliver",
+     "text": "Geef de slingers aan juf Anneke",
+     "item": "garland",
+     "count": 4,
+     "at": [233, 32],
+     "radius": 8
+    },
+    {
+     "type": "work",
+     "text": "Pomp het springkussen op",
+     "at": [224, 25],
+     "seconds": 12,
+     "label": "Pompen",
+     "lines": [{"who": "boone", "text": "Dat ding is groter dan mijn stal."}]
+    },
+    {
+     "type": "work",
+     "text": "Test het springkussen",
+     "at": [224, 25],
+     "seconds": 6,
+     "label": "Springen",
+     "lines": [
+      {"who": "va_anneke", "text": "Iemand moet controleren of het veilig is."},
+      {"who": "boone", "text": "Een zware verantwoordelijkheid. Aan de kant."}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "side_12",
+   "chain": "side",
+   "order": 12,
+   "title": "Tribune van hooi",
+   "summary": "De voetbalclub speelt een derby en heeft geen tribune. Wel een boer.",
+   "requires": ["story_05"],
+   "start": {"person": "va_truus"},
+   "reward": {"euros": 120},
+   "intro": [
+    {"who": "va_truus", "text": "Zondag de derby, Boone. Driehonderd man publiek en vier klapstoeltjes."},
+    {"who": "boone", "text": "Dat wordt staan."},
+    {"who": "va_truus", "text": "Of zitten op hooi. Jij hebt gras, wij hebben billen."},
+    {"who": "boone", "text": "Dat is de raarste bestelling van dit jaar. Doen we."}
+   ],
+   "outro": [
+    {"who": "va_truus", "text": "Uitverkochte tribune! Alleen heeft het halve dorp nu hooi in de broek."},
+    {"who": "boone", "text": "Dat heet boerenkwaliteit."},
+    {"who": "va_truus", "text": "We verloren met vier nul, maar iedereen zat heerlijk. Hier, uit de kantinekas."}
+   ],
+   "steps": [
+    {"type": "event", "text": "Maai 400 m2 gras op je eigen land", "event": "grass_mown", "sum": "m2", "count": 400},
+    {
+     "type": "goto",
+     "text": "Rijd met de tractor naar het sportpark aan de Engweg",
+     "at": [240, 282],
+     "radius": 10,
+     "vehicle": "tractor",
+     "lines": [{"who": "boone", "text": "Niet verkopen nu. Dit hooi gaat naar het voetbal."}]
+    },
+    {
+     "type": "deliver",
+     "text": "Lever het hooi voor de tribune af",
+     "item": "grass",
+     "count": 300,
+     "at": [247, 287],
+     "radius": 10
+    },
+    {"type": "work", "text": "Stapel de onderste rij", "at": [252, 289], "seconds": 8, "label": "Hooi stapelen"},
+    {
+     "type": "work",
+     "text": "Stapel de bovenste rij",
+     "at": [258, 293],
+     "seconds": 8,
+     "label": "Hooi stapelen",
+     "lines": [{"who": "va_truus", "text": "Iets naar links. Nee, jouw andere links."}]
+    },
+    {
+     "type": "talk",
+     "text": "Test met Truus de tribune",
+     "person": "va_truus",
+     "lines": [
+      {"who": "va_truus", "text": "Zit lekker. Prikt een beetje."},
+      {"who": "boone", "text": "Dan blijven ze tenminste wakker in de tweede helft."}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "side_13",
+   "chain": "side",
+   "order": 13,
+   "title": "Proefrit naar Zeldert",
+   "summary": "Gijs heeft aan je auto gesleuteld en wil weten of die het op de grote weg volhoudt.",
+   "requires": ["story_05"],
+   "start": {"person": "va_gijs"},
+   "reward": {"euros": 110},
+   "intro": [
+    {"who": "va_gijs", "text": "Boone, ik heb iets bedacht voor jouw auto. Een wonder, met twee tiewraps."},
+    {"who": "boone", "text": "Is dat veilig?"},
+    {"who": "va_gijs", "text": "De tiewraps wel. Haal eerst even koffie, dan durf ik het aan."},
+    {"who": "va_gijs", "text": "Daarna rijd jij naar Zeldert en tel ik de seconden."}
+   ],
+   "outro": [
+    {"who": "boone", "text": "Gijs, ik sta in Zeldert. Alles zit er nog aan."},
+    {"who": "va_gijs", "text": "Echt? Ook de uitlaat? Dan is het een wereldprimeur."},
+    {"who": "va_gijs", "text": "Je geld staat klaar. De tiewraps mag je houden."}
+   ],
+   "steps": [
+    {
+     "type": "event",
+     "text": "Koop een beker koffie bij Peut of in de supermarkt",
+     "event": "bought",
+     "match": {"item": "coffee"}
+    },
+    {
+     "type": "deliver",
+     "text": "Breng de koffie naar Gijs aan de Schothorsterlaan",
+     "item": "coffee",
+     "at": [395, 1184],
+     "radius": 8
+    },
+    {
+     "type": "work",
+     "text": "Help Gijs onder de motorkap",
+     "at": [389, 1186],
+     "seconds": 9,
+     "label": "Sleutelen",
+     "lines": [{"who": "va_gijs", "text": "Hou jij dit vast? Niet dat. Dat is heet. Ja, dat bedoel ik."}]
+    },
+    {
+     "type": "goto",
+     "text": "Stap in de auto en rijd naar de startstreep bij Gijs",
+     "at": [392, 1179],
+     "radius": 10,
+     "vehicle": "car"
+    },
+    {
+     "type": "race",
+     "text": "Rijd via de Bunschoterstraat naar de Zeldertseweg",
+     "points": [
+      [396.7, 1179.6],
+      [-6.8, 1185.3],
+      [-215.2, 694.4],
+      [-486.8, 419.7],
+      [-595.3, -118.3],
+      [-574.8, -667.0],
+      [-701.1, -1158.8],
+      [-1117.6, -1391.3]
+     ],
+     "seconds": 330,
+     "vehicle": "car",
+     "radius": 14,
+     "lines": [{"who": "va_gijs", "text": "In het dorp rustig, daarna mag hij even zingen. Gaan!"}]
+    },
+    {
+     "type": "work",
+     "text": "Controleer of alles er nog aan zit",
+     "at": [-1138, -1385],
+     "seconds": 6,
+     "label": "Auto controleren",
+     "radius": 8
+    }
+   ]
+  },
+  {
+   "id": "side_14",
+   "chain": "side",
+   "order": 14,
+   "title": "De puzzelrit van Harm",
+   "summary": "Harm heeft zijn jaarlijkse puzzelrit uitgezet. Boone test of de raadsels te doen zijn.",
+   "requires": ["story_05"],
+   "start": {"person": "va_harm"},
+   "reward": {"euros": 130},
+   "intro": [
+    {"who": "va_harm", "text": "Mijn puzzelrit! Drie raadsels, door de polder en het park. Jij mag proefrijden."},
+    {"who": "boone", "text": "Wat gebeurde er vorig jaar?"},
+    {"who": "va_harm", "text": "Toen kwam de helft uit in Bunschoten. Het was wel gezellig, hoorde ik."},
+    {"who": "va_harm", "text": "Raadsel een: zoek het netste gras, waar men een bal slaat en hem dan kwijt is."}
+   ],
+   "outro": [
+    {"who": "va_harm", "text": "Alle letters! En, welk woord vormen ze?"},
+    {"who": "boone", "text": "O, B, R, E. Dat is een soort kaas."},
+    {"who": "va_harm", "text": "Boer, Boone. Er staat boer. Hier, de hoofdprijs. Er deed verder niemand mee."}
+   ],
+   "steps": [
+    {
+     "type": "goto",
+     "text": "Raadsel een: de bal is klein en het gras heeft vlaggetjes",
+     "at": [-868, -612],
+     "radius": 10,
+     "vehicle": "car"
+    },
+    {
+     "type": "collect",
+     "text": "Zoek de eerste twee letters bij de golfbaan",
+     "item": "puzzle_letter",
+     "label": "Puzzelletter",
+     "at": [[-887, -602], [-840, -628]],
+     "lines": [{"who": "boone", "text": "Een golfbaan. Zonde van al dat goede gras."}]
+    },
+    {
+     "type": "goto",
+     "text": "Raadsel twee: een heel klein kerkje, ver van het dorp in de polder",
+     "at": [-1910, 357],
+     "radius": 10,
+     "vehicle": "car",
+     "lines": [{"who": "va_harm", "text": "Raadsel twee: haar klokje luidt zacht, want alleen de koeien luisteren."}]
+    },
+    {
+     "type": "collect",
+     "text": "Zoek de derde letter bij de kapel van Coelhorst",
+     "item": "puzzle_letter",
+     "label": "Puzzelletter",
+     "at": [-1932, 348]
+    },
+    {
+     "type": "goto",
+     "text": "Raadsel drie: een park met oude bomen, aan de rand van Schothorst",
+     "at": [124, 890],
+     "radius": 10,
+     "vehicle": "car",
+     "lines": [{"who": "va_harm", "text": "Raadsel drie: hier wandelden vroeger deftige heren, nu vooral labradors."}]
+    },
+    {
+     "type": "collect",
+     "text": "Zoek de laatste letter in Park Schoonoord",
+     "item": "puzzle_letter",
+     "label": "Puzzelletter",
+     "at": [106, 950]
+    },
+    {
+     "type": "deliver",
+     "text": "Breng de vier letters naar Harm bij de kerk",
+     "item": "puzzle_letter",
+     "count": 4,
+     "at": [480, -314],
+     "radius": 8
+    }
+   ]
+  },
+  {
+   "id": "side_15",
+   "chain": "side",
+   "order": 15,
+   "title": "De trekkerproef",
+   "summary": "In Hoogland-West is de jaarlijkse trekkerproef. Meedoen kost geld, winnen levert eer op.",
+   "requires": ["story_05"],
+   "start": {"at": [-945, 539], "who": "Jurylid Toos"},
+   "reward": {"euros": 140},
+   "intro": [
+    {"who": "Jurylid Toos", "text": "Inschrijven voor de trekkerproef? Twintig euro en een droge zakdoek."},
+    {"who": "boone", "text": "Waar is die zakdoek voor?"},
+    {"who": "Jurylid Toos", "text": "Voor als je verliest. Mijn neef gebruikt hem nog steeds."},
+    {"who": "boone", "text": "Dan melk ik eerst even het inschrijfgeld bij elkaar."}
+   ],
+   "outro": [
+    {"who": "Jurylid Toos", "text": "Binnen de tijd! En je hebt geen paaltje geraakt."},
+    {"who": "boone", "text": "Mijn tractor kent de weg. Ik zat er alleen maar op."},
+    {"who": "Jurylid Toos", "text": "Dan is de beker voor de tractor. Het prijzengeld is voor jou."}
+   ],
+   "steps": [
+    {"type": "event", "text": "Melk een koe", "event": "cow_milked"},
+    {
+     "type": "event",
+     "text": "Verkoop de melk bij de melktank op je erf",
+     "event": "sold",
+     "match": {"item": "milk"}
+    },
+    {"type": "pay", "text": "Betaal 20 euro inschrijfgeld. Te weinig? Verkoop nog wat melk", "euros": 20},
+    {
+     "type": "goto",
+     "text": "Rijd met de tractor naar de start op de Coelhorsterweg",
+     "at": [-947, 541],
+     "radius": 10,
+     "vehicle": "tractor"
+    },
+    {
+     "type": "race",
+     "text": "Rijd met de tractor binnen de tijd naar de kapel van Coelhorst",
+     "points": [
+      [-929.9, 539.3],
+      [-1115.4, 532.4],
+      [-1298.4, 581.0],
+      [-1458.4, 678.6],
+      [-1638.9, 680.2],
+      [-1763.1, 542.6],
+      [-1915.7, 350.4]
+     ],
+     "seconds": 230,
+     "vehicle": "tractor",
+     "radius": 11,
+     "lines": [{"who": "Jurylid Toos", "text": "Hard is niet alles. Maar vandaag wel. Af!"}]
+    },
+    {
+     "type": "work",
+     "text": "Zet je handtekening op het juryformulier",
+     "at": [-1910, 357],
+     "seconds": 4,
+     "label": "Tekenen",
+     "radius": 8,
+     "lines": [{"who": "Jurylid Toos", "text": "Teken hier even op de motorkap. Pas op, die is warm."}]
+    }
+   ]
+  },
+  {
+   "id": "side_16",
+   "chain": "side",
+   "order": 16,
+   "title": "Braderie in het dorp",
+   "summary": "Het is braderie op de Engweg. Samira en Boone delen een kraam en dat is gezellig krap.",
+   "requires": ["story_08"],
+   "start": {"person": "va_samira"},
+   "reward": {"euros": 150},
+   "intro": [
+    {"who": "va_samira", "text": "Boone, de braderie! Maar een kraam met alleen bloemen is zo stil."},
+    {"who": "boone", "text": "Wat mist er dan?"},
+    {"who": "va_samira", "text": "Kaas, brood en iemand die hard kan roepen."},
+    {"who": "boone", "text": "Dat laatste doe ik al elke dag, tegen de koeien."},
+    {"who": "va_samira", "text": "Neem mijn bloemkisten vast mee. Harm int het staangeld bij de kerk."}
+   ],
+   "outro": [
+    {"who": "va_samira", "text": "Alles verkocht! Zelfs de kraam, bijna. Een man wilde het zeil hebben."},
+    {"who": "va_riet", "text": "En Boone won de kaasloop. Van niemand, maar toch."},
+    {"who": "va_samira", "text": "Eerlijk delen. Hier is jouw helft, en volgend jaar weer."}
+   ],
+   "steps": [
+    {
+     "type": "collect",
+     "text": "Pak de drie bloemkisten bij Samira",
+     "item": "flower_crate",
+     "label": "Bloemkist",
+     "at": [[7, -1497], [3, -1500], [4, -1504]]
+    },
+    {
+     "type": "event",
+     "text": "Koop vier broden in de supermarkt of bij Peut",
+     "event": "bought",
+     "sum": "count",
+     "count": 4,
+     "match": {"item": "bread"}
+    },
+    {
+     "type": "event",
+     "text": "Koop drie stukken kaas in de supermarkt of bij Peut",
+     "event": "bought",
+     "sum": "count",
+     "count": 3,
+     "match": {"item": "cheese"}
+    },
+    {
+     "type": "talk",
+     "text": "Meld je bij Harm op de braderie",
+     "person": "va_harm",
+     "lines": [
+      {"who": "va_harm", "text": "Twaalf euro staangeld. Dertien als je onder de klok wilt staan."},
+      {"who": "boone", "text": "En daarnaast?"},
+      {"who": "va_harm", "text": "Ook twaalf, maar dan hoor je mij niet meer."}
+     ]
+    },
+    {"type": "pay", "text": "Betaal 12 euro staangeld. Te weinig? Verkoop wat melk", "euros": 12},
+    {
+     "type": "deliver",
+     "text": "Zet de bloemkisten bij de kraam",
+     "item": "flower_crate",
+     "count": 3,
+     "at": "centrum",
+     "radius": 8
+    },
+    {
+     "type": "deliver",
+     "text": "Leg het brood op de kraam",
+     "item": "bread",
+     "count": 4,
+     "at": "centrum",
+     "radius": 8
+    },
+    {
+     "type": "deliver",
+     "text": "Leg twee stukken kaas op de kraam",
+     "item": "cheese",
+     "count": 2,
+     "at": "centrum",
+     "radius": 8
+    },
+    {
+     "type": "work",
+     "text": "Roep klanten naar de kraam",
+     "at": [477, -333],
+     "seconds": 12,
+     "label": "Verkopen",
+     "lines": [{"who": "boone", "text": "Bloemen, brood en kaas! Twee ervan kun je eten!"}]
+    },
+    {
+     "type": "race",
+     "text": "Ren de kaasloop door de Kloosterlaan en de Oude Kerklaan",
+     "points": [[472, -392], [432, -448], [395, -490], [450, -530], [490, -470], [476, -395], [474, -335]],
+     "seconds": 180,
+     "vehicle": "foot",
+     "radius": 7,
+     "lines": [
+      {"who": "va_harm", "text": "Tijd voor de kaasloop! Een rondje dorp met een kaas onder je arm."},
+      {"who": "boone", "text": "Wie doet er nog meer mee?"},
+      {"who": "va_harm", "text": "Niemand. Dus je ligt voor."}
+     ]
+    },
+    {"type": "deliver", "text": "Breng de winnende kaas naar Riet", "item": "cheese", "at": [279, -377], "radius": 7},
+    {
+     "type": "talk",
+     "text": "Praat met Riet",
+     "person": "va_riet",
+     "lines": [
+      {"who": "va_riet", "text": "Is dat de winnende kaas? Hij is een beetje gedeukt."},
+      {"who": "boone", "text": "Dat is snelheid, Riet."},
+      {"who": "va_riet", "text": "Minoes vindt hem prima. Dan ik ook."}
+     ]
+    }
+   ]
+  }
+ ]
+}

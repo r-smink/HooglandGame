@@ -3,12 +3,14 @@
   Exports the Windows build to build/windows and runs its smoke test.
 .PARAMETER DebugBuild
   Export a debug build, which includes debug tools.
+.PARAMETER Folder
+  Output folder inside build/, for building while the game is still running.
 #>
-param([switch]$DebugBuild)
+param([switch]$DebugBuild, [string]$Folder = 'windows')
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'common.ps1')
 
-$outDir = Join-Path $BuildDir 'windows'
+$outDir = Join-Path $BuildDir $Folder
 $exe = Join-Path $outDir 'HooglandCity.exe'
 New-Item -ItemType Directory -Force $outDir | Out-Null
 Get-ChildItem $outDir -Filter 'HooglandCity*' | Remove-Item -Force

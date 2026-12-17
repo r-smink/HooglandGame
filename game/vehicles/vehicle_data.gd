@@ -3,6 +3,8 @@ extends Resource
 ## Tunable values of one vehicle type. Change the .tres file to change the handling.
 
 @export var display_name: String = ""
+## Kind of vehicle in missions and at the pump: car or tractor.
+@export var type_id: StringName = &"car"
 @export var mass: float = 1150.0
 @export var body_size: Vector3 = Vector3(1.72, 1.45, 3.9)
 ## Center of mass relative to the vehicle origin. Lower is more stable.
@@ -24,6 +26,17 @@ extends Resource
 @export var air_drag: float = 0.35
 ## Slow down when no pedal is pressed, in newton.
 @export var engine_brake_force: float = 900.0
+
+@export_group("Fuel")
+## petrol or diesel.
+@export var fuel_type: StringName = &"petrol"
+## Liters in a full tank. 0 is a vehicle that needs no fuel.
+@export var fuel_capacity: float = 45.0
+@export var fuel_per_km: float = 1.0
+## Liters in the tank in a new game.
+@export var start_fuel: float = 14.0
+## Top speed with an empty tank, so nobody gets stranded.
+@export var empty_speed_kmh: float = 8.0
 
 @export_group("Grip")
 ## Friction limit as a multiple of the wheel load. Around 1 is realistic, higher is arcade.

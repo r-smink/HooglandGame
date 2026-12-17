@@ -1,0 +1,220 @@
+{
+ "people": [
+  {
+   "id": "pb_klaas",
+   "name": "Klaas",
+   "nickname": "",
+   "kind": "adult",
+   "at": [-1208, -422, -150],
+   "look": {
+    "skin": "#e0aa86",
+    "hair": "#a8a39a",
+    "hair_style": "short",
+    "top": "#2f5d3a",
+    "bottom": "#3a4252",
+    "shoes": "#4a3a22",
+    "height": 1.86,
+    "hat": "cap",
+    "glasses": false,
+    "beard": true
+   },
+   "chatter": [
+    "Mooi weer om te klagen over het weer.",
+    "Ik rijd niet langzaam. Ik geef de polder tijd om te kijken.",
+    "Een rechte sloot, daar kan ik een uur naar kijken. Dat doe ik ook."
+   ]
+  },
+  {
+   "id": "pb_evert",
+   "name": "Evert",
+   "nickname": "",
+   "kind": "adult",
+   "at": [-1780, 523, -59],
+   "look": {
+    "skin": "#e6bd9c",
+    "hair": "#6b5a44",
+    "hair_style": "short",
+    "top": "#6f7a4a",
+    "bottom": "#5a5240",
+    "shoes": "#3c3226",
+    "height": 1.79,
+    "hat": "beanie",
+    "glasses": true,
+    "beard": true
+   },
+   "chatter": [
+    "Ssst. Nee, toch niks. Het was mijn eigen maag.",
+    "Wist je dat een kievit zijn eigen naam roept? Dat doe ik op feestjes ook.",
+    "Vandaag al elf grutto's gezien. Of een grutto elf keer."
+   ]
+  },
+  {
+   "id": "pb_tonia",
+   "name": "Tonia",
+   "nickname": "",
+   "kind": "adult",
+   "at": [-2118, 216, 146],
+   "look": {
+    "skin": "#ecc4a6",
+    "hair": "#c9a25a",
+    "hair_style": "bun",
+    "top": "#f2efe4",
+    "bottom": "#4c6a8a",
+    "shoes": "#d8d4c4",
+    "height": 1.69,
+    "hat": "none",
+    "glasses": false,
+    "beard": false
+   },
+   "chatter": [
+    "Kaas praat niet, maar hij luistert wel.",
+    "Jong, belegen of oud. Daarna hebben we het over kaas.",
+    "Niet met koude handen aan de kaas zitten. Daar schrikt hij van."
+   ]
+  },
+  {
+   "id": "pb_nel",
+   "name": "Nel",
+   "nickname": "",
+   "kind": "adult",
+   "at": [-985, -1403, 173],
+   "look": {
+    "skin": "#e8bfa2",
+    "hair": "#e2e2e2",
+    "hair_style": "curly",
+    "top": "#b8455a",
+    "bottom": "#3f3f55",
+    "shoes": "#6a4a3a",
+    "height": 1.63,
+    "hat": "none",
+    "glasses": true,
+    "beard": false
+   },
+   "chatter": [
+    "Zoek je een boek? Ik heb alles, behalve het laatste hoofdstuk.",
+    "In Zeldert wonen weinig mensen, maar wel de goeie.",
+    "Lenen mag. Ezelsoren zijn voor ezels."
+   ]
+  },
+  {
+   "id": "pb_wim",
+   "name": "Wim",
+   "nickname": "",
+   "kind": "adult",
+   "at": [-1807, 1477, -24],
+   "look": {
+    "skin": "#d9a580",
+    "hair": "#4a3a2e",
+    "hair_style": "bald",
+    "top": "#e07b28",
+    "bottom": "#2e3f5c",
+    "shoes": "#2a2a2a",
+    "height": 1.82,
+    "hat": "none",
+    "glasses": false,
+    "beard": true
+   },
+   "chatter": [
+    "Alles wat jij doorspoelt, kom ik persoonlijk tegen.",
+    "Na een week ruik je het niet meer. Je bezoek wel.",
+    "Schoon water, daar krijg ik natte ogen van."
+   ]
+  },
+  {
+   "id": "pb_dirk",
+   "name": "Dirk",
+   "nickname": "",
+   "kind": "adult",
+   "at": [-1299, 1996, -26],
+   "look": {
+    "skin": "#e3b08e",
+    "hair": "#2e2620",
+    "hair_style": "short",
+    "top": "#31353d",
+    "bottom": "#22252c",
+    "shoes": "#a83a2a",
+    "height": 1.77,
+    "hat": "cap",
+    "glasses": false,
+    "beard": false
+   },
+   "chatter": [
+    "Elke rotonde is een kans.",
+    "Ik heb een stopwatch, een vlag en te veel vrije tijd.",
+    "Je banden staan goed. Ik keek toch even."
+   ]
+  },
+  {
+   "id": "pb_loubna",
+   "name": "Loubna",
+   "nickname": "",
+   "kind": "adult",
+   "at": [48, -1452, -163],
+   "look": {
+    "skin": "#b98058",
+    "hair": "#2a1c18",
+    "hair_style": "ponytail",
+    "top": "#e0a52e",
+    "bottom": "#44566b",
+    "shoes": "#3f6b4a",
+    "height": 1.66,
+    "hat": "none",
+    "glasses": false,
+    "beard": false
+   },
+   "chatter": [
+    "De geiten hebben vandaag drie wanten gegeten. Geen paren.",
+    "Een geit die lief kijkt, heeft al iets van je in zijn mond.",
+    "Kinderen vragen altijd hoe oud de ezel is. De ezel vindt dat onbeleefd."
+   ]
+  },
+  {
+   "id": "pb_nigel",
+   "name": "Nigel",
+   "nickname": "",
+   "kind": "adult",
+   "at": [899, 484, 164],
+   "look": {
+    "skin": "#f0cdb4",
+    "hair": "#c4713a",
+    "hair_style": "curly",
+    "top": "#5a86b8",
+    "bottom": "#c9b48a",
+    "shoes": "#e8e2d0",
+    "height": 1.84,
+    "hat": "straw",
+    "glasses": true,
+    "beard": false
+   },
+   "chatter": [
+    "Goedemorgen! Dat is mijn beste woord. Ook 's avonds.",
+    "I'm not lost. Ik ben op ontdekking, zonder kaart.",
+    "Jullie zeggen 'gezellig' en niemand kan het uitleggen. Geweldig!"
+   ]
+  },
+  {
+   "id": "pb_joop",
+   "name": "Joop",
+   "nickname": "",
+   "kind": "adult",
+   "at": [-1134, 1200, -100],
+   "look": {
+    "skin": "#dda583",
+    "hair": "#8a8378",
+    "hair_style": "short",
+    "top": "#7a3b2e",
+    "bottom": "#4a4438",
+    "shoes": "#33291f",
+    "height": 1.74,
+    "hat": "straw",
+    "glasses": false,
+    "beard": false
+   },
+   "chatter": [
+    "Een schuur is pas leeg als er niks meer in past.",
+    "Dat is geen rommel. Dat is voorraad zonder plan.",
+    "Muziek moet je voelen in je klompen."
+   ]
+  }
+ ]
+}

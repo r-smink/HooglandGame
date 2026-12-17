@@ -62,7 +62,7 @@ Files: `game/missions/data/<file>.json` with `{"missions": [...]}`. Chains are p
 | `event` | `event`, `count` (1), `match`, `sum` | the event happened often enough. `sum` adds up that data field instead |
 | `pay` | `euros` | the amount is paid |
 | `race` | `points`, `seconds`, `vehicle`, `radius` (9) | all checkpoints are passed in time |
-Every step has `text`, the goal on screen, and may have `lines` that are shown when it starts (for `talk`: the dialogue).
+A step may have `flags`, set when it is done. Every step has `text`, the goal on screen, and may have `lines` that are shown when it starts (for `talk`: the dialogue).
 
 Events, sent with `EventBus.game_event.emit(event, data)`:
 | Event | Data |

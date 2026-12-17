@@ -1,0 +1,196 @@
+{
+ "people": [
+  {
+   "id": "va_riet",
+   "name": "Riet",
+   "nickname": "",
+   "kind": "adult",
+   "at": [276, -379, -10],
+   "look": {
+    "skin": "#e8bc9c",
+    "hair": "#d8d8d8",
+    "hair_style": "bun",
+    "top": "#8a4f9e",
+    "bottom": "#4a4a5a",
+    "shoes": "#5a3a2a",
+    "height": 1.62,
+    "hat": "none",
+    "glasses": true,
+    "beard": false
+   },
+   "chatter": [
+    "Ik hou niks in de gaten hoor. Ik sta hier toevallig al drie uur.",
+    "Vroeger was dit allemaal weiland. En daarvoor ook.",
+    "Veeg je voeten, ook al sta je buiten."
+   ]
+  },
+  {
+   "id": "va_bertus",
+   "name": "Bertus",
+   "nickname": "",
+   "kind": "adult",
+   "at": [434, -435, -11],
+   "look": {
+    "skin": "#e6b48e",
+    "hair": "#7a5a3a",
+    "hair_style": "short",
+    "top": "#f4f1e6",
+    "bottom": "#d8d4c8",
+    "shoes": "#333333",
+    "height": 1.78,
+    "hat": "cap",
+    "glasses": false,
+    "beard": true
+   },
+   "chatter": [
+    "Ik sta om drie uur op. 's Nachts, ja. Vraag maar niks.",
+    "Een krentenbol is eigenlijk gewoon fruit.",
+    "Ruik je dat? Dat is geluk. Of de tweede plaat brandt aan."
+   ]
+  },
+  {
+   "id": "va_truus",
+   "name": "Truus",
+   "nickname": "",
+   "kind": "adult",
+   "at": [244, 284, 53],
+   "look": {
+    "skin": "#dca27c",
+    "hair": "#b5452c",
+    "hair_style": "curly",
+    "top": "#2f6fb3",
+    "bottom": "#22304a",
+    "shoes": "#f0f0f0",
+    "height": 1.68,
+    "hat": "none",
+    "glasses": false,
+    "beard": false
+   },
+   "chatter": [
+    "Ik snap niks van buitenspel, maar alles van frituurvet.",
+    "Het eerste verloor. De kantine won, zoals altijd.",
+    "Geen voetbalschoenen op mijn vloer. Ook niet die van jou."
+   ]
+  },
+  {
+   "id": "va_harm",
+   "name": "Harm",
+   "nickname": "",
+   "kind": "adult",
+   "at": [478, -316, 81],
+   "look": {
+    "skin": "#e2b08c",
+    "hair": "#9a9a9a",
+    "hair_style": "short",
+    "top": "#3c3f4a",
+    "bottom": "#2c2c34",
+    "shoes": "#1c1c1c",
+    "height": 1.83,
+    "hat": "none",
+    "glasses": true,
+    "beard": true
+   },
+   "chatter": [
+    "Wat zeg je? Ik stond net naast de klok.",
+    "Op tijd komen is een kunst. Ik ben er altijd vijf minuten te vroeg voor.",
+    "Elke dag de toren op en af. Daar kan geen sportschool tegenop."
+   ]
+  },
+  {
+   "id": "va_anneke",
+   "name": "Juf Anneke",
+   "nickname": "",
+   "kind": "adult",
+   "at": [230, 30, -130],
+   "look": {
+    "skin": "#f0c6a4",
+    "hair": "#c98f3a",
+    "hair_style": "ponytail",
+    "top": "#e8b83a",
+    "bottom": "#3d5a80",
+    "shoes": "#c8443c",
+    "height": 1.72,
+    "hat": "none",
+    "glasses": false,
+    "beard": false
+   },
+   "chatter": [
+    "Handen wassen, jas ophangen. O nee, jij bent volwassen.",
+    "Ik heb vandaag al dertig keer 'juf' gehoord. Het is kwart voor negen.",
+    "Weet jij nog hoe een staartdeling moet? Ik vraag het voor een vriendin."
+   ]
+  },
+  {
+   "id": "va_kees",
+   "name": "Kees",
+   "nickname": "",
+   "kind": "adult",
+   "at": [7, -200, -92],
+   "look": {
+    "skin": "#d8a27e",
+    "hair": "#bdbdbd",
+    "hair_style": "bald",
+    "top": "#c65a1e",
+    "bottom": "#5b5b48",
+    "shoes": "#4a3020",
+    "height": 1.75,
+    "hat": "cap",
+    "glasses": true,
+    "beard": false
+   },
+   "chatter": [
+    "Veertig jaar postbode geweest. Ik ken elke hond bij naam.",
+    "Een brief is gewoon een appje met geduld.",
+    "Ik loop nog elke dag mijn oude wijk. Maar nu zonder tas, dat scheelt."
+   ]
+  },
+  {
+   "id": "va_samira",
+   "name": "Samira",
+   "nickname": "",
+   "kind": "adult",
+   "at": [4, -1500, 127],
+   "look": {
+    "skin": "#b97f56",
+    "hair": "#22181a",
+    "hair_style": "long",
+    "top": "#2f8f6b",
+    "bottom": "#3a3340",
+    "shoes": "#7a4a2a",
+    "height": 1.67,
+    "hat": "none",
+    "glasses": false,
+    "beard": false
+   },
+   "chatter": [
+    "Tulpen liegen niet. Alleen over hoe lang ze blijven staan.",
+    "In Nieuwland woon je pas echt als je een keer verdwaald bent.",
+    "Soep en bloemen, meer heeft een mens niet nodig. Nou ja, een lepel."
+   ]
+  },
+  {
+   "id": "va_gijs",
+   "name": "Gijs",
+   "nickname": "",
+   "kind": "adult",
+   "at": [392, 1182, -59],
+   "look": {
+    "skin": "#e4b592",
+    "hair": "#3a2a20",
+    "hair_style": "short",
+    "top": "#b22a2a",
+    "bottom": "#2a2d33",
+    "shoes": "#e8e8e8",
+    "height": 1.8,
+    "hat": "cap",
+    "glasses": false,
+    "beard": false
+   },
+   "chatter": [
+    "Hoor je dat tikje? Nee? Ik ook niet meer. Daar ben ik trots op.",
+    "Een auto praat tegen je. Die van jou klaagt een beetje.",
+    "Ik rijd niet hard. Ik ben gewoon snel klaar met rijden."
+   ]
+  }
+ ]
+}

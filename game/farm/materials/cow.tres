@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://farm/shaders/animal.gdshader" id="1_qhymj"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_qhymj")
+shader_parameter/coat_a = Color(0.16, 0.16, 0.17, 1)
+shader_parameter/coat_b = Color(0.5, 0.24, 0.13, 1)
+shader_parameter/patches = 0.43

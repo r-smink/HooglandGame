@@ -1,0 +1,104 @@
+{
+	"people": [
+		{
+			"id": "st_teun",
+			"name": "Ome Teun",
+			"nickname": "",
+			"kind": "adult",
+			"at": [447, -352, -125],
+			"look": {
+				"skin": "#d9a888",
+				"hair": "#d8d8d4",
+				"hair_style": "short",
+				"top": "#4f6b3c",
+				"bottom": "#5a4a3a",
+				"shoes": "#3a2c20",
+				"height": 1.74,
+				"hat": "cap",
+				"glasses": true,
+				"beard": true
+			},
+			"chatter": [
+				"Ik hou hier de boel in de gaten. Zittend, want staand mis je de details.",
+				"Annie doet het altijd, behalve als ze het niet doet. Net als ik.",
+				"Doe de groeten aan Bertha. En aan Bertha. Bertha 7 groet ik zelf wel.",
+				"Als het regent, denk dan even aan Emmer. Die staat er ook maar alleen voor."
+			]
+		},
+		{
+			"id": "st_diederik",
+			"name": "Diederik",
+			"nickname": "",
+			"kind": "adult",
+			"at": [-1222, 1632, 150],
+			"look": {
+				"skin": "#e8bd9c",
+				"hair": "#5a3b22",
+				"hair_style": "short",
+				"top": "#2b3a5c",
+				"bottom": "#2b3a5c",
+				"shoes": "#8a5a30",
+				"height": 1.86,
+				"hat": "none",
+				"glasses": false,
+				"beard": false
+			},
+			"chatter": [
+				"Meneer Boom! Niet op de maquette leunen alstublieft, het mos is nog nat.",
+				"Wij zeggen geen 'grijze doos', meneer Boom. Wij zeggen 'een hal met karakter'.",
+				"Blijft u daar maar staan. Deze schoenen zijn net nieuw.",
+				"Een koe op de maquette? Daar is een werkgroep voor. En die heeft ook weer een werkgroep."
+			]
+		},
+		{
+			"id": "st_sjaan",
+			"name": "Sjaan",
+			"nickname": "",
+			"kind": "adult",
+			"at": [-888, 556, -15],
+			"look": {
+				"skin": "#e0ab88",
+				"hair": "#b5652d",
+				"hair_style": "ponytail",
+				"top": "#2f6f5e",
+				"bottom": "#34445c",
+				"shoes": "#4a3a2a",
+				"height": 1.7,
+				"hat": "none",
+				"glasses": false,
+				"beard": false
+			},
+			"chatter": [
+				"Koffie? Dat was geen vraag.",
+				"Gras, maïs, graan: ik koop het allemaal. Smoesjes heb ik al genoeg.",
+				"Het lepeltje hoort rechtop te staan. Anders is het thee.",
+				"Rij voorzichtig met Annie. Ze trekt naar links, en links is de sloot."
+			]
+		},
+		{
+			"id": "st_bep",
+			"name": "Bep",
+			"nickname": "",
+			"kind": "adult",
+			"at": [490, -350, 137],
+			"look": {
+				"skin": "#eec3a4",
+				"hair": "#a8a8ac",
+				"hair_style": "bun",
+				"top": "#7a2f4f",
+				"bottom": "#3c3c44",
+				"shoes": "#222222",
+				"height": 1.64,
+				"hat": "none",
+				"glasses": true,
+				"beard": false
+			},
+			"chatter": [
+				"Heb je een agendapunt, of is dit voor de rondvraag?",
+				"De vergadering begint op tijd. Ook als ik er alleen ben.",
+				"Ik heb overal een map voor. Ook een map met lege mappen.",
+				"Mooi weer vandaag. Ik zal het laten notuleren."
+			]
+		}
+	]
+}

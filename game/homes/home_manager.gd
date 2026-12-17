@@ -1,0 +1,354 @@
+class_name HomeManager
+extends Node3D
+## Homes that can be entered. Interiors are built 300 m above the real building, one at a time.
+## Data is in homes.json: the door, the sign and the spots, in meters from the entrance door,
+## where -Z goes into the building.
+
+const FILE: String = "res://homes/homes.json"
+const HEIGHT: float = 300.0
+## Above this height the player is inside.
+const INSIDE_HEIGHT: float = 200.0
+const LOAD_DISTANCE: float = 60.0
+const UNLOAD_DISTANCE: float = 80.0
+const UPDATE_INTERVAL: float = 0.3
+const FADE_SECONDS: float = 0.25
+const BLOCKS: Array[StringName] = [&"degraaf", &"tolsma", &"supermarket"]
+
+@export var player: Player
+@export var environment: Environment
+@export var camera_distance: float = 2.5
+## Hides the world below the floor.
+@export var camera_far: float = 150.0
+
+var _homes: Dictionary[StringName, Dictionary] = {}
+var _interior: Node3D = null
+var _interior_home: StringName = &""
+var _building: HomeFurniture = null
+var _building_home: StringName = &""
+var _task: int = -1
+var _inside: StringName = &""
+var _is_in_apartment: bool = false
+var _is_moving: bool = false
+var _since_update: float = INF
+var _outside_camera: Dictionary[String, float] = {}
+var _hidden_suns: Array[DirectionalLight3D] = []
+
+@onready var _fade: ColorRect = %Fade
+## The lamps cast no shadows, so Boone gets a soft spot below his feet.
+@onready var _shadow: MeshInstance3D = %Shadow
+
+
+## Household id to its data from homes.json.
+static func load_homes() -> Dictionary[StringName, Dictionary]:
+	var result: Dictionary[StringName, Dictionary] = {}
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FILE))
+	for household: String in data:
+		result[StringName(household)] = data[household]
+	return result
+
+
+## Plain data of an interior, safe to call in a thread.
+static func create_plan(household: StringName) -> HomeFurniture:
+	if household in BLOCKS:
+		var block := BlockPlans.new()
+		block.build(household)
+		return block
+	var house := HousePlans.new()
+	house.build(household)
+	return house
+
+
+func _ready() -> void:
+	_homes = load_homes()
+	for household in _homes:
+		var spots: Dictionary = _homes[household]["spots"]
+		for spot: String in spots:
+			WorldPoints.register(StringName("home_%s_%s" % [household, spot]), get_spot(household, spot))
+		_add_outside_door(household)
+
+
+func _exit_tree() -> void:
+	if _task >= 0:
+		WorkerThreadPool.wait_for_task_completion(_task)
+		_task = -1
+	if not _inside.is_empty():
+		_leave_look()
+
+
+func is_inside() -> bool:
+	return not _inside.is_empty()
+
+
+## Household whose building the player is in, or empty.
+func get_current_home() -> StringName:
+	return _inside
+
+
+## The door outside, for the map.
+func get_entrance(household: StringName) -> Vector3:
+	return _get_door(household).origin if _homes.has(household) else Vector3.INF
+
+
+func get_spot(household: StringName, spot: String) -> Transform3D:
+	var at: Array = _homes[household]["spots"][spot]
+	return _get_interior_transform(household) * Transform3D(
+			Basis(Vector3.UP, deg_to_rad(float(at[3]))), Vector3(at[0], at[1], at[2]))
+
+
+func enter(household: StringName) -> void:
+	if _is_moving or not _homes.has(household) or player.is_driving():
+		return
+	_is_moving = true
+	await _fade_to(1.0)
+	await _ensure_interior(household)
+	if is_inside():
+		_set_outside()
+	var spot := get_spot(household, "entrance")
+	_move_player(spot.origin, spot.basis.get_euler().y)
+	_update_inside()
+	await _fade_to(0.0)
+	_is_moving = false
+
+
+func leave() -> void:
+	if _is_moving or _inside.is_empty():
+		return
+	_is_moving = true
+	await _fade_to(1.0)
+	var door := _get_door(_inside)
+	_move_player(door.origin, door.basis.get_euler().y + PI)
+	_update_inside()
+	await _fade_to(0.0)
+	_is_moving = false
+
+
+func _process(delta: float) -> void:
+	if player == null:
+		return
+	if _task >= 0 and WorkerThreadPool.is_task_completed(_task):
+		_finish_building()
+	_since_update += delta
+	if _since_update >= UPDATE_INTERVAL:
+		_since_update = 0.0
+		_update_wanted()
+	_shadow.visible = is_inside() and player.is_on_floor()
+	if not is_inside():
+		return
+	_shadow.global_position = player.get_global_transform_interpolated().origin + Vector3.UP * 0.035
+	if player.camera != null:
+		# In a corner the camera can end up in Boone's head.
+		var visual: Node3D = player.get_node("%Visual")
+		visual.visible = player.camera.get_hit_length() > 0.7
+
+
+func _physics_process(_delta: float) -> void:
+	if player == null or _is_moving:
+		return
+	_update_inside()
+	if not is_inside():
+		return
+	var local := _get_interior_transform(_inside).affine_inverse() * player.global_position
+	if local.y < -2.0:
+		var spot := get_spot(_inside, "entrance")
+		_move_player(spot.origin, spot.basis.get_euler().y)
+	_update_apartment(local)
+
+
+# --- Interiors ------------------------------------------------------------------------------
+
+func _get_door(household: StringName) -> Transform3D:
+	var at := WorldPoints.resolve(_homes[household]["door"]).origin
+	return Transform3D(Basis(Vector3.UP, deg_to_rad(float(_homes[household]["yaw"]))), at)
+
+
+func _get_interior_transform(household: StringName) -> Transform3D:
+	return _get_door(household).translated(Vector3.UP * HEIGHT)
+
+
+func _get_distance(household: StringName) -> float:
+	var offset := _get_door(household).origin - player.global_position
+	return Vector2(offset.x, offset.z).length()
+
+
+func _find_nearest() -> StringName:
+	var nearest: StringName = &""
+	for household in _homes:
+		if nearest.is_empty() or _get_distance(household) < _get_distance(nearest):
+			nearest = household
+	return nearest
+
+
+func _update_wanted() -> void:
+	if is_inside() or _is_moving or _task >= 0:
+		return
+	var nearest := _find_nearest()
+	if _get_distance(nearest) < LOAD_DISTANCE:
+		if _interior_home != nearest:
+			_start_building(nearest)
+	elif not _interior_home.is_empty() and _get_distance(_interior_home) > UNLOAD_DISTANCE:
+		_remove_interior()
+
+
+func _start_building(household: StringName) -> void:
+	_building_home = household
+	_task = WorkerThreadPool.add_task(func() -> void: _building = create_plan(household))
+
+
+func _finish_building() -> void:
+	WorkerThreadPool.wait_for_task_completion(_task)
+	_task = -1
+	_remove_interior()
+	_interior_home = _building_home
+	_interior = _building.commit()
+	_building = null
+	_interior.name = "Interior"
+	_interior.transform = _get_interior_transform(_interior_home)
+	_interior.visible = _inside == _interior_home
+	var way_out := _create_zone("PROMPT_LEAVE_HOME", Vector3(1.4, 2.0, 0.9))
+	way_out.position = Vector3(0, 0, -0.45)
+	way_out.interacted.connect(func(_who: Player) -> void: leave())
+	_interior.add_child(way_out)
+	add_child(_interior)
+
+
+func _remove_interior() -> void:
+	if _interior != null:
+		_interior.queue_free()
+	_interior = null
+	_interior_home = &""
+
+
+func _ensure_interior(household: StringName) -> void:
+	while _interior_home != household:
+		if _task < 0:
+			_start_building(household)
+		await get_tree().process_frame
+		if _task >= 0 and WorkerThreadPool.is_task_completed(_task):
+			_finish_building()
+	# The colliders exist after the next physics step.
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+
+
+# --- Player ---------------------------------------------------------------------------------
+
+func _move_player(at: Vector3, yaw: float) -> void:
+	player.teleport(at + Vector3.UP * 0.05, yaw)
+	if player.camera != null:
+		player.camera.yaw = wrapf(yaw, -PI, PI)
+		player.camera.pitch = -0.2
+
+
+## Follows the height of the player, so it also works after the teleport menu or a loaded game.
+func _update_inside() -> void:
+	var is_high := player.global_position.y > INSIDE_HEIGHT and not player.is_driving()
+	if is_high and _inside.is_empty():
+		var household := _find_nearest()
+		if _interior_home != household:
+			if _task >= 0:
+				_finish_building()
+			if _interior_home != household:
+				_start_building(household)
+				_finish_building()
+		_inside = household
+		_is_in_apartment = false
+		_enter_look()
+		_update_apartment(_get_interior_transform(_inside).affine_inverse() * player.global_position)
+	elif not is_high and not _inside.is_empty():
+		_set_outside()
+
+
+func _set_outside() -> void:
+	_inside = &""
+	_is_in_apartment = false
+	_leave_look()
+
+
+## The apartment is a part of the building, a house is an apartment as a whole.
+func _update_apartment(local: Vector3) -> void:
+	var is_home := true
+	if _homes[_inside].has("apartment"):
+		var zone: Array = _homes[_inside]["apartment"]
+		is_home = local.x > zone[0] and local.y > zone[1] and local.z > zone[2] \
+				and local.x < zone[3] and local.y < zone[4] and local.z < zone[5]
+	if is_home and not _is_in_apartment:
+		EventBus.game_event.emit(&"home_entered", {"home": String(_inside)})
+	_is_in_apartment = is_home
+
+
+func _enter_look() -> void:
+	if _interior != null:
+		_interior.show()
+	for node in get_tree().root.find_children("*", "DirectionalLight3D", true, false):
+		var sun := node as DirectionalLight3D
+		if sun.visible:
+			sun.hide()
+			_hidden_suns.append(sun)
+	if player.camera == null:
+		return
+	var lens: Camera3D = player.camera.get_node("%Camera")
+	_outside_camera = {"distance": player.camera.foot_distance, "far": lens.far}
+	player.camera.foot_distance = camera_distance
+	lens.far = camera_far
+	lens.environment = environment
+
+
+func _leave_look() -> void:
+	if _interior != null:
+		_interior.hide()
+	for sun in _hidden_suns:
+		if is_instance_valid(sun):
+			sun.show()
+	_hidden_suns.clear()
+	if not is_instance_valid(player) or _outside_camera.is_empty():
+		return
+	if not player.is_driving():
+		var visual: Node3D = player.get_node("%Visual")
+		visual.show()
+	var lens: Camera3D = player.camera.get_node("%Camera")
+	player.camera.foot_distance = _outside_camera["distance"]
+	lens.far = _outside_camera["far"]
+	lens.environment = null
+	_outside_camera = {}
+
+
+func _fade_to(alpha: float) -> void:
+	_fade.show()
+	var tween := create_tween()
+	tween.tween_property(_fade, "color:a", alpha, FADE_SECONDS)
+	await tween.finished
+	_fade.visible = alpha > 0.0
+
+
+# --- Doors ----------------------------------------------------------------------------------
+
+func _add_outside_door(household: StringName) -> void:
+	var data := _homes[household]
+	var parts := HomeDoor.new()
+	parts.build(data["sign"], Color(str(data["color"])), data["wall"], data.get("shop", false))
+	var door := parts.commit()
+	door.name = "Door_" + household
+	door.transform = _get_door(household)
+	for part in door.get_children():
+		if part is GeometryInstance3D:
+			(part as GeometryInstance3D).visibility_range_end = 220.0
+	var zone := _create_zone("PROMPT_ENTER_SHOP" if data.get("shop", false) else "PROMPT_ENTER_HOME", Vector3(1.6, 2.0, 1.2))
+	zone.position = Vector3(0, 0, -0.2)
+	zone.interacted.connect(func(_who: Player) -> void: enter(household))
+	door.add_child(zone)
+	add_child(door)
+
+
+func _create_zone(prompt: String, size: Vector3) -> Interactable:
+	var zone := Interactable.new()
+	zone.prompt_key = prompt
+	zone.collision_layer = PhysicsLayers.INTERACTION
+	zone.collision_mask = 0
+	zone.monitoring = false
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = size
+	shape.shape = box
+	shape.position.y = size.y * 0.5
+	zone.add_child(shape)
+	return zone

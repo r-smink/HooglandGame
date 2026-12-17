@@ -52,3 +52,11 @@ func _measure() -> void:
 	var slow_frame := _frame_times[int(_frame_times.size() * 0.99)]
 	print("Benchmark: %.0f fps average, %.0f fps at the slowest 1 percent, window %s" % [
 		_frame_times.size() / total, 1.0 / slow_frame, DisplayServer.window_get_size()])
+	var freezes := 0
+	for time in _frame_times:
+		freezes += int(time > 0.05)
+	var megabyte := 1048576.0
+	print("Memory: textures %.0f MB, buffers %.0f MB, total %.0f MB. %d frames above 50 ms" % [
+		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED) / megabyte,
+		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_BUFFER_MEM_USED) / megabyte,
+		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / megabyte, freezes])

@@ -16,6 +16,7 @@ var stamina: Stamina
 var _time_since_floor: float = 0.0
 var _time_since_jump_press: float = INF
 var _current_interactable: Interactable = null
+var _current_prompt: String = ""
 
 @onready var _visual: Node3D = %Visual
 @onready var _boone: Boone = %Boone
@@ -116,9 +117,11 @@ func _update_interactable() -> void:
 			if distance < nearest_distance:
 				nearest = candidate
 				nearest_distance = distance
-	if nearest != _current_interactable:
+	var prompt := nearest.prompt_key if nearest != null else ""
+	if nearest != _current_interactable or prompt != _current_prompt:
 		_current_interactable = nearest
-		EventBus.interaction_prompt_changed.emit(nearest.prompt_key if nearest != null else "")
+		_current_prompt = prompt
+		EventBus.interaction_prompt_changed.emit(prompt)
 
 
 func enter_vehicle(target: RaycastVehicle) -> void:

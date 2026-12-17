@@ -1,0 +1,1597 @@
+{
+ "missions": [
+  {
+   "id": "side_17",
+   "chain": "side",
+   "order": 17,
+   "title": "De kartonnen flitspaal",
+   "summary": "Klaas vindt dat er te hard wordt gereden op de Oudeweg en bouwt zijn eigen flitspaal.",
+   "requires": ["story_05"],
+   "start": {"person": "pb_klaas"},
+   "reward": {"euros": 90},
+   "intro": [
+    {"who": "pb_klaas", "text": "Ze scheuren hier voorbij, Boone! Gisteren nog een wielrenner. Met een bel!"},
+    {"who": "boone", "text": "Schandalig. En nu?"},
+    {"who": "pb_klaas", "text": "Ik heb een flitspaal gemaakt. Van een koelkastdoos en een zaklamp."},
+    {"who": "pb_klaas", "text": "Jij gaat hem testen. Zo hard als je tractor kan."}
+   ],
+   "outro": [
+    {"who": "pb_klaas", "text": "Achtentwintig! De paal werkt. Nou ja, ik werk."},
+    {"who": "boone", "text": "En de boete?"},
+    {"who": "pb_klaas", "text": "Andersom. Van mij krijg je geld toe. Dat doet een echte flitspaal nooit."}
+   ],
+   "steps": [
+    {
+     "type": "work",
+     "text": "Verf de koelkastdoos grijs",
+     "at": [-1204, -426],
+     "seconds": 7,
+     "label": "Flitspaal verven",
+     "radius": 4,
+     "lines": [{"who": "pb_klaas", "text": "Grijs moet hij. Niet dat vrolijke grijs, het strenge grijs."}]
+    },
+    {"type": "goto", "text": "Breng de flitspaal naar de Oudeweg", "at": [-1206, 135], "radius": 8, "vehicle": "any"},
+    {
+     "type": "work",
+     "text": "Zet de flitspaal rechtop",
+     "at": [-1206, 135],
+     "seconds": 6,
+     "label": "Paal neerzetten",
+     "radius": 4,
+     "lines": [{"who": "boone", "text": "Nog wat grond erop. Zo. Je zou er bijna van gaan remmen."}]
+    },
+    {
+     "type": "goto",
+     "text": "Haal de tractor en rijd naar het begin van de Oudeweg",
+     "at": [-1257.7, -378.1],
+     "radius": 10,
+     "vehicle": "tractor"
+    },
+    {
+     "type": "race",
+     "text": "Rijd met de tractor langs de flitspaal, zo hard als het gaat",
+     "points": [
+      [-1257.7, -378.1],
+      [-1246.5, -228.7],
+      [-1239.0, -79.1],
+      [-1199.8, 65.4],
+      [-1155.0, 199.5],
+      [-1097.2, 337.4],
+      [-1079.3, 524.3]
+     ],
+     "seconds": 170,
+     "vehicle": "tractor",
+     "radius": 10,
+     "lines": [{"who": "pb_klaas", "text": "Ik zit in de bosjes met de zaklamp. Doe alsof je me niet ziet!"}]
+    },
+    {
+     "type": "talk",
+     "text": "Bekijk de foto bij Klaas",
+     "person": "pb_klaas",
+     "lines": [
+      {"who": "pb_klaas", "text": "Kijk nou! Haarscherp, en je ogen zijn dicht."},
+      {"who": "boone", "text": "Ik knipperde. Van de snelheid."},
+      {"who": "boone", "text": "Ik zag trouwens twee flitsen. Stond er nog een paal?"},
+      {"who": "pb_klaas", "text": "Nee, de tweede was ik. Ik viel uit de bosjes."}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "side_18",
+   "chain": "side",
+   "order": 18,
+   "title": "Vogels tellen met Evert",
+   "summary": "Evert telt de vogels van Coelhorst, maar er staat er een tussen die er niet hoort.",
+   "requires": ["story_05"],
+   "start": {"person": "pb_evert"},
+   "reward": {"euros": 95},
+   "intro": [
+    {"who": "pb_evert", "text": "Ssst! Hoor je dat? Nee? Precies. Ze zijn stil, want jij bent er."},
+    {"who": "boone", "text": "Ik zei nog niks."},
+    {"who": "pb_evert", "text": "Je laarzen wel. Vandaag is de grote vogeltelling en ik heb maar twee ogen."},
+    {"who": "pb_evert", "text": "Tel jij de natte wei, de houtwal en de Eemdijk?"}
+   ],
+   "outro": [
+    {"who": "pb_evert", "text": "Grutto's, kieviten en een flamingo. Mijn mooiste lijst ooit."},
+    {"who": "boone", "text": "Telt die mee dan?"},
+    {"who": "pb_evert", "text": "Roze, staat op een poot en vliegt weg bij harde wind. Ik schrijf hem gewoon op."}
+   ],
+   "steps": [
+    {
+     "type": "goto",
+     "text": "Loop naar de natte wei",
+     "at": [-1990, 600],
+     "radius": 8,
+     "vehicle": "foot",
+     "lines": [{"who": "pb_evert", "text": "Te voet, en loop als een reiger. Nee, een stille reiger."}]
+    },
+    {
+     "type": "work",
+     "text": "Tel de vogels in de natte wei",
+     "at": [-1990, 600],
+     "seconds": 9,
+     "label": "Vogels tellen",
+     "radius": 4,
+     "lines": [{"who": "boone", "text": "Een, twee, drie... die had ik al. Opnieuw."}]
+    },
+    {
+     "type": "work",
+     "text": "Tel de vogels bij de houtwal",
+     "at": [-1960, 772],
+     "seconds": 8,
+     "label": "Vogels tellen",
+     "radius": 4,
+     "lines": [{"who": "boone", "text": "Twaalf kieviten. En een koe die meetelde. Letterlijk."}]
+    },
+    {
+     "type": "work",
+     "text": "Tel de vogels bij de Eemdijk",
+     "at": [-2157, 1061],
+     "seconds": 8,
+     "label": "Vogels tellen",
+     "radius": 4,
+     "lines": [{"who": "boone", "text": "Vier kieviten, zes kraaien en een plastic zak. Nee, zeven kraaien."}]
+    },
+    {
+     "type": "collect",
+     "text": "Raap de roze vogel op",
+     "item": "flamingo",
+     "label": "Opblaasflamingo",
+     "at": [-2125, 1050],
+     "lines": [{"who": "boone", "text": "Wacht eens. Wat is daar zo verschrikkelijk roze?"}]
+    },
+    {
+     "type": "deliver",
+     "text": "Breng de vogel naar Evert aan de Coelhorsterweg",
+     "item": "flamingo",
+     "count": 1,
+     "at": [-1777, 526],
+     "radius": 8,
+     "lines": [{"who": "boone", "text": "Kom jij maar mee. Je zit hier ver van je zwembad."}]
+    },
+    {
+     "type": "talk",
+     "text": "Geef Evert de telling",
+     "person": "pb_evert",
+     "lines": [
+      {"who": "boone", "text": "Achttien kieviten, negen grutto's en deze hier."},
+      {"who": "pb_evert", "text": "Een exotische soort! Hij piept als je knijpt. Schitterend."}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "side_19",
+   "chain": "side",
+   "order": 19,
+   "title": "Droog in Zeldert",
+   "summary": "Een loonwerker staat met een lege tank achter op de Zeldertseweg. Boone haalt een jerrycan diesel.",
+   "requires": ["story_05"],
+   "start": {"person": "pb_nel"},
+   "reward": {"euros": 115},
+   "intro": [
+    {
+     "who": "pb_nel",
+     "text": "Boone! Er staat al sinds vanmorgen een tractor stil, helemaal achter op de Zeldertseweg."
+    },
+    {"who": "boone", "text": "Kapot?"},
+    {"who": "pb_nel", "text": "Leeg. Bram dacht dat het metertje stuk was. Dat werkte dus prima."},
+    {
+     "who": "pb_nel",
+     "text": "Koop bij Peut een jerrycan en gooi hem vol met diesel. Ik breng Bram zolang een boek."
+    }
+   ],
+   "outro": [
+    {"who": "pb_nel", "text": "Mooi zo. En wat vond hij van het boek?"},
+    {"who": "boone", "text": "Spannend, zei hij. 'Zuinig rijden voor beginners'."},
+    {"who": "pb_nel", "text": "Ik kies altijd iets wat past. Hier, van Bram. Voor de diesel en de moeite."}
+   ],
+   "steps": [
+    {
+     "type": "event",
+     "text": "Koop een jerrycan bij Peut aan de Zevenhuizerstraat",
+     "event": "bought",
+     "match": {"item": "jerrycan"},
+     "sum": "count",
+     "count": 1
+    },
+    {
+     "type": "event",
+     "text": "Vul de jerrycan met diesel bij de pomp van Peut",
+     "event": "fuel_bought",
+     "count": 1,
+     "match": {"vehicle": "jerrycan"},
+     "lines": [{"who": "boone", "text": "Niet in mijn eigen tank gieten, Boone. Deze is voor Bram."}]
+    },
+    {
+     "type": "deliver",
+     "text": "Breng de volle jerrycan naar Bram, achter op de Zeldertseweg",
+     "item": "diesel_can",
+     "count": 1,
+     "at": [-2110, -1208],
+     "radius": 8
+    },
+    {
+     "type": "work",
+     "text": "Giet de diesel in de tank van Bram",
+     "at": [-2110, -1208],
+     "seconds": 9,
+     "label": "Diesel bijvullen",
+     "radius": 5,
+     "lines": [{"who": "Machinist Bram", "text": "Ha, de cavalerie! Voorzichtig, elke druppel is een meter."}]
+    },
+    {
+     "type": "work",
+     "text": "Ontlucht de motor van Bram",
+     "at": [-2110, -1208],
+     "seconds": 7,
+     "label": "Motor ontluchten",
+     "radius": 5,
+     "lines": [{"who": "Machinist Bram", "text": "Nu nog even pompen. Nee, langer. Tot hij zucht."}]
+    },
+    {
+     "type": "talk",
+     "text": "Vertel Nel dat Bram weer rijdt",
+     "person": "pb_nel",
+     "lines": [
+      {"who": "boone", "text": "Bram rijdt weer. Hij zwaaide met je boek."},
+      {"who": "pb_nel", "text": "Dat boek wil ik over drie weken wel terug."}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "side_20",
+   "chain": "side",
+   "order": 20,
+   "title": "De melkronde",
+   "summary": "De stadsboerderij in Nieuwland zit zonder melk. Boone rijdt een ouderwetse melkronde.",
+   "requires": ["story_05"],
+   "start": {"person": "pb_loubna"},
+   "reward": {"euros": 120},
+   "intro": [
+    {"who": "pb_loubna", "text": "De melkboer is met vakantie en ik heb vier adressen zonder melk."},
+    {"who": "boone", "text": "Bestaat die dan nog, een melkboer?"},
+    {"who": "pb_loubna", "text": "Vanaf vandaag wel. Hij heet Boone."},
+    {"who": "pb_loubna", "text": "Tien liter per adres. En neem de lege flessen mee terug, dat hoort zo."}
+   ],
+   "outro": [
+    {"who": "pb_loubna", "text": "Alles bezorgd, en ook nog lege flessen! Je bent een geboren melkboer."},
+    {"who": "boone", "text": "Een mevrouw vroeg of ik ook eieren had."},
+    {"who": "pb_loubna", "text": "Niet doen. Voor je het weet, ben je een supermarkt."}
+   ],
+   "steps": [
+    {
+     "type": "event",
+     "text": "Melk twee koeien in je eigen wei",
+     "event": "cow_milked",
+     "count": 2,
+     "lines": [{"who": "boone", "text": "Dames, vandaag gaan jullie op reis. Nou ja, jullie melk."}]
+    },
+    {
+     "type": "deliver",
+     "text": "Breng 10 liter melk naar Nel aan de Zeldertseweg",
+     "item": "milk",
+     "count": 10,
+     "at": [-982, -1400],
+     "radius": 8,
+     "lines": [{"who": "boone", "text": "Niet verkopen, Boone. Deze veertig liter heeft al een adres."}]
+    },
+    {
+     "type": "deliver",
+     "text": "Breng 10 liter melk naar het huis aan de Zeldertsedreef",
+     "item": "milk",
+     "count": 10,
+     "at": [-400, -1500],
+     "radius": 8,
+     "lines": [{"who": "pb_nel", "text": "Doe Loubna de groeten! En zeg dat haar geit mijn bibliotheekpas nog heeft."}]
+    },
+    {
+     "type": "deliver",
+     "text": "Breng 10 liter melk naar het huis aan de Waterdreef",
+     "item": "milk",
+     "count": 10,
+     "at": [-244, -1913],
+     "radius": 8,
+     "lines": [{"who": "boone", "text": "Netjes op tijd, en niks gemorst. Bijna niks."}]
+    },
+    {
+     "type": "collect",
+     "text": "Verzamel de lege flessen langs de Waterdreef",
+     "item": "empty_bottle",
+     "label": "Lege melkfles",
+     "at": [[-200, -1910], [-290, -1892], [-358, -1868]]
+    },
+    {
+     "type": "deliver",
+     "text": "Breng de laatste 10 liter melk naar Loubna",
+     "item": "milk",
+     "count": 10,
+     "at": [51, -1453],
+     "radius": 8
+    },
+    {
+     "type": "deliver",
+     "text": "Geef de drie lege flessen aan Loubna",
+     "item": "empty_bottle",
+     "count": 3,
+     "at": [51, -1453],
+     "radius": 8
+    }
+   ]
+  },
+  {
+   "id": "side_21",
+   "chain": "side",
+   "order": 21,
+   "title": "Waar is het kasteel?",
+   "summary": "Nigel uit Engeland zoekt al de hele dag een kasteel in Vliegerveld. Het staat toch echt op zijn kaart.",
+   "requires": ["story_05"],
+   "start": {"person": "pb_nigel"},
+   "reward": {"euros": 110},
+   "intro": [
+    {
+     "who": "pb_nigel",
+     "text": "Excuse me, meneer! Waar is het kasteel? Mijn kaart zegt: Kasteel, Bastion, Bedekte Weg."
+    },
+    {"who": "boone", "text": "Dat zijn straatnamen."},
+    {"who": "pb_nigel", "text": "Yes! Van het kasteel!"},
+    {"who": "boone", "text": "Nee. Gewoon... van de straten."},
+    {"who": "pb_nigel", "text": "Oh dear. En nu ben ik ook mijn spullen kwijt."}
+   ],
+   "outro": [
+    {"who": "pb_nigel", "text": "Een zandkasteel! Mijn eigen kasteel, met een plastic schepje als vlag."},
+    {"who": "boone", "text": "Het enige kasteel van Vliegerveld."},
+    {"who": "pb_nigel", "text": "Marvellous. Ik stuur mijn moeder een foto en zeg niet hoe groot het is."}
+   ],
+   "steps": [
+    {
+     "type": "collect",
+     "text": "Zoek de spullen van Nigel: zijn sjaal, zijn camera en zijn theebeker",
+     "item": "nigel_stuff",
+     "label": "Spullen van Nigel",
+     "at": [[911, 514], [852, 470], [948, 470]],
+     "lines": [{"who": "pb_nigel", "text": "Ik heb overal even gezeten. Het is hier heel mooi om te verdwalen."}]
+    },
+    {
+     "type": "deliver",
+     "text": "Breng Nigel zijn spullen terug",
+     "item": "nigel_stuff",
+     "count": 3,
+     "at": [902, 487],
+     "radius": 8
+    },
+    {
+     "type": "talk",
+     "text": "Praat met Nigel",
+     "person": "pb_nigel",
+     "lines": [
+      {"who": "pb_nigel", "text": "Mijn theebeker! Dank u, dank u. De thee is koud, maar dat is mijn eigen schuld."},
+      {"who": "boone", "text": "Wacht hier. Dat kasteel komt goed."}
+     ]
+    },
+    {
+     "type": "event",
+     "text": "Koop twee pakken koekjes bij Peut of in de supermarkt",
+     "event": "bought",
+     "match": {"item": "cookies"},
+     "sum": "count",
+     "count": 2,
+     "lines": [{"who": "boone", "text": "Eerst koekjes. Niemand bouwt een kasteel op een lege maag."}]
+    },
+    {
+     "type": "deliver",
+     "text": "Breng Nigel de koekjes",
+     "item": "cookies",
+     "count": 2,
+     "at": [902, 487],
+     "radius": 8
+    },
+    {
+     "type": "work",
+     "text": "Bouw een zandkasteel voor Nigel",
+     "at": [911, 490],
+     "seconds": 12,
+     "label": "Zandkasteel bouwen",
+     "radius": 4,
+     "lines": [
+      {"who": "pb_nigel", "text": "Biscuits! Wat gaat u doen met die schep?"},
+      {"who": "boone", "text": "Geschiedenis schrijven."}
+     ]
+    },
+    {
+     "type": "work",
+     "text": "Graaf een slotgracht",
+     "at": [911, 490],
+     "seconds": 7,
+     "label": "Slotgracht graven",
+     "radius": 4,
+     "lines": [
+      {"who": "pb_nigel", "text": "Komt er water in?"},
+      {"who": "boone", "text": "Het is Nederland, Nigel. Dat komt vanzelf."}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "side_22",
+   "chain": "side",
+   "order": 22,
+   "title": "Hooi voor zes geiten",
+   "summary": "De geiten van de stadsboerderij hebben al hun hooi op, en ook het naambordje.",
+   "requires": ["story_05"],
+   "start": {"person": "pb_loubna"},
+   "reward": {"euros": 135},
+   "intro": [
+    {"who": "pb_loubna", "text": "Boone, red mij. Zes geiten en geen sprietje hooi meer."},
+    {"who": "boone", "text": "Wat eten ze nu dan?"},
+    {"who": "pb_loubna", "text": "Het naambordje. En een want. En ze kijken al een tijdje naar mijn sjaal."},
+    {"who": "pb_loubna", "text": "Maai jij vijfhonderd meter gras? En snel graag."}
+   ],
+   "outro": [
+    {"who": "pb_loubna", "text": "Hoor je dat? Zes tevreden geiten."},
+    {"who": "boone", "text": "Eentje kauwt op mijn veter."},
+    {"who": "pb_loubna", "text": "Dat is een compliment. Hier, je geld. Stop het snel weg, ze lusten ook papier."}
+   ],
+   "steps": [
+    {
+     "type": "event",
+     "text": "Maai 500 m2 gras op je eigen land",
+     "event": "grass_mown",
+     "count": 500,
+     "sum": "m2",
+     "lines": [{"who": "boone", "text": "Annie, we maaien vandaag voor een goed doel met hoorntjes."}]
+    },
+    {
+     "type": "goto",
+     "text": "Rijd met de tractor naar de Zeldertsedreef in Nieuwland",
+     "at": [50, -1450],
+     "radius": 10,
+     "vehicle": "tractor",
+     "lines": [{"who": "boone", "text": "Niet onderweg verkopen. Zes geiten rekenen op mij."}]
+    },
+    {
+     "type": "deliver",
+     "text": "Lever 400 m2 hooi af bij Loubna",
+     "item": "grass",
+     "count": 400,
+     "at": [51, -1453],
+     "radius": 10
+    },
+    {
+     "type": "work",
+     "text": "Stapel het hooi in de ruif",
+     "at": [54, -1445],
+     "seconds": 10,
+     "label": "Hooi stapelen",
+     "radius": 4,
+     "lines": [{"who": "pb_loubna", "text": "Iets hoger. Ze kunnen klimmen, maar dat weten ze gelukkig nog niet."}]
+    },
+    {
+     "type": "collect",
+     "text": "Zoek de drie stukken van het naambordje",
+     "item": "sign_piece",
+     "label": "Stuk naambordje",
+     "at": [[62, -1448], [34, -1448], [52, -1468]],
+     "lines": [{"who": "pb_loubna", "text": "O ja, het bordje. De geiten hebben het een beetje verdeeld."}]
+    },
+    {
+     "type": "work",
+     "text": "Lijm het naambordje",
+     "at": [44, -1450],
+     "seconds": 7,
+     "label": "Bordje lijmen",
+     "radius": 4,
+     "lines": [
+      {"who": "boone", "text": "Er staat nu 'stadsboer'. De rest zit in een geit."},
+      {"who": "pb_loubna", "text": "Dan ben ik dat toch gewoon? Laat maar zo."}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "side_23",
+   "chain": "side",
+   "order": 23,
+   "title": "Badeendenalarm",
+   "summary": "In de waterzuivering drijven ineens badeendjes en een van de pompen zit vast.",
+   "requires": ["story_05"],
+   "start": {"person": "pb_wim"},
+   "reward": {"euros": 140},
+   "intro": [
+    {"who": "pb_wim", "text": "Boone, er is iets in mijn water. Het is geel en het kijkt blij."},
+    {"who": "boone", "text": "Wim, ik weet niet of ik dit wil horen."},
+    {
+     "who": "pb_wim",
+     "text": "Badeendjes! Iemand heeft een hele doos door de gootsteen gekregen. Vraag me niet hoe."
+    },
+    {"who": "pb_wim", "text": "Pomp drie zit vast en hij piept. Letterlijk."}
+   ],
+   "outro": [
+    {"who": "pb_wim", "text": "Pomp drie zoemt weer als een bij. En het piepen is weg."},
+    {"who": "boone", "text": "Wat doe je met de eendjes?"},
+    {"who": "pb_wim", "text": "Die gaan op mijn bureau. Ze hebben in een week meer gezwommen dan ik in mijn leven."}
+   ],
+   "steps": [
+    {
+     "type": "work",
+     "text": "Draai de grote afsluiter dicht",
+     "at": [-1704, 1476],
+     "seconds": 8,
+     "label": "Afsluiter dichtdraaien",
+     "radius": 4,
+     "lines": [{"who": "pb_wim", "text": "Rechtsom is dicht. Linksom is... niet doen."}]
+    },
+    {
+     "type": "collect",
+     "text": "Vis de vijf badeendjes op",
+     "item": "rubber_duck",
+     "label": "Badeendje",
+     "at": [[-1815, 1472], [-1846, 1450], [-1760, 1500], [-1742, 1530], [-1828, 1488]]
+    },
+    {
+     "type": "goto",
+     "text": "Rijd naar het onderdelenmagazijn aan de Radiumweg",
+     "at": [-1054, 1883],
+     "radius": 9,
+     "vehicle": "any",
+     "lines": [{"who": "pb_wim", "text": "De pakking is ook kapot. In het magazijn aan de Radiumweg hebben ze er nog een."}]
+    },
+    {
+     "type": "pay",
+     "text": "Betaal 18 euro voor een nieuwe pakking. Te weinig? Verkoop wat melk",
+     "euros": 18,
+     "lines": [
+      {"who": "Magazijnmeester", "text": "Achttien euro. Kom jij voor die eendjes? De hele straat heeft het erover."}
+     ]
+    },
+    {
+     "type": "collect",
+     "text": "Pak de pakking bij het magazijn",
+     "item": "gasket",
+     "label": "Pakking",
+     "at": [-1047, 1872]
+    },
+    {
+     "type": "work",
+     "text": "Zet de nieuwe pakking in pomp drie bij de waterzuivering",
+     "at": [-1815, 1472],
+     "seconds": 9,
+     "label": "Pomp repareren",
+     "radius": 4,
+     "lines": [{"who": "boone", "text": "Zo'n klein ringetje, en dan staat alles stil."}]
+    },
+    {
+     "type": "work",
+     "text": "Draai de grote afsluiter weer open",
+     "at": [-1704, 1476],
+     "seconds": 6,
+     "label": "Afsluiter opendraaien",
+     "radius": 4,
+     "lines": [{"who": "pb_wim", "text": "Nu wel linksom. Langzaam. En een stap naar achteren."}]
+    },
+    {
+     "type": "deliver",
+     "text": "Geef Wim de oude pakking terug",
+     "item": "gasket",
+     "count": 1,
+     "at": [-1804, 1480],
+     "radius": 8
+    },
+    {
+     "type": "deliver",
+     "text": "Geef Wim de vijf badeendjes",
+     "item": "rubber_duck",
+     "count": 5,
+     "at": [-1804, 1480],
+     "radius": 8
+    }
+   ]
+  },
+  {
+   "id": "side_24",
+   "chain": "side",
+   "order": 24,
+   "title": "De kaaskeuring",
+   "summary": "Tonia wil de kaaskeuring van Zeldert winnen, maar haar melk is op en Klaas doet ook mee.",
+   "requires": ["story_05"],
+   "start": {"person": "pb_tonia"},
+   "reward": {"euros": 145, "items": {"cheese": 1}},
+   "intro": [
+    {"who": "pb_tonia", "text": "Vandaag is de kaaskeuring. En ik moet ook nog kaas maken voor volgend jaar."},
+    {"who": "pb_tonia", "text": "Ik heb alles, behalve melk."},
+    {"who": "boone", "text": "Dat is wel een groot deel van kaas."},
+    {
+     "who": "pb_tonia",
+     "text": "Klaas doet ook mee. Zijn kaas heet 'De Deurstopper'. Dat vindt hij zelf een eerlijke naam."
+    },
+    {"who": "pb_tonia", "text": "Zestig liter, Boone. En daarna jouw sterke armen."}
+   ],
+   "outro": [
+    {"who": "pb_tonia", "text": "Eerste prijs! En Klaas is tweede, met zijn Deurstopper."},
+    {"who": "boone", "text": "Hoeveel deden er mee?"},
+    {
+     "who": "pb_tonia",
+     "text": "Twee. Maar de jury twijfelde geen moment. Hier, jouw deel, en een stuk van de winnaar."
+    }
+   ],
+   "steps": [
+    {"type": "event", "text": "Melk drie koeien in je eigen wei", "event": "cow_milked", "count": 3},
+    {
+     "type": "deliver",
+     "text": "Breng 60 liter melk naar Tonia aan de Coelhorsterweg",
+     "item": "milk",
+     "count": 60,
+     "at": [-2115, 219],
+     "radius": 8,
+     "lines": [{"who": "boone", "text": "Niet verkopen, hier komt kaas van."}]
+    },
+    {
+     "type": "work",
+     "text": "Roer de melk tot hij dik wordt",
+     "at": [-2117, 216],
+     "seconds": 12,
+     "label": "Roeren",
+     "radius": 5,
+     "lines": [{"who": "pb_tonia", "text": "Rustig roeren, in achtjes. Nee, dat is een zeven."}]
+    },
+    {
+     "type": "work",
+     "text": "Pers de kaas",
+     "at": [-2117, 216],
+     "seconds": 8,
+     "label": "Kaas persen",
+     "radius": 5,
+     "lines": [
+      {"who": "pb_tonia", "text": "Nu erop leunen. Denk aan iets heel zwaars."},
+      {"who": "boone", "text": "Ik denk aan Bertha 7."}
+     ]
+    },
+    {
+     "type": "collect",
+     "text": "Pak de wedstrijdkaas van de plank",
+     "item": "cheese_wheel",
+     "label": "Kaas van Tonia",
+     "at": [-2124, 221],
+     "lines": [{"who": "pb_tonia", "text": "Deze doet vandaag mee. Een half jaar oud en nu al wijs."}]
+    },
+    {
+     "type": "talk",
+     "text": "Haal aan de Weteringstraat ook de kaas van Klaas op",
+     "person": "pb_klaas",
+     "lines": [
+      {"who": "pb_klaas", "text": "Dit is hem. De Deurstopper. Til met je knieën."},
+      {"who": "boone", "text": "Hij klinkt hol."},
+      {"who": "pb_klaas", "text": "Dat is de ruimte voor de smaak."}
+     ]
+    },
+    {
+     "type": "deliver",
+     "text": "Breng de kaas naar de jury bij Nel in Zeldert",
+     "item": "cheese_wheel",
+     "count": 1,
+     "at": [-982, -1400],
+     "radius": 8
+    },
+    {
+     "type": "talk",
+     "text": "Wacht op het oordeel van Nel",
+     "person": "pb_nel",
+     "lines": [
+      {"who": "pb_nel", "text": "Deze van Tonia: romig, zacht, een vleugje weiland."},
+      {"who": "pb_nel", "text": "En die van Klaas... heb jij misschien een zaagje bij je?"}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "side_25",
+   "chain": "side",
+   "order": 25,
+   "title": "Popcorn voor de polder",
+   "summary": "Joop wil een schuurbioscoop met zelfgemaakte popcorn. Van jouw mais.",
+   "requires": ["story_12"],
+   "start": {"person": "pb_joop"},
+   "reward": {"euros": 140},
+   "intro": [
+    {"who": "pb_joop", "text": "Ik begin een bioscoop, Boone. In de schuur! De film heb ik al."},
+    {"who": "boone", "text": "Welke film?"},
+    {"who": "pb_joop", "text": "Mijn vakantie op de Veluwe. Drie uur."},
+    {"who": "pb_joop", "text": "Er mist alleen nog popcorn. Jij hebt toch mais?"}
+   ],
+   "outro": [
+    {"who": "pb_joop", "text": "Uitverkocht! Twaalf man en een geit. En na een uur sliep iedereen heerlijk."},
+    {"who": "boone", "text": "Ook tijdens het spannende stuk?"},
+    {"who": "pb_joop", "text": "Juist toen. Ik parkeerde net de caravan. Hier, jouw deel van de kassa."}
+   ],
+   "steps": [
+    {
+     "type": "event",
+     "text": "Oogst 250 kg mais op je eigen land",
+     "event": "crop_harvested",
+     "count": 250,
+     "match": {"crop": "maize"},
+     "sum": "kg"
+    },
+    {
+     "type": "deliver",
+     "text": "Breng 50 kg mais naar Joop aan de Weerhorsterweg",
+     "item": "maize",
+     "count": 50,
+     "at": [-1133, 1203],
+     "radius": 8,
+     "lines": [{"who": "boone", "text": "Vijftig kilo voor Joop. De rest bewaar ik nog even."}]
+    },
+    {
+     "type": "work",
+     "text": "Verwarm de popcornpan",
+     "at": [-1126, 1204],
+     "seconds": 10,
+     "label": "Popcorn poffen",
+     "radius": 4,
+     "lines": [
+      {"who": "pb_joop", "text": "Deksel erop en wachten op de plof."},
+      {"who": "boone", "text": "Ik hoor niks. Ik ruik wel iets."}
+     ]
+    },
+    {
+     "type": "talk",
+     "text": "Kijk met Joop in de pan",
+     "person": "pb_joop",
+     "lines": [
+      {"who": "pb_joop", "text": "Het is... warme mais."},
+      {"who": "boone", "text": "Dit is koeienmais, Joop. Die poft niet, die kijkt je alleen aan."},
+      {"who": "pb_joop", "text": "Dan worden het koekjes. En geef de geiten in Nieuwland ook wat."}
+     ]
+    },
+    {
+     "type": "deliver",
+     "text": "Breng 100 kg mais naar de geiten van Loubna in Nieuwland",
+     "item": "maize",
+     "count": 100,
+     "at": [51, -1453],
+     "radius": 8,
+     "lines": [{"who": "pb_loubna", "text": "Boone, ik hoor dat er mais over is? De geiten hoorden het ook."}]
+    },
+    {
+     "type": "event",
+     "text": "Koop vier pakken koekjes bij Peut of in de supermarkt",
+     "event": "bought",
+     "match": {"item": "cookies"},
+     "sum": "count",
+     "count": 4,
+     "lines": [{"who": "pb_loubna", "text": "Dank je! Ze kauwen zo hard dat ik de telefoon niet meer hoor."}]
+    },
+    {
+     "type": "deliver",
+     "text": "Breng de vier pakken koekjes naar Joop",
+     "item": "cookies",
+     "count": 4,
+     "at": [-1133, 1203],
+     "radius": 8
+    },
+    {
+     "type": "work",
+     "text": "Hang het witte laken op als filmdoek",
+     "at": [-1139, 1205],
+     "seconds": 8,
+     "label": "Filmdoek ophangen",
+     "radius": 4,
+     "lines": [{"who": "pb_joop", "text": "Dat is mijn goede laken. Straks slaap ik onder een film."}]
+    }
+   ]
+  },
+  {
+   "id": "side_26",
+   "chain": "side",
+   "order": 26,
+   "title": "De schat van schipper Barend",
+   "summary": "In een oud boek uit de boekenkast van Zeldert zit een schatkaart van de Eem.",
+   "requires": ["story_12"],
+   "start": {"person": "pb_nel"},
+   "reward": {"euros": 145},
+   "intro": [
+    {"who": "pb_nel", "text": "Er viel iets uit een oud kookboek, Boone. Tussen de hutspot en de hachee."},
+    {"who": "boone", "text": "Een recept?"},
+    {"who": "pb_nel", "text": "Een schatkaart! Van schipper Barend, die hier vroeger over de Eem voer."},
+    {"who": "pb_nel", "text": "De kaart ligt bij de boekenkast. Neem een schep mee, en een beetje geduld."}
+   ],
+   "outro": [
+    {"who": "pb_nel", "text": "Een briefje: 'Wie dit vindt, krijgt mijn pannenkoekenrecept en mijn zegen.'"},
+    {"who": "boone", "text": "Geen goud?"},
+    {"who": "pb_nel", "text": "Wel zes oude guldens. En het geheim: een scheutje karnemelk. Dat is toch goud?"},
+    {"who": "pb_nel", "text": "Ik bak, jij eet. En dit is jouw deel."}
+   ],
+   "steps": [
+    {
+     "type": "collect",
+     "text": "Pak de schatkaart bij de boekenkast aan de Zeldertseweg",
+     "item": "treasure_map",
+     "label": "Schatkaart",
+     "at": [-962, -1398]
+    },
+    {
+     "type": "talk",
+     "text": "Vraag Evert wat de tekeningen op de kaart betekenen",
+     "person": "pb_evert",
+     "lines": [
+      {"who": "pb_evert", "text": "Een reiger, een dijk en een weg die ophoudt. Die reiger ken ik!"},
+      {"who": "pb_evert", "text": "Dat is de natte wei, ten zuiden van de Coelhorsterweg."}
+     ]
+    },
+    {"type": "goto", "text": "Loop naar de plek van de reiger", "at": [-1650, 900], "radius": 8, "vehicle": "foot"},
+    {
+     "type": "work",
+     "text": "Graaf bij de reiger",
+     "at": [-1650, 900],
+     "seconds": 9,
+     "label": "Graven",
+     "radius": 4,
+     "lines": [{"who": "boone", "text": "Barend, ik hoop dat je net zo lui was als ik. Niet te diep dus."}]
+    },
+    {
+     "type": "goto",
+     "text": "Volg de aanwijzing naar de Eemdijk",
+     "at": [-1805, 1204],
+     "radius": 8,
+     "vehicle": "any",
+     "lines": [{"who": "boone", "text": "Een klomp. Met een briefje: 'Haha, nee. Bij de dijk.' Grappig mannetje."}]
+    },
+    {
+     "type": "work",
+     "text": "Graaf bij de Eemdijk",
+     "at": [-1805, 1204],
+     "seconds": 9,
+     "label": "Graven",
+     "radius": 4
+    },
+    {
+     "type": "goto",
+     "text": "Zoek de plek achter de Weerhorsterweg, vlak voor de Eem",
+     "at": [-1150, 1560],
+     "radius": 8,
+     "vehicle": "any",
+     "lines": [{"who": "boone", "text": "De andere klomp. 'Bijna. Waar de weg ophoudt, begint het pas.'"}]
+    },
+    {
+     "type": "work",
+     "text": "Graaf voorbij het eind van de weg",
+     "at": [-1150, 1560],
+     "seconds": 12,
+     "label": "Graven",
+     "radius": 4,
+     "lines": [{"who": "boone", "text": "Derde keer. Ik heb nu al een compleet paar klompen."}]
+    },
+    {
+     "type": "collect",
+     "text": "Pak de kist van Barend",
+     "item": "treasure_chest",
+     "label": "Kist van Barend",
+     "at": [-1147, 1562],
+     "lines": [{"who": "boone", "text": "Klonk! Dat is geen klomp."}]
+    },
+    {
+     "type": "deliver",
+     "text": "Breng de kist naar Nel in Zeldert",
+     "item": "treasure_chest",
+     "count": 1,
+     "at": [-982, -1400],
+     "radius": 8
+    }
+   ]
+  },
+  {
+   "id": "side_27",
+   "chain": "side",
+   "order": 27,
+   "title": "Nacht van de schuur",
+   "summary": "Joop geeft een schuurfeest, maar de schuur is nog donker en er woont een uil.",
+   "requires": ["story_12"],
+   "start": {"person": "pb_joop"},
+   "reward": {"euros": 150},
+   "intro": [
+    {"who": "pb_joop", "text": "Vannacht is het de Nacht van de Schuur! Muziek, lampjes, alles erop en eraan."},
+    {"who": "boone", "text": "Ik zie een schuur. En straks een nacht."},
+    {"who": "pb_joop", "text": "Precies, de helft is er al! Nu nog licht en bloemen. En niemand mag de uil storen."},
+    {"who": "boone", "text": "Welke uil?"},
+    {"who": "pb_joop", "text": "Die daarboven zo boos kijkt."}
+   ],
+   "outro": [
+    {"who": "pb_joop", "text": "Een stille disco! Iedereen danste op sokken en de uil bleef zitten."},
+    {"who": "boone", "text": "Hij knikte mee. Ik zag het."},
+    {
+     "who": "pb_joop",
+     "text": "Volgend jaar mag hij draaien. Daar heeft hij het hoofd voor. Hier, je verdiende loon."
+    }
+   ],
+   "steps": [
+    {
+     "type": "talk",
+     "text": "Vraag Evert hoe je een feest geeft naast een uil",
+     "person": "pb_evert",
+     "lines": [
+      {"who": "pb_evert", "text": "Zacht licht, zachte muziek en geen trompet."},
+      {"who": "boone", "text": "Er was een trompet."},
+      {"who": "pb_evert", "text": "Nu niet meer."}
+     ]
+    },
+    {
+     "type": "goto",
+     "text": "Rijd naar het lampenmagazijn aan de Heliumweg",
+     "at": [-1452, 1721],
+     "radius": 9,
+     "vehicle": "any"
+    },
+    {
+     "type": "pay",
+     "text": "Betaal 25 euro huur voor de lampions. Te weinig? Verkoop wat melk",
+     "euros": 25,
+     "lines": [{"who": "Verhuurder", "text": "Vijf lampions, 25 euro. Breng ze heel terug. Of ongeveer heel."}]
+    },
+    {
+     "type": "collect",
+     "text": "Pak de vijf lampions",
+     "item": "lantern",
+     "label": "Lampion",
+     "at": [[-1444, 1717], [-1449, 1705], [-1460, 1737], [-1464, 1745], [-1440, 1693]]
+    },
+    {
+     "type": "event",
+     "text": "Koop drie bossen bloemen bij Peut of in de supermarkt",
+     "event": "bought",
+     "match": {"item": "flowers"},
+     "sum": "count",
+     "count": 3
+    },
+    {
+     "type": "deliver",
+     "text": "Breng de bloemen naar Joop",
+     "item": "flowers",
+     "count": 3,
+     "at": [-1133, 1203],
+     "radius": 8
+    },
+    {
+     "type": "deliver",
+     "text": "Geef Joop de vijf lampions",
+     "item": "lantern",
+     "count": 5,
+     "at": [-1133, 1203],
+     "radius": 8
+    },
+    {
+     "type": "work",
+     "text": "Hang de lampions aan de balken",
+     "at": [-1126, 1204],
+     "seconds": 10,
+     "label": "Lampions ophangen",
+     "radius": 5,
+     "lines": [{"who": "pb_joop", "text": "Zachtjes. Als hij een oog opendoet, sta je stil en denk je aan een boom."}]
+    },
+    {
+     "type": "work",
+     "text": "Leg hooi op de dansvloer",
+     "at": [-1139, 1205],
+     "seconds": 9,
+     "label": "Hooi strooien",
+     "radius": 4,
+     "lines": [{"who": "boone", "text": "Zo hoor je de klompen niet. Slim, al zeg ik het zelf."}]
+    },
+    {
+     "type": "work",
+     "text": "Test de muziek, heel zacht",
+     "at": [-1134, 1209],
+     "seconds": 6,
+     "label": "Muziek testen",
+     "radius": 4,
+     "lines": [{"who": "De uil", "text": "Oehoe."}, {"who": "pb_joop", "text": "Dat was in de maat!"}]
+    }
+   ]
+  },
+  {
+   "id": "side_28",
+   "chain": "side",
+   "order": 28,
+   "title": "De graancirkel",
+   "summary": "In jouw graan ligt ineens een grote cirkel. Wandelaar Fenna weet het zeker: ruimtewezens.",
+   "requires": ["story_12"],
+   "start": {"at": [-1105, 1060], "who": "Wandelaar Fenna"},
+   "reward": {"euros": 145},
+   "intro": [
+    {"who": "Wandelaar Fenna", "text": "Boer Boone! Er ligt een cirkel in uw graan! Met een pijl erin!"},
+    {"who": "boone", "text": "Dat was gisteren nog gewoon graan."},
+    {"who": "Wandelaar Fenna", "text": "Ruimtewezens. Ik wist het. Ik heb speciaal mijn muts van aluminiumfolie op."},
+    {"who": "boone", "text": "Ik kijk eerst even. Daarna praten we over de muts."}
+   ],
+   "outro": [
+    {"who": "Wandelaar Fenna", "text": "Dus geen ruimtewezens?"},
+    {"who": "boone", "text": "Een Engelsman. Scheelt niet veel."},
+    {"who": "pb_nigel", "text": "Sorry, Boone! Ik betaal het graan. En ik koop een echte kaart. Promise."}
+   ],
+   "steps": [
+    {
+     "type": "goto",
+     "text": "Loop het graanveld in en bekijk de cirkel",
+     "at": [-1147, 1028],
+     "radius": 8,
+     "vehicle": "foot"
+    },
+    {
+     "type": "collect",
+     "text": "Zoek vier sporen in en om de cirkel",
+     "item": "clue",
+     "label": "Spoor",
+     "at": [[-1133, 1034], [-1162, 1037], [-1142, 1012], [-1155, 1050]],
+     "lines": [{"who": "boone", "text": "Platgelegd met een plank. En daar ligt nog iets."}]
+    },
+    {
+     "type": "talk",
+     "text": "Vraag Evert of hij vannacht iets heeft gezien",
+     "person": "pb_evert",
+     "lines": [
+      {"who": "boone", "text": "Een plank, een touwtje, koekkruimels en een theezakje."},
+      {"who": "pb_evert", "text": "Ik zag een strohoed met een lampje. Ik dacht: rare ooievaar."},
+      {"who": "boone", "text": "Thee en een strohoed. O nee."}
+     ]
+    },
+    {
+     "type": "talk",
+     "text": "Spreek Nigel aan in Vliegerveld",
+     "person": "pb_nigel",
+     "lines": [
+      {
+       "who": "pb_nigel",
+       "text": "Ah! U heeft mijn pijl gevonden! Voor als ik weer verdwaal. Dan ziet de helikopter mij."
+      },
+      {"who": "boone", "text": "Die pijl wijst naar mijn boerderij, Nigel."},
+      {"who": "pb_nigel", "text": "Yes. Daar is het altijd gezellig."}
+     ]
+    },
+    {
+     "type": "deliver",
+     "text": "Geef Nigel zijn vier sporen terug",
+     "item": "clue",
+     "count": 4,
+     "at": [902, 487],
+     "radius": 8
+    },
+    {
+     "type": "event",
+     "text": "Oogst 200 kg graan, dan is de cirkel ook weg",
+     "event": "crop_harvested",
+     "count": 200,
+     "match": {"crop": "grain"},
+     "sum": "kg",
+     "lines": [{"who": "boone", "text": "Platgelegd graan moet er toch af. Kom, Annie."}]
+    },
+    {
+     "type": "event",
+     "text": "Verkoop 200 kg graan bij de coöperatie",
+     "event": "sold",
+     "count": 200,
+     "match": {"item": "grain"},
+     "sum": "count"
+    },
+    {
+     "type": "goto",
+     "text": "Vertel Fenna bij het graanveld hoe het zit",
+     "at": [-1105, 1060],
+     "radius": 8,
+     "vehicle": "any"
+    }
+   ]
+  },
+  {
+   "id": "side_29",
+   "chain": "side",
+   "order": 29,
+   "title": "Koffie voor de nachtploeg",
+   "summary": "De koffieautomaat op het industrieterrein is stuk en de nachtploeg wordt sloom.",
+   "requires": ["story_12"],
+   "start": {"person": "pb_dirk"},
+   "reward": {"euros": 150},
+   "intro": [
+    {
+     "who": "pb_dirk",
+     "text": "Code bruin, Boone. De koffieautomaat is stuk. De nachtploeg zit naar een muur te staren."
+    },
+    {"who": "boone", "text": "Hoe lang al?"},
+    {"who": "pb_dirk", "text": "Een uur. Ze hebben de muur al een naam gegeven."},
+    {
+     "who": "pb_dirk",
+     "text": "Vier koffie, vier saucijzenbroodjes. En rijd door, want koude koffie is geen koffie."
+    }
+   ],
+   "outro": [
+    {"who": "pb_dirk", "text": "Ze leven weer! Ze zingen zelfs. Dat had van mij nou weer niet gehoeven."},
+    {"who": "boone", "text": "En de muur?"},
+    {"who": "pb_dirk", "text": "Die heet Henk en hij blijft. Hier, je onkosten en een flinke nachttoeslag."}
+   ],
+   "steps": [
+    {
+     "type": "event",
+     "text": "Koop vier bekers koffie bij Peut of in de supermarkt",
+     "event": "bought",
+     "match": {"item": "coffee"},
+     "sum": "count",
+     "count": 4
+    },
+    {
+     "type": "event",
+     "text": "Koop vier saucijzenbroodjes bij Peut of in de supermarkt",
+     "event": "bought",
+     "match": {"item": "sausage_roll"},
+     "sum": "count",
+     "count": 4
+    },
+    {
+     "type": "goto",
+     "text": "Rijd met de auto naar de start op de Engweg",
+     "at": [-52.0, 267.0],
+     "radius": 10,
+     "vehicle": "car"
+    },
+    {
+     "type": "race",
+     "text": "Breng de koffie naar het industrieterrein voordat hij koud is",
+     "points": [
+      [-52.0, 267.0],
+      [-202.4, 463.5],
+      [-406.8, 623.2],
+      [-466.2, 873.6],
+      [-491.8, 1172.4],
+      [-650.8, 1416.7],
+      [-890.1, 1597.2],
+      [-1050.3, 1848.5],
+      [-1296.9, 1991.6]
+     ],
+     "seconds": 220,
+     "vehicle": "car",
+     "radius": 14,
+     "lines": [{"who": "pb_dirk", "text": "Deksels erop? Mooi. Over de Bunschoterstraat, en dan bij de Radiumweg eraf."}]
+    },
+    {
+     "type": "deliver",
+     "text": "Breng twee koffie naar de werkplaats aan de Radiumweg",
+     "item": "coffee",
+     "count": 2,
+     "at": [-1129, 2044],
+     "radius": 8,
+     "lines": [{"who": "pb_dirk", "text": "Je bent er! Verdeel het maar. Eerst de werkplaats, die zijn het verst heen."}]
+    },
+    {
+     "type": "deliver",
+     "text": "Breng twee saucijzenbroodjes naar de loods aan de Neonweg",
+     "item": "sausage_roll",
+     "count": 2,
+     "at": [-1586, 1596],
+     "radius": 8,
+     "lines": [{"who": "Nachtploeg", "text": "Is dat... koffie? Henk, kijk! Koffie!"}]
+    },
+    {
+     "type": "deliver",
+     "text": "Breng twee koffie naar Wim bij de waterzuivering",
+     "item": "coffee",
+     "count": 2,
+     "at": [-1803, 1481],
+     "radius": 8,
+     "lines": [{"who": "pb_wim", "text": "Ik hoorde dat jij koffie rondbrengt. Ik werk ook 's nachts. Vanaf nu."}]
+    },
+    {
+     "type": "deliver",
+     "text": "Breng Dirk de laatste twee saucijzenbroodjes",
+     "item": "sausage_roll",
+     "count": 2,
+     "at": [-1296, 1999],
+     "radius": 8
+    },
+    {
+     "type": "talk",
+     "text": "Bekijk met Dirk de automaat",
+     "person": "pb_dirk",
+     "lines": [
+      {"who": "pb_dirk", "text": "Ik heb gevonden waarom hij vastzit. Er zat een badeendje in."},
+      {"who": "boone", "text": "Wim! Je mist er nog een!"}
+     ]
+    },
+    {
+     "type": "work",
+     "text": "Zet de koffieautomaat weer in elkaar",
+     "at": [-1294, 1989],
+     "seconds": 9,
+     "label": "Automaat repareren",
+     "radius": 4,
+     "lines": [{"who": "pb_dirk", "text": "Er is een schroefje over. Dat is normaal, toch?"}]
+    }
+   ]
+  },
+  {
+   "id": "side_30",
+   "chain": "side",
+   "order": 30,
+   "title": "De Grote Polderprijs",
+   "summary": "Klaas daagt Boone uit: met de tractor het grote rondje Hoogland-West, op tijd.",
+   "requires": ["story_12"],
+   "start": {"person": "pb_klaas"},
+   "reward": {"euros": 150, "items": {"sausage_roll": 1}},
+   "intro": [
+    {"who": "pb_klaas", "text": "Mijn rondje door de polder: negen minuten achtenvijftig. Niemand komt daaronder."},
+    {"who": "boone", "text": "Heeft iemand het ooit geprobeerd?"},
+    {"who": "pb_klaas", "text": "Nee. Daarom staat het ook al zo lang."},
+    {"who": "pb_klaas", "text": "Maar eerst die tractor van jou wassen. Ik verlies niet van een modderkluit."}
+   ],
+   "outro": [
+    {"who": "pb_klaas", "text": "Mijn record. Weg. Na al die jaren."},
+    {"who": "boone", "text": "Het spijt me, Klaas."},
+    {"who": "pb_klaas", "text": "Welnee! Nu heb ik weer een reden om te oefenen."},
+    {"who": "pb_klaas", "text": "Hier is de Polderprijs. Met een saucijzenbroodje, want dat hoort bij de huldiging."}
+   ],
+   "steps": [
+    {
+     "type": "event",
+     "text": "Tank de tractor bij Peut aan de Zevenhuizerstraat",
+     "event": "fuel_bought",
+     "count": 1,
+     "match": {"vehicle": "tractor"},
+     "lines": [{"who": "boone", "text": "Een volle tank, Annie. Vandaag rijden we voor de eer."}]
+    },
+    {
+     "type": "work",
+     "text": "Was de tractor op je eigen erf",
+     "at": "farm_yard",
+     "seconds": 10,
+     "label": "Tractor wassen",
+     "radius": 6,
+     "lines": [{"who": "boone", "text": "Je was dus groen. Dat was ik helemaal vergeten."}]
+    },
+    {
+     "type": "goto",
+     "text": "Rijd met de tractor naar de start bij Klaas",
+     "at": [-1210.0, -415.8],
+     "radius": 10,
+     "vehicle": "tractor"
+    },
+    {
+     "type": "race",
+     "text": "Rijd het grote rondje Hoogland-West binnen de tijd",
+     "points": [
+      [-1210.0, -415.8],
+      [-1488.8, -305.7],
+      [-1778.1, -227.9],
+      [-2058.2, -135.7],
+      [-2218.6, 117.8],
+      [-1999.5, 299.1],
+      [-1787.7, 502.2],
+      [-1583.1, 704.5],
+      [-1312.6, 590.9],
+      [-1037.3, 506.5],
+      [-1142.4, 226.4],
+      [-1232.9, -50.0],
+      [-1210.0, -415.8]
+     ],
+     "seconds": 590,
+     "vehicle": "tractor",
+     "radius": 11,
+     "lines": [
+      {"who": "pb_klaas", "text": "Langs de kapel, over de Coelhorsterweg en de Oudeweg weer terug."},
+      {"who": "pb_klaas", "text": "Klaar? Voor de koeien... af!"}
+     ]
+    },
+    {
+     "type": "work",
+     "text": "Schrijf je naam op het recordbord",
+     "at": [-1204, -426],
+     "seconds": 5,
+     "label": "Naam opschrijven",
+     "radius": 5,
+     "lines": [{"who": "pb_klaas", "text": "Daar staat mijn naam. Schrijf de jouwe er maar boven. Klein."}]
+    }
+   ]
+  },
+  {
+   "id": "side_31",
+   "chain": "side",
+   "order": 31,
+   "title": "De Grote Wijkenrally",
+   "summary": "Dirk organiseert een rally door alle wijken, met drie etappes en een heel klein bekertje.",
+   "requires": ["story_12"],
+   "start": {"person": "pb_dirk"},
+   "reward": {"euros": 150, "items": {"coffee": 1}},
+   "intro": [
+    {"who": "pb_dirk", "text": "De Grote Wijkenrally! Drie etappes: het dorp, Nieuwland en de hele polder."},
+    {"who": "boone", "text": "En wie zijn de tegenstanders?"},
+    {"who": "pb_dirk", "text": "De klok. En duizend drempels."},
+    {"who": "pb_dirk", "text": "Dertig euro inschrijfgeld. Daar koop ik de beker van."}
+   ],
+   "outro": [
+    {"who": "pb_dirk", "text": "Finish! Drie etappes, alle stempels en de uitlaat zit er nog aan!"},
+    {"who": "boone", "text": "Waar is die beker?"},
+    {"who": "pb_dirk", "text": "Hier. Het is een eierdopje, maar er staat wel 'winnaar' op."},
+    {"who": "pb_dirk", "text": "Het prijzengeld is wel echt. Gefeliciteerd, kampioen."}
+   ],
+   "steps": [
+    {"type": "pay", "text": "Betaal 30 euro inschrijfgeld. Te weinig? Verkoop wat melk", "euros": 30},
+    {
+     "type": "work",
+     "text": "Plak het startnummer op de auto",
+     "at": [-1295, 2000],
+     "seconds": 5,
+     "label": "Startnummer plakken",
+     "radius": 6,
+     "lines": [{"who": "pb_dirk", "text": "Nummer 7. De andere stickers waren op, dus dat is geluk."}]
+    },
+    {
+     "type": "goto",
+     "text": "Rijd met de auto naar de start bij Dirk",
+     "at": [-1296.9, 1991.6],
+     "radius": 10,
+     "vehicle": "car"
+    },
+    {
+     "type": "race",
+     "text": "Etappe 1: via de Maatweg en de Hamseweg naar het centrum",
+     "points": [
+      [-1296.9, 1991.6],
+      [-1046.0, 1860.2],
+      [-807.2, 1547.9],
+      [-495.9, 1351.0],
+      [-330.9, 1709.6],
+      [-162.4, 1948.0],
+      [0.7, 1593.1],
+      [-6.2, 1195.2],
+      [-127.8, 826.9],
+      [-213.9, 493.5],
+      [-48.7, 129.4],
+      [191.7, -181.9],
+      [473.1, -336.4]
+     ],
+     "seconds": 460,
+     "vehicle": "car",
+     "radius": 14,
+     "lines": [{"who": "pb_dirk", "text": "Etappe een! Over de Maatweg en dan het dorp in. Drie, twee, een... rijden!"}]
+    },
+    {
+     "type": "work",
+     "text": "Haal een stempel bij de kerk",
+     "at": [476, -333],
+     "seconds": 4,
+     "label": "Stempelen",
+     "radius": 6,
+     "lines": [{"who": "pb_dirk", "text": "Goed bezig! Je ligt eerste. En laatste. Haal je stempel."}]
+    },
+    {
+     "type": "race",
+     "text": "Etappe 2: door Nieuwland naar Zeldert",
+     "points": [
+      [473.1, -336.4],
+      [319.4, -582.6],
+      [435.8, -850.0],
+      [713.3, -948.6],
+      [574.9, -1276.7],
+      [192.0, -1298.0],
+      [35.8, -968.4],
+      [-301.6, -1003.9],
+      [-532.1, -777.8],
+      [-675.1, -1041.2],
+      [-953.9, -1393.1]
+     ],
+     "seconds": 370,
+     "vehicle": "car",
+     "radius": 14,
+     "lines": [{"who": "pb_dirk", "text": "Etappe twee! Over de Rondweg Noord naar Nieuwland. Zwaai even naar de geiten."}]
+    },
+    {
+     "type": "work",
+     "text": "Haal een stempel bij de boekenkast in Zeldert",
+     "at": [-962, -1398],
+     "seconds": 4,
+     "label": "Stempelen",
+     "radius": 6,
+     "lines": [{"who": "pb_nel", "text": "Stempel in het boekje. En niet zo hard remmen, mijn romans vallen om."}]
+    },
+    {
+     "type": "race",
+     "text": "Etappe 3: door de hele polder terug naar Dirk",
+     "points": [
+      [-953.9, -1393.1],
+      [-706.9, -1190.0],
+      [-624.7, -803.4],
+      [-725.9, -659.1],
+      [-1082.7, -487.0],
+      [-1446.2, -322.9],
+      [-1830.7, -215.0],
+      [-2140.9, -5.7],
+      [-2037.8, 273.9],
+      [-1759.7, 548.5],
+      [-1432.2, 673.0],
+      [-1069.7, 522.2],
+      [-679.4, 590.0],
+      [-460.6, 794.6],
+      [-495.8, 1192.9],
+      [-749.0, 1487.1],
+      [-1014.9, 1777.7],
+      [-1296.9, 1991.6]
+     ],
+     "seconds": 610,
+     "vehicle": "car",
+     "radius": 14,
+     "lines": [
+      {"who": "pb_dirk", "text": "Laatste etappe! Langs de kapel en de coöperatie. Pas op voor overstekende Klazen."}
+     ]
+    }
+   ]
+  },
+  {
+   "id": "side_32",
+   "chain": "side",
+   "order": 32,
+   "title": "Het Grote Polderbal",
+   "summary": "De hele polder viert feest in de schuur van Joop. Alleen weet de polder dat nog niet.",
+   "requires": ["story_12"],
+   "start": {"person": "pb_joop"},
+   "reward": {"euros": 150, "items": {"cheese": 2, "cookies": 2}},
+   "intro": [
+    {"who": "pb_joop", "text": "Boone, jij hebt iedereen hier geholpen. Dus geven we een bal. Voor de hele polder!"},
+    {"who": "boone", "text": "Mooi! Wanneer?"},
+    {"who": "pb_joop", "text": "Vanavond. Ik was alleen vergeten het iemand te vertellen."},
+    {"who": "pb_joop", "text": "Er ligt een stapel uitnodigingen. Rijden, jongen!"}
+   ],
+   "outro": [
+    {"who": "pb_nigel", "text": "Ik heb de schuur zelf gevonden! In één keer! Nou, in drie."},
+    {"who": "pb_klaas", "text": "Op Boone! De enige die harder rijdt dan ik. Een klein beetje."},
+    {"who": "rick", "text": "Waarom ligt er een kaas midden op de dansvloer?"},
+    {"who": "jorrit", "text": "Gewoon eromheen dansen, dan valt het niet op."},
+    {"who": "pb_joop", "text": "Dank je, Boone. Van de hele polder. En van de uil."}
+   ],
+   "steps": [
+    {
+     "type": "collect",
+     "text": "Pak de drie uitnodigingen bij Joop",
+     "item": "invitation",
+     "label": "Uitnodiging",
+     "at": [[-1134, 1204], [-1138, 1206], [-1132, 1194]]
+    },
+    {
+     "type": "deliver",
+     "text": "Breng een uitnodiging naar Dirk aan de Nijverheidsweg-Noord",
+     "item": "invitation",
+     "count": 1,
+     "at": [-1296, 1999],
+     "radius": 8
+    },
+    {
+     "type": "deliver",
+     "text": "Breng een uitnodiging naar Klaas aan de Weteringstraat",
+     "item": "invitation",
+     "count": 1,
+     "at": [-1207, -421],
+     "radius": 8,
+     "lines": [{"who": "pb_dirk", "text": "Een bal? Dan neem ik de stopwatch mee. Iemand moet de polonaise klokken."}]
+    },
+    {
+     "type": "deliver",
+     "text": "Breng een uitnodiging naar Nel in Zeldert",
+     "item": "invitation",
+     "count": 1,
+     "at": [-982, -1400],
+     "radius": 8,
+     "lines": [{"who": "pb_klaas", "text": "Dansen? Ik? Nou vooruit. Maar alleen met klompen aan."}]
+    },
+    {
+     "type": "talk",
+     "text": "Vraag Nel om de rest te bellen",
+     "person": "pb_nel",
+     "lines": [
+      {
+       "who": "pb_nel",
+       "text": "Een bal! Ik bel Loubna, Wim, Evert en Nigel. Nigel bel ik drie keer, voor de route."
+      },
+      {"who": "boone", "text": "En wat eten we?"},
+      {"who": "pb_nel", "text": "Tonia heeft een reuzenkaas. Maar ze krijgt hem niet van zijn plek."}
+     ]
+    },
+    {
+     "type": "pay",
+     "text": "Betaal 20 euro voor de fanfare. Te weinig? Verkoop wat melk",
+     "euros": 20,
+     "lines": [{"who": "Fanfare", "text": "Twintig euro en we spelen zacht, voor de uil. Voor veertig spelen we niet."}]
+    },
+    {
+     "type": "event",
+     "text": "Melk twee koeien voor de chocolademelk",
+     "event": "cow_milked",
+     "count": 2,
+     "lines": [{"who": "boone", "text": "Bertha, Bertha, het is voor een feest. Allebei even je best doen."}]
+    },
+    {
+     "type": "event",
+     "text": "Oogst 100 kg graan voor het feestbrood",
+     "event": "crop_harvested",
+     "count": 100,
+     "match": {"crop": "grain"},
+     "sum": "kg",
+     "lines": [{"who": "boone", "text": "En niks verkopen nu. Alles gaat naar het bal."}]
+    },
+    {
+     "type": "goto",
+     "text": "Rijd met de tractor naar Tonia aan de Coelhorsterweg",
+     "at": [-2124.2, 216.7],
+     "radius": 10,
+     "vehicle": "tractor"
+    },
+    {
+     "type": "collect",
+     "text": "Laad de reuzenkaas op",
+     "item": "giant_cheese",
+     "label": "Reuzenkaas",
+     "at": [-2114, 220],
+     "lines": [{"who": "pb_tonia", "text": "Honderdtwintig kilo. Ik noem hem Bertha, als dat mag."}]
+    },
+    {
+     "type": "race",
+     "text": "Breng de reuzenkaas met de tractor op tijd naar de schuur",
+     "points": [
+      [-2124.2, 216.7],
+      [-1872.5, 379.7],
+      [-1710.3, 631.1],
+      [-1435.7, 673.7],
+      [-1260.4, 690.5],
+      [-1035.2, 850.2],
+      [-1073.5, 1045.4],
+      [-1134.1, 1228.0]
+     ],
+     "seconds": 330,
+     "vehicle": "tractor",
+     "radius": 11,
+     "lines": [{"who": "pb_tonia", "text": "Het bal begint bijna! Rijd vlot, en als hij gaat rollen, rol dan mee."}]
+    },
+    {
+     "type": "deliver",
+     "text": "Zet de reuzenkaas bij Joop neer",
+     "item": "giant_cheese",
+     "count": 1,
+     "at": [-1133, 1203],
+     "radius": 10
+    },
+    {
+     "type": "deliver",
+     "text": "Geef Joop 40 liter melk",
+     "item": "milk",
+     "count": 40,
+     "at": [-1133, 1203],
+     "radius": 10
+    },
+    {
+     "type": "deliver",
+     "text": "Geef Joop 100 kg graan",
+     "item": "grain",
+     "count": 100,
+     "at": [-1133, 1203],
+     "radius": 10
+    },
+    {
+     "type": "work",
+     "text": "Zet de lichten van de schuur aan",
+     "at": [-1126, 1204],
+     "seconds": 8,
+     "label": "Lichten aanzetten",
+     "radius": 5,
+     "lines": [{"who": "pb_joop", "text": "Iedereen is er. Doe jij het licht? Jij hebt het verdiend."}]
+    },
+    {
+     "type": "work",
+     "text": "Dans de eerste dans",
+     "at": [-1139, 1205],
+     "seconds": 10,
+     "label": "Dansen",
+     "radius": 5,
+     "lines": [
+      {"who": "Fanfare", "text": "En een, en twee, en zachtjes drie!"},
+      {"who": "boone", "text": "Ik dans als een tractor. Maar wel een met een volle tank."}
+     ]
+    }
+   ]
+  }
+ ]
+}

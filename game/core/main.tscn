@@ -8,6 +8,10 @@
 [ext_resource type="PackedScene" path="res://ui/hud.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://ui/debug_overlay.tscn" id="7"]
 [ext_resource type="PackedScene" path="res://ui/teleport_menu.tscn" id="8"]
+[ext_resource type="Texture2D" path="res://branding/coat_of_arms.png" id="9"]
+[ext_resource type="PackedScene" path="res://ui/pause_menu.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://economy/economy.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://vehicles/tractor.tscn" id="21"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1")
@@ -19,15 +23,28 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.1, 170)
 
+[node name="Tractor" parent="." instance=ExtResource("21")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1207, 0.3, 777)
+freeze = true
+
 [node name="Player" parent="." node_paths=PackedStringArray("camera") instance=ExtResource("3")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.1, 175)
 camera = NodePath("../FollowCamera")
 
+[node name="Economy" parent="." node_paths=PackedStringArray("player", "vehicles") instance=ExtResource("20")]
+unique_name_in_owner = true
+player = NodePath("../Player")
+vehicles = [NodePath("../Hatchback"), NodePath("../Tractor")]
+
 [node name="FollowCamera" parent="." instance=ExtResource("4")]
 unique_name_in_owner = true
 
 [node name="Hud" parent="." instance=ExtResource("6")]
+unique_name_in_owner = true
+
+[node name="PauseMenu" parent="." instance=ExtResource("10")]
 unique_name_in_owner = true
 
 [node name="TeleportMenu" parent="." instance=ExtResource("8")]
@@ -55,6 +72,13 @@ mouse_filter = 2
 
 [node name="Lines" type="VBoxContainer" parent="TitleLayer/TitleCard/Center"]
 layout_mode = 2
+
+[node name="CoatOfArms" type="TextureRect" parent="TitleLayer/TitleCard/Center/Lines"]
+custom_minimum_size = Vector2(0, 420)
+layout_mode = 2
+texture = ExtResource("9")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Title" type="Label" parent="TitleLayer/TitleCard/Center/Lines"]
 unique_name_in_owner = true

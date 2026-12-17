@@ -5,6 +5,7 @@
 |---|---|---|
 | OpenStreetMap: "Kaartdata © OpenStreetMap-bijdragers, ODbL" | ODbL 1.0 | Roads, land use, water, street names and street furniture. Downloaded as the Utrecht extract of Geofabrik |
 | [3D BAG](https://3dbag.nl) by the 3D geoinformation group and 3DGI | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Building shapes. Changed: converted to game coordinates, simplified, walls and roofs textured |
+| BAG address register (Kadaster) via PDOK | Public domain | Front doors of the homes, the pump and the supermarket |
 
 The file `tools/mapgen/data/osm_hoogland.json.gz` and the generated world are derived from OpenStreetMap and fall under the ODbL.
 
@@ -18,4 +19,6 @@ The file `tools/mapgen/data/osm_hoogland.json.gz` and the generated world are de
 | Asset | Source |
 |---|---|
 | Character Boone | Modelled in code after the reference images supplied by the project owner (`reference/Boone_Reference.zip`) |
+| Coat of arms of Hoogland (`reference/hoogland_wapen.svg`) | Supplied by the project owner, used as icon and on the title card. Origin and license of the file are not checked |
+| People, animals, tractor, crops, homes and furniture | Made in code for this project |
 | Street furniture, trees, ground and facade textures | Made in code for this project |

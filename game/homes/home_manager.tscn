@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://homes/home_manager.gd" id="1"]
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 1
+background_color = Color(0.62, 0.8, 0.9, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.96, 0.95, 1, 1)
+ambient_light_energy = 0.45
+tonemap_mode = 2
+ssao_enabled = true
+ssao_radius = 0.7
+ssao_intensity = 1.6
+
+[sub_resource type="Gradient" id="shadow_gradient"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 0.5, 1, 1, 1, 0.3, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="shadow_texture"]
+gradient = SubResource("shadow_gradient")
+width = 64
+height = 64
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="shadow_material"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.12, 0.08, 0.06, 1)
+albedo_texture = SubResource("shadow_texture")
+
+[sub_resource type="PlaneMesh" id="shadow_mesh"]
+material = SubResource("shadow_material")
+size = Vector2(1, 1)
+
+[node name="HomeManager" type="Node3D"]
+script = ExtResource("1")
+environment = SubResource("environment")
+
+[node name="Shadow" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+physics_interpolation_mode = 2
+visible = false
+cast_shadow = 0
+mesh = SubResource("shadow_mesh")
+
+[node name="FadeLayer" type="CanvasLayer" parent="."]
+layer = 4
+
+[node name="Fade" type="ColorRect" parent="FadeLayer"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.06, 0.06, 0)

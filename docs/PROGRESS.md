@@ -29,10 +29,25 @@ Not tested: a physical controller, and mouse look in the running game.
 
 Measured with the release exe on a GTX 960 at 1080p while driving from all 12 places: 164 to 220 fps average, 133 to 185 fps slowest 1 percent.
 
+## Gameplay: built, waits for the user's test (2026-12-17)
+- 84 missions: story (20), side missions (32), friends (32). Red diesel unlocks halfway through the story
+- 35 people, 7 homes and a supermarket that can be entered, two of the homes in three-storey blocks
+- Money, fuel, pump, shops, food and an automatic save
+- Farm: milking, mowing, harvesting, selling, 5 fields that can be worked, 71 herds, tractor
+- Coat of arms as icon, splash and on the title card
+
+Tested: a robot finishes all 84 missions in the real main scene (`test_playthrough.gd`). It jumps to the goals and fakes
+the farm work, shopping and fuel, so driving, race times and difficulty are not tested.
+
+Frame rate is not settled: several places showed freezes (slowest 1 percent 7 to 16 fps on a GTX 960), measured while another
+copy of the game used about 80 percent of the graphics card. Measure again with nothing else running.
+
 ## Next
 Feedback from the user on the map, then finish M3.
 
 ## Known issues and limits
+- Cut fields and milked cows are not saved. The trailer has no collision.
+- People inside homes only appear near the player.
 - The car passes the player without effect, being hit comes with the ragdoll work.
 - Key bindings can be changed in code only, the settings screen comes in M7.
 - Crouching, vaulting, swimming and ragdoll are not built yet.
