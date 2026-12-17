@@ -6,7 +6,7 @@ Goal: a playable, stable, fun vertical slice that grows per milestone.
 Windows build, target 60 fps at 1080p on a GTX 1660 class GPU.
 "Works and feels good" beats "many half finished features".
 
-**Current milestone: M1 (greybox), waiting for handling feedback.** Status is in `docs/PROGRESS.md`.
+**Current milestone: M3 (world visuals). M2 is built and waits for the user's feedback.** Status is in `docs/PROGRESS.md`.
 
 ## Tech stack
 - Godot 4.8 (pinned, local in `tools/godot/`), GDScript, Jolt Physics, Forward+
@@ -15,10 +15,11 @@ Windows build, target 60 fps at 1080p on a GTX 1660 class GPU.
 
 ## Commands (PowerShell, from the repo root)
 - First time setup: `powershell -ExecutionPolicy Bypass -File tools\setup_godot.ps1`
+- Generate the world (needed once after cloning): `powershell -ExecutionPolicy Bypass -File tools\build_world.ps1` (`-BakeOnly` skips the map pipeline)
 - All checks: `powershell -ExecutionPolicy Bypass -File tools\run_tests.ps1`
 - Windows build: `powershell -ExecutionPolicy Bypass -File tools\build_windows.ps1` (add `-DebugBuild` for debug tools)
 - Run from source: `tools\godot\Godot_v4.8-stable_win64.exe --path game`
-- Screenshot: append `-- --screenshot=C:/path/shot.png`
+- Screenshot: append `-- --place=1 --screenshot=C:/path/shot.png`
 
 ## Conventions
 - Code, file names and comments in English. In-game text in Dutch through keys in `game/i18n/nl.po`.

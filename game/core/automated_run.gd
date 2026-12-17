@@ -20,6 +20,10 @@ func _ready() -> void:
 		player.enter_vehicle(vehicle)
 		Input.action_press("vehicle_accelerate")
 		await get_tree().create_timer(DRIVE_SECONDS).timeout
+	if options.walk:
+		Input.action_press("move_forward")
+		Input.action_press("sprint")
+		await get_tree().create_timer(SETTLE_SECONDS).timeout
 	var exit_code := 0
 	if options.benchmark:
 		await _measure()

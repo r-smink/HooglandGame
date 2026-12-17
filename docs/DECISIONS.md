@@ -15,3 +15,9 @@
 | 11 | Game title is set once in `application/config/name` | The spec asks for one config value. The exe file name is separate. |
 | 12 | Steering range shrinks with speed, with extra range only for counter steering | Stable at speed and slides stay catchable. |
 | 13 | Entering a car is instant, without door animation | Allowed by SPEC 6.1 for the first version. |
+| 14 | OpenStreetMap comes from the Geofabrik Utrecht extract, not Overpass (deviates from SPEC 4) | Overpass was down. The extract is cached and the cut-out of the area is in git, so builds are repeatable. |
+| 15 | Buildings come from 3D BAG tiles | Real roof shapes and heights. |
+| 16 | The ground is flat, bridges and tunnels are at street level | First version. Height differences come later. |
+| 17 | The generated world is not in git, `tools/build_world.ps1` makes it | About 75 MB that can be regenerated. |
+| 18 | M2 and a large part of M3 were built together | Asked for by the user: all streets, signs and the character at once. |
+| 19 | The teleport menu (F1) is in every build | Makes testing the map easy. Limit it to debug builds before a release. |

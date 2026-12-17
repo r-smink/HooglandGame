@@ -18,6 +18,7 @@ var _time_since_jump_press: float = INF
 var _current_interactable: Interactable = null
 
 @onready var _visual: Node3D = %Visual
+@onready var _boone: Boone = %Boone
 @onready var _shape: CollisionShape3D = %Shape
 @onready var _reach: Area3D = %Reach
 
@@ -77,6 +78,7 @@ func _move(delta: float) -> void:
 
 	_update_jump(delta)
 	move_and_slide()
+	_boone.update_motion(Vector2(velocity.x, velocity.z).length(), velocity.y, is_on_floor(), delta)
 
 	if not direction.is_zero_approx():
 		var target_yaw := atan2(-direction.x, -direction.z)

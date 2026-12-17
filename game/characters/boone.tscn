@@ -1,0 +1,110 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://characters/boone.gd" id="1_po40r"]
+[ext_resource type="ArrayMesh" path="res://characters/meshes/hips.res" id="2_uc8qg"]
+[ext_resource type="ArrayMesh" path="res://characters/meshes/spine.res" id="3_ng2ku"]
+[ext_resource type="ArrayMesh" path="res://characters/meshes/head.res" id="4_dpgjl"]
+[ext_resource type="ArrayMesh" path="res://characters/meshes/arm_right.res" id="5_4lekd"]
+[ext_resource type="ArrayMesh" path="res://characters/meshes/forearm_right.res" id="6_yn6nt"]
+[ext_resource type="ArrayMesh" path="res://characters/meshes/arm_left.res" id="7_svp42"]
+[ext_resource type="ArrayMesh" path="res://characters/meshes/forearm_left.res" id="8_nluvh"]
+[ext_resource type="ArrayMesh" path="res://characters/meshes/thigh_right.res" id="9_wf46c"]
+[ext_resource type="ArrayMesh" path="res://characters/meshes/shin_right.res" id="10_q5mgs"]
+[ext_resource type="ArrayMesh" path="res://characters/meshes/foot_right.res" id="11_8aggc"]
+[ext_resource type="ArrayMesh" path="res://characters/meshes/thigh_left.res" id="12_ulejq"]
+[ext_resource type="ArrayMesh" path="res://characters/meshes/shin_left.res" id="13_jfn5w"]
+[ext_resource type="ArrayMesh" path="res://characters/meshes/foot_left.res" id="14_hgekf"]
+
+[node name="Boone" type="Node3D" unique_id=683219667]
+script = ExtResource("1_po40r")
+
+[node name="Hips" type="Node3D" parent="." unique_id=242806278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips" unique_id=1424856240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.95, 0)
+mesh = ExtResource("2_uc8qg")
+
+[node name="Spine" type="Node3D" parent="Hips" unique_id=215640982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06999999, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips/Spine" unique_id=1945934306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.02, 0)
+mesh = ExtResource("3_ng2ku")
+
+[node name="Head" type="Node3D" parent="Hips/Spine" unique_id=508427137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips/Spine/Head" unique_id=1417995147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.53, 0)
+mesh = ExtResource("4_dpgjl")
+
+[node name="ArmRight" type="Node3D" parent="Hips/Spine" unique_id=1356734303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.192, 0.43500006, 0.005)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips/Spine/ArmRight" unique_id=2060496813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.455, 0)
+mesh = ExtResource("5_4lekd")
+
+[node name="ForearmRight" type="Node3D" parent="Hips/Spine/ArmRight" unique_id=681429328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0109999925, -0.31000006, 0.007)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips/Spine/ArmRight/ForearmRight" unique_id=2001658119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.145, 0)
+mesh = ExtResource("6_yn6nt")
+
+[node name="ArmLeft" type="Node3D" parent="Hips/Spine" unique_id=1635646092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.192, 0.43500006, 0.005)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips/Spine/ArmLeft" unique_id=1704716068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.455, 0)
+mesh = ExtResource("7_svp42")
+
+[node name="ForearmLeft" type="Node3D" parent="Hips/Spine/ArmLeft" unique_id=636409650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0109999925, -0.31000006, 0.007)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips/Spine/ArmLeft/ForearmLeft" unique_id=2035949325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.145, 0)
+mesh = ExtResource("8_nluvh")
+
+[node name="ThighRight" type="Node3D" parent="Hips" unique_id=407406098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.078, -0.050000012, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips/ThighRight" unique_id=344254811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+mesh = ExtResource("9_wf46c")
+
+[node name="ShinRight" type="Node3D" parent="Hips/ThighRight" unique_id=863868688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.39999998, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips/ThighRight/ShinRight" unique_id=1617049993]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = ExtResource("10_q5mgs")
+
+[node name="FootRight" type="Node3D" parent="Hips/ThighRight/ShinRight" unique_id=1783528145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.385, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips/ThighRight/ShinRight/FootRight" unique_id=355299827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.115, 0)
+mesh = ExtResource("11_8aggc")
+
+[node name="ThighLeft" type="Node3D" parent="Hips" unique_id=1726290382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.078, -0.050000012, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips/ThighLeft" unique_id=2119356304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9, 0)
+mesh = ExtResource("12_ulejq")
+
+[node name="ShinLeft" type="Node3D" parent="Hips/ThighLeft" unique_id=1746778585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.39999998, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips/ThighLeft/ShinLeft" unique_id=767715076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = ExtResource("13_jfn5w")
+
+[node name="FootLeft" type="Node3D" parent="Hips/ThighLeft/ShinLeft" unique_id=536493947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.385, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Hips/ThighLeft/ShinLeft/FootLeft" unique_id=4061907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.115, 0)
+mesh = ExtResource("14_hgekf")
