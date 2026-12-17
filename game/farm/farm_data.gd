@@ -24,6 +24,8 @@ extends Resource
 @export var milk_press_seconds: float = 0.5
 @export var milk_refill_seconds: float = 300.0
 @export var milk_reach: float = 2.6
+## Stamina for every second of milking.
+@export var milk_effort_rate: float = 5.0
 
 @export_group("Prices")
 @export var tank_prices: Dictionary[StringName, float] = {&"milk": 0.60}

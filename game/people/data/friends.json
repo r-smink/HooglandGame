@@ -94,7 +94,7 @@
       "Neem de volgende keer een kalfje mee. Grapje. Of toch niet?",
       "Wij komen gauw weer eens bij jou op de boerderij kijken."]},
 
-  {"id": "roy", "name": "Roy", "nickname": "Ed", "kind": "adult", "household": "smink_bik", "at": "home_smink_bik_living",
+  {"id": "roy", "name": "Roy", "nickname": "Ed", "kind": "adult", "playable": true, "household": "smink_bik", "at": "home_smink_bik_living",
     "look": {"skin": "#dfa981", "hair": "#4b3426", "hair_style": "short", "top": "#e0d6c3", "bottom": "#475a73", "shoes": "#7a5238",
       "height": 1.80, "hat": "none", "glasses": false, "beard": true, "build": "regular", "top_style": "sweater"},
     "chatter": [
@@ -130,5 +130,24 @@
       "Ik wil bloemen voor op tafel. Heb jij nog wat in de wei staan?",
       "Hoe heten je koeien eigenlijk? Ze moeten toch allemaal een naam?",
       "Kom gerust binnen, er staat altijd een stoel klaar.",
-      "Frisse lucht en een beetje mest. Zo weet je dat je thuis bent."]}
+      "Frisse lucht en een beetje mest. Zo weet je dat je thuis bent."]},
+
+  {"id": "mitch", "name": "Mitch", "nickname": "Mitetchh", "kind": "adult", "playable": true, "household": "vastenburg", "at": "home_vastenburg_living",
+    "look": {"skin": "#e2ae87", "hair": "#7b5a3c", "hair_style": "short", "top": "#7f8c45", "bottom": "#39465c", "shoes": "#e4ded3",
+      "height": 1.83, "hat": "none", "glasses": false, "beard": false, "build": "regular", "top_style": "hoodie"},
+    "chatter": [
+      "Ha Boone! Loop door, de bank is nog vrij.",
+      "Mitetchh, met twee keer een h. Eentje is reserve.",
+      "De Koop is een rondje. Wie verdwaalt, komt vanzelf weer langs.",
+      "Hoor je dat? Helemaal niks. En heel in de verte een tractor.",
+      "Mocht je ooit een koe over hebben: ik meet de tuin nog een keer op."]},
+  {"id": "lusanne", "name": "Lusanne", "nickname": "", "kind": "adult", "household": "vastenburg", "at": "home_vastenburg_kitchen",
+    "look": {"skin": "#ebbd99", "hair": "#6a4630", "hair_style": "ponytail", "top": "#7a5273", "bottom": "#4a5568", "shoes": "#c9b89c",
+      "height": 1.71, "hat": "none", "glasses": false, "beard": false, "build": "slim", "top_style": "sweater"},
+    "chatter": [
+      "Hoi Boone! Loop maar door naar achteren, daar schijnt de zon.",
+      "Ik had net de planten water gegeven. Toen ging het regenen. Natuurlijk.",
+      "Kwam jij met de tractor? De kopjes rinkelden al zo gezellig.",
+      "Er zijn koekjes. Er waren er meer, maar daar praten we niet over.",
+      "Rijd je straks langs de wei? Zwaai dan even naar de koeien."]}
 ]}

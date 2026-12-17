@@ -23,6 +23,9 @@ msgstr ""
 "Shift - Sprinten\n"
 "Spatie - Springen / handrem\n"
 "E - In- en uitstappen\n"
+"Linkermuis - Slaan of schieten\n"
+"Rechtermuis - Richten met de luchtbuks\n"
+"Q - Luchtbuks pakken of opbergen\n"
 "R - Auto rechtzetten\n"
 "T - Tanken vanuit de auto\n"
 "G - Iets eten\n"
@@ -200,7 +203,7 @@ msgid "ITEM_JERRYCAN"
 msgstr "Jerrycan"
 
 msgid "FOOD_EATEN"
-msgstr "%s: een minuut lang volle energie"
+msgstr "%s: lekker! Meer gezondheid en een minuut lang volle energie"
 
 msgid "FOOD_NONE"
 msgstr "Je hebt niets te eten. Koop iets bij Peut of in de supermarkt."
@@ -290,10 +293,7 @@ msgid "HERO_IS_BOONE"
 msgstr "Boone is de boer. Iedereen in Hoogland blijft gewoon zichzelf."
 
 msgid "HERO_TRADE"
-msgstr "{hero} wordt de boer. Boone krijgt het huis en de missies van {hero}."
-
-msgid "HERO_TRADE_PLACE"
-msgstr "{hero} wordt de boer. Boone neemt de plek van {hero} in het dorp over."
+msgstr "Jij bent {hero}: je woont in je eigen huis en runt de boerderij. Boone komt langs met jouw missies."
 
 msgid "HERO_START"
 msgstr "Spelen als %s"
@@ -303,3 +303,142 @@ msgstr "Bij een nieuw spel kun je ook een ander personage kiezen."
 
 msgid "GAME_TITLE"
 msgstr "GTA Hoogland"
+
+msgid "PROMPT_SAVE"
+msgstr "E - Opslaan"
+
+msgid "GAME_SAVED"
+msgstr "Spel opgeslagen"
+
+msgid "GAME_NOT_SAVED"
+msgstr "Opslaan is niet gelukt"
+
+msgid "HUD_HEALTH"
+msgstr "Gezondheid"
+
+msgid "HUD_STAMINA"
+msgstr "Energie"
+
+msgid "PASSED_OUT"
+msgstr "Even bijkomen..."
+
+msgid "WOKEN_UP"
+msgstr "Je bent weer thuis. De dokter zegt: doe een beetje rustig aan."
+
+msgid "WOKEN_UP_COSTS"
+msgstr "Je bent weer thuis. Kosten van de dokter: %s. Doe een beetje rustig aan."
+
+msgid "DOCTOR_REASON"
+msgstr "Kosten van de dokter"
+
+msgid "MISSION_PASSED_OUT"
+msgstr "Je moest even bijkomen. Je kunt de missie opnieuw doen."
+
+msgid "PUNCH_FRIEND_1"
+msgstr "Ho ho, bewaar die kracht maar voor de koeien."
+
+msgid "PUNCH_FRIEND_2"
+msgstr "Nou nou, zwaai de volgende keer gewoon."
+
+msgid "PUNCH_FRIEND_3"
+msgstr "Is dat een nieuwe dans? Leer je hem mij ook?"
+
+msgid "PUNCH_FRIEND_4"
+msgstr "Doe eens rustig, we zijn hier in Hoogland."
+
+msgid "ITEM_AIR_RIFLE"
+msgstr "Luchtbuks"
+
+msgid "AIRGUN_HELP"
+msgstr "Luchtbuks: richt met rechts, schiet met links. Q bergt hem op."
+
+msgid "AIRGUN_AIM_FIRST"
+msgstr "Houd eerst de rechtermuisknop ingedrukt om te richten."
+
+msgid "AIRGUN_BLOCKED"
+msgstr "Zo schiet je niet. De luchtbuks is alleen voor ratten en blikjes."
+
+
+msgid "PROMPT_GREET"
+msgstr "E - Groeten"
+
+msgid "RESIDENT_HELLO_1"
+msgstr "Goeiedag! Lekker weer om een blokje om te gaan."
+
+msgid "RESIDENT_HELLO_2"
+msgstr "Hoi! Hoogland is toch het mooiste dorp van Amersfoort."
+
+msgid "RESIDENT_HELLO_3"
+msgstr "Moi! Ik ruik de polder weer, heerlijk."
+
+msgid "RESIDENT_HELLO_4"
+msgstr "Hallo! Kijk je uit voor de fietsers? Ze komen overal vandaan."
+
+msgid "RESIDENT_HELLO_5"
+msgstr "Ha! Alles goed op de boerderij?"
+
+msgid "RESIDENT_HELLO_6"
+msgstr "Goeiemiddag! Of is het nog ochtend? Ik loop al een tijdje."
+
+msgid "RESIDENT_HELLO_7"
+msgstr "Hoi! Als je een want vindt: die is van mij."
+
+msgid "RESIDENT_HELLO_8"
+msgstr "Dag! Ik ga even brood halen. Dat zei ik een uur geleden ook."
+
+msgid "RESIDENT_HELLO_9"
+msgstr "Hallo buur! We zijn hier allemaal een beetje buren."
+
+msgid "RESIDENT_HELLO_10"
+msgstr "Hoi! Wacht maar, straks gaat het regenen. Altijd als de was buiten hangt."
+
+msgid "RESIDENT_ANGRY_1"
+msgstr "Hé! Ben je helemaal van de ratten besnuffeld?"
+
+msgid "RESIDENT_ANGRY_2"
+msgstr "Doe normaal, zeg! Dit is mijn goede jas!"
+
+msgid "RESIDENT_ANGRY_3"
+msgstr "Dit vertel ik aan het hele dorp!"
+
+msgid "RESIDENT_ANGRY_4"
+msgstr "Zo gaan we hier niet met elkaar om!"
+
+msgid "RESIDENT_FLEE_1"
+msgstr "Help! Ik ga wel een straatje om!"
+
+msgid "RESIDENT_FLEE_2"
+msgstr "Wegwezen hier!"
+
+msgid "RESIDENT_FLEE_3"
+msgstr "Ik wilde alleen maar een ommetje maken!"
+
+msgid "RESIDENT_PUSH_1"
+msgstr "Zo, die krijg je terug!"
+
+msgid "RESIDENT_PUSH_2"
+msgstr "Duwen kan ik ook!"
+
+msgid "RESIDENT_DODGE_1"
+msgstr "Hé, kijk uit je doppen!"
+
+msgid "RESIDENT_DODGE_2"
+msgstr "De stoep is van mij!"
+
+msgid "RESIDENT_DODGE_3"
+msgstr "Dertig is hier al hard zat!"
+
+msgid "RESIDENT_DRIVER_1"
+msgstr "Hé! Mijn boodschappen liggen er nog in!"
+
+msgid "RESIDENT_DRIVER_2"
+msgstr "Nou moe! Ik had net voorgesorteerd!"
+
+msgid "RESIDENT_DRIVER_3"
+msgstr "Kom terug! De ijsjes smelten!"
+
+msgid "RESIDENT_DRIVER_4"
+msgstr "Dat is mijn auto! Vergeet niet te tanken!"
+
+msgid "PROMPT_STEAL_CAR"
+msgstr "E - Auto stelen"

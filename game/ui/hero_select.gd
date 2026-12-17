@@ -100,8 +100,6 @@ func show_hero(id: StringName) -> void:
 	_name.text = hero_name if nickname.is_empty() else "%s \"%s\"" % [hero_name, nickname]
 	if id == Cast.BOONE:
 		_trade.text = tr("HERO_IS_BOONE")
-	elif str(_get_data(id).get("household", "")).is_empty():
-		_trade.text = tr("HERO_TRADE_PLACE").format({"hero": hero_name})
 	else:
 		_trade.text = tr("HERO_TRADE").format({"hero": hero_name})
 	_start.text = tr("HERO_START") % hero_name

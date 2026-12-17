@@ -1,0 +1,190 @@
+{
+ "missions": [
+  {
+   "id": "rats_01",
+   "chain": "rats",
+   "order": 1,
+   "title": "Ratten achter het huis",
+   "summary": "Roy heeft ratten bij de schuur en een luchtbuks die nog nooit iets geraakt heeft.",
+   "requires": ["story_06"],
+   "start": {"person": "roy"},
+   "reward": {"euros": 90, "items": {"air_rifle": 1}},
+   "intro": [
+    {"who": "roy", "text": "Boone, goed dat je er bent. Er scharrelen ratten rond de schuur."},
+    {"who": "boone", "text": "Bij jou? Wat komen die hier doen?"},
+    {"who": "roy", "text": "Buurvrouw Dien voert haar kippen, en ze strooit met een heel ruime hand."},
+    {"who": "michelle", "text": "De kippen krijgen het ontbijt, de ratten de lunch en het diner."},
+    {"who": "roy", "text": "Bij de schuur ligt een luchtbuks. Alleen voor blikjes en ratten. Afgesproken?"},
+    {"who": "boone", "text": "Afgesproken. En de kippen?"},
+    {"who": "roy", "text": "Die hebben niets gedaan. Behalve knoeien."}
+   ],
+   "steps": [
+    {
+     "type": "collect",
+     "text": "Pak de luchtbuks bij de schuur achter het huis",
+     "item": "air_rifle",
+     "at": [-404.5, 876.5],
+     "label": "Luchtbuks"
+    },
+    {
+     "type": "event",
+     "text": "Schiet de blikjes van de kratten",
+     "event": "rat_shot",
+     "match": {"target": "can"},
+     "count": 5,
+     "spawn": {
+      "kind": "can",
+      "at": [-397, 880],
+      "points": [[-400.2, 888.5], [-398.6, 889.2], [-397, 889.5], [-395.4, 889.2], [-393.8, 888.5]]
+     },
+     "lines": [
+      {"who": "roy", "text": "Eerst oefenen op blikjes! Goed richten, rustig ademen en dan pas schieten."},
+      {"who": "boone", "text": "Blikjes lopen in elk geval niet weg."}
+     ]
+    },
+    {
+     "type": "event",
+     "text": "Verjaag de ratten bij de schuur met de luchtbuks",
+     "event": "rat_shot",
+     "count": 8,
+     "spawn": {
+      "kind": "rat",
+      "at": [-393, 883.5],
+      "points": [[-404.5, 876.2], [-398.5, 874.5], [-401.5, 882], [-403.5, 890], [-397.5, 893.5], [-393.5, 872.5]]
+     },
+     "lines": [
+      {"who": "boone", "text": "Vijf blikjes, nul klachten."},
+      {"who": "roy", "text": "Nu het echte werk. Ze zitten in het stro. Wacht tot ze stil zitten te snuffelen!"}
+     ]
+    },
+    {
+     "type": "talk",
+     "text": "Vertel Roy dat de ratten weg zijn",
+     "person": "roy",
+     "lines": [
+      {"who": "boone", "text": "Acht ratten minder. De rest heeft de koffers gepakt."},
+      {"who": "roy", "text": "En de blikjes?"},
+      {"who": "boone", "text": "Die boden nog de meeste tegenstand."}
+     ]
+    }
+   ],
+   "outro": [
+    {"who": "michelle", "text": "Dien heeft gebeld. Haar kippen willen nu ook op schietles."},
+    {"who": "roy", "text": "Zeg maar nee. Die knoeien al genoeg."},
+    {"who": "roy", "text": "Hou de luchtbuks maar, Boone. Op een boerderij komt zo'n ding altijd van pas."},
+    {"who": "boone", "text": "Als de koeien het maar niet verkeerd opvatten."}
+   ],
+   "own": {
+    "start": {"at": [-412.5, 879]},
+    "summary": "Er ritselt iets bij de schuur achter het huis. Tijd voor de luchtbuks.",
+    "intro": [
+     {"who": "boone", "text": "Hé. Geritsel bij de schuur. En het waait niet eens."},
+     {"who": "boone", "text": "Ratten! Die komen natuurlijk af op het kippenvoer van buurvrouw Dien."},
+     {"who": "michelle", "text": "Tegen wie praat je daar buiten?"},
+     {"who": "boone", "text": "Tegen mezelf! Het gaat over ratten!"},
+     {"who": "michelle", "text": "O, gelukkig. Ik dacht even dat het iets geks was."},
+     {
+      "who": "boone",
+      "text": "Bij de schuur ligt mijn luchtbuks nog. Alleen voor blikjes en ratten, dat is de regel."
+     }
+    ],
+    "steps": [
+     {
+      "type": "collect",
+      "text": "Pak de luchtbuks bij de schuur achter het huis",
+      "item": "air_rifle",
+      "at": [-404.5, 876.5],
+      "label": "Luchtbuks"
+     },
+     {
+      "type": "event",
+      "text": "Schiet de blikjes van de kratten",
+      "event": "rat_shot",
+      "match": {"target": "can"},
+      "count": 5,
+      "spawn": {
+       "kind": "can",
+       "at": [-397, 880],
+       "points": [[-400.2, 888.5], [-398.6, 889.2], [-397, 889.5], [-395.4, 889.2], [-393.8, 888.5]]
+      },
+      "lines": [{"who": "boone", "text": "Eerst oefenen op blikjes. Die lopen in elk geval niet weg."}]
+     },
+     {
+      "type": "event",
+      "text": "Verjaag de ratten bij de schuur met de luchtbuks",
+      "event": "rat_shot",
+      "count": 8,
+      "spawn": {
+       "kind": "rat",
+       "at": [-393, 883.5],
+       "points": [[-404.5, 876.2], [-398.5, 874.5], [-401.5, 882], [-403.5, 890], [-397.5, 893.5], [-393.5, 872.5]]
+      },
+      "lines": [
+       {"who": "boone", "text": "Vijf blikjes, nul klachten. Nu het echte werk."},
+       {"who": "boone", "text": "Rustig wachten tot ze stil zitten te snuffelen."}
+      ]
+     },
+     {
+      "type": "talk",
+      "text": "Vertel Michelle dat de ratten weg zijn",
+      "person": "michelle",
+      "lines": [
+       {"who": "boone", "text": "Acht ratten minder. De rest heeft de koffers gepakt."},
+       {"who": "michelle", "text": "En wie raapt de blikjes op?"},
+       {"who": "boone", "text": "Dat doe ik morgen. Eerst even nagenieten."}
+      ]
+     }
+    ],
+    "outro": [
+     {"who": "michelle", "text": "Dien heeft gebeld. Haar kippen willen nu ook op schietles."},
+     {"who": "boone", "text": "Zeg maar nee. Die knoeien al genoeg."},
+     {"who": "michelle", "text": "En de luchtbuks?"},
+     {"who": "boone", "text": "Die hou ik bij me. Op de boerderij ligt ook graan, en dat vinden ratten altijd."}
+    ]
+   }
+  },
+  {
+   "id": "rats_02",
+   "chain": "rats",
+   "order": 2,
+   "title": "Graan met pootjes",
+   "summary": "Op het erf ritselt het graan. Dat hoort graan niet te doen.",
+   "requires": ["rats_01"],
+   "start": {"at": "farm_yard", "who": "boone"},
+   "reward": {"euros": 75},
+   "intro": [
+    {"who": "boone", "text": "Ik hoor geritsel bij de schuur. Sinds wanneer heeft graan pootjes?"},
+    {"who": "Koe Klaartje", "text": "Boe."},
+    {"who": "boone", "text": "Dank je, Klaartje. Zo erg is het dus."}
+   ],
+   "steps": [
+    {
+     "type": "event",
+     "text": "Verjaag de ratten bij het graan met de luchtbuks",
+     "event": "rat_shot",
+     "count": 6,
+     "spawn": {
+      "kind": "rat",
+      "at": [-1195, 769],
+      "points": [[-1199.5, 756], [-1194, 760], [-1188.5, 761], [-1204, 758], [-1186, 766.5], [-1201, 763.5]]
+     },
+     "lines": [{"who": "boone", "text": "De luchtbuks heb ik nog. Nu het stro goed in de gaten houden."}]
+    },
+    {
+     "type": "work",
+     "text": "Veeg het gemorste graan bij elkaar",
+     "at": [-1196, 765],
+     "seconds": 4,
+     "label": "Vegen",
+     "radius": 3,
+     "lines": [{"who": "boone", "text": "Weg zijn ze. Nu nog opruimen, want de bezem schiet niet vanzelf."}]
+    }
+   ],
+   "outro": [
+    {"who": "boone", "text": "Schoon erf, en al het graan ligt weer waar het hoort."},
+    {"who": "Koe Klaartje", "text": "Boe."},
+    {"who": "boone", "text": "Nee, Klaartje. Jij krijgt geen luchtbuks."}
+   ]
+  }
+ ]
+}

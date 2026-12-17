@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CarType" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://traffic/car_type.gd" id="1"]
+[ext_resource type="Resource" path="res://vehicles/data/grutto.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"grutto"
+vehicle = ExtResource("2")
+share = 1.5
+colors = PackedColorArray(0.62, 0.64, 0.67, 1, 0.12, 0.13, 0.15, 1, 0.16, 0.28, 0.5, 1, 0.93, 0.93, 0.92, 1, 0.5, 0.1, 0.12, 1, 0.3, 0.33, 0.36, 1)
+wheel_radius = 0.31
+front_axle = -1.32
+rear_axle = 1.27
+sill = 0.22
+nose = 0.72
+waist = 0.89
+windscreen = Vector2(-0.86, -0.2)
+rear_window = Vector2(1.88, 1.5)
+lean = 0.15

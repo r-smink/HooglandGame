@@ -28,4 +28,5 @@
 | 24 | De Bik 2C is placed at 1C | 2C is not in the address register (BAG). Change `door_kenn` in `world/points.json`. |
 | 25 | The game drops to 15 fps while its window is not used | Keeps the graphics card free for other programs. |
 | 26 | The start screens say "GTA Hoogland" as plain text, the project is still called Hoogland City | Asked for by the user. GTA is a trademark of somebody else: change `GAME_TITLE` in `i18n/nl.po` before publishing the game. The project name also sets the folder of the saved games. |
+| 28 | The installer is our own C# program, built with the compiler that is part of Windows | No download or install needed. It is not signed, so Windows SmartScreen warns. |
 | 27 | Only fictional residents can be punched, never friends or children, and the air rifle only works on rats and cans | Friends are real people. |

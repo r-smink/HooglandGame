@@ -1,7 +1,7 @@
 extends GutTest
 ## Data of the homes and the interiors as plain shapes.
 
-const HOUSEHOLDS: Array[StringName] = [&"rodel", &"degraaf", &"smink_koop", &"tolsma", &"vanleeuwen", &"smink_bik", &"kenn"]
+const HOUSEHOLDS: Array[StringName] = [&"rodel", &"degraaf", &"smink_koop", &"tolsma", &"vanleeuwen", &"smink_bik", &"kenn", &"vastenburg"]
 const SPOTS: Array[String] = ["living", "kitchen", "table", "sofa", "play", "entrance"]
 
 
@@ -14,6 +14,37 @@ func test_every_household_has_a_door_and_spots() -> void:
 			assert_true(homes[household]["spots"].has(spot), "%s %s" % [household, spot])
 	assert_true(homes[&"rodel"]["spots"].has("play2"))
 	assert_true(homes[&"supermarket"]["spots"].has("counter"))
+
+
+func test_the_game_can_be_saved_in_every_home_but_not_in_the_shop() -> void:
+	var homes := HomeManager.load_homes()
+	for household in homes:
+		assert_eq(homes[household].has("save_point"), household in HOUSEHOLDS, household)
+
+
+func test_every_hero_starts_at_the_own_front_door() -> void:
+	var people := PeopleManager.load_people()
+	var starts: Dictionary[Vector3, bool] = {}
+	for hero in HeroSelect.get_choices(people):
+		var start := HomeManager.get_home_start(hero)
+		assert_true(start.origin.is_finite(), hero)
+		assert_eq(start.origin.y, 0.0, "%s starts outside" % hero)
+		assert_false(starts.has(start.origin), hero)
+		starts[start.origin] = true
+		if hero != Cast.BOONE:
+			var household := HomeManager.get_household(hero)
+			assert_eq(String(household), str(people[hero]["household"]))
+			var door := HomeManager.get_door(HomeManager.load_homes()[household])
+			assert_lt(start.origin.distance_to(door.origin), 2.0, hero)
+			assert_gt((-start.basis.z).dot(door.basis.z), 0.99, "%s looks away from the house" % hero)
+			assert_gt(start.origin.distance_to(HomeManager.get_visitor_place(household).origin), 1.5, hero)
+
+
+func test_boone_and_strangers_start_at_the_farm() -> void:
+	var farm := WorldPoints.resolve("farm_house").origin
+	for hero: StringName in [&"boone", &"", &"nobody", &"gerard"]:
+		assert_eq(HomeManager.get_household(hero), &"", hero)
+		assert_eq(HomeManager.get_home_start(hero).origin, farm, hero)
 
 
 func test_spots_are_known_before_interiors_exist() -> void:

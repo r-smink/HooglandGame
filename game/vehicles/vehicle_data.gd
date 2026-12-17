@@ -13,6 +13,9 @@ extends Resource
 @export var has_radio: bool = true
 ## Multiplier on collision damage, used from M4.
 @export var damage_sensitivity: float = 1.0
+## A sudden change of speed above this, in m/s, hurts the driver. Damage per m/s above it.
+@export var crash_speed: float = 6.0
+@export var crash_damage: float = 4.0
 @export var camera_distance: float = 5.8
 
 @export_group("Engine")

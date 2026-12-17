@@ -1,8 +1,8 @@
 class_name HomeManager
 extends Node3D
 ## Homes that can be entered. Interiors are built 300 m above the real building, one at a time.
-## Data is in homes.json: the door, the sign and the spots, in meters from the entrance door,
-## where -Z goes into the building.
+## Data is in homes.json: the door, the sign, the spots and the place to save the game, in meters from the
+## entrance door, where -Z goes into the building.
 
 const FILE: String = "res://homes/homes.json"
 const HEIGHT: float = 300.0
@@ -13,6 +13,13 @@ const UNLOAD_DISTANCE: float = 80.0
 const UPDATE_INTERVAL: float = 0.3
 const FADE_SECONDS: float = 0.25
 const BLOCKS: Array[StringName] = [&"degraaf", &"tolsma", &"supermarket"]
+## Home of Boone. He has no interior, so his notebook stands against the front of the house: x, y, z, yaw.
+const FARM_POINT: StringName = &"farm_house"
+const FARM_SAVE_POINT: Array[float] = [-1196.08, 0.0, 753.94, -35.0]
+## Beside the front door, in meters from the door spot.
+const VISITOR_OFFSET := Vector3(2.1, 0, -0.2)
+## The car of the hero, in meters from the start: on the other side of the door than the visitor.
+const PARKING_OFFSET := Vector3(5.0, 0, -2.0)
 
 @export var player: Player
 @export var environment: Environment
@@ -47,15 +54,57 @@ static func load_homes() -> Dictionary[StringName, Dictionary]:
 	return result
 
 
+## Household of a hero, empty for Boone, whose home is the farm.
+static func get_household(hero: StringName) -> StringName:
+	if hero == Cast.BOONE:
+		return &""
+	var person: Dictionary = PeopleManager.load_people().get(hero, {})
+	return StringName(str(person.get("household", "")))
+
+
+## Where a hero starts and wakes up: outside, on foot, at the own front door and looking away from the house.
+static func get_home_start(hero: StringName) -> Transform3D:
+	var home: Dictionary = load_homes().get(get_household(hero), {})
+	if home.is_empty():
+		return WorldPoints.resolve(FARM_POINT)
+	return get_door(home).rotated_local(Vector3.UP, PI)
+
+
+## Where the car of a hero is parked: next to the start, alongside the front of the house.
+static func get_home_parking(hero: StringName) -> Transform3D:
+	return get_home_start(hero).translated_local(PARKING_OFFSET).rotated_local(Vector3.UP, PI / 2.0)
+
+
+## Where a visitor waits: outside, next to the front door, looking at the street. Infinite for an unknown household.
+static func get_visitor_place(household: StringName) -> Transform3D:
+	var home: Dictionary = load_homes().get(household, {})
+	if home.is_empty():
+		return Transform3D(Basis.IDENTITY, Vector3.INF)
+	return get_door(home).translated_local(VISITOR_OFFSET).rotated_local(Vector3.UP, PI)
+
+
+## The spot in front of a door, looking at the building. `home` comes from load_homes().
+static func get_door(home: Dictionary) -> Transform3D:
+	var at := WorldPoints.resolve(home["door"]).origin
+	return Transform3D(Basis(Vector3.UP, deg_to_rad(float(home["yaw"]))), at)
+
+
 ## Plain data of an interior, safe to call in a thread.
 static func create_plan(household: StringName) -> HomeFurniture:
+	var plan: HomeFurniture
 	if household in BLOCKS:
 		var block := BlockPlans.new()
 		block.build(household)
-		return block
-	var house := HousePlans.new()
-	house.build(household)
-	return house
+		plan = block
+	else:
+		var house := HousePlans.new()
+		house.build(household)
+		plan = house
+	var home: Dictionary = load_homes().get(household, {})
+	if home.has("save_point"):
+		var at: Array = home["save_point"]
+		plan.save_point(at[0], at[1], at[2], at[3])
+	return plan
 
 
 func _ready() -> void:
@@ -65,6 +114,7 @@ func _ready() -> void:
 		for spot: String in spots:
 			WorldPoints.register(StringName("home_%s_%s" % [household, spot]), get_spot(household, spot))
 		_add_outside_door(household)
+	_add_farm_save_point()
 
 
 func _exit_tree() -> void:
@@ -157,8 +207,7 @@ func _physics_process(_delta: float) -> void:
 # --- Interiors ------------------------------------------------------------------------------
 
 func _get_door(household: StringName) -> Transform3D:
-	var at := WorldPoints.resolve(_homes[household]["door"]).origin
-	return Transform3D(Basis(Vector3.UP, deg_to_rad(float(_homes[household]["yaw"]))), at)
+	return get_door(_homes[household])
 
 
 func _get_interior_transform(household: StringName) -> Transform3D:
@@ -208,7 +257,28 @@ func _finish_building() -> void:
 	way_out.position = Vector3(0, 0, -0.45)
 	way_out.interacted.connect(func(_who: Player) -> void: leave())
 	_interior.add_child(way_out)
+	if _homes[_interior_home].has("save_point"):
+		_add_save_zone(_interior, _homes[_interior_home]["save_point"])
 	add_child(_interior)
+
+
+## The saved game listens to this event, see economy/save_game.gd.
+func _add_save_zone(parent: Node3D, at: Array) -> void:
+	var zone := _create_zone("PROMPT_SAVE", Vector3(1.0, 2.0, 0.9))
+	zone.name = "SaveZone"
+	zone.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(float(at[3]))), Vector3(at[0], at[1], at[2]))
+	zone.translate_object_local(Vector3(0, 0, 0.45))
+	zone.interacted.connect(func(_who: Player) -> void: EventBus.game_event.emit(&"save_requested", {}))
+	parent.add_child(zone)
+
+
+func _add_farm_save_point() -> void:
+	var parts := HomeFurniture.new()
+	parts.save_point(FARM_SAVE_POINT[0], FARM_SAVE_POINT[1], FARM_SAVE_POINT[2], FARM_SAVE_POINT[3])
+	var table := parts.commit()
+	table.name = "FarmSavePoint"
+	_add_save_zone(table, FARM_SAVE_POINT)
+	add_child(table)
 
 
 func _remove_interior() -> void:

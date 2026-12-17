@@ -42,10 +42,13 @@ var _name_jokes: Dictionary[StringName, bool] = {}
 
 func _ready() -> void:
 	book = MissionBook.load_all()
+	book.use_own_versions(Cast.get_hero())
 	for household in HomeManager.load_homes():
 		_entrances.append(homes.get_entrance(household))
 	EventBus.person_talked.connect(_on_person_talked)
 	EventBus.game_event.connect(_on_game_event)
+	if player != null:
+		player.passed_out.connect(_on_player_passed_out)
 	EventBus.flag_set.connect(func(_flag: StringName) -> void: _update_offers.call_deferred())
 	EventBus.money_changed.connect(func(_euros: float, _change: float, _reason: String) -> void: _try_to_pay.call_deferred())
 	_update_offers.call_deferred()
@@ -71,14 +74,26 @@ func _unhandled_input(event: InputEvent) -> void:
 		_fail("MISSION_CANCELLED")
 
 
-func get_display_name(who: String) -> String:
+## The targets that the step needs, see AirgunTargets. Empty when there are none.
+func get_spawn() -> Dictionary:
+	return run.get_step().get("spawn", {}) if run != null else {}
+
+
+func is_talking() -> bool:
+	return _is_talking or hud.dialogue.visible
+
+
+func get_display_name(who: String, mission: Dictionary = {}) -> String:
+	if MissionBook.is_own(mission) and StringName(who) == Cast.get_hero():
+		who = Cast.BOONE
 	var person_name := people.get_display_name(StringName(who))
 	return person_name if not person_name.is_empty() else get_text(who)
 
 
 ## A text from the data with the names of who plays which role. People get the same names in a whole mission.
 func get_text(text: String, mission: Dictionary = {}) -> String:
-	if not Cast.is_swapped():
+	# In the own version of a hero everybody already has the right name.
+	if not Cast.is_swapped() or MissionBook.is_own(mission):
 		return text
 	var hero_names := people.get_hero_names()
 	return Cast.swap_names(text, hero_names, _has_name_joke(mission, hero_names))
@@ -186,7 +201,7 @@ func _say(lines: Array, then: Callable) -> void:
 	_is_talking = true
 	var named: Array[Dictionary] = []
 	for line: Dictionary in lines:
-		named.append({"who": get_display_name(str(line["who"])), "text": get_text(str(line["text"]), run.mission)})
+		named.append({"who": get_display_name(str(line["who"]), run.mission), "text": get_text(str(line["text"]), run.mission)})
 	var speaker := run
 	hud.dialogue.say(named, func() -> void:
 		_is_talking = false
@@ -284,7 +299,8 @@ func _check_step(delta: float) -> void:
 			var is_working := _is_at_goal(float(step.get("radius", 3.0))) and not player.is_driving() \
 					and Input.is_action_pressed("interact")
 			if is_working:
-				run.advance(delta)
+				EventBus.effort_spent.emit(player.data.work_effort_rate * delta)
+				run.advance(delta * player.get_work_pace())
 			if run != null and run.get_type() == "work":
 				hud.show_work(run.progress / run.get_target())
 
@@ -401,6 +417,11 @@ func _fail(reason_key: String) -> void:
 	_update_offers()
 
 
+func _on_player_passed_out() -> void:
+	if run != null:
+		_fail("MISSION_PASSED_OUT")
+
+
 func _end_run() -> void:
 	for item in _carried:
 		GameState.take_item(item, minf(_carried[item], GameState.count_item(item)))
@@ -437,6 +458,8 @@ func _get_goal_at() -> Vector3:
 func _get_event_place(step: Dictionary) -> Vector3:
 	var event := str(step["event"])
 	var wanted: Dictionary = step.get("match", {})
+	if step.has("spawn"):
+		return WorldPoints.resolve(step["spawn"]["at"]).origin
 	match event:
 		"home_entered":
 			return homes.get_entrance(StringName(str(wanted.get("home", ""))))

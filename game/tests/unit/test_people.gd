@@ -8,7 +8,8 @@ const VISUAL: PackedScene = preload("res://people/person_visual.tscn")
 const FRIENDS: Dictionary[String, String] = {
 	"jorrit": "Duitser", "rosan": "Rosan", "hanna": "Hanna", "hugo": "Hugo", "wouter": "Vis", "rick": "Pagga",
 	"esmee": "Esmee", "jurn": "Willem", "colin": "Kale", "cherly": "Cherly", "roy": "Ed", "michelle": "Michelle",
-	"kenn": "Mark", "alesha": "Alesha"}
+	"kenn": "Mark", "alesha": "Alesha", "mitch": "Mitetchh", "lusanne": "Lusanne"}
+const PLAYABLE: Array[StringName] = [&"jorrit", &"wouter", &"rick", &"jurn", &"colin", &"roy", &"kenn", &"mitch"]
 const SPOT := Vector3(4000, 300, 4000)
 
 var _player: Player
@@ -484,10 +485,11 @@ func test_a_short_adult_has_a_body_to_match() -> void:
 
 # --- The hero -------------------------------------------------------------------------------
 
-func test_boone_takes_the_place_of_the_hero() -> void:
+func test_boone_visits_the_home_of_the_hero() -> void:
 	GameState.hero = &"jorrit"
-	_place(&"jorrit")
-	_player.global_position = SPOT + Vector3(3, 0, 0)
+	var place := HomeManager.get_visitor_place(&"rodel")
+	assert_eq(_people.get_person_position(&"jorrit"), place.origin, "known from far away")
+	_player.global_position = place * Vector3(3, 0, 0)
 	_people.update_present()
 	var boone := _people.get_present(&"jorrit")
 	assert_eq(boone.person_id, &"jorrit", "missions find him by the role")
@@ -497,9 +499,25 @@ func test_boone_takes_the_place_of_the_hero() -> void:
 	(boone.get_node("%Talk") as Interactable).interact(_player)
 	assert_signal_emitted_with_parameters(EventBus, "person_talked", [&"jorrit"])
 	await wait_physics_frames(120)
-	assert_gt((-boone.global_basis.z).dot(Vector3.RIGHT), 0.95, "looks at the player")
+	assert_gt((-boone.global_basis.z).dot(place.basis.x), 0.95, "looks at the player")
 	assert_eq(_people.get_person(&"jorrit")["name"], "Jorrit", "the role keeps its data")
 	assert_eq(_people.get_person_position(&"jorrit"), boone.global_position)
+
+
+func test_boone_stands_outside_and_next_to_the_door() -> void:
+	for hero in PLAYABLE:
+		GameState.hero = hero
+		var household := StringName(str(_people.get_person(hero)["household"]))
+		var door := HomeManager.get_door(HomeManager.load_homes()[household])
+		var at := _people.get_person_position(hero)
+		assert_eq(at.y, 0.0, hero)
+		var local := door.affine_inverse() * at
+		assert_between(absf(local.x), 1.8, 3.0, "%s: beside the door" % hero)
+		assert_lt(absf(local.z), 1.0, "%s: close to the wall, not on the road" % hero)
+		for other in FRIENDS:
+			if StringName(other) != hero:
+				assert_eq(_people._resolve(StringName(other)), WorldPoints.resolve(_people.get_person(StringName(other))["at"]),
+						"%s stays at home" % other)
 
 
 func test_names_and_lines_of_the_hero() -> void:
@@ -516,16 +534,16 @@ func test_names_and_lines_of_the_hero() -> void:
 		lines[_people.get_chatter(&"jurn")] = true
 	assert_eq(lines.size(), 5)
 	assert_false(lines.has(own))
-	GameState.hero = &"rosan"
-	assert_eq(_people.get_hero_names(), PackedStringArray(["Rosan"]))
+	GameState.hero = &"mitch"
+	assert_eq(_people.get_hero_names(), PackedStringArray(["Mitetchh", "Mitch"]))
 
 
-func test_only_adults_can_be_the_hero() -> void:
+func test_only_the_chosen_friends_can_be_the_hero() -> void:
 	var people := PeopleManager.load_people()
 	assert_false(people.has(&"boone"))
 	assert_false(_people.get_ids().has(&"boone"))
 	var playable := _people.get_playable()
-	for id in FRIENDS:
-		assert_eq(playable.has(StringName(id)), id not in ["hanna", "hugo"], id)
-	for id in playable:
+	assert_eq(playable.size(), PLAYABLE.size())
+	for id in PLAYABLE:
+		assert_has(playable, id)
 		assert_eq(people[id]["kind"], "adult")

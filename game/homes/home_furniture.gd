@@ -209,6 +209,30 @@ func wall_clock(x: float, y: float, z: float, yaw: float, color: Color) -> void:
 	box(Vector3(0.04, 0.02, 0.048), Vector3(0.09, 0.014, 0.004), DARK, 0.0, PLAIN, [], Basis(Vector3.BACK, 0.4))
 
 
+## Side table with a notebook and a small lamp, below a picture of a floppy disk. Here the player saves the game.
+func save_point(x: float, y: float, z: float, yaw: float) -> void:
+	_place(x, y, z, yaw)
+	_block(0, 0.68, 0.17, 0.54, 0.04, 0.34, WALNUT, 0.012)
+	_block(0, 0.2, 0.17, 0.46, 0.03, 0.28, WALNUT, 0.008)
+	for side in CORNERS:
+		_block(side.x * 0.24, 0, 0.17 + side.y * 0.14, 0.04, 0.68, 0.04, WALNUT.darkened(0.1))
+	var book := Basis(Vector3.UP, 0.15)
+	box(Vector3(0.07, 0.735, 0.19), Vector3(0.22, 0.03, 0.28), WHITE, 0.0, PLAIN, [], book)
+	box(Vector3(0.07, 0.755, 0.19), Vector3(0.24, 0.012, 0.3), RED, 0.004, PLAIN, [], book)
+	box(Vector3(0.07, 0.763, 0.19), Vector3(0.12, 0.006, 0.08), CREAM, 0.0, PLAIN, [], book)
+	_rod(Vector3(0.22, 0.73, 0.1), Vector3(0.24, 0.73, 0.27), 0.007, BLUE)
+	cylinder(Vector3(-0.17, 0.72, 0.13), 0.05, 0.015, DARK, -1.0, 12)
+	cylinder(Vector3(-0.17, 0.73, 0.13), 0.01, 0.2, DARK, -1.0, 6)
+	cylinder(Vector3(-0.17, 0.91, 0.13), 0.085, 0.12, Color("ffe9b8"), 0.05, 14, GLOW)
+	light(Vector3(-0.05, 1.1, 0.35), WARM, 0.3, 1.8)
+	box(Vector3(0, 1.5, 0.015), Vector3(0.4, 0.4, 0.03), WHITE, 0.01)
+	box(Vector3(0, 1.5, 0.034), Vector3(0.28, 0.28, 0.012), BLUE, 0.004)
+	box(Vector3(0.015, 1.59, 0.042), Vector3(0.15, 0.09, 0.006), STEEL)
+	box(Vector3(0.05, 1.59, 0.046), Vector3(0.03, 0.06, 0.004), DARK)
+	box(Vector3(0, 1.44, 0.042), Vector3(0.2, 0.13, 0.006), CREAM)
+	_solid(0, 0.17, 0.54, 0.34, 0.75)
+
+
 # --- Kitchen and dining ---------------------------------------------------------------------
 
 func mug(at: Vector3, color: Color) -> void:

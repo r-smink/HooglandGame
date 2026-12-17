@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CarType" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://traffic/car_type.gd" id="1"]
+[ext_resource type="Resource" path="res://vehicles/data/reiger.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"reiger"
+vehicle = ExtResource("2")
+share = 1.2
+colors = PackedColorArray(0.2, 0.22, 0.25, 1, 0.7, 0.72, 0.74, 1, 0.1, 0.17, 0.3, 1, 0.22, 0.3, 0.24, 1, 0.9, 0.9, 0.88, 1)
+wheel_radius = 0.32
+front_axle = -1.43
+rear_axle = 1.35
+sill = 0.22
+nose = 0.72
+waist = 0.9
+windscreen = Vector2(-0.92, -0.2)
+rear_window = Vector2(2.24, 1.92)
+lean = 0.16

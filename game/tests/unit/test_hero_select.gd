@@ -44,12 +44,12 @@ func test_choices_are_boone_and_playable_adults() -> void:
 	assert_eq(HeroSelect.get_choices(_people), [&"boone", &"anna", &"bob"] as Array[StringName])
 
 
-func test_real_people_can_all_be_chosen() -> void:
+func test_nine_real_choices() -> void:
 	var people := PeopleManager.load_people()
 	var choices := HeroSelect.get_choices(people)
-	for id: StringName in [&"boone", &"jorrit", &"rosan", &"rick", &"alesha", &"gerard", &"kevin"]:
+	assert_eq(choices.size(), 9)
+	for id: StringName in [&"boone", &"jorrit", &"wouter", &"rick", &"jurn", &"colin", &"roy", &"kenn", &"mitch"]:
 		assert_has(choices, id)
-	assert_does_not_have(choices, &"hanna")
 	for id in choices:
 		assert_eq(HeroSelect.get_look(id, people).is_empty(), id == Cast.BOONE, id)
 
@@ -61,7 +61,9 @@ func test_every_button_fits_on_the_screen() -> void:
 	var size := margin.get_combined_minimum_size()
 	assert_lte(size.x, 1920.0)
 	assert_lte(size.y, 1080.0)
-	assert_eq(screen.get_node("%Heroes").get_child_count(), HeroSelect.get_choices(PeopleManager.load_people()).size())
+	var heroes: GridContainer = screen.get_node("%Heroes")
+	assert_eq(heroes.get_child_count(), 9)
+	assert_eq(heroes.get_child_count() % heroes.columns, 0, "No gaps in the last row")
 
 
 func test_screen_is_only_for_a_new_game() -> void:
@@ -143,14 +145,14 @@ func test_choice_is_saved_before_the_first_step() -> void:
 	var first := _make_save_game()
 	assert_false(first.load_state())
 	assert_false(first.is_loaded())
-	GameState.hero = &"rosan"
+	GameState.hero = &"mitch"
 	first.player.global_position = Vector3(3, 0, 4)
 	assert_true(first.save_start())
 	GameState.reset()
 	var second := _make_save_game()
 	assert_true(second.load_state())
 	assert_true(second.is_loaded())
-	assert_eq(GameState.hero, &"rosan")
+	assert_eq(GameState.hero, &"mitch")
 	assert_eq(second.get_player_start().origin, Vector3(3, 0, 4))
 
 
@@ -168,6 +170,24 @@ func test_old_save_without_a_hero_is_boone() -> void:
 	GameState.hero = &"rick"
 	save_game.load_state()
 	assert_eq(GameState.hero, Cast.BOONE)
+
+
+## main.gd checks the hero of a save with get_valid_hero(), the rest of the game stays as it was.
+func test_old_save_with_a_hero_who_cannot_be_chosen_goes_on_as_boone() -> void:
+	var people := PeopleManager.load_people()
+	for id: StringName in [&"rosan", &"gerard", &"kevin"]:
+		var save_game := _make_save_game()
+		GameState.reset()
+		GameState.hero = id
+		GameState.finished_missions[&"story_01"] = true
+		GameState.earn(25.0)
+		save_game.save_start()
+		GameState.reset()
+		assert_true(save_game.load_state(), id)
+		GameState.hero = HeroSelect.get_valid_hero(GameState.hero, people)
+		assert_eq(GameState.hero, Cast.BOONE, id)
+		assert_true(GameState.is_finished(&"story_01"))
+		assert_eq(GameState.get_euros(), GameState.START_EUROS + 25.0)
 
 
 func test_new_game_forgets_the_hero() -> void:

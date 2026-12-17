@@ -55,10 +55,17 @@ func update(delta: float) -> void:
 	if _current < 0:
 		return
 	var cow := herd.get_animal_position(_current)
-	if _player == null or _player.is_driving() or _player.global_position.distance_to(cow) > settings.milk_reach:
+	if _player == null or _player.is_driving() or _player.is_down or _player.global_position.distance_to(cow) > settings.milk_reach:
 		_stop()
 	elif Input.is_action_pressed("interact"):
-		milk(_current, delta)
+		_work(_current, delta)
+
+
+## Milking is hard work, and goes slower when the player is tired.
+func _work(index: int, seconds: float) -> void:
+	var pace := _player.get_work_pace()
+	EventBus.effort_spent.emit(settings.milk_effort_rate * seconds)
+	milk(index, seconds * pace)
 
 
 ## Milks a cow for some time. The cow gives all her milk at the end.
@@ -92,4 +99,4 @@ func _on_interacted(player: Player, index: int) -> void:
 	_player = player
 	_current = index
 	herd.held_animal = index
-	milk(index, settings.milk_press_seconds)
+	_work(index, settings.milk_press_seconds)

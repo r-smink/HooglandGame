@@ -42,13 +42,26 @@ the farm work, shopping and fuel, so driving, race times and difficulty are not 
 Frame rate is not settled: several places showed freezes (slowest 1 percent 7 to 16 fps on a GTX 960), measured while another
 copy of the game used about 80 percent of the graphics card. Measure again with nothing else running.
 
+## Life in the village, version 0.3.0: built, waits for the user's test (2026-12-17)
+- Choice of hero (Boone and 8 friends). The hero lives at their own address, Boone visits with the missions of the hero
+- Mission "Vier wielen, geen fiets" (story_bike), household Vastenburg with 4 missions, 2 missions with the air rifle
+- Traffic, parked cars that can be stolen, residents on the street that can be greeted or punched
+- Health and stamina, waking up at home, save points in every home, installer of one exe
+
+Measured with the release exe on a GTX 960 at 1080p, again with an older copy of the game running: 114 to 129 fps average outside,
+45 to 64 fps slowest 1 percent. Inside a home 71 fps average and 8 fps slowest 1 percent. Not measured without the other copy.
+
+Not tested: races, a controller, the feel of aiming, sounds, refuelling a stolen car, a mission in a stolen car.
+
 ## Next
 Feedback from the user on the map, then finish M3.
 
 ## Known issues and limits
 - Cut fields and milked cows are not saved. The trailer has no collision.
 - People inside homes only appear near the player.
-- The car passes the player without effect, being hit comes with the ragdoll work.
+- Traffic ignores traffic lights and has no engine sound.
+- A hero in an old save who can no longer be chosen becomes Boone.
+- After changing mission positions run `python -m mapgen.lanes` in `tools/mapgen`, so that no parked car stands there.
 - Key bindings can be changed in code only, the settings screen comes in M7.
 - Crouching, vaulting, swimming and ragdoll are not built yet.
 - GUT prints a wrong "GUT 0.0.0 is now available" line. Harmless.
@@ -56,5 +69,5 @@ Feedback from the user on the map, then finish M3.
 - Water can be walked through.
 - Trees, houses and props have few variations. Traffic lights are always red, street lamps give no light.
 - The minimap colors roads by surface, so asphalt side streets look like main roads.
-- Other traffic, pedestrians and parked cars are not built yet (M4 and M5).
+- There is no police yet.
 - `test_places.gd` failed once in three runs on the engine warning "Jolt Physics job system exceeded the maximum number of jobs". Cause unknown. Not seen in 12 runs of the exe.

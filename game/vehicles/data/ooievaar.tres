@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="VehicleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://vehicles/vehicle_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Ooievaar Bestel"
+type_id = &"car"
+mass = 1850.0
+body_size = Vector3(1.96, 2.15, 5.1)
+center_of_mass = Vector3(0, 0.52, -0.2)
+camera_distance = 7.4
+engine_force = 8200.0
+top_speed_kmh = 145.0
+brake_force = 18500.0
+engine_brake_force = 1480.0
+fuel_capacity = 70.0
+fuel_per_km = 1.6
+start_fuel = 24.0
+handbrake_force = 5550.0
+anti_roll = 14800.0

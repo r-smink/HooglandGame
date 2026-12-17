@@ -18,6 +18,7 @@ Windows build, target 60 fps at 1080p on a GTX 1660 class GPU.
 - Generate the world (needed once after cloning): `powershell -ExecutionPolicy Bypass -File tools\build_world.ps1` (`-BakeOnly` skips the map pipeline)
 - All checks: `powershell -ExecutionPolicy Bypass -File tools\run_tests.ps1`
 - Windows build: `powershell -ExecutionPolicy Bypass -File tools\build_windows.ps1` (add `-DebugBuild` for debug tools)
+- Installer: `powershell -ExecutionPolicy Bypass -File tools\build_installer.ps1` (`-Source <folder with the game>`)
 - Run from source: `tools\godot\Godot_v4.8-stable_win64.exe --path game`
 - Screenshot: append `-- --place=1 --screenshot=C:/path/shot.png`. More start options (`--home=`, `--mission=`, `--at=`) are in `game/core/launch_options.gd`
 - Gameplay contract (missions, events, people): `docs/GAMEPLAY.md`

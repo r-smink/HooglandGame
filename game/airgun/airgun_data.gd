@@ -1,0 +1,32 @@
+class_name AirGunData
+extends Resource
+## Tunable values of the air rifle and its targets. Meters, seconds and m/s.
+
+@export_group("Rifle")
+@export var reload_seconds: float = 0.8
+@export var shot_range: float = 30.0
+@export var aim_walk_speed: float = 1.6
+## People and vehicles this close to the line of fire block the shot.
+@export var safety_radius: float = 0.3
+
+@export_group("Aiming camera")
+@export var camera_distance: float = 1.7
+@export var camera_shoulder: float = 0.5
+@export var camera_fov: float = 50.0
+@export var camera_speed: float = 12.0
+
+@export_group("Targets")
+## Targets only exist while the player is this close.
+@export var spawn_distance: float = 80.0
+@export var can_radius: float = 0.12
+@export var can_return_seconds: float = 2.5
+@export var rat_radius: float = 0.2
+@export var rats_at_once: int = 4
+@export var rat_return_seconds: float = 1.2
+@export var rat_run_speed: float = 1.9
+@export var rat_flee_speed: float = 4.0
+@export var rat_hide_seconds: Vector2 = Vector2(0.6, 2.2)
+@export var rat_sniff_seconds: Vector2 = Vector2(1.3, 2.4)
+## A rat flees from a player or a missed shot that comes this close.
+@export var rat_fear_distance: float = 3.5
+@export var rat_shot_fear_distance: float = 1.2

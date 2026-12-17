@@ -1,6 +1,7 @@
 class_name SaveGame
 extends Node
-## Saves money, items, missions, the player and the vehicles to a file, by itself.
+## Saves money, items, missions, the player and the vehicles to a file: every minute, after a mission, when the
+## game closes, and when the player asks for it at home.
 
 const PATH: String = "user://saves/auto.json"
 const VERSION: int = 1
@@ -63,6 +64,7 @@ static func read_file(file: String = PATH) -> Dictionary:
 
 func _ready() -> void:
 	EventBus.mission_finished.connect(_on_mission_finished)
+	EventBus.game_event.connect(_on_game_event)
 
 
 func _physics_process(_delta: float) -> void:
@@ -105,6 +107,14 @@ func save() -> bool:
 		},
 		"vehicles": saved_vehicles,
 	}, path)
+
+
+## Saves and shows the result. Stays silent when nothing is ever saved, like in tests.
+func save_and_tell() -> bool:
+	var is_saved := save()
+	if enabled:
+		EventBus.message_requested.emit(tr("GAME_SAVED" if is_saved else "GAME_NOT_SAVED"))
+	return is_saved
 
 
 ## Restores money, items, missions and fuel. The world must be loaded before place_vehicles().
@@ -167,7 +177,13 @@ func _get_saved_vehicle(vehicle: RaycastVehicle) -> Dictionary:
 
 ## Deferred, so the reward of the mission is saved as well.
 func _on_mission_finished(_mission: StringName) -> void:
-	save.call_deferred()
+	save_and_tell.call_deferred()
+
+
+## Sent by the notebook in every home.
+func _on_game_event(event: StringName, _data: Dictionary) -> void:
+	if event == &"save_requested":
+		save_and_tell()
 
 
 static func _to_list(at: Vector3) -> Array[float]:

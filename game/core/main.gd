@@ -20,7 +20,6 @@ var _is_new_game: bool = false
 var _last_place: Transform3D = Transform3D.IDENTITY
 
 @onready var _title_card: Control = %TitleCard
-@onready var _title: Label = %Title
 @onready var _version: Label = %Version
 @onready var _loading: Label = %Loading
 @onready var _player: Player = %Player
@@ -123,6 +122,9 @@ func _add_gameplay() -> void:
 	var people: PeopleManager = preload("res://people/people_manager.tscn").instantiate()
 	people.player = _player
 	add_child(people)
+	var residents: Residents = preload("res://street/residents.tscn").instantiate()
+	residents.player = _player
+	add_child(residents)
 	var farm: Farm = preload("res://farm/farm.tscn").instantiate()
 	farm.player = _player
 	farm.tractor = _tractor
@@ -133,6 +135,20 @@ func _add_gameplay() -> void:
 	_missions.homes = _homes
 	_missions.vehicles = _vehicles
 	add_child(_missions)
+	var traffic: Traffic = preload("res://traffic/traffic.tscn").instantiate()
+	traffic.player = _player
+	traffic.vehicles = _vehicles
+	traffic.streamer = _world.streamer
+	add_child(traffic)
+	var air_gun: AirGun = preload("res://airgun/airgun.tscn").instantiate()
+	air_gun.player = _player
+	air_gun.missions = _missions
+	add_child(air_gun)
+	_player.can_punch = func() -> bool: return not _missions.hud.dialogue.visible and not air_gun.is_active()
+	var pass_out: PassOut = preload("res://player/pass_out.tscn").instantiate()
+	pass_out.player = _player
+	pass_out.travel = _bring_home
+	add_child(pass_out)
 
 
 func _on_new_game_requested() -> void:
@@ -168,11 +184,17 @@ func _enter_world(options: LaunchOptions) -> void:
 	var place := Transform3D(Basis(Vector3.UP, start.yaw), start.position)
 	if has_point:
 		place = WorldPoints.resolve(options.point)
+	# Boone starts in the village: he only gets the farm in the first mission.
+	var starts_at_home := _is_new_game and not has_point and options.place == 0 and Cast.is_swapped()
+	if starts_at_home:
+		place = HomeManager.get_home_start(GameState.hero)
+		_put_down_at_home()
+	elif _is_new_game:
+		_put_down(place)
 	if _is_new_game:
 		# Saved before loading, so the choice is never lost.
-		_put_down(place)
 		_economy.save_game.save_start()
-	await _travel(place)
+	await _travel(place, starts_at_home)
 
 
 ## Like _travel(), but every vehicle goes to where it was saved.
@@ -194,7 +216,7 @@ func _on_place_selected(place: Dictionary) -> void:
 
 
 ## Moves the car to a place, with the player in it or next to it.
-func _travel(place: Transform3D) -> void:
+func _travel(place: Transform3D, is_home: bool = false) -> void:
 	if _is_travelling:
 		return
 	_is_travelling = true
@@ -203,17 +225,43 @@ func _travel(place: Transform3D) -> void:
 	_title_card.show()
 	_set_active(false)
 	if await _world.streamer.load_around(place.origin):
-		_put_down(place)
+		if is_home:
+			_put_down_at_home()
+		else:
+			_put_down(place)
 	_set_active(true)
 	_is_travelling = false
 	_hide_title_card()
 
 
+## Brings the player to a place without the vehicles, behind the dark screen of PassOut.
+func _bring_home(place: Transform3D) -> void:
+	while _is_travelling:
+		await get_tree().process_frame
+	_is_travelling = true
+	_last_place = place
+	_set_active(false)
+	if await _world.streamer.load_around(place.origin):
+		_player.teleport(place.origin + Vector3.UP * 0.1, place.basis.get_euler().y)
+		_camera.yaw = place.basis.get_euler().y
+	_set_active(true)
+	_is_travelling = false
+
+
 func _put_down(place: Transform3D) -> void:
-	_vehicle.teleport(place.translated(Vector3.UP * 0.3))
+	var vehicle := _player.vehicle if _player.is_driving() else _vehicle
+	vehicle.teleport(place.translated(Vector3.UP * 0.3))
 	if not _player.is_driving():
 		_player.teleport(place * Vector3(-2.4, 0.2, 2.0), place.basis.get_euler().y)
 	_camera.yaw = place.basis.get_euler().y
+
+
+## The player at the own front door and the car beside it.
+func _put_down_at_home() -> void:
+	var start := HomeManager.get_home_start(GameState.hero)
+	_vehicle.teleport(HomeManager.get_home_parking(GameState.hero).translated(Vector3.UP * 0.3))
+	_player.teleport(start.origin + Vector3.UP * 0.2, start.basis.get_euler().y)
+	_camera.yaw = start.basis.get_euler().y
 
 
 func _hide_title_card() -> void:
@@ -246,7 +294,8 @@ func _on_chunks_changed(_chunk: Vector2i) -> void:
 func _process(_delta: float) -> void:
 	if _world == null:
 		return
-	for vehicle in _vehicles:
+	# Only the own car and the tractor, not the stolen cars that traffic adds.
+	for vehicle: RaycastVehicle in [_vehicle, _tractor]:
 		var at := Vector3.INF if vehicle.has_driver else vehicle.global_position
 		EventBus.blip_changed.emit(StringName(vehicle.name), at, Color(0.95, 0.95, 0.95))
 

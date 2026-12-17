@@ -1,12 +1,12 @@
 class_name Stamina
 extends RefCounted
-## Sprint energy. Drains while sprinting and recovers after a short delay.
+## Energy for sprinting and hard work. Recovers after a short delay.
 
 var capacity: float
 var drain_rate: float
 var recovery_rate: float
 var recovery_delay: float
-## After running empty, sprinting is blocked until this ratio is reached.
+## After running empty, the player is tired until this ratio is reached.
 var restart_ratio: float
 
 var current: float
@@ -22,6 +22,20 @@ func _init(data: PlayerData) -> void:
 	recovery_delay = data.stamina_recovery_delay
 	restart_ratio = data.stamina_restart_ratio
 	current = capacity
+
+
+## Energy for hard work. When empty this costs nothing, so the player recovers while working slowly.
+func spend(amount: float) -> void:
+	if is_exhausted or amount <= 0.0:
+		return
+	_rest_time = 0.0
+	current = maxf(current - amount, 0.0)
+	is_exhausted = is_zero_approx(current)
+
+
+func refill() -> void:
+	current = capacity
+	is_exhausted = false
 
 
 func get_ratio() -> float:

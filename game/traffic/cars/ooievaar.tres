@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="CarType" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://traffic/car_type.gd" id="1"]
+[ext_resource type="Resource" path="res://vehicles/data/ooievaar.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"ooievaar"
+vehicle = ExtResource("2")
+share = 0.6
+colors = PackedColorArray(0.94, 0.94, 0.93, 1, 0.93, 0.93, 0.93, 1, 0.88, 0.5, 0.12, 1, 0.18, 0.34, 0.56, 1, 0.6, 0.62, 0.64, 1)
+wheel_radius = 0.34
+front_axle = -1.65
+rear_axle = 1.6
+sill = 0.26
+nose = 0.98
+waist = 1.2
+windscreen = Vector2(-1.75, -1.05)
+rear_window = Vector2(-0.2, -0.2)
+has_cargo = true
+cargo_from = -0.2
+lean = 0.12

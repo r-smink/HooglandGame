@@ -1,6 +1,6 @@
 class_name Hud
 extends CanvasLayer
-## Minimal HUD for M1: prompt, speed, stamina and a list of controls.
+## Prompt, speed, map, health, stamina and a list of controls.
 
 ## The list of controls hides itself after this time. H shows it again.
 const HELP_SECONDS: float = 20.0
@@ -9,7 +9,6 @@ var _vehicle: RaycastVehicle = null
 
 @onready var _prompt: Label = %Prompt
 @onready var _speed: Label = %Speed
-@onready var _stamina: ProgressBar = %Stamina
 @onready var _help: Label = %Help
 @onready var _minimap: Minimap = %Minimap
 @onready var _location: LocationLabel = %LocationLabel
@@ -20,7 +19,6 @@ func _ready() -> void:
 	_speed.hide()
 	get_tree().create_timer(HELP_SECONDS).timeout.connect(_help.hide)
 	EventBus.interaction_prompt_changed.connect(_on_prompt_changed)
-	EventBus.stamina_changed.connect(_on_stamina_changed)
 	EventBus.player_entered_vehicle.connect(_on_vehicle_entered)
 	EventBus.player_exited_vehicle.connect(_on_vehicle_exited)
 
@@ -49,11 +47,6 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_prompt_changed(prompt_key: String) -> void:
 	_prompt.visible = not prompt_key.is_empty()
 	_prompt.text = prompt_key
-
-
-func _on_stamina_changed(ratio: float) -> void:
-	_stamina.value = ratio
-	_stamina.visible = ratio < 1.0
 
 
 func _on_vehicle_entered(vehicle: RaycastVehicle) -> void:

@@ -23,17 +23,26 @@ var _low_fuel_vehicle: RaycastVehicle = null
 
 func _ready() -> void:
 	station.player = player
-	station.vehicles = vehicles
+	station.vehicles = vehicles.duplicate()
 	save_game.player = player
 	save_game.vehicles = vehicles
 	save_game.enabled = player != null and SaveGame.is_allowed(get_tree())
 	save_game.load_state()
 	_kiosk.interacted.connect(_on_shop_used.bind(_kiosk))
-	EventBus.player_entered_vehicle.connect(_warn_about_fuel)
+	EventBus.player_entered_vehicle.connect(_on_player_entered)
 	for vehicle in vehicles:
 		vehicle.fuel_changed.connect(_warn_about_fuel.bind(vehicle))
 		if vehicle.data.fuel_type == &"diesel":
 			vehicle.add_child(JerrycanSpout.new(vehicle))
+
+
+## A car that the player takes from the street can be filled too. It is not saved.
+func _on_player_entered(vehicle: RaycastVehicle) -> void:
+	if vehicle not in station.vehicles:
+		station.vehicles.append(vehicle)
+		vehicle.fuel_changed.connect(_warn_about_fuel.bind(vehicle))
+		vehicle.tree_exiting.connect(station.vehicles.erase.bind(vehicle))
+	_warn_about_fuel(vehicle)
 
 
 ## Throws the saved game away. Reload the main scene afterwards.
@@ -50,8 +59,7 @@ func _physics_process(delta: float) -> void:
 		_place_supermarket()
 	if _food_seconds > 0.0:
 		_food_seconds -= delta
-		player.stamina.current = player.stamina.capacity
-		player.stamina.is_exhausted = false
+		player.stamina.refill()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -59,11 +67,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		eat()
 
 
-## Eats one piece of food. The player does not get tired for a while after that.
+## Eats one piece of food. Gives health, and the player does not get tired for a while after that.
 func eat() -> bool:
+	if player != null and not player.can_act():
+		return false
 	for food in PriceList.get_food():
 		if GameState.take_item(food):
 			_food_seconds = PriceList.get_food_seconds()
+			if player != null:
+				player.feed()
 			EventBus.message_requested.emit(tr("FOOD_EATEN") % Shop.get_item_name(food))
 			return true
 	EventBus.message_requested.emit(tr("FOOD_NONE"))

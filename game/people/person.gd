@@ -21,6 +21,9 @@ const DODGE_REST: float = 0.8
 const GROUND_INTERVAL: float = 0.4
 const PROP_FILE: String = "res://props/%s.tscn"
 
+const SHY_STEP: float = 0.7
+const SHY_SECONDS: float = 1.6
+const SHY_LINES: int = 4
 # Coming to the player.
 const COME_SPEED: float = 1.5
 const COME_STOP: float = 2.0
@@ -139,6 +142,21 @@ func ignore_vehicle(vehicle: RaycastVehicle) -> void:
 	add_collision_exception_with(vehicle)
 	if vehicle not in vehicles:
 		vehicles.append(vehicle)
+
+
+## Somebody punches the air in front of this person: a step back, a shake of the head and a friendly line.
+func shy_away(from: Vector3) -> void:
+	if _kind != "adult":
+		return
+	var away := global_position - from
+	away.y = 0.0
+	var step := (away.normalized() if away.length() > 0.05 else global_basis.z) * SHY_STEP
+	if not _is_blocked(step):
+		_aside_goal = step
+		_aside_rest = SHY_SECONDS
+	_visual.shake_head(SHY_SECONDS)
+	var line := tr("PUNCH_FRIEND_%d" % randi_range(1, SHY_LINES))
+	EventBus.message_requested.emit("%s: %s" % [_label.text, line])
 
 
 func _on_talk(_player: Player) -> void:

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TrafficSettings" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://traffic/traffic_settings.gd" id="1"]
+[ext_resource type="Resource" path="res://traffic/cars/kievit.tres" id="2"]
+[ext_resource type="Resource" path="res://traffic/cars/grutto.tres" id="3"]
+[ext_resource type="Resource" path="res://traffic/cars/reiger.tres" id="4"]
+[ext_resource type="Resource" path="res://traffic/cars/buizerd.tres" id="5"]
+[ext_resource type="Resource" path="res://traffic/cars/ooievaar.tres" id="6"]
+[ext_resource type="Script" path="res://traffic/car_type.gd" id="7"]
+
+[resource]
+script = ExtResource("1")
+types = Array[ExtResource("7")]([ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6")])

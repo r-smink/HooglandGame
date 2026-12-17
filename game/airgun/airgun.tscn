@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://airgun/airgun.gd" id="1"]
+[ext_resource type="Resource" path="res://airgun/data/airgun_default.tres" id="2"]
+[ext_resource type="Script" path="res://airgun/airgun_targets.gd" id="3"]
+[ext_resource type="Script" path="res://airgun/crosshair.gd" id="4"]
+[ext_resource type="ArrayMesh" path="res://airgun/meshes/air_rifle.res" id="5"]
+[ext_resource type="AudioStream" path="res://airgun/sounds/pop.res" id="6"]
+[ext_resource type="AudioStream" path="res://airgun/sounds/clink.res" id="7"]
+[ext_resource type="AudioStream" path="res://airgun/sounds/poof.res" id="8"]
+
+[sub_resource type="StandardMaterial3D" id="streak"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 0.92, 0.65)
+
+[sub_resource type="BoxMesh" id="tracer"]
+material = SubResource("streak")
+size = Vector3(0.012, 0.012, 0.7)
+
+[node name="AirGun" type="Node3D"]
+script = ExtResource("1")
+settings = ExtResource("2")
+
+[node name="Rifle" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+mesh = ExtResource("5")
+
+[node name="Targets" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3")
+
+[node name="Tracer" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+physics_interpolation_mode = 2
+cast_shadow = 0
+mesh = SubResource("tracer")
+
+[node name="Pop" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("6")
+volume_db = -8.0
+
+[node name="Clink" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("7")
+volume_db = -10.0
+
+[node name="Poof" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("8")
+volume_db = -8.0
+
+[node name="Sight" type="CanvasLayer" parent="."]
+
+[node name="Crosshair" type="Control" parent="Sight"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4")

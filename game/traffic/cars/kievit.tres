@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CarType" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://traffic/car_type.gd" id="1"]
+[ext_resource type="Resource" path="res://vehicles/data/kievit.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"kievit"
+vehicle = ExtResource("2")
+share = 1.1
+colors = PackedColorArray(0.86, 0.2, 0.16, 1, 0.95, 0.94, 0.9, 1, 0.45, 0.72, 0.78, 1, 0.93, 0.78, 0.25, 1, 0.2, 0.21, 0.23, 1)
+wheel_radius = 0.28
+front_axle = -1.17
+rear_axle = 1.13
+sill = 0.22
+nose = 0.74
+waist = 0.9
+windscreen = Vector2(-0.82, -0.28)
+rear_window = Vector2(1.62, 1.42)
+lean = 0.13

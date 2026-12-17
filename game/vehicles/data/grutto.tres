@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="VehicleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://vehicles/vehicle_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Grutto 1.4"
+type_id = &"car"
+mass = 1180.0
+body_size = Vector3(1.74, 1.46, 4.05)
+center_of_mass = Vector3(0, 0.42, -0.1)
+camera_distance = 5.9
+engine_force = 6300.0
+top_speed_kmh = 165.0
+brake_force = 13000.0
+engine_brake_force = 944.0
+fuel_capacity = 45.0
+fuel_per_km = 1
+start_fuel = 15.0
+handbrake_force = 3540.0
+anti_roll = 9440.0

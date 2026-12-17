@@ -11,6 +11,9 @@ const SLIP_MIN_SPEED: float = 4.0
 ## Below this height the vehicle lies in a ditch or in water.
 const DITCH_HEIGHT: float = -0.25
 const SAFE_POSE_INTERVAL: float = 0.5
+## A crash is a change of speed within this many physics steps, while the body touches something.
+const CRASH_STEPS: int = 6
+const CRASH_PAUSE: float = 1.0
 
 @export var data: VehicleData
 
@@ -41,6 +44,10 @@ var _damper_rate: float = 0.0
 var _query: PhysicsRayQueryParameters3D
 var _safe_pose: Transform3D
 var _safe_pose_age: float = 0.0
+## Speed over the ground in the last steps, the oldest first.
+var _past_velocities: Array[Vector3] = []
+var _steps_since_contact: int = CRASH_STEPS
+var _crash_pause: float = 0.0
 
 @onready var _door: Interactable = %Door
 
@@ -54,6 +61,8 @@ func _ready() -> void:
 	linear_damp = 0.0
 	angular_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
 	angular_damp = 0.6
+	contact_monitor = true
+	max_contacts_reported = 4
 
 	var front_z := 0.0
 	var rear_z := 0.0
@@ -138,6 +147,7 @@ func reset_upright() -> void:
 	global_transform = Transform3D(Basis(Vector3.UP, yaw), pose.origin + Vector3.UP * 0.8)
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
+	_past_velocities.clear()
 	reset_physics_interpolation()
 
 
@@ -147,6 +157,7 @@ func teleport(pose: Transform3D) -> void:
 	_safe_pose = pose
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
+	_past_velocities.clear()
 	reset_physics_interpolation()
 
 
@@ -164,6 +175,7 @@ func _physics_process(delta: float) -> void:
 	_update_steering(forward_speed, delta)
 	_update_drift(delta)
 	_use_fuel(delta)
+	_check_crash(delta)
 
 	var space := get_world_3d().direct_space_state
 	for wheel in _wheels:
@@ -181,6 +193,22 @@ func _physics_process(delta: float) -> void:
 	apply_central_force(-linear_velocity * linear_velocity.length() * data.air_drag)
 	if has_driver and get_grounded_wheel_count() == 0:
 		_apply_air_control()
+
+
+## Hurts the player in a hard crash. Wheels are rays, so only the body itself counts as contact.
+func _check_crash(delta: float) -> void:
+	_crash_pause -= delta
+	_steps_since_contact = 0 if get_contact_count() > 0 else _steps_since_contact + 1
+	var velocity := Vector3(linear_velocity.x, 0.0, linear_velocity.z)
+	_past_velocities.append(velocity)
+	if _past_velocities.size() > CRASH_STEPS:
+		_past_velocities.pop_front()
+	if not has_driver or _crash_pause > 0.0 or _steps_since_contact >= CRASH_STEPS:
+		return
+	var change := (velocity - _past_velocities[0]).length()
+	if change > data.crash_speed:
+		_crash_pause = CRASH_PAUSE
+		EventBus.player_hurt.emit((change - data.crash_speed) * data.crash_damage, &"crash")
 
 
 func _update_steering(forward_speed: float, delta: float) -> void:

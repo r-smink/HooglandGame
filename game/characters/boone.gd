@@ -14,6 +14,11 @@ const BLEND_SPEED: float = 10.0
 @export var walk_speed: float = 2.0
 @export var run_speed: float = 7.0
 
+## Out of breath: bends forward and breathes fast.
+var is_tired: bool = false
+## 1 when the body lies on the ground, for the arms. The owner turns the body.
+var lying: float = 0.0
+
 var _phase: float = 0.0
 var _time: float = 0.0
 var _move_weight: float = 0.0
@@ -23,6 +28,12 @@ var _fall_weight: float = 0.0
 var _land_squash: float = 0.0
 var _was_on_floor: bool = true
 var _last_vertical_speed: float = 0.0
+var _tired_weight: float = 0.0
+var _shake_time: float = 0.0
+var _punch_arm: int = 0
+var _punch_time: float = INF
+var _punch_hit_seconds: float = 0.16
+var _punch_seconds: float = 0.42
 
 @onready var _hips: Node3D = $Hips
 @onready var _spine: Node3D = $Hips/Spine
@@ -42,6 +53,7 @@ func update_motion(horizontal_speed: float, vertical_speed: float, on_floor: boo
 	var blend := 1.0 - exp(-BLEND_SPEED * delta)
 	var run := clampf(inverse_lerp(walk_speed, run_speed, horizontal_speed), 0.0, 1.0)
 	_time += delta
+	_tired_weight = move_toward(_tired_weight, 1.0 if is_tired else 0.0, delta * (4.0 if is_tired else 0.6))
 	_run_weight = lerpf(_run_weight, run, blend)
 	_move_weight = lerpf(_move_weight, smoothstep(0.1, 0.8, horizontal_speed), blend)
 	_air_weight = lerpf(_air_weight, 0.0 if on_floor else 1.0, blend)
@@ -57,6 +69,23 @@ func update_motion(horizontal_speed: float, vertical_speed: float, on_floor: boo
 	_pose_body()
 	_pose_legs()
 	_pose_arms()
+	_pose_lying()
+	_shake_time = maxf(_shake_time - delta, 0.0)
+	_head.rotation.y += sin(_shake_time * 13.0) * 0.28 * minf(_shake_time * 3.0, 1.0)
+	_pose_punch(delta)
+
+
+## One punch straight ahead. The arm is stretched after hit_seconds.
+func punch(is_left: bool, hit_seconds: float, seconds: float) -> void:
+	_punch_arm = 1 if is_left else 0
+	_punch_hit_seconds = hit_seconds
+	_punch_seconds = seconds
+	_punch_time = 0.0
+
+
+## Shakes the head for "no".
+func shake_head(seconds: float) -> void:
+	_shake_time = seconds
 
 
 ## Share of the cycle in which a foot stands on the ground.
@@ -88,6 +117,7 @@ func _pose_body() -> void:
 
 	var lean := lerpf(0.02, 0.13, _run_weight) * moving + _land_squash * 1.6
 	lean += lerpf(0.04, 0.12, _fall_weight) * _air_weight
+	lean += _tired_weight * (0.20 - 0.10 * moving + sin(_time * 8.5) * 0.035)
 	_spine.rotation = Vector3(-lean, -_hips.rotation.y * 1.9, -_hips.rotation.z * 1.4)
 	_spine.scale = Vector3(1.0, 1.0, 1.0 + breath * 0.007 * (1.0 - moving))
 	# The head stays level and looks ahead.
@@ -174,3 +204,34 @@ func _pose_arms() -> void:
 		elbow = lerpf(elbow, lerpf(1.0, 0.65, _fall_weight), _air_weight)
 		_arms[i].rotation = arm
 		_forearms[i].rotation = Vector3(elbow, 0, 0)
+
+
+func _pose_lying() -> void:
+	if lying <= 0.0:
+		return
+	for i in 2:
+		var side := 1.0 if i == 0 else -1.0
+		_arms[i].rotation = _arms[i].rotation.lerp(Vector3(0.1, 0, side * 1.1), lying)
+		_forearms[i].rotation = _forearms[i].rotation.lerp(Vector3(0.35, 0, 0), lying)
+
+
+## On top of every other pose, so it also works while walking.
+func _pose_punch(delta: float) -> void:
+	if _punch_time >= _punch_seconds:
+		return
+	_punch_time += delta
+	var stretch := smoothstep(_punch_hit_seconds * 0.4, _punch_hit_seconds, _punch_time)
+	var weight := (smoothstep(0.0, _punch_hit_seconds * 0.4, _punch_time)
+			* (1.0 - smoothstep(_punch_hit_seconds + 0.05, _punch_seconds, _punch_time)))
+	var side := 1.0 if _punch_arm == 0 else -1.0
+	# The shoulder goes along with the fist, the head keeps looking ahead.
+	var twist := side * lerpf(-0.25, 0.45, stretch) * weight
+	_spine.rotation.y += twist
+	_head.rotation.y -= twist
+	var other := 1 - _punch_arm
+	var arm := Vector3(-0.60, 0, side * 0.30).lerp(Vector3(1.50, 0, side * -0.12), stretch)
+	var elbow := Vector3(lerpf(2.1, 0.08, stretch), 0, 0)
+	_arms[_punch_arm].rotation = _arms[_punch_arm].rotation.lerp(arm, weight)
+	_forearms[_punch_arm].rotation = _forearms[_punch_arm].rotation.lerp(elbow, weight)
+	_arms[other].rotation = _arms[other].rotation.lerp(Vector3(0.55, 0, side * -0.15), weight)
+	_forearms[other].rotation = _forearms[other].rotation.lerp(Vector3(1.9, 0, 0), weight)

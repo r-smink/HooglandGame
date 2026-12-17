@@ -1,0 +1,200 @@
+{"missions": [
+  {
+    "id": "vastenburg_01",
+    "chain": "vastenburg",
+    "order": 1,
+    "title": "Weerstation De Koop",
+    "summary": "Mitch vertrouwt de weerapp niet meer en bouwt zelf een weerstation voor de deur.",
+    "requires": ["story_06"],
+    "start": {"person": "mitch"},
+    "reward": {"euros": 80},
+    "intro": [
+      {"who": "mitch", "text": "Boone! Jij weet van weer. De app zegt zon, maar mijn sokken zeggen regen."},
+      {"who": "boone", "text": "Hoe zeggen sokken dat?"},
+      {"who": "mitch", "text": "Ze hingen buiten. Daarom bouw ik nu een eigen weerstation, gewoon voor de deur."},
+      {"who": "boone", "text": "Op de boerderij vragen we het aan de koeien."},
+      {"who": "mitch", "text": "Dan hebben we straks twee bronnen! Haal jij de onderdelen? De windzak heeft zichzelf al getest."}
+    ],
+    "steps": [
+      {"type": "collect", "text": "Zoek de 3 weggewaaide onderdelen op De Koop", "item": "weather_part", "at": [[-221, 1152], [-147.7, 1131], [-257.9, 1140.4]], "label": "Onderdeel", "lines": [
+        {"who": "mitch", "text": "Een windzak, een trechter en een haantje. Het haantje wijst altijd naar de buren."}
+      ]},
+      {"type": "deliver", "text": "Breng de onderdelen naar de voordeur van Mitch en Lusanne", "item": "weather_part", "count": 3, "at": [-179, 1151], "radius": 4},
+      {"type": "work", "text": "Zet het weerstation in elkaar", "at": [-179, 1151], "seconds": 8, "label": "Weerstation bouwen", "radius": 3, "lines": [
+        {"who": "boone", "text": "De trechter vangt regen, de windzak vangt wind. En het haantje vangt aandacht."}
+      ]},
+      {"type": "goto", "text": "Vraag de tweede mening op: ga naar de koeien", "at": "meadow_cows", "radius": 8, "vehicle": "foot", "lines": [
+        {"who": "mitch", "text": "Het weerstation zegt nat! Of de trechter was nog vies. Wat zeggen de koeien?"}
+      ]},
+      {"type": "event", "text": "Melk 1 koe en let goed op haar gezicht", "event": "cow_milked", "count": 1, "lines": [
+        {"who": "boone", "text": "Dames, het gaat om het weer. Wie wil er een verklaring afleggen?"}
+      ]},
+      {"type": "talk", "text": "Breng het weerbericht naar Mitch", "person": "mitch", "lines": [
+        {"who": "boone", "text": "De koeien zeggen droog. Ze keken er heel zeker bij."},
+        {"who": "mitch", "text": "En mijn weerstation zegt nat."},
+        {"who": "lusanne", "text": "Ik kijk net uit het raam. Het is droog en het wordt zo nat. Jullie hebben allebei gelijk."}
+      ]}
+    ],
+    "outro": [
+      {"who": "mitch", "text": "Zie je wel? Wetenschap en koeien, dat vult elkaar aan."},
+      {"who": "boone", "text": "En wat doen we met de app?"},
+      {"who": "lusanne", "text": "Die mag blijven. Als hij zegt dat het droog is, haal ik de was binnen."}
+    ]
+  },
+  {
+    "id": "vastenburg_02",
+    "chain": "vastenburg",
+    "order": 2,
+    "title": "De langste ontbijttafel",
+    "summary": "Lusanne wil met de hele straat ontbijten, aan één lange tafel.",
+    "requires": [],
+    "start": {"person": "lusanne"},
+    "reward": {"euros": 110, "items": {"cookies": 1}},
+    "intro": [
+      {"who": "lusanne", "text": "Boone, lust jij ontbijt?"},
+      {"who": "boone", "text": "Ik ben boer. Ik heb er elke ochtend twee."},
+      {"who": "lusanne", "text": "Mooi. Ik wil één lange tafel op De Koop, voor de hele straat."},
+      {"who": "mitch", "text": "Ik heb de stoelen al geteld. Het zijn er vier. Ze staan alleen nog bij de buren."},
+      {"who": "lusanne", "text": "Breng jij brood, kaas en verse melk mee? Dan zorg ik voor het tafelkleed."}
+    ],
+    "steps": [
+      {"type": "event", "text": "Melk de koeien op je boerderij: 25 liter", "event": "cow_milked", "count": 25, "sum": "liters", "lines": [
+        {"who": "boone", "text": "Dames, we leveren vandaag aan een heel deftig adres. Met tafelkleed."}
+      ]},
+      {"type": "event", "text": "Koop 3 broden bij de supermarkt of de Peut", "event": "bought", "count": 3, "match": {"item": "bread"}, "sum": "count", "lines": [
+        {"who": "boone", "text": "Krap bij kas? Dan verkoop ik onderweg eerst wat melk. Tien liter houd ik apart."}
+      ]},
+      {"type": "event", "text": "Koop een kaas bij de supermarkt of de Peut", "event": "bought", "count": 1, "match": {"item": "cheese"}, "sum": "count"},
+      {"type": "deliver", "text": "Zet 10 liter melk in de keuken van Lusanne", "item": "milk", "count": 10, "at": "home_vastenburg_kitchen", "radius": 4},
+      {"type": "deliver", "text": "Leg de broden op tafel in de tuinkamer", "item": "bread", "count": 3, "at": "home_vastenburg_table", "radius": 4},
+      {"type": "deliver", "text": "Leg de kaas erbij", "item": "cheese", "count": 1, "at": "home_vastenburg_table", "radius": 4},
+      {"type": "collect", "text": "Haal de 4 stoelen op bij de buren op De Koop", "item": "folding_chair", "at": [[-221, 1152], [-147.7, 1131], [-114.6, 1108.7], [-257.9, 1140.4]], "label": "Klapstoel", "lines": [
+        {"who": "mitch", "text": "Let op, het zijn klapstoelen. Ze klappen ook als niemand iets grappigs zegt."}
+      ]},
+      {"type": "deliver", "text": "Zet de stoelen voor de deur op een rij", "item": "folding_chair", "count": 4, "at": [-179, 1151], "radius": 4},
+      {"type": "work", "text": "Dek de lange tafel", "at": [-179, 1151], "seconds": 8, "label": "Tafel dekken", "radius": 3, "lines": [
+        {"who": "Buurtkinderen", "text": "Mogen wij naast de kaas zitten?"},
+        {"who": "boone", "text": "Wie het eerst komt, het eerst kaast."}
+      ]},
+      {"type": "talk", "text": "Vertel Lusanne dat de tafel klaar is", "person": "lusanne", "lines": [
+        {"who": "boone", "text": "Alles staat. De melk is zo vers dat hij nog loeit."},
+        {"who": "lusanne", "text": "Prachtig! Hoe lang is de tafel geworden?"},
+        {"who": "boone", "text": "Drie voordeuren. Vier, als je de stoel met de wiebelpoot meetelt."}
+      ]}
+    ],
+    "outro": [
+      {"who": "lusanne", "text": "De hele straat zat aan tafel. Zelfs de mensen die alleen kwamen kijken."},
+      {"who": "mitch", "text": "Er is niks over. Alleen het tafelkleed, en daar is ook aan getwijfeld."},
+      {"who": "boone", "text": "Volgende keer melk ik er een koe bij."}
+    ]
+  },
+  {
+    "id": "vastenburg_03",
+    "chain": "vastenburg",
+    "order": 3,
+    "title": "Een ligbed van de wei",
+    "summary": "Mitch heeft iets uitgevonden: een ligbed van hooi. Het moet alleen nog gemaakt worden.",
+    "requires": [],
+    "start": {"person": "mitch"},
+    "reward": {"euros": 140},
+    "intro": [
+      {"who": "mitch", "text": "Boone, ik heb iets uitgevonden. Het ligbed van de toekomst. Van hooi."},
+      {"who": "boone", "text": "Mijn koeien liggen al hun hele leven op hooi."},
+      {"who": "mitch", "text": "Precies! En heb jij ooit een koe horen klagen over haar rug?"},
+      {"who": "lusanne", "text": "Ik heb gezegd dat het mag, als het voor de deur past."},
+      {"who": "mitch", "text": "Vers gemaaid, drie balen, en met de tractor bezorgd. Dat is beter voor de beleving."}
+    ],
+    "steps": [
+      {"type": "event", "text": "Maai 250 m2 gras met de tractor op je grasveld", "event": "grass_mown", "count": 250, "sum": "m2", "lines": [
+        {"who": "boone", "text": "Voor een zacht bed moet je rustig maaien. Haastig hooi prikt."}
+      ]},
+      {"type": "collect", "text": "Laad 3 hooibalen op van het grasveld", "item": "hay_bale", "at": [[-1236, 639], [-1226, 659], [-1206, 639]], "label": "Hooibaal"},
+      {"type": "goto", "text": "Rij met de tractor naar Mitch op De Koop", "at": [-181, 1147], "radius": 8, "vehicle": "tractor", "lines": [
+        {"who": "boone", "text": "Drie balen slaapcomfort aan boord. Drempels neem ik met respect."}
+      ]},
+      {"type": "deliver", "text": "Laad de hooibalen af voor de deur", "item": "hay_bale", "count": 3, "at": [-179, 1151], "radius": 5},
+      {"type": "work", "text": "Schud het hooi op tot een ligbed", "at": [-179, 1151], "seconds": 8, "label": "Hooi opschudden", "radius": 3, "lines": [
+        {"who": "mitch", "text": "Links iets hoger. Daar komt het hoofd. Of de voeten, dat laat ik vrij."}
+      ]},
+      {"type": "collect", "text": "Haal het plaid van de bank in de woonkamer", "item": "blanket", "at": "home_vastenburg_sofa", "label": "Plaid", "lines": [
+        {"who": "lusanne", "text": "Neem het plaid van de bank mee. Zonder plaid is het gewoon voer."}
+      ]},
+      {"type": "deliver", "text": "Leg het plaid over het hooi", "item": "blanket", "count": 1, "at": [-179, 1151], "radius": 4},
+      {"type": "work", "text": "Lig proef", "at": [-179, 1151], "seconds": 10, "label": "Proefliggen", "radius": 3, "lines": [
+        {"who": "boone", "text": "Even testen. Puur voor het werk."},
+        {"who": "boone", "text": "Vijf minuutjes nog."}
+      ]},
+      {"type": "talk", "text": "Vertel Lusanne hoe het ligt", "person": "lusanne", "lines": [
+        {"who": "boone", "text": "Het ligt heerlijk. Ik ben drie keer bijna in slaap gevallen."},
+        {"who": "lusanne", "text": "En de vierde keer?"},
+        {"who": "boone", "text": "Die was raak."},
+        {"who": "mitch", "text": "Dat wordt onze slogan!"}
+      ]}
+    ],
+    "outro": [
+      {"who": "lusanne", "text": "Er staat nu een rij voor de deur. Iedereen wil vijf minuten liggen."},
+      {"who": "mitch", "text": "Het is een succes, Boone! Hooguit een beetje kriebelig."},
+      {"who": "boone", "text": "En als het uit de mode raakt, eten de koeien het op. Probeer dat eens met een gewoon ligbed."}
+    ]
+  },
+  {
+    "id": "vastenburg_04",
+    "chain": "vastenburg",
+    "order": 4,
+    "title": "De deftigste vogelverschrikker",
+    "summary": "Lusanne vindt dat de maïs van Boone een bewaker met stijl verdient.",
+    "requires": ["story_12"],
+    "start": {"person": "lusanne"},
+    "reward": {"euros": 200, "items": {"coffee": 2}},
+    "intro": [
+      {"who": "lusanne", "text": "Boone, ik reed langs je maïs. Er zaten kraaien in. Ze zwaaiden."},
+      {"who": "boone", "text": "Die zijn brutaal, ja. Ze kennen mij te goed."},
+      {"who": "lusanne", "text": "Jij hebt een vogelverschrikker nodig. Maar dan wel een nette. Het oog wil ook wat."},
+      {"who": "mitch", "text": "Ik heb een bezemsteel en een oude emmer. Dat is al bijna een heel persoon."},
+      {"who": "lusanne", "text": "Oogst jij wat maïs voor de vulling? Dan vragen we de vrienden om kleren."}
+    ],
+    "steps": [
+      {"type": "event", "text": "Oogst 150 kilo maïs, het loof wordt de vulling", "event": "crop_harvested", "count": 150, "match": {"crop": "maize"}, "sum": "kg", "lines": [
+        {"who": "boone", "text": "De kolven verkoop ik, het loof gaat naar de kledingmaker."}
+      ]},
+      {"type": "talk", "text": "Vraag Rick op De Koop om een net overhemd", "person": "rick", "lines": [
+        {"who": "boone", "text": "Ik zoek een overhemd voor iemand die de hele dag in de maïs staat."},
+        {"who": "rick", "text": "Is het voor een sollicitatie?"},
+        {"who": "boone", "text": "Hij is al aangenomen."},
+        {"who": "rick", "text": "Dan krijgt hij mijn mooiste oude. Het ligt op tafel."}
+      ]},
+      {"type": "collect", "text": "Pak het overhemd van tafel", "item": "old_shirt", "at": "home_smink_koop_table", "label": "Overhemd"},
+      {"type": "talk", "text": "Vraag Kenn op De Bik om een muts", "person": "kenn", "lines": [
+        {"who": "kenn", "text": "Een muts? Voor wie?"},
+        {"who": "boone", "text": "Voor een collega. Hij zegt niet veel, maar hij is altijd op tijd."},
+        {"who": "alesha", "text": "Geef hem de muts met de pompon. Die heeft uitstraling."},
+        {"who": "kenn", "text": "Van tafel pakken mag. Maar ik wil wel een foto."}
+      ]},
+      {"type": "collect", "text": "Pak de muts van tafel", "item": "old_hat", "at": "home_kenn_table", "label": "Muts met pompon"},
+      {"type": "deliver", "text": "Breng het overhemd naar De Koop", "item": "old_shirt", "count": 1, "at": [-179, 1151], "radius": 4},
+      {"type": "deliver", "text": "Leg de muts erbij", "item": "old_hat", "count": 1, "at": [-179, 1151], "radius": 4},
+      {"type": "work", "text": "Vul het overhemd en zet alles in elkaar", "at": [-179, 1151], "seconds": 10, "label": "Vogelverschrikker maken", "radius": 3, "lines": [
+        {"who": "lusanne", "text": "Schouders naar achteren. Hij moet gezag hebben."},
+        {"who": "mitch", "text": "De emmer is het hoofd. Hij kijkt nu al slimmer dan ik op maandag."}
+      ]},
+      {"type": "collect", "text": "Neem de vogelverschrikker mee", "item": "scarecrow", "at": [-179, 1151], "label": "Vogelverschrikker"},
+      {"type": "deliver", "text": "Breng hem naar je maïsveld", "item": "scarecrow", "count": 1, "at": "field_maize", "radius": 6, "lines": [
+        {"who": "boone", "text": "Gordel om, collega. Jij mag voorin."}
+      ]},
+      {"type": "work", "text": "Zet de vogelverschrikker stevig in de grond", "at": "field_maize", "seconds": 8, "label": "Vogelverschrikker neerzetten", "radius": 4, "lines": [
+        {"who": "boone", "text": "Zo. Netter gekleed dan ik. Dat is ook niet moeilijk."}
+      ]},
+      {"type": "talk", "text": "Vertel Lusanne hoe hij het doet", "person": "lusanne", "lines": [
+        {"who": "lusanne", "text": "En? Zijn de kraaien geschrokken?"},
+        {"who": "boone", "text": "Een beetje. Ze gingen netjes in een rij zitten."},
+        {"who": "lusanne", "text": "Dat is ontzag."},
+        {"who": "boone", "text": "Eentje had zijn veren gekamd."}
+      ]}
+    ],
+    "outro": [
+      {"who": "mitch", "text": "Dus de kraaien zijn er nog?"},
+      {"who": "boone", "text": "Ja, maar ze gedragen zich nu. Ze eten met mes en vork, bij wijze van spreken."},
+      {"who": "lusanne", "text": "Zie je wel. Stijl helpt altijd. Hier, voor je nieuwe collega. En koffie voor zijn baas."}
+    ]
+  }
+]}

@@ -127,3 +127,100 @@ func test_goal_follows_somebody_who_appears_during_the_mission() -> void:
 	assert_signal_emitted_with_parameters(EventBus, "blip_changed", [&"goal", Vector3(50, 0, 61), Missions.GOAL_COLOR])
 	EventBus.person_talked.emit(&"kevin")
 	assert_null(missions.run)
+
+
+# Own version of a mission, for the hero who would otherwise give it to himself
+
+func _make_own_mission() -> Dictionary:
+	var line := {"who": "roy", "text": "Dag Boone, ik ben Roy."}
+	return {"id": "t", "chain": "x", "order": 1, "title": "T", "summary": "Roy roept.", "reward": {}, "start": {"person": "roy"},
+		"intro": [line], "outro": [], "steps": [{"type": "talk", "person": "roy", "text": "Praat met Roy"}],
+		"own": {"start": {"at": "centrum"}, "intro": [{"who": "boone", "text": "Ik ben Roy."}, line],
+			"steps": [{"type": "talk", "person": "michelle", "text": "Roy praat met Michelle"}]}}
+
+
+func test_own_version_is_only_for_the_giver() -> void:
+	for hero: StringName in [&"boone", &"rick", &"roy"]:
+		var book := MissionBook.new()
+		book.add([_make_own_mission()])
+		book.use_own_versions(hero)
+		var mission := book.get_available()[0]
+		assert_eq(MissionBook.is_own(mission), hero == &"roy")
+		assert_eq(mission["start"], {"at": "centrum"} if hero == &"roy" else {"person": "roy"})
+		assert_eq(mission["steps"][0]["person"], "michelle" if hero == &"roy" else "roy")
+		assert_eq(mission["summary"], "Roy roept.", "What is not replaced stays")
+
+
+func test_mistakes_in_an_own_version_are_found() -> void:
+	assert_eq(MissionBook.find_mistakes(_make_own_mission()).size(), 0)
+	var changes: Array[Dictionary] = [{"title": "Nee"}, {"start": {"person": "roy"}}, {"intro": [{"who": "roy"}]},
+		{"steps": [{"type": "talk", "person": "roy", "text": "Praat"}]}, {"steps": [{"type": "dans", "text": "Dans"}]}]
+	for change in changes:
+		var mission := _make_own_mission()
+		mission["own"].merge(change, true)
+		assert_gt(MissionBook.find_mistakes(mission).size(), 0, str(change))
+	var without_giver := _make_own_mission()
+	without_giver["start"] = {"at": "centrum"}
+	assert_gt(MissionBook.find_mistakes(without_giver).size(), 0)
+
+
+func test_mistakes_in_targets_are_found() -> void:
+	var step := {"type": "event", "event": "rat_shot", "text": "Schiet",
+		"spawn": {"kind": "rat", "at": "centrum", "points": [[1.0, 2.0]]}}
+	var mission := _make_own_mission()
+	mission.erase("own")
+	mission["steps"] = [step]
+	assert_eq(MissionBook.find_mistakes(mission).size(), 0)
+	for change: Dictionary in [{"kind": "cow"}, {"points": []}, {"points": ["nergens"]}, {"at": "nergens"}]:
+		var broken: Dictionary = step.duplicate(true)
+		broken["spawn"].merge(change, true)
+		mission["steps"] = [broken]
+		assert_gt(MissionBook.find_mistakes(mission).size(), 0, str(change))
+
+
+## Starts the mission as this hero and returns everything that is said.
+func _play_intro(hero: StringName, mission: Dictionary) -> Array[String]:
+	GameState.hero = hero
+	var root: Node3D = add_child_autofree(Node3D.new())
+	var player: Player = load("res://player/player.tscn").instantiate()
+	player.process_mode = Node.PROCESS_MODE_DISABLED
+	root.add_child(player)
+	var homes: HomeManager = load("res://homes/home_manager.tscn").instantiate()
+	homes.player = player
+	root.add_child(homes)
+	var people: PeopleManager = load("res://people/people_manager.tscn").instantiate()
+	people.player = player
+	root.add_child(people)
+	var missions: Missions = load("res://missions/missions.tscn").instantiate()
+	missions.player = player
+	missions.homes = homes
+	missions.people = people
+	root.add_child(missions)
+	missions.book = MissionBook.new()
+	missions.book.add([mission])
+	missions.book.use_own_versions(hero)
+	var said: Array[String] = []
+	missions.hud.dialogue.line_shown.connect(func(who: String, text: String) -> void: said.append(who + ": " + text))
+	missions.start_mission(missions.book.by_id[&"t"])
+	while missions.is_talking():
+		missions.hud.dialogue.call("_next")
+	said.append(str(missions.call("_get_goal_text")))
+	return said
+
+
+func test_names_in_both_versions() -> void:
+	var roy: String = PeopleManager.load_people()[&"roy"].get("nickname", "")
+	assert_eq(_play_intro(&"boone", _make_own_mission()), [roy + ": Dag Boone, ik ben Roy.", "Praat met Roy"] as Array[String])
+	assert_eq(_play_intro(&"roy", _make_own_mission()),
+			[roy + ": Ik ben Roy.", roy + ": Dag Boone, ik ben Roy.", "Roy praat met Michelle"] as Array[String],
+			"Roy stays Roy in his own version")
+
+
+func test_shooting_steps_point_to_the_place_of_the_player() -> void:
+	var missions := Missions.new()
+	autofree(missions)
+	assert_eq(missions.get_spawn(), {})
+	var spawn := {"kind": "can", "at": [10.0, 20.0], "points": [[10.0, 28.0]]}
+	missions.run = _make([{"type": "event", "event": "rat_shot", "spawn": spawn}])
+	assert_eq(missions.get_spawn(), spawn)
+	assert_eq(missions.call("_get_goal_at"), Vector3(10, 0, 20))

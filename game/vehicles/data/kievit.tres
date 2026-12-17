@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="VehicleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://vehicles/vehicle_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Kievit"
+type_id = &"car"
+mass = 930.0
+body_size = Vector3(1.62, 1.48, 3.5)
+center_of_mass = Vector3(0, 0.42, -0.05)
+camera_distance = 5.5
+engine_force = 4800.0
+top_speed_kmh = 145.0
+brake_force = 10500.0
+engine_brake_force = 744.0
+fuel_capacity = 35.0
+fuel_per_km = 0.8
+start_fuel = 11.0
+handbrake_force = 2790.0
+anti_roll = 7440.0

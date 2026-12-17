@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://street/residents.gd" id="1"]
+[ext_resource type="Resource" path="res://street/data/residents.tres" id="2"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="3"]
+
+[sub_resource type="SphereShape3D" id="reach"]
+radius = 0.9
+
+[node name="Residents" type="Node3D"]
+script = ExtResource("1")
+data = ExtResource("2")
+
+[node name="Greeting" type="Area3D" parent="."]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("3")
+prompt_key = "PROMPT_GREET"
+enabled = false
+
+[node name="Shape" type="CollisionShape3D" parent="Greeting"]
+shape = SubResource("reach")

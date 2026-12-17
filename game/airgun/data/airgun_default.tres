@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AirGunData" format=3]
+
+[ext_resource type="Script" path="res://airgun/airgun_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+reload_seconds = 0.8
+shot_range = 30.0
+aim_walk_speed = 1.6
+rats_at_once = 4

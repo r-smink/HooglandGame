@@ -11,6 +11,9 @@ const EVENTS: Array[String] = [
 	"cow_milked", "grass_mown", "crop_harvested", "sold", "bought", "fuel_bought", "vehicle_entered", "home_entered",
 	"rat_shot",
 ]
+const SPAWN_KINDS: Array[String] = ["can", "rat"]
+## Parts of a mission that can be different for a hero who would otherwise give it to himself.
+const OWN_FIELDS: Array[String] = ["start", "summary", "intro", "outro", "steps"]
 const VEHICLES: Array[String] = ["", "any", "foot", "car", "tractor"]
 
 ## Missions per chain, in playing order.
@@ -39,6 +42,20 @@ func add(missions: Array) -> void:
 		chains[chain].append(mission)
 		by_id[StringName(str(mission.get("id", "")))] = mission
 		chains[chain].sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a["order"] < b["order"])
+
+
+## Gives the hero the own version of every mission that he would otherwise ask for himself.
+func use_own_versions(hero: StringName) -> void:
+	for id in by_id:
+		var mission := by_id[id]
+		if mission.has("own") and StringName(str(mission["start"].get("person", ""))) == hero:
+			mission.merge(mission["own"], true)
+			mission.erase("own")
+			mission["is_own"] = true
+
+
+static func is_own(mission: Dictionary) -> bool:
+	return mission.get("is_own", false)
 
 
 ## The next mission of every chain whose requirements are met. Chains are played one by one.
@@ -86,7 +103,31 @@ static func find_mistakes(mission: Dictionary) -> PackedStringArray:
 	for index in steps.size():
 		var step: Dictionary = steps[index]
 		_check_step(step, "%s step %d" % [id, index + 1], mistakes)
+	if mission.has("own"):
+		_check_own(mission, mistakes)
 	return mistakes
+
+
+static func _check_own(mission: Dictionary, mistakes: PackedStringArray) -> void:
+	var own: Dictionary = mission["own"]
+	var label := str(mission["id"]) + " own"
+	var giver := str(mission["start"].get("person", ""))
+	for field: String in own:
+		if not OWN_FIELDS.has(field):
+			mistakes.append("%s: cannot replace %s" % [label, field])
+	if giver.is_empty():
+		mistakes.append(label + ": the mission has no giver")
+	var version := mission.duplicate()
+	version.erase("own")
+	version.merge(own, true)
+	version["id"] = label
+	# Nobody can talk to himself.
+	if str(version["start"].get("person", "")) == giver:
+		mistakes.append(label + ": starts with the hero himself")
+	for step: Dictionary in version["steps"]:
+		if str(step.get("person", "")) == giver:
+			mistakes.append(label + ": has to talk to the hero himself")
+	mistakes.append_array(find_mistakes(version))
 
 
 static func _check_step(step: Dictionary, label: String, mistakes: PackedStringArray) -> void:
@@ -115,8 +156,20 @@ static func _check_step(step: Dictionary, label: String, mistakes: PackedStringA
 		points = [step["at"]]
 	for point: Variant in points:
 		_check_point(point, label, mistakes)
+	if step.has("spawn"):
+		_check_spawn(step["spawn"], label, mistakes)
 	for line: Dictionary in step.get("lines", []):
 		_check_line(line, label, mistakes)
+
+
+static func _check_spawn(spawn: Dictionary, label: String, mistakes: PackedStringArray) -> void:
+	if str(spawn.get("kind", "")) not in SPAWN_KINDS:
+		mistakes.append("%s: unknown spawn kind '%s'" % [label, spawn.get("kind", "")])
+	if not spawn.has("at") or spawn.get("points", []).is_empty():
+		mistakes.append(label + ": spawn needs at and points")
+		return
+	for point: Variant in [spawn["at"]] + spawn["points"]:
+		_check_point(point, label + " spawn", mistakes)
 
 
 static func _check_point(point: Variant, label: String, mistakes: PackedStringArray) -> void:

@@ -61,11 +61,19 @@ var kind: String = "adult"
 var hops: bool = false
 ## Wants to get somewhere. Keeps the hops going.
 var is_travelling: bool = false
+## Share of a body without control, from 0 to 1: arms and legs go where they like.
+var limpness: float = 0.0
+## Angle of the bent knees in radians, for getting up. The body itself does not move down.
+var squat: float = 0.0
 
 var _talk_time: float = 0.0
 var _wave_time: float = 0.0
 var _talk_weight: float = 0.0
 var _wave_weight: float = 0.0
+var _fist_time: float = 0.0
+var _fist_weight: float = 0.0
+var _push_time: float = 0.0
+var _push_weight: float = 0.0
 var _look := Vector2.ZERO
 var _blink_in: float = 2.0
 var _head_size: float = 1.0
@@ -249,6 +257,23 @@ func wave(seconds: float = 2.5) -> void:
 	_wave_time = seconds
 
 
+## Shakes a raised fist.
+func shake_fist(seconds: float = 2.5) -> void:
+	_fist_time = seconds
+
+
+## Stretches both arms forward.
+func push(seconds: float = 0.4) -> void:
+	_push_time = seconds
+
+
+func stop_gestures() -> void:
+	_talk_time = 0.0
+	_wave_time = 0.0
+	_fist_time = 0.0
+	_push_time = 0.0
+
+
 func is_waving() -> bool:
 	return _wave_time > 0.0
 
@@ -273,10 +298,16 @@ func update_motion(horizontal_speed: float, vertical_speed: float, on_floor: boo
 	super(0.0 if hops else horizontal_speed / scale.y, vertical_speed, on_floor, delta)
 	_talk_time = maxf(_talk_time - delta, 0.0)
 	_wave_time = maxf(_wave_time - delta, 0.0)
+	_fist_time = maxf(_fist_time - delta, 0.0)
+	_push_time = maxf(_push_time - delta, 0.0)
 	var blend := 1.0 - exp(-7.0 * delta)
 	_talk_weight = lerpf(_talk_weight, 1.0 if _talk_time > 0.0 else 0.0, blend)
 	_wave_weight = lerpf(_wave_weight, 1.0 if _wave_time > 0.0 else 0.0, blend)
+	_fist_weight = lerpf(_fist_weight, 1.0 if _fist_time > 0.0 else 0.0, blend)
+	_push_weight = lerpf(_push_weight, 1.0 if _push_time > 0.0 else 0.0, 1.0 - exp(-22.0 * delta))
 	_gesture()
+	if limpness > 0.001 or squat > 0.001:
+		_loosen()
 	_turn_head(1.0 - exp(-5.0 * delta))
 	_blink(delta)
 	if _held != null:
@@ -430,6 +461,29 @@ func _gesture() -> void:
 	if _wave_weight > 0.001:
 		_arms[0].rotation = _arms[0].rotation.lerp(Vector3(0.25, 0, 1.75), _wave_weight)
 		_forearms[0].rotation = _forearms[0].rotation.lerp(Vector3(0.25, 0, 1.05 + sin(_time * 9.0) * 0.38), _wave_weight)
+	if _fist_weight > 0.001:
+		var shake := sin(_time * 22.0)
+		_arms[0].rotation = _arms[0].rotation.lerp(Vector3(1.15 + shake * 0.10, 0, 0.35), _fist_weight)
+		_forearms[0].rotation = _forearms[0].rotation.lerp(Vector3(1.50 + shake * 0.22, 0, 0), _fist_weight)
+	if _push_weight > 0.001:
+		for i in 2:
+			_arms[i].rotation = _arms[i].rotation.lerp(Vector3(1.45, 0, 0), _push_weight)
+			_forearms[i].rotation = _forearms[i].rotation.lerp(Vector3(0.12, 0, 0), _push_weight)
+
+
+## Sprawled limbs of somebody who fell, and bent knees of somebody who gets up.
+func _loosen() -> void:
+	for i in 2:
+		var side := 1.0 if i == 0 else -1.0
+		var sway := sin(_time * 9.0 + i * 2.3) * 0.18 * limpness
+		_arms[i].rotation = _arms[i].rotation.lerp(Vector3(0.2 + sway, 0, side * 1.15), limpness)
+		_forearms[i].rotation = _forearms[i].rotation.lerp(Vector3(0.65 - sway, 0, 0), limpness)
+		_thighs[i].rotation = _thighs[i].rotation.lerp(Vector3(0.22 + side * 0.14 + sway, 0, side * 0.16), limpness)
+		_shins[i].rotation = _shins[i].rotation.lerp(Vector3(-0.35 - side * 0.15, 0, 0), limpness)
+		if squat > 0.001:
+			_thighs[i].rotation = Vector3(squat, 0, side * 0.10)
+			_shins[i].rotation = Vector3(-2.0 * squat, 0, 0)
+			_feet[i].rotation = Vector3(squat, 0, 0)
 
 
 func _turn_head(blend: float) -> void:

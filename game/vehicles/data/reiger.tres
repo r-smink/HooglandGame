@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="VehicleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://vehicles/vehicle_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Reiger Combi"
+type_id = &"car"
+mass = 1390.0
+body_size = Vector3(1.8, 1.47, 4.65)
+center_of_mass = Vector3(0, 0.43, -0.05)
+camera_distance = 6.4
+engine_force = 7200.0
+top_speed_kmh = 180.0
+brake_force = 15200.0
+engine_brake_force = 1112.0
+fuel_capacity = 55.0
+fuel_per_km = 1.1
+start_fuel = 18.0
+handbrake_force = 4170.0
+anti_roll = 11120.0

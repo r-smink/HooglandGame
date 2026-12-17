@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="VehicleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://vehicles/vehicle_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Buizerd"
+type_id = &"car"
+mass = 1620.0
+body_size = Vector3(1.88, 1.72, 4.45)
+center_of_mass = Vector3(0, 0.46, -0.05)
+camera_distance = 6.5
+engine_force = 8400.0
+top_speed_kmh = 170.0
+brake_force = 17500.0
+engine_brake_force = 1296.0
+fuel_capacity = 60.0
+fuel_per_km = 1.4
+start_fuel = 20.0
+handbrake_force = 4860.0
+anti_roll = 12960.0

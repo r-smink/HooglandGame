@@ -40,8 +40,9 @@ The player is Boone (`who`: `boone`), a farmer. Fictional people use other ids, 
 - **Saving**: in every home at the point "Opslaan", and after every mission.
 
 ## Choosing a hero (`core/cast.gd`)
-At a new game the player chooses who to be: Boone, or a person with `"playable": true` in the people data: `jorrit`, `rick`, `wouter`, `jurn`, `kenn`, `colin` and `mitch`.
-The chosen person becomes the farmer. Boone takes that person's place: home, name label, missions and lines.
+At a new game the player chooses who to be: Boone, or a person with `"playable": true` in the people data: `jorrit`, `rick`, `wouter`, `jurn`, `kenn`, `colin`, `roy` and `mitch`.
+The chosen person becomes the farmer. The hero keeps living at their own address: start, saving and waking up happen there. Boone plays the hero's role in
+missions as a visitor, outside at the hero's front door. A mission with a field `own` is done by the giver without Boone.
 - Mission data does not change. `boone` is the role of the player, `jorrit` is the role of the giver at the Sportlaan.
 - `Cast.get_actor(role)` gives who is seen and named. `Cast.swap_names(text, hero_names)` swaps names inside texts.
 - A mission with both names of the hero in one line gives Boone the nickname Boontje.
@@ -79,7 +80,7 @@ its way, the village must stand together, and the Hooglandse Boerendag must beco
 ## Missions
 Files: `game/missions/data/<file>.json` with `{"missions": [...]}`. Chains are played in `order`, one at a time. Chains: `story`,
 `side` (32 missions, `side_01`..`side_32`), and one per household: `rodel`, `degraaf`, `smink_koop`, `tolsma`, `vanleeuwen`,
-`smink_bik`, `kenn`.
+`smink_bik`, `kenn`, `vastenburg`, and `rats`.
 ```
 {"id": "side_01", "chain": "side", "order": 1, "title": "Kratje kwijt", "summary": "One sentence.",
  "requires": ["story_02"], "requires_flags": [],
@@ -102,7 +103,8 @@ Files: `game/missions/data/<file>.json` with `{"missions": [...]}`. Chains are p
 | `event` | `event`, `count` (1), `match`, `sum` | the event happened often enough. `sum` adds up that data field instead |
 | `pay` | `euros` | the amount is paid |
 | `race` | `points`, `seconds`, `vehicle`, `radius` (9) | all checkpoints are passed in time |
-A step may have `flags`, set when it is done. Every step has `text`, the goal on screen, and may have `lines` that are shown when it starts (for `talk`: the dialogue).
+A step may have `flags`, set when it is done, and `spawn`: `{"kind": "can" | "rat", "at": place, "points": [[x, z], ...]}` for the air rifle.
+A mission may have `own`: other `start`, `summary`, `intro`, `outro` or `steps` for when the hero is `start.person`. `boone` is then the hero. Every step has `text`, the goal on screen, and may have `lines` that are shown when it starts (for `talk`: the dialogue).
 
 Events, sent with `EventBus.game_event.emit(event, data)`:
 | Event | Data |
@@ -115,7 +117,7 @@ Events, sent with `EventBus.game_event.emit(event, data)`:
 | `fuel_bought` | `fuel` (`petrol`, `diesel`, `red_diesel`), `liters`, `euros`, `vehicle` |
 | `vehicle_entered` | `vehicle` (`car`, `tractor`) |
 | `home_entered` | `home` (household id) |
-| `rat_shot` | none |
+| `rat_shot` | `target` (`rat`, `can`) |
 Example: `{"type": "event", "event": "grass_mown", "sum": "m2", "count": 400, "text": "Maai 400 m2 gras"}`.
 
 Only these steps exist. A story like "repair the fence" is a `work` step, "deliver soup" is `collect` plus `deliver`.

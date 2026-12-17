@@ -3,7 +3,7 @@ extends Node3D
 ## Knows everybody in people/data and places the people near the player.
 
 const FOLDER: String = "res://people/data"
-## The farmer, for when he takes the place of the hero. Not a person of his own.
+## The farmer, for when he plays the role of the hero. Not a person of his own.
 const FARMER_FILE: String = "res://people/data/boone.json"
 ## Who has walked their path, in GameState.extra.
 const WALKED_KEY: String = "walked_paths"
@@ -141,9 +141,14 @@ func get_present(id: StringName) -> Person:
 	return _present.get(id)
 
 
-## The place of somebody, or the end of the path that was walked before.
+## The place of somebody, or the end of the path that was walked before. The hero lives at home,
+## so Boone in that role is a visitor who waits next to the front door.
 func _resolve(id: StringName) -> Transform3D:
 	var person := get_person(id)
+	if Cast.get_actor(id) != id:
+		var place := HomeManager.get_visitor_place(StringName(str(person.get("household", ""))))
+		if place.origin.is_finite():
+			return place
 	var at := WorldPoints.resolve(person.get("at"))
 	if not _has_walked(id) or not at.origin.is_finite():
 		return at

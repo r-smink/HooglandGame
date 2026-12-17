@@ -174,6 +174,7 @@ func test_walk_up_the_stairs_of_every_house() -> void:
 		&"vanleeuwen": [Vector3(-0.75, 0, -3.0), Vector3(-0.75, 0, -4.88), Vector3(4.6, 3, -4.88), Vector3(4.55, 3, -3.2), Vector3(1.8, 3, -2.0)],
 		&"smink_bik": [Vector3(1.9, 0, -1.3), Vector3(1.9, 3, -6.6), Vector3(0.2, 3, -6.4), Vector3(0.2, 3, -3.0), Vector3(-2.2, 3, -3.0)],
 		&"kenn": [Vector3(0, 0, -2.0), Vector3(0, 3, -7.4), Vector3(0, 3, -7.8), Vector3(-2.6, 3, -7.8)],
+		&"vastenburg": [Vector3(-0.35, 0, -1.6), Vector3(-0.35, 0, -7.0), Vector3(1.14, 0, -6.9), Vector3(1.14, 3, -1.2), Vector3(-0.4, 3, -1.4), Vector3(-0.4, 3, -2.2), Vector3(-2.8, 3, -2.2), Vector3(-0.4, 3, -2.2), Vector3(-0.4, 3, -5.4), Vector3(-2.3, 3, -5.4), Vector3(-3.0, 3, -6.8), Vector3(-2.3, 3, -5.4), Vector3(-0.4, 3, -5.4), Vector3(-0.4, 3, -7.4)],
 	}
 	for household in paths:
 		await _enter(household)
@@ -190,6 +191,7 @@ func test_every_spot_on_the_ground_floor_can_be_reached() -> void:
 		&"vanleeuwen": [Vector3(0, 0, -2.0), Vector3(1.6, 0, -2.0), Vector3(0, 0, -2.0), Vector3(-0.75, 0, -3.5), Vector3(-0.75, 0, -6.4), Vector3(1.6, 0, -6.6)],
 		&"smink_bik": [Vector3(0, 0, -5.8), Vector3(-1.6, 0, -6.4), Vector3(-2.7, 0, -6.0), Vector3(-2.7, 0, -4.4)],
 		&"kenn": [Vector3(0, 0, -1.3), Vector3(-2.4, 0, -1.3), Vector3(-2.1, 0, -2.6), Vector3(-2.1, 0, -5.9), Vector3(-1.2, 0, -7.6), Vector3(0, 0, -7.8), Vector3(1.4, 0, -7.6)],
+		&"vastenburg": [Vector3(-0.35, 0, -1.6), Vector3(-0.35, 0, -3.4), Vector3(-2.3, 0, -3.4), Vector3(-4.5, 0, -4.1), Vector3(-4.5, 0, -6.8), Vector3(-4.5, 0, -8.4), Vector3(-2.2, 0, -8.5), Vector3(-2.2, 0, -9.3), Vector3(-1.85, 0, -10.4), Vector3(-2.2, 0, -9.0), Vector3(-1.2, 0, -7.6), Vector3(-0.35, 0, -5.0)],
 		&"supermarket": [Vector3(0.6, 0, -4.6), Vector3(4.6, 0, -4.2), Vector3(4.6, 0, -3.3), Vector3(0.6, 0, -4.6), Vector3(-1.25, 0, -8.6), Vector3(-1.25, 0, -13.2)],
 	}
 	for household in paths:
