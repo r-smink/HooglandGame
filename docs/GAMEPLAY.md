@@ -11,7 +11,7 @@ The friends of the owner are in the game at the owner's request. They are real p
   cuddly toy, cookies, looking at cows. Never in a vehicle, in danger, hurt, scared or alone. Never mention their age.
 - People cannot be hurt. Vehicles and the player cannot harm them.
 - No house numbers and no family names in texts on screen. First name or nickname, and the street, are fine.
-- Personal data lives only in `game/people/data/friends.json` and `game/homes/homes.json`.
+- No family names on screen. Personal data lives only in `game/people/data/` and `game/homes/homes.json`.
 - All other characters, shops and companies are fictional. The fuel station is called "Peut", as text, without a logo.
 
 ## People ids
@@ -26,10 +26,36 @@ The friends of the owner are in the game at the owner's request. They are real p
 | kenn | `kenn` (Kenn, Mark), `alesha` (Alesha) | De Bik, `door_kenn` |
 The player is Boone (`who`: `boone`), a farmer. Fictional people use other ids, in their own file in `people/data/`.
 
-## Story outline (20 missions, chain `story`)
+## Choosing a hero (`core/cast.gd`)
+At a new game the player chooses who to be: Boone, or a person with `"playable": true` in the people data (adults only).
+The chosen person becomes the farmer. Boone takes that person's place: home, name label, missions and lines.
+- Mission data does not change. `boone` is the role of the player, `jorrit` is the role of the giver at the Sportlaan.
+- `Cast.get_actor(role)` gives who is seen and named. `Cast.swap_names(text, hero_names)` swaps names inside texts.
+- `GameState.hero` is the choice, saved in `extra`. It only changes at a new game, before the main scene loads its managers.
+
+## The stolen bike (`story_bike`, second story mission)
+Gerard's very small bike with side wheels is stolen. People ids: `gerard`, `kevin`, both in `people/data/bike.json`.
+- Gerard is a short adult. The humor is his temper, his pride in his bike and the absurd clues, never his body. He hops
+  because he is furious. No words like "liliputter", "dwerg" or jokes about short legs. He is clever and gets good lines.
+- Kevin is only seen: by pure chance he walks out of a back garden with keys that look like they fit a small padlock.
+  Nobody calls him a thief, nothing is proven, the mission ends as an open cliffhanger.
+- Clue items: `mini_lock`, `mini_bags`, `mini_trumpet`. Flag `kevin_seen` makes Kevin appear.
+
+Optional fields of a person:
+| Field | Meaning |
+|---|---|
+| `playable` | can be chosen as hero |
+| `appears_with`, `disappears_with` | flag that makes the person appear or leave |
+| `gait` | `walk` (default) or `hop` |
+| `comes_to_player` | walks up to the player once within this many meters, stops at 2 m |
+| `path` | `[[x, z], ...]`, walked once after appearing, the person stays at the end |
+| `holds` | prop in the right hand, `res://props/<name>.tscn`, for example `keys` |
+
+## Story outline (21 missions, chain `story`)
 Boone takes over the run-down farm of his fictional uncle Teun at the Droevendalsesteeg. The fictional company Grijpstaal
 Vastgoed, led by the smooth Diederik van Grijpstaal, wants to cover Hoogland-West with distribution halls. The farm must pay
 its way, the village must stand together, and the Hooglandse Boerendag must become a success.
+- `story_bike` is played after `story_01`.
 - Missions 1-10 (`story_01`..`story_10`): arriving, learning walking, driving, tractor, fuel, milking, mowing and selling,
   meeting the friends, first trouble with Grijpstaal. `story_10` sets flag `red_diesel`: the pump of Peut may sell red
   diesel to Boone's tractor from then on ("oude voorraad voor echte boeren").

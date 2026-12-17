@@ -3,6 +3,13 @@ extends Node
 
 const START_EUROS: float = 50.0
 
+## Person id of the character the player chose, see Cast. Kept in extra, so old saves are Boone.
+var hero: StringName:
+	get:
+		return StringName(str(extra.get("hero", "boone")))
+	set(value):
+		extra["hero"] = String(value)
+
 var items: Dictionary[StringName, float] = {}
 var flags: Dictionary[StringName, bool] = {}
 var finished_missions: Dictionary[StringName, bool] = {}
