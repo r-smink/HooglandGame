@@ -136,3 +136,11 @@ func test_reset_puts_car_back_on_its_wheels() -> void:
 	await wait_physics_frames(2 * TICKS)
 	assert_true(_is_upright())
 	assert_eq(_car.get_grounded_wheel_count(), 4)
+
+
+func test_reset_from_a_ditch_returns_to_the_last_safe_place() -> void:
+	var safe := _car.position
+	_car.position += Vector3(5, -1.0, 0)
+	_car.reset_upright()
+	assert_lt(Vector2(_car.position.x - safe.x, _car.position.z - safe.z).length(), 0.5)
+	assert_gt(_car.position.y, 0.5)

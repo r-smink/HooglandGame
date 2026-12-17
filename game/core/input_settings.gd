@@ -29,6 +29,7 @@ func register_defaults() -> void:
 	_bind("vehicle_reset", [_key(KEY_R), _button(JOY_BUTTON_DPAD_UP)])
 	_bind("toggle_help", [_key(KEY_H)])
 	_bind("toggle_debug_overlay", [_key(KEY_F3)])
+	_bind("toggle_teleport_menu", [_key(KEY_F1)])
 	_bind("release_mouse", [_key(KEY_ESCAPE), _button(JOY_BUTTON_START)])
 
 

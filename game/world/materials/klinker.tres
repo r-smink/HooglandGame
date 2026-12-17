@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://world/shaders/ground.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://world/textures/klinker.png" id="2"]
+[ext_resource type="Texture2D" path="res://world/textures/macro_noise.png" id="3"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/albedo_texture = ExtResource("2")
+shader_parameter/macro_texture = ExtResource("3")
+shader_parameter/tile_size = 2.0
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/macro_tint = Color(0.78, 0.74, 0.74, 1)
+shader_parameter/macro_strength = 0.5
+shader_parameter/surface_roughness = 0.9
+shader_parameter/surface_specular = 0.25

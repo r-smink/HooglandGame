@@ -29,7 +29,9 @@ func test_all_scenes_load() -> void:
 
 func test_main_scene_shows_game_name() -> void:
 	var scene: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
-	var main: Node = add_child_autofree(scene.instantiate())
+	var main: Node = scene.instantiate()
+	main.set("test_level", load("res://levels/greybox.tscn"))
+	add_child_autofree(main)
 	var title: Label = main.get_node("%Title")
 	assert_eq(title.text, ProjectSettings.get_setting("application/config/name"))
 

@@ -5,6 +5,9 @@ extends RigidBody3D
 
 const REVERSE_SWITCH_SPEED: float = 1.0
 const SLIP_MIN_SPEED: float = 4.0
+## Below this height the vehicle lies in a ditch or in water.
+const DITCH_HEIGHT: float = -0.25
+const SAFE_POSE_INTERVAL: float = 0.5
 
 @export var data: VehicleData
 
@@ -26,6 +29,8 @@ var _rear_grip_factor: float = 1.0
 var _spring_rate: float = 0.0
 var _damper_rate: float = 0.0
 var _query: PhysicsRayQueryParameters3D
+var _safe_pose: Transform3D
+var _safe_pose_age: float = 0.0
 
 @onready var _door: Interactable = %Door
 
@@ -59,6 +64,7 @@ func _ready() -> void:
 	_query.collision_mask = PhysicsLayers.WORLD | PhysicsLayers.VEHICLES | PhysicsLayers.PROPS
 	_query.exclude = [get_rid()]
 	_door.interacted.connect(_on_door_interacted)
+	_safe_pose = global_transform
 
 
 func get_forward_speed() -> float:
@@ -92,13 +98,32 @@ func release_controls() -> void:
 	handbrake = false
 
 
-## Puts the vehicle back on its wheels at the same place.
+## Puts the vehicle back on its wheels. From a ditch it returns to the last place on solid ground.
 func reset_upright() -> void:
-	var yaw := global_rotation.y
-	global_transform = Transform3D(Basis(Vector3.UP, yaw), global_position + Vector3.UP * 0.8)
+	var pose := _safe_pose if global_position.y < DITCH_HEIGHT else global_transform
+	var yaw := pose.basis.get_euler().y
+	global_transform = Transform3D(Basis(Vector3.UP, yaw), pose.origin + Vector3.UP * 0.8)
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
 	reset_physics_interpolation()
+
+
+## Moves the vehicle to another place, standing still.
+func teleport(pose: Transform3D) -> void:
+	global_transform = pose
+	_safe_pose = pose
+	linear_velocity = Vector3.ZERO
+	angular_velocity = Vector3.ZERO
+	reset_physics_interpolation()
+
+
+func _update_safe_pose(delta: float) -> void:
+	_safe_pose_age += delta
+	if _safe_pose_age < SAFE_POSE_INTERVAL or global_position.y < DITCH_HEIGHT * 0.2:
+		return
+	if get_grounded_wheel_count() == _wheels.size() and global_basis.y.dot(Vector3.UP) > 0.98:
+		_safe_pose = global_transform
+		_safe_pose_age = 0.0
 
 
 func _physics_process(delta: float) -> void:
@@ -118,6 +143,7 @@ func _physics_process(delta: float) -> void:
 			_apply_wheel_forces(wheel, center, drive, braking, delta)
 		wheel.update_visual(data.suspension_length, forward_speed, _is_locked(wheel), delta)
 
+	_update_safe_pose(delta)
 	apply_central_force(-linear_velocity * linear_velocity.length() * data.air_drag)
 	if has_driver and get_grounded_wheel_count() == 0:
 		_apply_air_control()

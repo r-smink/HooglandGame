@@ -18,3 +18,6 @@ Thumbs.db
 .DS_Store
 .vscode/
 .idea/
+
+# Generated world, made by tools/build_world.ps1
+/game/world/generated/

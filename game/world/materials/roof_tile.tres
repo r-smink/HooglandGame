@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://world/shaders/roof.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://world/textures/roof_tile_detail.png" id="2"]
+[ext_resource type="Texture2D" path="res://world/textures/macro_noise.png" id="3"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/tile_texture = ExtResource("2")
+shader_parameter/macro_texture = ExtResource("3")

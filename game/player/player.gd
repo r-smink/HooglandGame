@@ -132,6 +132,13 @@ func enter_vehicle(target: RaycastVehicle) -> void:
 	EventBus.player_entered_vehicle.emit(vehicle)
 
 
+func teleport(at: Vector3, yaw: float) -> void:
+	global_position = at
+	velocity = Vector3.ZERO
+	_visual.rotation.y = yaw
+	reset_physics_interpolation()
+
+
 ## Leaves the vehicle at a free spot. Returns false when everything is blocked.
 func exit_vehicle() -> bool:
 	var spot := _find_exit_spot()

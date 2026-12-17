@@ -11,7 +11,9 @@ var _car: RaycastVehicle
 
 func before_each() -> void:
 	var scene: PackedScene = load("res://core/main.tscn")
-	_main = add_child_autofree(scene.instantiate())
+	_main = scene.instantiate()
+	_main.set("test_level", load("res://levels/greybox.tscn"))
+	add_child_autofree(_main)
 	_player = _main.get_node("%Player")
 	_car = _main.get_node("%Hatchback")
 	await wait_physics_frames(30)

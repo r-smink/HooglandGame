@@ -1,0 +1,92 @@
+{
+	"bench": {
+		"collider": {
+			"height": 0.5,
+			"radius": 0.5
+		},
+		"view_distance": 120
+	},
+	"bin": {
+		"collider": {
+			"height": 1.0,
+			"radius": 0.25
+		},
+		"view_distance": 120
+	},
+	"bollard": {
+		"collider": {
+			"height": 0.9,
+			"radius": 0.09
+		},
+		"view_distance": 100
+	},
+	"bus_stop": {
+		"collider": {
+			"height": 2.4,
+			"radius": 0.7
+		},
+		"view_distance": 220
+	},
+	"post_box": {
+		"collider": {
+			"height": 1.4,
+			"radius": 0.3
+		},
+		"view_distance": 120
+	},
+	"power_tower": {
+		"collider": {
+			"height": 12.0,
+			"radius": 1.6
+		},
+		"view_distance": 1200
+	},
+	"shrub": {
+		"view_distance": 160
+	},
+	"sign_board": {
+		"view_distance": 120
+	},
+	"sign_post": {
+		"collider": {
+			"height": 2.6,
+			"radius": 0.05
+		},
+		"view_distance": 120
+	},
+	"street_lamp": {
+		"collider": {
+			"height": 5.0,
+			"radius": 0.09
+		},
+		"view_distance": 300
+	},
+	"traffic_light": {
+		"collider": {
+			"height": 3.2,
+			"radius": 0.09
+		},
+		"view_distance": 250
+	},
+	"tree_a": {
+		"collider": {
+			"height": 3.0,
+			"radius": 0.22
+		},
+		"view_distance": 500
+	},
+	"tree_b": {
+		"collider": {
+			"height": 3.0,
+			"radius": 0.18
+		},
+		"view_distance": 500
+	},
+	"tree_c": {
+		"collider": {
+			"height": 3.0,
+			"radius": 0.2
+		},
+		"view_distance": 500
+	}
+}
