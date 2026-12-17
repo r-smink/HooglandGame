@@ -15,6 +15,7 @@ boot_splash/show_image=false
 [autoload]
 
 EventBus="*res://core/event_bus.gd"
+GameState="*res://core/game_state.gd"
 InputSettings="*res://core/input_settings.gd"
 
 [debug]
