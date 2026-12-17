@@ -6,7 +6,7 @@ $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'common.ps1')
 
 Invoke-Godot 'Import project' @('--headless', '--import')
-Invoke-Godot 'GDScript tests' @('--headless', '-s', 'res://addons/gut/gut_cmdln.gd', '-gconfig=res://.gutconfig.json', '-gexit')
+Invoke-Godot 'GDScript tests' @('--headless', '--fixed-fps', '60', '-s', 'res://addons/gut/gut_cmdln.gd', '-gconfig=res://.gutconfig.json', '-gexit')
 
 Write-Host '== Map pipeline tests'
 $mapgen = Join-Path $RepoRoot 'tools\mapgen'

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="VehicleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://vehicles/vehicle_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Polderini 1.2"
+mass = 1150.0
+body_size = Vector3(1.72, 1.45, 3.9)
+center_of_mass = Vector3(0, 0.42, -0.1)
+seats = 4
+has_radio = true
+damage_sensitivity = 1.0
+camera_distance = 5.8
+engine_force = 6500.0
+top_speed_kmh = 165.0
+reverse_speed_kmh = 45.0
+rear_drive_share = 0.5
+brake_force = 13000.0
+air_drag = 0.35
+engine_brake_force = 900.0
+front_grip = 1.5
+rear_grip = 1.55
+handbrake_grip = 0.6
+handbrake_force = 3500.0
+drift_recovery_time = 0.7
+lateral_response = 0.55
+max_steer_degrees = 34.0
+steer_acceleration = 19.0
+steer_speed = 4.5
+steer_return_speed = 7.0
+suspension_length = 0.3
+suspension_frequency = 1.9
+suspension_damping = 0.45
+anti_roll = 9000.0
+roll_reduction = 0.65
+air_control = 1.2

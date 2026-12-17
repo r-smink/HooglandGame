@@ -13,3 +13,5 @@
 | 9 | Windows build is an `.exe` with a separate `.pck` | The world data will be large. Both files must stay together. |
 | 10 | Dutch text through `.po` files with keys | English can be added as one extra file. |
 | 11 | Game title is set once in `application/config/name` | The spec asks for one config value. The exe file name is separate. |
+| 12 | Steering range shrinks with speed, with extra range only for counter steering | Stable at speed and slides stay catchable. |
+| 13 | Entering a car is instant, without door animation | Allowed by SPEC 6.1 for the first version. |

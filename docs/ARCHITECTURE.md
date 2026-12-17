@@ -8,18 +8,27 @@
 ## Game folders
 | Folder | Content |
 |---|---|
-| `core/` | Entry scene, launch options, shared code |
+| `core/` | Entry scene, launch options, automated runs, autoloads `EventBus` and `InputSettings` |
+| `player/` | Player, stamina, follow camera, `data/*.tres` |
+| `vehicles/` | `RaycastVehicle`, `RaycastWheel`, `VehicleData`, `data/*.tres` |
+| `interaction/` | `Interactable` zone for prompts |
+| `ui/` | HUD and debug overlay |
+| `levels/` | Greybox test level |
 | `i18n/` | Translations |
 | `tests/` | GUT tests, not exported |
 | `addons/gut/` | Test framework, not exported |
 
 Other folders follow SPEC section 19 and appear when they get content.
 
+## Vehicles
+A driver, player or AI, only sets `throttle`, `brake`, `steer` and `handbrake` on a `RaycastVehicle`.
+All handling values come from its `VehicleData`.
+
 ## Physics layers
 1 world, 2 player, 3 vehicles, 4 characters, 5 props, 6 interaction, 7 water
 
 ## Automated runs
-Arguments after `--` are read by `core/launch_options.gd`: `--smoke-test` and `--screenshot=<path>`.
+Arguments after `--` are read by `core/launch_options.gd`: `--smoke-test`, `--screenshot=<path>`, `--benchmark` and `--drive`.
 
 ## Risks
 | Risk | Approach |

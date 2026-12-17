@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PlayerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://player/player_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+walk_speed = 3.2
+sprint_speed = 7.0
+ground_acceleration = 28.0
+ground_deceleration = 34.0
+air_acceleration = 7.0
+turn_speed = 12.0
+jump_height = 1.15
+rise_gravity = 18.0
+fall_gravity = 26.0
+coyote_time = 0.12
+jump_buffer_time = 0.12
+stamina_capacity = 100.0
+stamina_drain_rate = 12.0
+stamina_recovery_rate = 22.0
+stamina_recovery_delay = 0.8
+stamina_restart_ratio = 0.25

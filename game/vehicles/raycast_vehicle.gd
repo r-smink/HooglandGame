@@ -1,0 +1,216 @@
+class_name RaycastVehicle
+extends RigidBody3D
+## Arcade vehicle. Each wheel is a ray with a spring and a simple friction model.
+## A driver (player or AI) sets throttle, brake, steer and handbrake. Forward is -Z.
+
+const REVERSE_SWITCH_SPEED: float = 1.0
+const SLIP_MIN_SPEED: float = 4.0
+
+@export var data: VehicleData
+
+var throttle: float = 0.0
+var brake: float = 0.0
+## -1 is full left, 1 is full right.
+var steer: float = 0.0
+var handbrake: bool = false
+var has_driver: bool = false:
+	set(value):
+		has_driver = value
+		if _door != null:
+			_door.enabled = not value
+
+var _wheels: Array[RaycastWheel] = []
+var _wheelbase: float = 2.5
+var _steer_position: float = 0.0
+var _rear_grip_factor: float = 1.0
+var _spring_rate: float = 0.0
+var _damper_rate: float = 0.0
+var _query: PhysicsRayQueryParameters3D
+
+@onready var _door: Interactable = %Door
+
+
+func _ready() -> void:
+	mass = data.mass
+	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
+	center_of_mass = data.center_of_mass
+	linear_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
+	linear_damp = 0.0
+	angular_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
+	angular_damp = 0.6
+
+	var front_z := 0.0
+	var rear_z := 0.0
+	for child in %Wheels.get_children():
+		var wheel := child as RaycastWheel
+		_wheels.append(wheel)
+		if wheel.is_front:
+			front_z = wheel.position.z
+		else:
+			rear_z = wheel.position.z
+	_wheelbase = absf(rear_z - front_z)
+
+	var wheel_mass := data.mass / _wheels.size()
+	var angular_frequency := TAU * data.suspension_frequency
+	_spring_rate = wheel_mass * angular_frequency * angular_frequency
+	_damper_rate = 2.0 * data.suspension_damping * wheel_mass * angular_frequency
+
+	_query = PhysicsRayQueryParameters3D.new()
+	_query.collision_mask = PhysicsLayers.WORLD | PhysicsLayers.VEHICLES | PhysicsLayers.PROPS
+	_query.exclude = [get_rid()]
+	_door.interacted.connect(_on_door_interacted)
+
+
+func get_forward_speed() -> float:
+	return -linear_velocity.dot(global_basis.z)
+
+
+func get_speed_kmh() -> float:
+	return linear_velocity.length() * 3.6
+
+
+## Angle between heading and travel direction in radians, positive when sliding to the right.
+func get_slip_angle() -> float:
+	if linear_velocity.length() < SLIP_MIN_SPEED:
+		return 0.0
+	return atan2(linear_velocity.dot(global_basis.x), absf(get_forward_speed()))
+
+
+func get_grounded_wheel_count() -> int:
+	var count := 0
+	for wheel in _wheels:
+		if wheel.is_grounded:
+			count += 1
+	return count
+
+
+func release_controls() -> void:
+	has_driver = false
+	throttle = 0.0
+	brake = 0.0
+	steer = 0.0
+	handbrake = false
+
+
+## Puts the vehicle back on its wheels at the same place.
+func reset_upright() -> void:
+	var yaw := global_rotation.y
+	global_transform = Transform3D(Basis(Vector3.UP, yaw), global_position + Vector3.UP * 0.8)
+	linear_velocity = Vector3.ZERO
+	angular_velocity = Vector3.ZERO
+	reset_physics_interpolation()
+
+
+func _physics_process(delta: float) -> void:
+	var forward_speed := get_forward_speed()
+	_update_steering(forward_speed, delta)
+	_update_drift(delta)
+
+	var space := get_world_3d().direct_space_state
+	for wheel in _wheels:
+		wheel.cast(space, _query, data.suspension_length)
+
+	var drive := _get_drive_force(forward_speed)
+	var braking := _get_brake_force(forward_speed)
+	var center := global_transform * center_of_mass
+	for wheel in _wheels:
+		if wheel.is_grounded:
+			_apply_wheel_forces(wheel, center, drive, braking, delta)
+		wheel.update_visual(data.suspension_length, forward_speed, _is_locked(wheel), delta)
+
+	apply_central_force(-linear_velocity * linear_velocity.length() * data.air_drag)
+	if has_driver and get_grounded_wheel_count() == 0:
+		_apply_air_control()
+
+
+func _update_steering(forward_speed: float, delta: float) -> void:
+	var returning := absf(steer) < absf(_steer_position) or steer * _steer_position < 0.0
+	var speed := data.steer_return_speed if returning else data.steer_speed
+	_steer_position = move_toward(_steer_position, steer, speed * delta)
+
+	var limit := deg_to_rad(data.max_steer_degrees)
+	if absf(forward_speed) > 1.0:
+		var speed_limit := atan(_wheelbase * data.steer_acceleration / (forward_speed * forward_speed))
+		var slip := get_slip_angle()
+		# Leave extra room for counter steering in a slide, but not for steering into it.
+		if slip * _steer_position > 0.0:
+			speed_limit += absf(slip)
+		limit = minf(limit, speed_limit)
+	for wheel in _wheels:
+		wheel.steer_angle = -_steer_position * limit if wheel.is_front else 0.0
+
+
+func _update_drift(delta: float) -> void:
+	if handbrake:
+		_rear_grip_factor = data.handbrake_grip
+	else:
+		var step := (1.0 - data.handbrake_grip) / data.drift_recovery_time * delta
+		_rear_grip_factor = minf(_rear_grip_factor + step, 1.0)
+
+
+func _get_drive_force(forward_speed: float) -> float:
+	if throttle > 0.0 and forward_speed > -REVERSE_SWITCH_SPEED:
+		var ratio := clampf(forward_speed * 3.6 / data.top_speed_kmh, 0.0, 1.0)
+		return throttle * data.engine_force * (1.0 - ratio * ratio)
+	if brake > 0.0 and throttle <= 0.0 and forward_speed < REVERSE_SWITCH_SPEED:
+		var ratio := clampf(-forward_speed * 3.6 / data.reverse_speed_kmh, 0.0, 1.0)
+		return -brake * data.engine_force * 0.7 * (1.0 - ratio * ratio)
+	return 0.0
+
+
+func _get_brake_force(forward_speed: float) -> float:
+	if not has_driver:
+		return data.brake_force * 0.5
+	if brake > 0.0 and forward_speed >= REVERSE_SWITCH_SPEED:
+		return brake * data.brake_force
+	if throttle > 0.0 and forward_speed <= -REVERSE_SWITCH_SPEED:
+		return throttle * data.brake_force
+	if throttle <= 0.0 and brake <= 0.0:
+		return data.engine_brake_force
+	return 0.0
+
+
+func _is_locked(wheel: RaycastWheel) -> bool:
+	return handbrake and not wheel.is_front
+
+
+func _apply_wheel_forces(
+		wheel: RaycastWheel, center: Vector3, drive: float, braking: float, delta: float) -> void:
+	var normal := wheel.contact_normal
+	var velocity := linear_velocity + angular_velocity.cross(wheel.contact_point - center)
+
+	# Spring, damper and anti-roll bar.
+	var wheel_load := _spring_rate * wheel.compression - _damper_rate * velocity.dot(normal)
+	wheel_load += data.anti_roll * (wheel.compression - wheel.opposite.compression)
+	wheel_load = maxf(wheel_load, 0.0)
+	apply_force(normal * wheel_load, wheel.contact_point - global_position)
+
+	# Tire directions on the ground plane.
+	var heading := (-global_basis.z).rotated(global_basis.y, wheel.steer_angle)
+	var forward := heading.slide(normal).normalized()
+	var side := forward.cross(normal)
+	var wheel_mass := mass / _wheels.size()
+
+	var lateral := -velocity.dot(side) * wheel_mass * data.lateral_response / delta
+	var axle_share := (1.0 - data.rear_drive_share) if wheel.is_front else data.rear_drive_share
+	var longitudinal := drive * axle_share * 0.5
+	var brake_limit := braking / _wheels.size()
+	if _is_locked(wheel):
+		longitudinal = 0.0
+		brake_limit = maxf(brake_limit, data.handbrake_force * 0.5)
+	var stopping := -velocity.dot(forward) * wheel_mass / delta
+	longitudinal += clampf(stopping, -brake_limit, brake_limit)
+
+	var grip := data.front_grip if wheel.is_front else data.rear_grip * _rear_grip_factor
+	var tire := (forward * longitudinal + side * lateral).limit_length(grip * wheel_load)
+	var lift := maxf((center - wheel.contact_point).dot(global_basis.y), 0.0) * data.roll_reduction
+	apply_force(tire, wheel.contact_point + global_basis.y * lift - global_position)
+
+
+func _apply_air_control() -> void:
+	var turn := global_basis.x * (brake - throttle) - global_basis.y * steer
+	apply_torque(turn * data.air_control * mass)
+
+
+func _on_door_interacted(player: Player) -> void:
+	player.enter_vehicle(self)

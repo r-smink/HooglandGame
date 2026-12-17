@@ -1,0 +1,183 @@
+class_name Player
+extends CharacterBody3D
+## Third-person player. Walks, sprints, jumps and drives vehicles.
+
+## Exit spots in vehicle space, as multiples of the vehicle half size plus a margin.
+const EXIT_DIRECTIONS: Array[Vector3] = [Vector3.LEFT, Vector3.RIGHT, Vector3.BACK, Vector3.FORWARD]
+const EXIT_MARGIN: float = 0.55
+const EXIT_DROP_CHECK: float = 2.0
+
+@export var data: PlayerData
+@export var camera: FollowCamera
+
+var vehicle: RaycastVehicle = null
+var stamina: Stamina
+
+var _time_since_floor: float = 0.0
+var _time_since_jump_press: float = INF
+var _current_interactable: Interactable = null
+
+@onready var _visual: Node3D = %Visual
+@onready var _shape: CollisionShape3D = %Shape
+@onready var _reach: Area3D = %Reach
+
+
+func _ready() -> void:
+	stamina = Stamina.new(data)
+
+
+func is_driving() -> bool:
+	return vehicle != null
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("interact"):
+		if is_driving():
+			exit_vehicle()
+		elif _current_interactable != null:
+			_current_interactable.interact(self)
+	elif event.is_action_pressed("vehicle_reset") and is_driving():
+		vehicle.reset_upright()
+	elif event.is_action_pressed("jump") and not is_driving():
+		_time_since_jump_press = 0.0
+
+
+func _physics_process(delta: float) -> void:
+	if is_driving():
+		_drive()
+		_update_stamina(delta, false)
+	else:
+		_move(delta)
+	_update_interactable()
+
+
+func _drive() -> void:
+	global_position = vehicle.global_position
+	vehicle.throttle = Input.get_action_strength("vehicle_accelerate")
+	vehicle.brake = Input.get_action_strength("vehicle_brake")
+	vehicle.steer = Input.get_axis("vehicle_left", "vehicle_right")
+	vehicle.handbrake = Input.is_action_pressed("vehicle_handbrake")
+
+
+func _move(delta: float) -> void:
+	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var camera_yaw := camera.yaw if camera != null else 0.0
+	var direction := Vector3(input.x, 0.0, input.y).rotated(Vector3.UP, camera_yaw)
+
+	var wants_sprint := Input.is_action_pressed("sprint") and not direction.is_zero_approx()
+	var sprinting := _update_stamina(delta, wants_sprint)
+	var speed := data.sprint_speed if sprinting else data.walk_speed
+
+	var acceleration := data.air_acceleration
+	if is_on_floor():
+		acceleration = data.ground_deceleration if direction.is_zero_approx() else data.ground_acceleration
+	var horizontal := Vector3(velocity.x, 0.0, velocity.z).move_toward(direction * speed, acceleration * delta)
+	velocity.x = horizontal.x
+	velocity.z = horizontal.z
+
+	_update_jump(delta)
+	move_and_slide()
+
+	if not direction.is_zero_approx():
+		var target_yaw := atan2(-direction.x, -direction.z)
+		_visual.rotation.y = lerp_angle(_visual.rotation.y, target_yaw, 1.0 - exp(-data.turn_speed * delta))
+
+
+func _update_jump(delta: float) -> void:
+	_time_since_jump_press += delta
+	if is_on_floor():
+		_time_since_floor = 0.0
+	else:
+		_time_since_floor += delta
+		velocity.y -= (data.rise_gravity if velocity.y > 0.0 else data.fall_gravity) * delta
+	if _time_since_jump_press <= data.jump_buffer_time and _time_since_floor <= data.coyote_time:
+		velocity.y = sqrt(2.0 * data.rise_gravity * data.jump_height)
+		_time_since_jump_press = INF
+		_time_since_floor = INF
+
+
+func _update_stamina(delta: float, wants_sprint: bool) -> bool:
+	var sprinting := stamina.update(delta, wants_sprint)
+	EventBus.stamina_changed.emit(stamina.get_ratio())
+	return sprinting
+
+
+func _update_interactable() -> void:
+	var nearest: Interactable = null
+	if not is_driving():
+		var nearest_distance := INF
+		for area in _reach.get_overlapping_areas():
+			var candidate := area as Interactable
+			if candidate == null or not candidate.enabled:
+				continue
+			var distance := global_position.distance_squared_to(candidate.global_position)
+			if distance < nearest_distance:
+				nearest = candidate
+				nearest_distance = distance
+	if nearest != _current_interactable:
+		_current_interactable = nearest
+		EventBus.interaction_prompt_changed.emit(nearest.prompt_key if nearest != null else "")
+
+
+func enter_vehicle(target: RaycastVehicle) -> void:
+	if is_driving() or target.has_driver:
+		return
+	vehicle = target
+	vehicle.has_driver = true
+	velocity = Vector3.ZERO
+	_visual.hide()
+	_shape.disabled = true
+	if camera != null:
+		camera.follow_vehicle(vehicle)
+	EventBus.player_entered_vehicle.emit(vehicle)
+
+
+## Leaves the vehicle at a free spot. Returns false when everything is blocked.
+func exit_vehicle() -> bool:
+	var spot := _find_exit_spot()
+	if not spot.is_finite():
+		return false
+	var left := vehicle
+	vehicle = null
+	left.release_controls()
+	global_position = spot
+	velocity = Vector3(left.linear_velocity.x, 0.0, left.linear_velocity.z)
+	_visual.rotation.y = left.global_rotation.y
+	_visual.show()
+	_shape.disabled = false
+	reset_physics_interpolation()
+	if camera != null:
+		camera.follow_player(self)
+	EventBus.player_exited_vehicle.emit(left)
+	return true
+
+
+func _find_exit_spot() -> Vector3:
+	var yaw := Basis(Vector3.UP, vehicle.global_rotation.y)
+	var center := vehicle.global_position
+	var half := vehicle.data.body_size * 0.5
+	for direction in EXIT_DIRECTIONS:
+		var offset := direction * (half + Vector3.ONE * EXIT_MARGIN)
+		var spot := _snap_to_ground(center + yaw * offset)
+		if spot.is_finite() and _is_free(spot):
+			return spot
+	var roof := center + Vector3.UP * (vehicle.data.body_size.y + 0.3)
+	return roof if _is_free(roof) else Vector3.INF
+
+
+func _snap_to_ground(spot: Vector3) -> Vector3:
+	var query := PhysicsRayQueryParameters3D.create(
+			spot + Vector3.UP, spot + Vector3.DOWN * EXIT_DROP_CHECK, PhysicsLayers.WORLD)
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		return Vector3.INF
+	var ground: Vector3 = hit["position"]
+	return ground + Vector3.UP * 0.05
+
+
+func _is_free(spot: Vector3) -> bool:
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = _shape.shape
+	query.transform = Transform3D(Basis.IDENTITY, spot + _shape.position)
+	query.collision_mask = PhysicsLayers.WORLD | PhysicsLayers.VEHICLES | PhysicsLayers.PROPS
+	return get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()

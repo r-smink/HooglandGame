@@ -6,7 +6,7 @@ Goal: a playable, stable, fun vertical slice that grows per milestone.
 Windows build, target 60 fps at 1080p on a GTX 1660 class GPU.
 "Works and feels good" beats "many half finished features".
 
-**Current milestone: M1 (greybox).** Status is in `docs/PROGRESS.md`.
+**Current milestone: M1 (greybox), waiting for handling feedback.** Status is in `docs/PROGRESS.md`.
 
 ## Tech stack
 - Godot 4.8 (pinned, local in `tools/godot/`), GDScript, Jolt Physics, Forward+
