@@ -8,6 +8,8 @@ extends RefCounted
 ## --home=<household>    start inside a home, add /<spot> for a place in it
 ## --mission=<id>        start with this mission
 ## --tractor             use the tractor for --drive
+## --hero=<id>          play a new game as this person, without the choice. A saved game keeps its own hero
+## --select             show the choice, also in an automated run. --hero picks who is in front
 ## --walk               run forward first, for use with the other options
 ## --benchmark          measure the frame rate without vsync and quit
 ## --place=<number>     start at this place of world.json
@@ -23,6 +25,8 @@ var home: StringName = &""
 var home_spot: String = ""
 var mission: StringName = &""
 var tractor: bool = false
+var hero: StringName = &""
+var select: bool = false
 var screenshot_path: String = ""
 
 
@@ -45,6 +49,10 @@ static func from_args(args: PackedStringArray) -> LaunchOptions:
 			options.home_spot = parts[1] if parts.size() > 1 else ""
 		elif arg.begins_with("--mission="):
 			options.mission = StringName(arg.trim_prefix("--mission="))
+		elif arg.begins_with("--hero="):
+			options.hero = StringName(arg.trim_prefix("--hero="))
+		elif arg == "--select":
+			options.select = true
 		elif arg == "--tractor":
 			options.tractor = true
 		elif arg.begins_with("--place="):

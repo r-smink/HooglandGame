@@ -3,6 +3,11 @@ extends Node3D
 ## Knows everybody in people/data and places the people near the player.
 
 const FOLDER: String = "res://people/data"
+## The farmer, for when he takes the place of the hero. Not a person of his own.
+const FARMER_FILE: String = "res://people/data/boone.json"
+## Who has walked their path, in GameState.extra.
+const WALKED_KEY: String = "walked_paths"
+const EYE_SHARE: float = 0.9
 const PERSON: PackedScene = preload("res://people/person.tscn")
 const CREATE_DISTANCE: float = 120.0
 const REMOVE_DISTANCE: float = 150.0
@@ -12,53 +17,102 @@ const MAX_CREATED_PER_UPDATE: int = 4
 
 @export var player: Player
 
-var _people: Dictionary[StringName, Dictionary] = {}
+var _people: Dictionary[StringName, Dictionary] = load_people()
+var _farmer: Dictionary = _load_json(FARMER_FILE).get("farmer", {})
 var _present: Dictionary[StringName, Person] = {}
 var _next_line: Dictionary[StringName, int] = {}
 var _vehicles: Array[RaycastVehicle] = []
 var _since_update: float = INF
 
 
-func _init() -> void:
-	for file in DirAccess.get_files_at(FOLDER):
-		if file.ends_with(".json"):
-			_load_file(FOLDER.path_join(file))
-
-
 func _ready() -> void:
 	EventBus.player_entered_vehicle.connect(_on_vehicle_entered)
+	EventBus.flag_set.connect(_on_progress)
+	EventBus.mission_finished.connect(_on_progress)
 	if player != null and player.is_driving():
 		_on_vehicle_entered(player.vehicle)
 
 
-func _load_file(path: String) -> void:
-	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
-	if data is not Dictionary:
-		push_error("Not a people file: " + path)
-		return
-	var people: Array = (data as Dictionary).get("people", [])
-	for person: Dictionary in people:
-		var id := StringName(str(person.get("id", "")))
-		if id.is_empty() or _people.has(id):
-			push_error("Missing or double person id '%s' in %s" % [id, path])
+## Everybody in people/data by id. Needs no manager, so menus can use it.
+static func load_people() -> Dictionary[StringName, Dictionary]:
+	var people: Dictionary[StringName, Dictionary] = {}
+	for file in DirAccess.get_files_at(FOLDER):
+		if not file.ends_with(".json"):
 			continue
-		_people[id] = person
+		for person: Dictionary in _load_json(FOLDER.path_join(file)).get("people", []):
+			var id := StringName(str(person.get("id", "")))
+			if id.is_empty() or people.has(id):
+				push_error("Missing or double person id '%s' in %s" % [id, file])
+				continue
+			people[id] = person
+	return people
+
+
+static func _load_json(path: String) -> Dictionary:
+	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if data is Dictionary:
+		return data
+	push_error("Not a people file: " + path)
+	return {}
 
 
 func get_ids() -> Array[StringName]:
 	return _people.keys()
 
 
-## Returns the data of a person, empty when the id is unknown.
+## Who can be chosen as the hero, besides Boone.
+func get_playable() -> Array[StringName]:
+	var playable: Array[StringName] = []
+	for id in _people:
+		if bool(_people[id].get("playable", false)) and str(_people[id].get("kind", "adult")) == "adult":
+			playable.append(id)
+	return playable
+
+
+## Returns the data of the role itself, also when Boone plays it. Empty when the id is unknown.
 func get_person(id: StringName) -> Dictionary:
 	return _people.get(id, {})
 
 
-## The nickname if there is one, otherwise the name. Empty when the id is unknown.
+## Name of who plays a role: the nickname if there is one, otherwise the name. Empty when the id is unknown.
 func get_display_name(id: StringName) -> String:
+	var names := _get_names(Cast.get_actor(id))
+	return "" if names.is_empty() else names[0]
+
+
+## The names of the hero, the one on screen first. Meant for Cast.swap_names().
+func get_hero_names() -> PackedStringArray:
+	return _get_names(Cast.get_hero())
+
+
+func _get_names(actor: StringName) -> PackedStringArray:
+	var person := _farmer if actor == Cast.BOONE else get_person(actor)
+	var names := PackedStringArray()
+	for key: String in ["nickname", "name"]:
+		var text := str(person.get(key, ""))
+		if not text.is_empty() and text not in names:
+			names.append(text)
+	return names
+
+
+## The data of a role with the body and the lines of who plays it.
+func _get_cast_data(id: StringName) -> Dictionary:
 	var person := get_person(id)
-	var nickname := str(person.get("nickname", ""))
-	return nickname if not nickname.is_empty() else str(person.get("name", ""))
+	if Cast.get_actor(id) == id or person.is_empty():
+		return person
+	return person.merged(_farmer, true)
+
+
+## True when the flags and finished missions put somebody in the world.
+func is_around(id: StringName) -> bool:
+	var person := get_person(id)
+	return ((not person.has("appears_with") or _has_happened(person["appears_with"]))
+			and not (person.has("disappears_with") and _has_happened(person["disappears_with"])))
+
+
+static func _has_happened(flag_or_mission: Variant) -> bool:
+	var id := StringName(str(flag_or_mission))
+	return GameState.has_flag(id) or GameState.is_finished(id)
 
 
 ## Where somebody is, also when the person is not created. People whose home has not registered
@@ -74,7 +128,7 @@ func get_person_position(id: StringName) -> Vector3:
 
 ## The next chatter line of somebody.
 func get_chatter(id: StringName) -> String:
-	var lines: Array = get_person(id).get("chatter", [])
+	var lines: Array = _get_cast_data(id).get("chatter", [])
 	if lines.is_empty():
 		return ""
 	var index: int = _next_line.get(id, 0)
@@ -87,8 +141,28 @@ func get_present(id: StringName) -> Person:
 	return _present.get(id)
 
 
+## The place of somebody, or the end of the path that was walked before.
 func _resolve(id: StringName) -> Transform3D:
-	return WorldPoints.resolve(get_person(id).get("at"))
+	var person := get_person(id)
+	var at := WorldPoints.resolve(person.get("at"))
+	if not _has_walked(id) or not at.origin.is_finite():
+		return at
+	for point: Variant in person.get("path", []):
+		var next := WorldPoints.resolve(point).origin
+		if next.is_finite():
+			next.y = at.origin.y
+			var step := next - at.origin
+			at = Transform3D(Basis(Vector3.UP, atan2(-step.x, -step.z)), next)
+	return at
+
+
+func _has_walked(id: StringName) -> bool:
+	return (GameState.extra.get(WALKED_KEY, []) as Array).has(String(id))
+
+
+## Looks in the next step who comes and goes.
+func _on_progress(_id: StringName) -> void:
+	_since_update = INF
 
 
 func _physics_process(delta: float) -> void:
@@ -106,10 +180,10 @@ func update_present() -> void:
 	var created := 0
 	for id in _people:
 		if _present.has(id):
-			if _present[id].global_position.distance_to(center) > REMOVE_DISTANCE:
+			if _present[id].global_position.distance_to(center) > REMOVE_DISTANCE or not is_around(id):
 				_present[id].queue_free()
 				_present.erase(id)
-		elif created < MAX_CREATED_PER_UPDATE:
+		elif created < MAX_CREATED_PER_UPDATE and is_around(id):
 			var at := _resolve(id)
 			if at.origin.is_finite() and at.origin.distance_to(center) < CREATE_DISTANCE:
 				_create(id, at)
@@ -120,7 +194,17 @@ func _create(id: StringName, at: Transform3D) -> void:
 	var person: Person = PERSON.instantiate()
 	person.name = String(id)
 	person.player = player
-	person.setup(_people[id], at, get_display_name(id))
+	var data := _get_cast_data(id)
+	if data.has("path"):
+		if _has_walked(id):
+			data = data.duplicate()
+			data.erase("path")
+		else:
+			var walked: Array = GameState.extra.get_or_add(WALKED_KEY, [])
+			walked.append(String(id))
+	var hero: Dictionary = _farmer if Cast.get_hero() == Cast.BOONE else get_person(Cast.get_hero())
+	person.player_eyes = PersonVisual.get_height(hero.get("look", {}), "adult") * EYE_SHARE
+	person.setup(data, at, get_display_name(id))
 	for vehicle in _vehicles:
 		if is_instance_valid(vehicle):
 			person.ignore_vehicle(vehicle)

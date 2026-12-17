@@ -2,6 +2,8 @@ class_name DialogueBox
 extends PanelContainer
 ## Subtitles with the name of the speaker. Lines go on by themselves, E skips.
 
+signal line_shown(who: String, text: String)
+
 const BASE_SECONDS: float = 1.6
 const SECONDS_PER_CHARACTER: float = 0.055
 
@@ -55,3 +57,4 @@ func _next() -> void:
 	_text.text = str(line["text"])
 	_seconds_left = BASE_SECONDS + _text.text.length() * SECONDS_PER_CHARACTER
 	show()
+	line_shown.emit(_who.text, _text.text)

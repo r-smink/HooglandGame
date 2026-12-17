@@ -282,3 +282,24 @@ msgstr "Dit gras mag je nog niet maaien, volg eerst het verhaal"
 
 msgid "FARM_HARVEST_LOCKED"
 msgstr "Dit gewas is nog niet rijp, volg eerst het verhaal"
+
+msgid "HERO_TITLE"
+msgstr "Wie ben jij?"
+
+msgid "HERO_IS_BOONE"
+msgstr "Boone is de boer. Iedereen in Hoogland blijft gewoon zichzelf."
+
+msgid "HERO_TRADE"
+msgstr "{hero} wordt de boer. Boone krijgt het huis en de missies van {hero}."
+
+msgid "HERO_TRADE_PLACE"
+msgstr "{hero} wordt de boer. Boone neemt de plek van {hero} in het dorp over."
+
+msgid "HERO_START"
+msgstr "Spelen als %s"
+
+msgid "MENU_NEW_GAME_HINT"
+msgstr "Bij een nieuw spel kun je ook een ander personage kiezen."
+
+msgid "GAME_TITLE"
+msgstr "GTA Hoogland"

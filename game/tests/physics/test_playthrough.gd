@@ -3,10 +3,13 @@ extends GutTest
 ## It jumps to the goals and fakes farm work and shopping, the mission system itself is real.
 
 const MAX_FRAMES_PER_STEP: int = 4000
+## Besides every mission that starts with the hero or has the hero in it.
+const ALWAYS_PLAYED: Array[StringName] = [&"story_01", &"tolsma_04"]
 
 var _main: Node = null
 var _player: Player = null
 var _missions: Missions = null
+var _shown: Array[PackedStringArray] = []
 
 
 func before_each() -> void:
@@ -23,16 +26,7 @@ func test_all_missions_can_be_finished() -> void:
 	if not FileAccess.file_exists("res://world/generated/world.json"):
 		pass_test("No generated world")
 		return
-	var scene: PackedScene = load("res://core/main.tscn")
-	_main = add_child_autofree(scene.instantiate())
-	_player = _main.get_node("%Player")
-	await wait_until(func() -> bool: return not _main.get("_is_travelling"), 60.0)
-	for child in _main.get_children():
-		if child is Missions:
-			_missions = child
-	assert_not_null(_missions)
-	_main.set_physics_process(false)
-	_player.process_mode = Node.PROCESS_MODE_DISABLED
+	await _start_main()
 	var total := _missions.book.by_id.size()
 	var finished := 0
 	while finished < total:
@@ -49,7 +43,119 @@ func test_all_missions_can_be_finished() -> void:
 	gut.p("Finished %d missions, %.2f euros left" % [finished, GameState.get_euros()])
 
 
-func _play(mission: Dictionary) -> bool:
+func _start_main() -> void:
+	var scene: PackedScene = load("res://core/main.tscn")
+	_main = add_child_autofree(scene.instantiate())
+	_player = _main.get_node("%Player")
+	await wait_until(func() -> bool: return not _main.get("_is_travelling"), 60.0)
+	_missions = _main.get("_missions")
+	assert_not_null(_missions)
+	_main.set_physics_process(false)
+	_player.process_mode = Node.PROCESS_MODE_DISABLED
+
+
+func test_missions_as_jorrit() -> void:
+	await _play_as(&"jorrit")
+
+
+func test_missions_as_rosan() -> void:
+	await _play_as(&"rosan")
+
+
+func test_missions_as_roy() -> void:
+	await _play_as(&"roy")
+
+
+## Plays the missions that have the hero in them, with Boone in that place, and checks every name on screen.
+func _play_as(hero: StringName) -> void:
+	if not FileAccess.file_exists("res://world/generated/world.json"):
+		pass_test("No generated world")
+		return
+	GameState.hero = hero
+	await _start_main()
+	var people := _missions.people
+	var names := people.get_hero_names()
+	assert_false(names.has("Boone"), "The hero has an own name")
+	assert_eq(people.get_display_name(hero), "Boone")
+	var home := _missions.homes.get_entrance(StringName(str(people.get_person(hero)["household"])))
+	var at := people.get_person_position(hero)
+	assert_lt(Vector2(at.x - home.x, at.z - home.z).length(), 20.0, "Boone lives in the home of the hero")
+	_missions.hud.dialogue.line_shown.connect(func(who: String, text: String) -> void:
+		_shown.append(PackedStringArray([who, text])))
+	var played := 0
+	var started_by_talking := 0
+	for id in _missions.book.by_id:
+		var mission := _missions.book.by_id[id]
+		if id not in ALWAYS_PLAYED and not _has_hero(mission, hero, names):
+			continue
+		_check_label(str(mission["title"]), _missions.get_text(str(mission["title"]), mission), names)
+		_check_label(str(mission["summary"]), _missions.get_text(str(mission["summary"]), mission), names)
+		_shown.clear()
+		for earlier: String in mission.get("requires", []):
+			GameState.finished_missions[StringName(earlier)] = true
+		# The giver is Boone now, talking to him still starts the missions of the hero.
+		var is_next := _missions.book.get_available().has(mission)
+		started_by_talking += int(is_next and StringName(str(mission["start"].get("person", ""))) == hero)
+		if not await _play(mission, not is_next):
+			return
+		_check_dialogue(mission, hero, names)
+		played += 1
+	assert_gt(played, 5)
+	assert_gt(started_by_talking, 0, "Boone gives a mission in the place of the hero")
+	gut.p("Played %d missions as %s" % [played, names[0]])
+
+
+func _has_hero(mission: Dictionary, hero: StringName, names: PackedStringArray) -> bool:
+	if StringName(str(mission["start"].get("person", ""))) == hero:
+		return true
+	for step: Dictionary in mission["steps"]:
+		if StringName(str(step.get("person", ""))) == hero or _count(str(step["text"]), names) > 0:
+			return true
+	return _get_lines(mission).any(func(line: Dictionary) -> bool:
+		return StringName(str(line["who"])) == hero or _count(str(line["text"]), names) > 0)
+
+
+## All dialogue of a mission, in the order in which it is shown.
+func _get_lines(mission: Dictionary) -> Array:
+	var lines: Array = mission["intro"].duplicate()
+	for step: Dictionary in mission["steps"]:
+		lines.append_array(step.get("lines", []))
+	return lines + mission["outro"]
+
+
+func _check_dialogue(mission: Dictionary, hero: StringName, names: PackedStringArray) -> void:
+	var lines := _get_lines(mission)
+	assert_eq(_shown.size(), lines.size(), "%s: all lines are shown" % mission["id"])
+	for index in mini(_shown.size(), lines.size()):
+		var who := str(lines[index]["who"])
+		if who == "boone":
+			assert_eq(_shown[index][0], names[0], str(mission["id"]))
+		elif StringName(who) == hero:
+			assert_eq(_shown[index][0], "Boone", str(mission["id"]))
+		_check_label(str(lines[index]["text"]), _shown[index][1], names)
+
+
+## Where the data says Boone the screen says the hero, and the other way around.
+func _check_label(source: String, shown: String, names: PackedStringArray) -> void:
+	if _count(shown, names) != _count(source, ["Boone"]) or _count(shown, ["Boone", "Boontje"]) != _count(source, names):
+		fail_test("Wrong names in '%s', from '%s'" % [shown, source])
+
+
+## Splits into words without the code under test.
+func _count(text: String, names: PackedStringArray) -> int:
+	var found := 0
+	for word in text.replace("-", " ").split(" ", false):
+		var plain := ""
+		for character in word:
+			if character.to_lower() != character.to_upper():
+				plain += character
+		for person_name in names:
+			if plain == person_name or plain == person_name + "s" or plain == person_name + "dag":
+				found += 1
+	return found
+
+
+func _play(mission: Dictionary, skips_order: bool = false) -> bool:
 	var id := str(mission["id"])
 	_leave_vehicle()
 	var start: Dictionary = mission["start"]
@@ -59,7 +165,10 @@ func _play(mission: Dictionary) -> bool:
 			fail_test(id + ": giver has no position")
 			return false
 		_player.global_position = at
-		EventBus.person_talked.emit(StringName(str(start["person"])))
+		if skips_order:
+			_missions.start_mission(mission)
+		else:
+			EventBus.person_talked.emit(StringName(str(start["person"])))
 	else:
 		_missions.start_mission(mission)
 	if _missions.run == null or _missions.run.mission != mission:
@@ -80,6 +189,9 @@ func _play(mission: Dictionary) -> bool:
 		_missions.hud.dialogue.set("_seconds_left", 0.0)
 		if not _missions.get("_is_talking"):
 			_do_step(run, id)
+			if Cast.is_swapped() and _missions.run == run and not run.get_step().is_empty():
+				var goal_text: String = _missions.call("_get_goal_text")
+				_check_label(str(run.get_step()["text"]), goal_text, _missions.people.get_hero_names())
 		await get_tree().process_frame
 	Input.action_release("interact")
 	if not GameState.is_finished(StringName(id)):
@@ -95,6 +207,8 @@ func _do_step(run: MissionRun, id: String) -> void:
 	Input.action_release("interact")
 	_use_vehicle(str(step.get("vehicle", "any")))
 	var goal: Vector3 = _missions.call("_get_goal_at")
+	if run.get_type() == "talk" and not _missions.people.get_person_position(StringName(str(step["person"]))).is_finite():
+		fail_test("%s: nobody knows where %s is" % [id, step["person"]])
 	if goal.is_finite():
 		_player.global_position = goal
 	elif run.get_type() != "pay":

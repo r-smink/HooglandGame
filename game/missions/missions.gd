@@ -32,6 +32,10 @@ var _carried: Dictionary[StringName, float] = {}
 var _is_talking: bool = false
 var _entrances: Array[Vector3] = []
 var _was_wrong_vehicle: bool = false
+## Last known place of the person of a talk step. Somebody who still has to appear does so near the player.
+var _talk_position: Vector3 = Vector3.INF
+## Missions that play with the two names of the hero, filled when needed.
+var _name_jokes: Dictionary[StringName, bool] = {}
 
 @onready var hud: MissionHud = %MissionHud
 
@@ -68,10 +72,33 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func get_display_name(who: String) -> String:
-	if who == "boone":
-		return "Boone"
 	var person_name := people.get_display_name(StringName(who))
-	return person_name if not person_name.is_empty() else who
+	return person_name if not person_name.is_empty() else get_text(who)
+
+
+## A text from the data with the names of who plays which role. People get the same names in a whole mission.
+func get_text(text: String, mission: Dictionary = {}) -> String:
+	if not Cast.is_swapped():
+		return text
+	var hero_names := people.get_hero_names()
+	return Cast.swap_names(text, hero_names, _has_name_joke(mission, hero_names))
+
+
+func _get_title(mission: Dictionary) -> String:
+	return get_text(str(mission["title"]), mission)
+
+
+func _has_name_joke(mission: Dictionary, hero_names: PackedStringArray) -> bool:
+	if mission.is_empty():
+		return false
+	var id := StringName(str(mission["id"]))
+	if not _name_jokes.has(id):
+		var lines: Array = mission["intro"] + mission["outro"]
+		for step: Dictionary in mission["steps"]:
+			lines.append_array(step.get("lines", []))
+		_name_jokes[id] = lines.any(func(line: Dictionary) -> bool:
+			return Cast.uses_two_names(str(line["text"]), hero_names))
+	return _name_jokes[id]
 
 
 # Offers
@@ -92,7 +119,7 @@ func _update_offers() -> void:
 		if start.has("at"):
 			var at := WorldPoints.resolve(start["at"]).origin
 			var marker := MissionMarker.create(_get_color(mission), 1.2, at.y > INDOOR_HEIGHT,
-					tr("PROMPT_START_MISSION") % str(mission["title"]))
+					tr("PROMPT_START_MISSION") % _get_title(mission))
 			add_child(marker)
 			marker.global_position = at
 			marker.used.connect(start_mission.bind(mission))
@@ -131,7 +158,8 @@ func _get_log_lines() -> PackedStringArray:
 	var lines := PackedStringArray()
 	for mission in book.get_available():
 		var distance := player.global_position.distance_to(_get_reachable(_get_start_position(mission)))
-		lines.append("%s (%d m)\n   %s" % [mission["title"], roundi(distance), mission["summary"]])
+		lines.append("%s (%d m)\n   %s" % [
+				_get_title(mission), roundi(distance), get_text(str(mission["summary"]), mission)])
 	return lines
 
 
@@ -147,7 +175,7 @@ func start_mission(mission: Dictionary) -> void:
 	_carried.clear()
 	_update_offers()
 	EventBus.mission_started.emit(StringName(str(mission["id"])))
-	hud.show_title(str(mission["title"]))
+	hud.show_title(_get_title(mission))
 	_say(mission["intro"], run.next_step)
 
 
@@ -158,7 +186,7 @@ func _say(lines: Array, then: Callable) -> void:
 	_is_talking = true
 	var named: Array[Dictionary] = []
 	for line: Dictionary in lines:
-		named.append({"who": get_display_name(str(line["who"])), "text": line["text"]})
+		named.append({"who": get_display_name(str(line["who"])), "text": get_text(str(line["text"]), run.mission)})
 	var speaker := run
 	hud.dialogue.say(named, func() -> void:
 		_is_talking = false
@@ -170,6 +198,7 @@ func _on_step_started(step: Dictionary) -> void:
 	_clear_goal()
 	var type := run.get_type()
 	if type == "talk":
+		_talk_position = player.global_position
 		return
 	_show_goal(type)
 	if step.has("lines"):
@@ -196,6 +225,7 @@ func _show_goal(type: String) -> void:
 		for index in points.size():
 			var pickup := Pickup.new()
 			pickup.index = index
+			pickup.item = StringName(str(step["item"]))
 			pickup.position = WorldPoints.resolve(points[index]).origin
 			add_child(pickup)
 			_pickups.append(pickup)
@@ -311,6 +341,7 @@ func _take_pickups(step: Dictionary) -> void:
 		_carried[item] = _carried.get(item, 0.0) + 1.0
 		_pickups.erase(pickup)
 		pickup.queue_free()
+		Pickup.play_taken(self, item)
 		run.take_pickup(pickup.index)
 		return
 
@@ -318,7 +349,7 @@ func _take_pickups(step: Dictionary) -> void:
 func _try_to_pay() -> void:
 	if run == null or _is_talking or run.get_type() != "pay":
 		return
-	if GameState.pay(float(run.get_step()["euros"]), str(run.mission["title"])):
+	if GameState.pay(float(run.get_step()["euros"]), _get_title(run.mission)):
 		run.advance()
 
 
@@ -338,7 +369,7 @@ func _on_person_talked(id: StringName) -> void:
 			if StringName(str(mission["start"].get("person", ""))) == id:
 				start_mission(mission)
 				return
-	hud.dialogue.say([{"who": people.get_display_name(id), "text": people.get_chatter(id)}], Callable())
+	hud.dialogue.say([{"who": people.get_display_name(id), "text": get_text(people.get_chatter(id))}], Callable())
 
 
 func _on_steps_done() -> void:
@@ -356,8 +387,8 @@ func _finish() -> void:
 	for flag: String in reward.get("flags", []):
 		GameState.set_flag(StringName(flag))
 	GameState.finished_missions[StringName(str(mission["id"]))] = true
-	GameState.earn(float(reward.get("euros", 0.0)), str(mission["title"]))
-	hud.show_result(tr("MISSION_DONE"), str(mission["title"]))
+	GameState.earn(float(reward.get("euros", 0.0)), _get_title(mission))
+	hud.show_result(tr("MISSION_DONE"), _get_title(mission))
 	EventBus.mission_finished.emit(StringName(str(mission["id"])))
 	_update_offers()
 
@@ -388,7 +419,10 @@ func _get_goal_at() -> Vector3:
 	if run == null:
 		return Vector3.INF
 	if run.get_type() == "talk":
-		return people.get_person_position(StringName(str(run.get_step()["person"])))
+		var at := people.get_person_position(StringName(str(run.get_step()["person"])))
+		if at.is_finite():
+			_talk_position = at
+		return _talk_position
 	if run.get_type() == "collect":
 		var nearest := Vector3.INF
 		for pickup in _pickups:
@@ -429,7 +463,7 @@ func _get_goal_text() -> String:
 	var step := run.get_step()
 	if step.is_empty():
 		return ""
-	var text := str(step["text"])
+	var text := get_text(str(step["text"]), run.mission)
 	var target := run.get_target()
 	if run.get_type() in ["collect", "race", "event"] and target > 1.0:
 		text += " (%d/%d)" % [floori(run.progress), roundi(target)]

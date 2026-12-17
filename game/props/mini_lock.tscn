@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://props/meshes/mini_lock.res" id="1_yiakv"]
+
+[node name="MiniLock" type="MeshInstance3D" unique_id=259701742]
+mesh = ExtResource("1_yiakv")

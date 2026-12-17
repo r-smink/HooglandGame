@@ -33,7 +33,8 @@ func test_main_scene_shows_game_name() -> void:
 	main.set("test_level", load("res://levels/greybox.tscn"))
 	add_child_autofree(main)
 	var title: Label = main.get_node("%Title")
-	assert_eq(title.text, ProjectSettings.get_setting("application/config/name"))
+	assert_eq(title.text, "GAME_TITLE")
+	assert_eq(tr("GAME_TITLE"), "GTA Hoogland")
 
 
 func test_dutch_translation_is_active() -> void:

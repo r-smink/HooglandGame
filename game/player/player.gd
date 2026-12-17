@@ -6,6 +6,12 @@ extends CharacterBody3D
 const EXIT_DIRECTIONS: Array[Vector3] = [Vector3.LEFT, Vector3.RIGHT, Vector3.BACK, Vector3.FORWARD]
 const EXIT_MARGIN: float = 0.55
 const EXIT_DROP_CHECK: float = 2.0
+const BOONE_SCENE: PackedScene = preload("res://characters/boone.tscn")
+const PERSON_SCENE: PackedScene = preload("res://people/person_visual.tscn")
+## The shape, reach and camera in the scenes fit this height in meters.
+const BOONE_HEIGHT: float = 1.85
+const MIN_HEIGHT: float = 1.3
+const MAX_HEIGHT: float = 2.0
 
 @export var data: PlayerData
 @export var camera: FollowCamera
@@ -17,15 +23,58 @@ var _time_since_floor: float = 0.0
 var _time_since_jump_press: float = INF
 var _current_interactable: Interactable = null
 var _current_prompt: String = ""
+var _hero: StringName = Cast.BOONE
+var _look: Dictionary = {}
 
 @onready var _visual: Node3D = %Visual
-@onready var _boone: Boone = %Boone
+## Boone himself, or the PersonVisual of another hero.
+@onready var _body: Boone = %Boone
 @onready var _shape: CollisionShape3D = %Shape
 @onready var _reach: Area3D = %Reach
+@onready var _base_capsule: CapsuleShape3D = _shape.shape
+@onready var _base_camera_height: float = camera.foot_height if camera != null else 0.0
 
 
 func _ready() -> void:
 	stamina = Stamina.new(data)
+	if _hero != Cast.BOONE:
+		_change_body()
+
+
+## Gives the player the body of a hero. look comes from the people data and is not used for Boone.
+func set_hero(id: StringName, look: Dictionary) -> void:
+	_hero = id
+	_look = look
+	if is_node_ready():
+		_change_body()
+
+
+func _change_body() -> void:
+	_visual.remove_child(_body)
+	_body.queue_free()
+	var height := BOONE_HEIGHT
+	if _hero == Cast.BOONE:
+		_body = BOONE_SCENE.instantiate()
+	else:
+		var person: PersonVisual = PERSON_SCENE.instantiate()
+		person.setup(_look)
+		height = clampf(PersonVisual.get_height(_look, "adult"), MIN_HEIGHT, MAX_HEIGHT)
+		_body = person
+	_visual.add_child(_body)
+	_body.update_motion(0.0, 0.0, true, 0.01)
+	_fit_to(height / BOONE_HEIGHT)
+	reset_physics_interpolation()
+
+
+## The feet stay at the origin, so nobody sinks into the floor.
+func _fit_to(size: float) -> void:
+	var capsule: CapsuleShape3D = _base_capsule.duplicate()
+	capsule.height = _base_capsule.height * size
+	_shape.shape = capsule
+	_shape.position.y = capsule.height * 0.5
+	_reach.position.y = capsule.height * 0.5
+	if camera != null:
+		camera.foot_height = _base_camera_height * size
 
 
 func is_driving() -> bool:
@@ -79,7 +128,7 @@ func _move(delta: float) -> void:
 
 	_update_jump(delta)
 	move_and_slide()
-	_boone.update_motion(Vector2(velocity.x, velocity.z).length(), velocity.y, is_on_floor(), delta)
+	_body.update_motion(Vector2(velocity.x, velocity.z).length(), velocity.y, is_on_floor(), delta)
 
 	if not direction.is_zero_approx():
 		var target_yaw := atan2(-direction.x, -direction.z)

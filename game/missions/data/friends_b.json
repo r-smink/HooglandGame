@@ -545,7 +545,7 @@
       {"type": "talk", "text": "Vertel Kenn hoe de ronde ging", "person": "kenn", "lines": [
         {"who": "boone", "text": "Iedereen blij. En er hing een briefje bij de laatste deur."},
         {"who": "kenn", "text": "Een bedankje? Lees voor!"},
-        {"who": "boone", "text": "'Heerlijke melk. Groetjes aan Mark.'"},
+        {"who": "boone", "text": "'Heerlijke melk. Groetjes aan Mark. Of was het Kenn?'"},
         {"who": "alesha", "text": "Ik zeg niks. Ik drink gewoon mijn melk."}
       ]}
     ],
@@ -626,7 +626,7 @@
       {"type": "deliver", "text": "Breng 30 kg maïs naar het begin van de straat", "item": "maize", "count": 30, "at": [-312.3, 751], "radius": 5},
       {"type": "work", "text": "Maak er maïsslingers van en hang ze op", "at": [-312.3, 751], "seconds": 8, "label": "Maïsslingers maken", "radius": 3, "lines": [
         {"who": "Buurvrouw Toos", "text": "Wat mooi! Is dat voor Mark?"},
-        {"who": "boone", "text": "Voor Kenn, Toos. Met twee n'en."}
+        {"who": "boone", "text": "Voor Kenn, Toos. Let op de dubbele letter."}
       ]},
       {"type": "event", "text": "Koop 4 pakken koekjes bij de supermarkt of de Peut", "event": "bought", "count": 4, "match": {"item": "cookies"}, "sum": "count"},
       {"type": "deliver", "text": "Zet de koekjes op tafel bij Kenn en Alesha", "item": "cookies", "count": 4, "at": "home_kenn_table", "radius": 4},
@@ -641,7 +641,7 @@
         {"who": "roy", "text": "Trek maar strak, Boone! Het hele dorp moet het kunnen lezen!"}
       ]},
       {"type": "talk", "text": "Vertel Kenn wat er op de achterkant staat", "person": "kenn", "lines": [
-        {"who": "boone", "text": "Op de achterkant staat: 'Het feest van Kenn!' Met twee n'en."},
+        {"who": "boone", "text": "Op de achterkant staat: 'Het feest van Kenn!' Met de dubbele letter."},
         {"who": "kenn", "text": "Eindelijk! Helemaal goed geschreven!"},
         {"who": "alesha", "text": "Er staat nog iets onder, in kleine letters."},
         {"who": "boone", "text": "'Met dank aan Mark.'"},

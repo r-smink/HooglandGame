@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://props/meshes/mini_trumpet.res" id="1_i5vya"]
+
+[node name="MiniTrumpet" type="MeshInstance3D" unique_id=1206433607]
+mesh = ExtResource("1_i5vya")

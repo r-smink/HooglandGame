@@ -123,9 +123,20 @@ func load_state() -> bool:
 	return true
 
 
+## True when the player goes on with an earlier game.
+func is_loaded() -> bool:
+	return not _loaded.is_empty()
+
+
+## Saves a new game before the first step, with the player and the vehicles where they are now.
+func save_start() -> bool:
+	_last_outdoor = player.global_position
+	return save()
+
+
 ## Where the player was. The origin is infinite without a loaded game.
 func get_player_start() -> Transform3D:
-	if _loaded.is_empty():
+	if not is_loaded():
 		return Transform3D(Basis.IDENTITY, Vector3.INF)
 	var saved: Dictionary = _loaded["player"]
 	return Transform3D(Basis(Vector3.UP, float(saved["yaw"])), _to_vector(saved["position"]))
@@ -141,7 +152,7 @@ func place_vehicles(streamer: WorldStreamer) -> void:
 		var at := _to_vector(saved["position"])
 		vehicle.teleport(Transform3D(Basis(Vector3.UP, float(saved["yaw"])), at + Vector3.UP * 0.2))
 		vehicle.freeze = streamer != null and not streamer.is_ground_ready(at)
-	if _loaded.is_empty():
+	if not is_loaded():
 		return
 	var saved_player: Dictionary = _loaded["player"]
 	for vehicle in vehicles:

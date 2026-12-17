@@ -1,0 +1,65 @@
+{
+	"people": [
+		{
+			"id": "gerard", "appears_with": "story_01",
+			"name": "Gerard",
+			"nickname": "",
+			"kind": "adult",
+			"at": [415, -351.5, -90],
+			"gait": "hop",
+			"comes_to_player": 25,
+			"look": {
+				"skin": "#e2ab86",
+				"hair": "#7a4a2a",
+				"hair_style": "short",
+				"top": "#b8322a",
+				"bottom": "#3b4a3a",
+				"shoes": "#2c2320",
+				"height": 1.3,
+				"hat": "cap",
+				"glasses": false,
+				"beard": true,
+				"build": "regular",
+				"top_style": "sweater"
+			},
+			"chatter": [
+				"Ik ben niet boos. Dit is mijn vrolijke gezicht. Kijk maar goed!",
+				"Twee wielen is gokken. Vier wielen is techniek.",
+				"Een bel is voor amateurs. Een heer gebruikt een trompetje.",
+				"Ik hou heel Hoogland in de gaten. De ene helft voor de koffie, de andere helft erna.",
+				"Jij bent in orde. Dat zeg ik niet snel, en ik zeg het ook niet hard. JIJ BENT IN ORDE!"
+			]
+		},
+		{
+			"id": "kevin",
+			"name": "Kevin",
+			"nickname": "",
+			"kind": "adult",
+			"at": [383.6, -174, 180],
+			"appears_with": "kevin_seen",
+			"path": [[383.6, -163], [384.5, -155.5]],
+			"holds": "keys",
+			"look": {
+				"skin": "#e4b08c",
+				"hair": "#5c3f28",
+				"hair_style": "short",
+				"top": "#2e3440",
+				"bottom": "#44597a",
+				"shoes": "#e6e2da",
+				"height": 1.81,
+				"hat": "none",
+				"glasses": false,
+				"beard": false,
+				"build": "regular",
+				"top_style": "sweater"
+			},
+			"chatter": [
+				"Hoi! Ik was toevallig in de buurt. Dat ben ik wel vaker.",
+				"Lekker weertje, hè? Precies goed voor een ommetje.",
+				"Sleutels, hè. Je hebt er altijd meer dan sloten.",
+				"Doe de groeten aan de koeien. Aan allemaal, dan vergeet ik er geen een.",
+				"Ik weet altijd een kortere route. Soms duurt hij wel wat langer."
+			]
+		}
+	]
+}

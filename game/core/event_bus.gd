@@ -22,4 +22,10 @@ signal blip_changed(id: StringName, position: Vector3, color: Color)
 signal mission_started(mission_id: StringName)
 signal mission_finished(mission_id: StringName)
 signal mission_failed(mission_id: StringName, reason: String)
+## Requests to the player: damage from an accident, and energy spent on hard work (0 to 100).
+signal player_hurt(amount: float, cause: StringName)
+signal effort_spent(amount: float)
+signal health_changed(ratio: float)
+## The player took a car from traffic. The street places the driver here, on foot.
+signal driver_left(position: Vector3, yaw: float)
 @warning_ignore_restore("unused_signal")

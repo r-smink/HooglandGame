@@ -21,4 +21,5 @@ The file `tools/mapgen/data/osm_hoogland.json.gz` and the generated world are de
 | Character Boone | Modelled in code after the reference images supplied by the project owner (`reference/Boone_Reference.zip`) |
 | Coat of arms of Hoogland (`reference/hoogland_wapen.svg`) | Supplied by the project owner, used as icon and on the title card. Origin and license of the file are not checked |
 | People, animals, tractor, crops, homes and furniture | Made in code for this project |
+| Props of the stolen bike mission (lock, bags, trumpet, keys, bike) and the pickup sounds | Made in code for this project |
 | Street furniture, trees, ground and facade textures | Made in code for this project |

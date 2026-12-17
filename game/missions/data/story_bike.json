@@ -1,0 +1,128 @@
+{
+	"missions": [
+		{
+			"id": "story_bike",
+			"chain": "story",
+			"order": 2,
+			"title": "Vier wielen, geen fiets",
+			"summary": "De fiets van Gerard is gestolen. Hij is woedend, en jij bent de eerste die hij tegenkomt.",
+			"requires": ["story_01"],
+			"requires_flags": [],
+			"start": {"person": "gerard"},
+			"reward": {"euros": 80},
+			"intro": [
+				{"who": "gerard", "text": "Jij daar! Ja, jij! Sta je stil? Dan heb je tijd. Mijn fiets is gestolen!"},
+				{"who": "boone", "text": "Rustig, rustig. Waarom hup je zo?"},
+				{"who": "gerard", "text": "Dit is geen huppen, dit is woede! Als ik stil ga staan, ontplof ik."},
+				{"who": "boone", "text": "Goed, blijf maar huppen. Wat is het voor fiets?"},
+				{"who": "gerard", "text": "Een piepkleine, met zijwieltjes. Vier wielen, nul keer gevallen. Reken zelf maar uit wie hier slim is."},
+				{"who": "boone", "text": "En de dader? Heb je iemand gezien?"},
+				{"who": "gerard", "text": "Van achteren! Gewoon postuur, donkere trui, spijkerbroek, bruin haar. En hij liep heel verdacht normaal."},
+				{"who": "boone", "text": "Gerard, dat is half Hoogland."},
+				{"who": "gerard", "text": "Dan is half Hoogland verdacht! Begin maar op de hoek van de Kerklaan en de Berkenlaan. Daar stond hij. Op slot!"},
+				{"who": "gerard", "text": "Ik blijf hier en hou de andere helft in de gaten. Ik bel je. Vaak."}
+			],
+			"steps": [
+				{"type": "goto", "text": "Ga naar de hoek van de Kerklaan en de Berkenlaan, waar de fiets stond", "at": [358, -362], "radius": 6},
+				{
+					"type": "collect",
+					"text": "Bekijk wat er op de stoep ligt",
+					"item": "mini_lock",
+					"label": "Piepklein hangslot",
+					"at": [[360, -359.5]],
+					"lines": [
+						{"who": "boone", "text": "Geen fiets. Wel een plek waar een fiets ontbreekt. Een heel kleine plek."},
+						{"who": "boone", "text": "Hé, daar glimt iets."}
+					]
+				},
+				{
+					"type": "collect",
+					"text": "Volg de Berkenlaan en zoek verder",
+					"item": "mini_bags",
+					"label": "Mini fietstasjes",
+					"at": [[339.5, -266.5]],
+					"lines": [
+						{"who": "boone", "text": "Een hangslotje. Opengeknipt. Daar heb je geen betonschaar voor nodig, een nagelknipper is genoeg."},
+						{"who": "gerard", "text": "Met Gerard! Heb je hem al?"},
+						{"who": "boone", "text": "Ik heb het slot. In twee helften."},
+						{"who": "gerard", "text": "Dat was het zwaarste slot uit de winkel! Nou ja, van dat schap. Er zaten twee sleuteltjes bij, en die ben ik ook kwijt."},
+						{"who": "gerard", "text": "Er zitten tasjes op die fiets. Volg de Berkenlaan, die tasjes klapperen overal af!"}
+					]
+				},
+				{
+					"type": "goto",
+					"text": "Kijk in de eerste straat van het briefje: de Eikenlaan",
+					"at": [425, -232],
+					"radius": 6,
+					"lines": [
+						{"who": "boone", "text": "Fietstasjes. Er past precies één boterham in. Een halve, als er kaas op zit."},
+						{"who": "boone", "text": "En een briefje: 'Eikenlaan. Of Kastanjelaan.' Dit is een dader die ook niet kan kiezen."},
+						{"who": "gerard", "text": "Met Gerard! Zit mijn trompetje nog in de tas?"},
+						{"who": "boone", "text": "Een trompetje? Nee, de tasjes zijn verder leeg."},
+						{"who": "gerard", "text": "Mijn toeter! Een bel is voor amateurs. Nu is het oorlog. Begin bij de Eikenlaan, dat is alfabetisch!"}
+					]
+				},
+				{
+					"type": "work",
+					"text": "Gluur over de heg (hou E ingedrukt)",
+					"at": [425, -232],
+					"seconds": 4,
+					"label": "Over de heg gluren",
+					"radius": 6,
+					"lines": [
+						{"who": "boone", "text": "Wacht. Achter die heg. Een wieltje! Een heel klein wieltje!"}
+					]
+				},
+				{
+					"type": "collect",
+					"text": "Zoek in de tweede straat: de Kastanjelaan",
+					"item": "mini_trumpet",
+					"label": "Trompetje",
+					"at": [[428, -149]],
+					"lines": [
+						{"who": "boone", "text": "Een tuinkabouter. Met een kruiwagen. Eén wiel, dus drie te weinig."},
+						{"who": "gerard", "text": "Met Gerard! Ik hoorde je denken. Wat is er?"},
+						{"who": "boone", "text": "Ik heb een kabouter gevonden. Hij heeft niets gezien."},
+						{"who": "gerard", "text": "Dat zeggen ze allemaal! Schrijf zijn naam op en ga door naar de Kastanjelaan!"}
+					]
+				},
+				{
+					"type": "goto",
+					"text": "Loop verder de Kastanjelaan in",
+					"at": [398, -153.5],
+					"radius": 5,
+					"vehicle": "foot",
+					"flags": ["kevin_seen"],
+					"lines": [
+						{"who": "boone", "text": "Het trompetje! Midden op de stoep. Even testen. Tuuut."},
+						{"who": "gerard", "text": "DAT IS HEM! Die toon herken ik uit duizenden! Een bes, met een deuk erin!"},
+						{"who": "boone", "text": "Je staat drie straten verderop, Gerard. En je hebt nog niet eens opgenomen."},
+						{"who": "gerard", "text": "Als de toeter daar ligt, is de fiets dichtbij. Loop door! Zachtjes! EN NIET SCHREEUWEN!"}
+					]
+				},
+				{
+					"type": "talk",
+					"text": "Er komt iemand uit een achtertuin. Maak een praatje",
+					"person": "kevin",
+					"lines": [
+						{"who": "boone", "text": "Goeiemiddag! Kom jij nou net uit die achtertuin?"},
+						{"who": "kevin", "text": "Wie, ik? O, ja. Dat is korter. Of langer. Het ligt eraan waar je heen moet."},
+						{"who": "boone", "text": "En waar moet je heen?"},
+						{"who": "kevin", "text": "Die kant op, ongeveer. Kevin, trouwens. Lekker weertje, hè?"},
+						{"who": "boone", "text": "Heerlijk. Zeg Kevin, heb jij hier toevallig een fiets gezien? Heel klein, met zijwieltjes?"},
+						{"who": "kevin", "text": "Een fiets... In Hoogland... Dat zijn er best veel. Maar ik zal erop letten."},
+						{"who": "boone", "text": "Wat een schattige sleuteltjes heb je daar. Waar zijn die van?"},
+						{"who": "kevin", "text": "Deze? Goeie vraag. Sleutels, hè. Je hebt er altijd meer dan sloten."}
+					]
+				}
+			],
+			"outro": [
+				{"who": "boone", "text": "Twee sleuteltjes. Piepklein. Voor een brievenbus te klein, voor een dagboek te groot. Maar voor een hangslotje..."},
+				{"who": "gerard", "text": "Met Gerard! Wat zie je? Wat hoor je? Waarom fluister je?"},
+				{"who": "boone", "text": "Ik zei nog niks. Ik kwam iemand tegen. Vast toeval."},
+				{"who": "gerard", "text": "Toeval? Toeval heeft nog nooit een fiets teruggebracht! Hier, 80 euro voor de moeite. Boos blijf ik gratis."},
+				{"who": "boone", "text": "Een slot zonder fiets, een toeter zonder fiets, en sleuteltjes zonder uitleg. Dit is nog niet voorbij."}
+			]
+		}
+	]
+}

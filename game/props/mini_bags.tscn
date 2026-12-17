@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://props/meshes/mini_bags.res" id="1_ru58p"]
+
+[node name="MiniBags" type="MeshInstance3D" unique_id=1843183629]
+mesh = ExtResource("1_ru58p")

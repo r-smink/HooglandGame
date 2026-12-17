@@ -2,6 +2,7 @@ extends Node
 ## Entry point of the game. Loads the world behind the title card and places the player.
 
 const GENERATED: String = "res://world/generated"
+const HERO_SELECT: PackedScene = preload("res://ui/hero_select.tscn")
 const FADE_SECONDS: float = 0.5
 ## Below this height something fell out of the world.
 const FALL_LIMIT: float = -8.0
@@ -15,6 +16,7 @@ var _is_travelling: bool = false
 var _homes: HomeManager = null
 var _missions: Missions = null
 var _is_automated: bool = false
+var _is_new_game: bool = false
 var _last_place: Transform3D = Transform3D.IDENTITY
 
 @onready var _title_card: Control = %TitleCard
@@ -34,7 +36,7 @@ var _last_place: Transform3D = Transform3D.IDENTITY
 
 
 func _ready() -> void:
-	_title.text = ProjectSettings.get_setting("application/config/name")
+	_add_pad_to_menus()
 	_version.text = tr("MAIN_VERSION") % ProjectSettings.get_setting("application/config/version")
 	_camera.follow_player(_player)
 	_hud.follow(_player, _camera)
@@ -47,6 +49,9 @@ func _ready() -> void:
 	_is_automated = options.is_automated()
 	if not _is_automated:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	# The choice of a hero waits for a person, so an automated run starts before it.
+	if options.select and _is_automated:
+		_start_automated_run(options)
 
 	if test_level != null:
 		_world.queue_free()
@@ -54,6 +59,7 @@ func _ready() -> void:
 		add_child(test_level.instantiate())
 		_title_card.hide()
 	elif _world.info != null:
+		await _choose_hero(options)
 		_add_gameplay()
 		await _enter_world(options)
 		if not options.home.is_empty():
@@ -64,12 +70,8 @@ func _ready() -> void:
 				_camera.yaw = spot.basis.get_euler().y
 		if _missions.book.by_id.has(options.mission):
 			_missions.start_mission(_missions.book.by_id[options.mission])
-	if options.is_automated():
-		var run := AutomatedRun.new()
-		run.options = options
-		run.player = _player
-		run.vehicle = _tractor if options.tractor else _vehicle
-		add_child(run)
+	if _is_automated and not options.select:
+		_start_automated_run(options)
 
 
 func _notification(what: int) -> void:
@@ -77,6 +79,40 @@ func _notification(what: int) -> void:
 		Engine.max_fps = BACKGROUND_FPS
 	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
 		Engine.max_fps = 0
+
+
+func _start_automated_run(options: LaunchOptions) -> void:
+	var run := AutomatedRun.new()
+	run.options = options
+	run.player = _player
+	run.vehicle = _tractor if options.tractor else _vehicle
+	add_child(run)
+
+
+## Decides who the farmer is. Must be done before _add_gameplay(), people and missions read it once.
+func _choose_hero(options: LaunchOptions) -> void:
+	var people := PeopleManager.load_people()
+	_is_new_game = not _economy.save_game.is_loaded()
+	if HeroSelect.is_needed(options, _economy.save_game.enabled, not _is_new_game):
+		var screen: HeroSelect = HERO_SELECT.instantiate()
+		# The last child gets the input first.
+		add_child(screen)
+		screen.open(people, options.hero if not options.hero.is_empty() else Cast.BOONE)
+		GameState.hero = await screen.chosen
+		screen.queue_free()
+	elif _is_new_game and not options.hero.is_empty():
+		GameState.hero = options.hero
+	GameState.hero = HeroSelect.get_valid_hero(GameState.hero, people)
+	_player.set_hero(GameState.hero, HeroSelect.get_look(GameState.hero, people))
+
+
+## The engine has no controller button to press a focused button in a menu.
+func _add_pad_to_menus() -> void:
+	var press := InputEventJoypadButton.new()
+	press.device = -1
+	press.button_index = JOY_BUTTON_A
+	if not InputMap.action_has_event("ui_accept", press):
+		InputMap.action_add_event("ui_accept", press)
 
 
 ## People, homes, farm and missions only make sense on the real map.
@@ -125,12 +161,18 @@ func _enter_world(options: LaunchOptions) -> void:
 	_world.streamer.load_progress.connect(_on_load_progress)
 	var start := info.places[clampi(options.place, 0, info.places.size() - 1)]
 	var saved := _economy.save_game.get_player_start()
-	if WorldPoints.has_point(options.point):
-		await _travel(WorldPoints.resolve(options.point))
-	elif saved.origin.is_finite():
+	var has_point := WorldPoints.has_point(options.point)
+	if saved.origin.is_finite() and not has_point:
 		await _continue_game(saved)
-	else:
-		await _travel(Transform3D(Basis(Vector3.UP, start.yaw), start.position))
+		return
+	var place := Transform3D(Basis(Vector3.UP, start.yaw), start.position)
+	if has_point:
+		place = WorldPoints.resolve(options.point)
+	if _is_new_game:
+		# Saved before loading, so the choice is never lost.
+		_put_down(place)
+		_economy.save_game.save_start()
+	await _travel(place)
 
 
 ## Like _travel(), but every vehicle goes to where it was saved.
@@ -161,13 +203,17 @@ func _travel(place: Transform3D) -> void:
 	_title_card.show()
 	_set_active(false)
 	if await _world.streamer.load_around(place.origin):
-		_vehicle.teleport(place.translated(Vector3.UP * 0.3))
-		if not _player.is_driving():
-			_player.teleport(place * Vector3(-2.4, 0.2, 2.0), place.basis.get_euler().y)
-		_camera.yaw = place.basis.get_euler().y
+		_put_down(place)
 	_set_active(true)
 	_is_travelling = false
 	_hide_title_card()
+
+
+func _put_down(place: Transform3D) -> void:
+	_vehicle.teleport(place.translated(Vector3.UP * 0.3))
+	if not _player.is_driving():
+		_player.teleport(place * Vector3(-2.4, 0.2, 2.0), place.basis.get_euler().y)
+	_camera.yaw = place.basis.get_euler().y
 
 
 func _hide_title_card() -> void:

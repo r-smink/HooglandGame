@@ -9,7 +9,7 @@ The friends of the owner are in the game at the owner's request. They are real p
   relationships, religion, work or looks beyond what is written here. Jokes are about the farm, the village, the weather.
 - Hanna (preschooler) and Hugo (baby) are always at home near their parents and only have sweet, harmless scenes: a lost
   cuddly toy, cookies, looking at cows. Never in a vehicle, in danger, hurt, scared or alone. Never mention their age.
-- People cannot be hurt. Vehicles and the player cannot harm them.
+- Friends, story people and children cannot be hit, shot or run over. They step aside.
 - No house numbers and no family names in texts on screen. First name or nickname, and the street, are fine.
 - No family names on screen. Personal data lives only in `game/people/data/` and `game/homes/homes.json`.
 - All other characters, shops and companies are fictional. The fuel station is called "Peut", as text, without a logo.
@@ -24,13 +24,27 @@ The friends of the owner are in the game at the owner's request. They are real p
 | vanleeuwen | `colin` (Colin, Kale), `cherly` (Cherly) | Waterschorpioen in Nieuwland, `door_vanleeuwen` |
 | smink_bik | `roy` (Roy, Ed), `michelle` (Michelle) | De Bik, `door_smink_bik` |
 | kenn | `kenn` (Kenn, Mark), `alesha` (Alesha) | De Bik, `door_kenn` |
+| vastenburg | `mitch` (Mitch, Mitetchh), `lusanne` (Lusanne) | De Koop, `door_vastenburg` |
 The player is Boone (`who`: `boone`), a farmer. Fictional people use other ids, in their own file in `people/data/`.
 
+## Life on the street
+- **Residents** (`street/`): fictional adults without names who walk on the pavements. The player can punch them: cartoonish,
+  without blood. They fall over, get up, and walk off angrily or run. Vehicles make them jump aside or tumble, they always get up.
+- **Traffic** (`traffic/`): cheap cars that follow the roads and become a real `RaycastVehicle` when the player takes one.
+  The driver steps out (`EventBus.driver_left`). Drivers and cars are fictional and have no real brands.
+- A body that can be punched is on the layer CHARACTERS and has `take_hit(from: Vector3, strength: float) -> void`.
+  `Person` does not have it.
+- **Health and stamina** (`player/`): 0 to 100. Health drops by `EventBus.player_hurt` (crashes, falls, being hit by a car),
+  stamina by sprinting, punching and `EventBus.effort_spent` (hard work). Without health the player wakes up at home.
+- **Air rifle** (`airgun/`): an item (`air_rifle`) for rats and tin cans only. It cannot be fired at people or animals other than rats.
+- **Saving**: in every home at the point "Opslaan", and after every mission.
+
 ## Choosing a hero (`core/cast.gd`)
-At a new game the player chooses who to be: Boone, or a person with `"playable": true` in the people data (adults only).
+At a new game the player chooses who to be: Boone, or a person with `"playable": true` in the people data: `jorrit`, `rick`, `wouter`, `jurn`, `kenn`, `colin` and `mitch`.
 The chosen person becomes the farmer. Boone takes that person's place: home, name label, missions and lines.
 - Mission data does not change. `boone` is the role of the player, `jorrit` is the role of the giver at the Sportlaan.
 - `Cast.get_actor(role)` gives who is seen and named. `Cast.swap_names(text, hero_names)` swaps names inside texts.
+- A mission with both names of the hero in one line gives Boone the nickname Boontje.
 - `GameState.hero` is the choice, saved in `extra`. It only changes at a new game, before the main scene loads its managers.
 
 ## The stolen bike (`story_bike`, second story mission)
@@ -101,6 +115,7 @@ Events, sent with `EventBus.game_event.emit(event, data)`:
 | `fuel_bought` | `fuel` (`petrol`, `diesel`, `red_diesel`), `liters`, `euros`, `vehicle` |
 | `vehicle_entered` | `vehicle` (`car`, `tractor`) |
 | `home_entered` | `home` (household id) |
+| `rat_shot` | none |
 Example: `{"type": "event", "event": "grass_mown", "sum": "m2", "count": 400, "text": "Maai 400 m2 gras"}`.
 
 Only these steps exist. A story like "repair the fence" is a `work` step, "deliver soup" is `collect` plus `deliver`.

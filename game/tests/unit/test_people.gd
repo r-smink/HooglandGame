@@ -16,6 +16,7 @@ var _people: PeopleManager
 
 
 func before_each() -> void:
+	GameState.reset()
 	_player = PLAYER.instantiate()
 	_player.process_mode = Node.PROCESS_MODE_DISABLED
 	add_child_autofree(_player)
@@ -29,6 +30,10 @@ func _place(id: StringName) -> void:
 	for friend in FRIENDS:
 		var at := SPOT if StringName(friend) == id else Vector3.INF
 		WorldPoints.register(StringName(str(_people.get_person(StringName(friend))["at"])), Transform3D(Basis.IDENTITY, at))
+
+
+func after_each() -> void:
+	GameState.reset()
 
 
 func after_all() -> void:
@@ -212,3 +217,315 @@ func test_bodies_are_cheap_and_stand_on_the_ground() -> void:
 		var height: float = person["look"]["height"]
 		if person["kind"] == "adult":
 			assert_between(bounds.end.y, height - 0.03, height + 0.14, "%s has the right height" % id)
+
+
+# --- Coming, going and moving ---------------------------------------------------------------
+
+## Adds a person who is not in the data. The place is at y 0, with a floor below it.
+func _add(fields: Dictionary) -> void:
+	var person := {"id": "test", "name": "Test", "kind": "adult", "at": [5000, 5000], "chatter": ["Hoi."], "look": {"height": 1.8}}
+	person.merge(fields, true)
+	_people._people[&"test"] = person
+
+
+func _add_box(at: Vector3, size: Vector3) -> StaticBody3D:
+	var body := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = size
+	shape.shape = box
+	body.add_child(shape)
+	body.position = at
+	add_child_autofree(body)
+	return body
+
+
+func _add_floor() -> void:
+	_add_box(Vector3(5000, -0.5, 5000), Vector3(200, 1, 200))
+
+
+func test_appears_and_leaves_with_flags() -> void:
+	_add({"appears_with": "seen", "disappears_with": "gone"})
+	_player.global_position = Vector3(5000, 0, 5010)
+	_people.update_present()
+	assert_null(_people.get_present(&"test"))
+	assert_eq(_people.get_person_position(&"test"), Vector3(5000, 0, 5000), "where he will be")
+	GameState.set_flag(&"seen")
+	await wait_physics_frames(3)
+	assert_not_null(_people.get_present(&"test"), "at once")
+	GameState.set_flag(&"gone")
+	await wait_physics_frames(3)
+	assert_null(_people.get_present(&"test"))
+
+
+func test_appears_after_a_mission() -> void:
+	_add({"appears_with": "story_01"})
+	_player.global_position = Vector3(5000, 0, 5010)
+	_people.update_present()
+	assert_null(_people.get_present(&"test"))
+	GameState.finished_missions[&"story_01"] = true
+	EventBus.mission_finished.emit(&"story_01")
+	await wait_physics_frames(3)
+	assert_not_null(_people.get_present(&"test"))
+
+
+func test_loaded_flags_count() -> void:
+	_add({"appears_with": "seen", "disappears_with": "story_bike"})
+	_player.global_position = Vector3(5000, 0, 5010)
+	GameState.from_dictionary({"flags": ["seen"]})
+	_people.update_present()
+	assert_not_null(_people.get_present(&"test"))
+	GameState.from_dictionary({"flags": ["seen"], "finished_missions": ["story_bike"]})
+	_people.update_present()
+	assert_null(_people.get_present(&"test"))
+
+
+func test_walks_a_path_once() -> void:
+	_add_floor()
+	_add({"path": [[5000, 4998], [5002, 4998]]})
+	_player.global_position = Vector3(5000, 0, 5010)
+	_people.update_present()
+	var end := Vector3(5002, 0, 4998)
+	assert_eq(_people.get_person_position(&"test"), Vector3(5000, 0, 5000))
+	await wait_physics_frames(400)
+	assert_almost_eq(_people.get_person_position(&"test").distance_to(end), 0.0, 0.05)
+	await wait_physics_frames(60)
+	assert_almost_eq(_people.get_person_position(&"test").distance_to(end), 0.0, 0.05, "stays")
+
+	# Also right after a save has been loaded.
+	GameState.from_dictionary(JSON.parse_string(JSON.stringify(GameState.to_dictionary())) as Dictionary)
+	_player.global_position = Vector3(5000, 0, 5500)
+	_people.update_present()
+	assert_null(_people.get_present(&"test"))
+	assert_eq(_people.get_person_position(&"test"), end)
+	_player.global_position = Vector3(5000, 0, 5010)
+	_people.update_present()
+	await wait_physics_frames(30)
+	assert_almost_eq(_people.get_present(&"test").global_position.distance_to(end), 0.0, 0.05)
+
+
+func _wait_until_near(frames: int) -> float:
+	var person := _people.get_present(&"test")
+	var nearest := INF
+	for i in frames:
+		await wait_physics_frames(1)
+		nearest = minf(nearest, person.global_position.distance_to(_player.global_position))
+	return nearest
+
+
+func test_comes_to_the_player_and_stays() -> void:
+	for gait: String in ["walk", "hop"]:
+		_add_floor()
+		_add({"gait": gait, "comes_to_player": 20, "look": {"height": 1.30}})
+		_player.global_position = Vector3(5012, 0, 5000)
+		_people.update_present()
+		var nearest := await _wait_until_near(700)
+		var person := _people.get_present(&"test")
+		assert_between(nearest, 1.9, 2.05, gait)
+		assert_gt((-person.global_basis.z).dot(Vector3.RIGHT), 0.95, "looks at the player")
+		_player.global_position = Vector3(5015, 0, 5000)
+		var at := person.global_position
+		await wait_physics_frames(120)
+		assert_almost_eq(person.global_position.distance_to(at), 0.0, 0.01, "comes only once")
+		assert_eq(_people.get_person_position(&"test"), person.global_position)
+		_player.global_position = Vector3(5500, 0, 5000)
+		_people.update_present()
+		await wait_physics_frames(1)
+
+
+func test_waits_until_the_player_is_near() -> void:
+	_add_floor()
+	_add({"comes_to_player": 10})
+	_player.global_position = Vector3(5015, 0, 5000)
+	_people.update_present()
+	await wait_physics_frames(60)
+	assert_eq(_people.get_person_position(&"test"), Vector3(5000, 0, 5000))
+
+
+func test_walks_around_a_wall() -> void:
+	_add_floor()
+	_add_box(Vector3(5004, 1, 5000), Vector3(0.3, 2, 5))
+	_add({"gait": "hop", "comes_to_player": 20})
+	_player.global_position = Vector3(5009, 0, 5000)
+	_people.update_present()
+	assert_between(await _wait_until_near(1200), 1.9, 2.05)
+
+
+func test_gives_up_behind_a_closed_fence() -> void:
+	_add_floor()
+	for side: float in [-1.0, 1.0]:
+		_add_box(Vector3(5000 + side * 2.0, 1, 5000), Vector3(0.3, 2, 4))
+		_add_box(Vector3(5000, 1, 5000 + side * 2.0), Vector3(4, 2, 0.3))
+	_add({"comes_to_player": 20})
+	_player.global_position = Vector3(5009, 0, 5000)
+	_people.update_present()
+	await wait_physics_frames(900)
+	var person := _people.get_present(&"test")
+	var at := person.global_position
+	assert_lt(Vector2(at.x - 5000, at.z - 5000).length(), 2.6, "stays inside")
+	await wait_physics_frames(60)
+	assert_almost_eq(person.global_position.distance_to(at), 0.0, 0.01, "stands still")
+
+
+func test_does_not_walk_in_front_of_a_car() -> void:
+	_add_floor()
+	_add({"gait": "hop", "comes_to_player": 20})
+	var car: RaycastVehicle = CAR.instantiate()
+	car.gravity_scale = 0.0
+	car.position = Vector3(5005, 0.3, 5040)
+	add_child_autofree(car)
+	_player.global_position = Vector3(5012, 0, 5000)
+	_people.update_present()
+	EventBus.player_entered_vehicle.emit(car)
+	var person := _people.get_present(&"test")
+	var half := car.data.body_size * 0.5
+	var was_hit := false
+	for i in 400:
+		if i < 300:
+			car.linear_velocity = Vector3(0, 0, -12)
+		await wait_physics_frames(1)
+		var local := car.global_transform.affine_inverse() * person.global_position
+		was_hit = was_hit or (absf(local.x) < half.x + 0.2 and absf(local.z) < half.z + 0.2)
+	assert_false(was_hit)
+	await wait_physics_frames(400)
+	assert_lt(person.global_position.distance_to(_player.global_position), 2.1)
+
+
+func _get_lowest(body: PersonVisual) -> float:
+	var lowest := INF
+	for side: String in ["Right", "Left"]:
+		var foot := body.get_node("Hips/Thigh%s/Shin%s/Foot%s/Mesh" % [side, side, side]) as MeshInstance3D
+		for at in foot.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array:
+			lowest = minf(lowest, (foot.global_transform * at).y)
+	return lowest
+
+
+func test_hopping_leaves_the_ground_and_lands_on_it() -> void:
+	for is_travelling: bool in [false, true]:
+		var body: PersonVisual = VISUAL.instantiate()
+		body.setup({"height": 1.30})
+		body.hops = true
+		body.is_travelling = is_travelling
+		add_child_autofree(body)
+		var highest := 0.0
+		var lowest := INF
+		var travelled := 0.0
+		for i in 600:
+			travelled += body.get_pace() / 60.0
+			body.animate(0.0, 1.0 / 60.0)
+			var feet := _get_lowest(body)
+			highest = maxf(highest, feet)
+			lowest = minf(lowest, feet)
+			if not body.is_in_air():
+				assert_between(feet, -0.025, 0.025, "stands on the ground")
+		assert_gt(highest, 0.1)
+		assert_gt(lowest, -0.025)
+		if is_travelling:
+			assert_almost_eq(travelled, 10.0, 0.6, "as fast as walking")
+
+
+func test_holds_a_prop() -> void:
+	var body: PersonVisual = VISUAL.instantiate()
+	body.setup({"height": 1.6})
+	var prop := Node3D.new()
+	body.hold(prop)
+	add_child_autofree(body)
+	for i in 60:
+		body.animate(0.0, 1.0 / 60.0)
+	assert_almost_eq(prop.global_basis.get_scale(), Vector3.ONE, Vector3.ONE * 0.001, "real size")
+	assert_between(prop.global_position.y, 0.6, 1.2)
+	assert_gt(prop.global_position.x, 0.05, "in the right hand")
+
+
+func test_unknown_prop_is_skipped() -> void:
+	_add({"holds": "no_such_prop"})
+	_player.global_position = Vector3(5000, 0, 5010)
+	_people.update_present()
+	assert_null(_people.get_present(&"test")._visual._held)
+
+
+# --- Heights --------------------------------------------------------------------------------
+
+func test_every_height_stands_walks_and_jumps() -> void:
+	for height: float in [1.30, 1.42, 1.55, 1.76, 2.0]:
+		var body: PersonVisual = VISUAL.instantiate()
+		body.setup({"height": height, "hair_style": "bald"})
+		add_child_autofree(body)
+		for speed: float in [0.0, 2.0, 7.0]:
+			for i in 90:
+				body.update_motion(speed, 0.0, true, 1.0 / 60.0)
+				if i > 45:
+					assert_gt(_get_lowest(body), -0.05, "%.2f m at %.0f m/s" % [height, speed])
+			if speed == 0.0:
+				assert_almost_eq(_get_lowest(body), 0.0, 0.01, "%.2f m stands" % height)
+				var head := body.get_node("Hips/Spine/Head/Mesh") as MeshInstance3D
+				assert_almost_eq((head.global_transform * head.get_aabb()).end.y, height, 0.04, "%.2f m tall" % height)
+		for i in 40:
+			body.update_motion(2.0, 4.0 - i * 0.25, false, 1.0 / 60.0)
+			assert_true(body._hips.transform.is_finite() and body._thighs[0].transform.is_finite())
+		assert_gt(_get_lowest(body), 0.02, "legs are up in the air")
+		for i in 60:
+			body.update_motion(0.0, 0.0, true, 1.0 / 60.0)
+		assert_almost_eq(_get_lowest(body), 0.0, 0.015, "lands")
+
+
+func test_a_short_adult_has_a_body_to_match() -> void:
+	_add({"look": {"height": 1.30}})
+	_player.global_position = Vector3(5003, 0, 5000)
+	_people.update_present()
+	var person := _people.get_present(&"test")
+	var capsule := (person.get_node("Shape") as CollisionShape3D).shape as CapsuleShape3D
+	assert_almost_eq(capsule.height, 1.30, 0.01)
+	assert_almost_eq((person.get_node("NameLabel") as Label3D).position.y, 1.61, 0.01)
+	var body: PersonVisual = person.get_node("Visual")
+	var small_head := PersonVisual.get_height({"height": 1.30}, "adult") / 1.85
+	assert_gt((body.get_node("Hips/Spine/Head/Mesh") as Node3D).scale.y * small_head, 0.85, "an adult head")
+
+
+# --- The hero -------------------------------------------------------------------------------
+
+func test_boone_takes_the_place_of_the_hero() -> void:
+	GameState.hero = &"jorrit"
+	_place(&"jorrit")
+	_player.global_position = SPOT + Vector3(3, 0, 0)
+	_people.update_present()
+	var boone := _people.get_present(&"jorrit")
+	assert_eq(boone.person_id, &"jorrit", "missions find him by the role")
+	assert_eq((boone.get_node("NameLabel") as Label3D).text, "Boone")
+	assert_false(boone.has_node("Visual/Hips/Spine/Head/Hair"), "the model of the farmer")
+	watch_signals(EventBus)
+	(boone.get_node("%Talk") as Interactable).interact(_player)
+	assert_signal_emitted_with_parameters(EventBus, "person_talked", [&"jorrit"])
+	await wait_physics_frames(120)
+	assert_gt((-boone.global_basis.z).dot(Vector3.RIGHT), 0.95, "looks at the player")
+	assert_eq(_people.get_person(&"jorrit")["name"], "Jorrit", "the role keeps its data")
+	assert_eq(_people.get_person_position(&"jorrit"), boone.global_position)
+
+
+func test_names_and_lines_of_the_hero() -> void:
+	assert_eq(_people.get_display_name(&"boone"), "Boone")
+	assert_eq(_people.get_hero_names(), PackedStringArray(["Boone"]))
+	var own := _people.get_chatter(&"jurn")
+	GameState.hero = &"jurn"
+	assert_eq(_people.get_display_name(&"boone"), "Willem")
+	assert_eq(_people.get_display_name(&"jurn"), "Boone")
+	assert_eq(_people.get_display_name(&"rosan"), "Rosan")
+	assert_eq(_people.get_hero_names(), PackedStringArray(["Willem", "Jurn"]))
+	var lines: Dictionary[String, bool] = {}
+	for i in 5:
+		lines[_people.get_chatter(&"jurn")] = true
+	assert_eq(lines.size(), 5)
+	assert_false(lines.has(own))
+	GameState.hero = &"rosan"
+	assert_eq(_people.get_hero_names(), PackedStringArray(["Rosan"]))
+
+
+func test_only_adults_can_be_the_hero() -> void:
+	var people := PeopleManager.load_people()
+	assert_false(people.has(&"boone"))
+	assert_false(_people.get_ids().has(&"boone"))
+	var playable := _people.get_playable()
+	for id in FRIENDS:
+		assert_eq(playable.has(StringName(id)), id not in ["hanna", "hugo"], id)
+	for id in playable:
+		assert_eq(people[id]["kind"], "adult")

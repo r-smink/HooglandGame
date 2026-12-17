@@ -45,6 +45,13 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "MENU_NEW_GAME"
 
+[node name="NewGameHint" type="Label" parent="Shade/Center/Lines"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.83, 0.78, 1)
+theme_override_font_sizes/font_size = 22
+text = "MENU_NEW_GAME_HINT"
+horizontal_alignment = 1
+
 [node name="Quit" type="Button" parent="Shade/Center/Lines"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(520, 64)

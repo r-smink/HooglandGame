@@ -9,6 +9,7 @@ const STEP_FIELDS: Dictionary[String, Array] = {
 }
 const EVENTS: Array[String] = [
 	"cow_milked", "grass_mown", "crop_harvested", "sold", "bought", "fuel_bought", "vehicle_entered", "home_entered",
+	"rat_shot",
 ]
 const VEHICLES: Array[String] = ["", "any", "foot", "car", "tractor"]
 

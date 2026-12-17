@@ -8,7 +8,7 @@
       "Ruik jij dat ook? Lekker, verse mest. Echt Hoogland.",
       "Als je trekker weer niet start, bel je mij maar. Dan kijk ik gezellig mee.",
       "Hoogland is het mooiste dorp van de wereld. En dat zeg ik als Duitser."]},
-  {"id": "rosan", "name": "Rosan", "nickname": "", "kind": "adult", "playable": true, "household": "rodel", "at": "home_rodel_living",
+  {"id": "rosan", "name": "Rosan", "nickname": "", "kind": "adult", "household": "rodel", "at": "home_rodel_living",
     "look": {"skin": "#eabd9a", "hair": "#a97843", "hair_style": "ponytail", "top": "#d98a5b", "bottom": "#42536e", "shoes": "#e3ddd2",
       "height": 1.72, "hat": "none", "glasses": false, "beard": false, "build": "slim", "top_style": "sweater"},
     "chatter": [
@@ -24,7 +24,7 @@
       "Hoi Boone! Wat zegt een koe? Boeoeoe!",
       "Ik heb een tekening gemaakt. Dat is een koe en dat ben jij.",
       "Mag ik later jouw kalfje aaien? Samen met mama?",
-      "Jouw hoed is heel groot!",
+      "Jouw trekker is heel groot!",
       "Ik vind koekjes lekker. Jij ook?"]},
   {"id": "hugo", "name": "Hugo", "nickname": "", "kind": "baby", "household": "rodel", "at": "home_rodel_play2",
     "look": {"skin": "#f0c8a9", "hair": "#c39a64", "hair_style": "short", "top": "#7fb0c9", "bottom": "#e8dcc0", "shoes": "#f2efe6",
@@ -34,7 +34,7 @@
       "Boe!",
       "Hihihi!",
       "Da! Da da!",
-      "Boe... ne!"]},
+      "Boe... boe!"]},
 
   {"id": "wouter", "name": "Wouter", "nickname": "Vis", "kind": "adult", "playable": true, "household": "degraaf", "at": "home_degraaf_living",
     "look": {"skin": "#dda57c", "hair": "#3f2d22", "hair_style": "short", "top": "#35607f", "bottom": "#4a4a4f", "shoes": "#6b4a33",
@@ -55,7 +55,7 @@
       "Pagga is er klaar voor. Waarvoor? Maakt niet uit!",
       "Als jij het gras maait, help ik met kijken.",
       "Mooie trekker heb je. Mag ik ook een keer toeteren?"]},
-  {"id": "esmee", "name": "Esmee", "nickname": "", "kind": "adult", "playable": true, "household": "smink_koop", "at": "home_smink_koop_kitchen",
+  {"id": "esmee", "name": "Esmee", "nickname": "", "kind": "adult", "household": "smink_koop", "at": "home_smink_koop_kitchen",
     "look": {"skin": "#e9ba96", "hair": "#8a5a38", "hair_style": "long", "top": "#6f9c8d", "bottom": "#39465a", "shoes": "#d8cfc2",
       "height": 1.71, "hat": "none", "glasses": false, "beard": false, "build": "slim", "top_style": "sweater"},
     "chatter": [
@@ -84,7 +84,7 @@
       "Kale hier. Kom binnen, het is er warm.",
       "Ik hoorde je trekker al bij de rotonde.",
       "Jouw hoed zou mij ook goed staan, denk je niet?"]},
-  {"id": "cherly", "name": "Cherly", "nickname": "", "kind": "adult", "playable": true, "household": "vanleeuwen", "at": "home_vanleeuwen_kitchen",
+  {"id": "cherly", "name": "Cherly", "nickname": "", "kind": "adult", "household": "vanleeuwen", "at": "home_vanleeuwen_kitchen",
     "look": {"skin": "#e4b18c", "hair": "#33241d", "hair_style": "bun", "top": "#b5657f", "bottom": "#3c4658", "shoes": "#54423a",
       "height": 1.69, "hat": "none", "glasses": false, "beard": false, "build": "slim", "top_style": "shirt"},
     "chatter": [
@@ -94,7 +94,7 @@
       "Neem de volgende keer een kalfje mee. Grapje. Of toch niet?",
       "Wij komen gauw weer eens bij jou op de boerderij kijken."]},
 
-  {"id": "roy", "name": "Roy", "nickname": "Ed", "kind": "adult", "playable": true, "household": "smink_bik", "at": "home_smink_bik_living",
+  {"id": "roy", "name": "Roy", "nickname": "Ed", "kind": "adult", "household": "smink_bik", "at": "home_smink_bik_living",
     "look": {"skin": "#dfa981", "hair": "#4b3426", "hair_style": "short", "top": "#e0d6c3", "bottom": "#475a73", "shoes": "#7a5238",
       "height": 1.80, "hat": "none", "glasses": false, "beard": true, "build": "regular", "top_style": "sweater"},
     "chatter": [
@@ -103,7 +103,7 @@
       "Op de Bik is het altijd gezellig, let maar op.",
       "Ik heet Roy, maar als je Ed roept kijk ik ook om.",
       "Wat eet een boer als ontbijt? Alles wat er is, denk ik."]},
-  {"id": "michelle", "name": "Michelle", "nickname": "", "kind": "adult", "playable": true, "household": "smink_bik", "at": "home_smink_bik_kitchen",
+  {"id": "michelle", "name": "Michelle", "nickname": "", "kind": "adult", "household": "smink_bik", "at": "home_smink_bik_kitchen",
     "look": {"skin": "#ecc09c", "hair": "#d0a864", "hair_style": "long", "top": "#4f7ca0", "bottom": "#55504c", "shoes": "#b4534b",
       "height": 1.70, "hat": "none", "glasses": true, "beard": false, "build": "slim", "top_style": "sweater"},
     "chatter": [
@@ -122,7 +122,7 @@
       "Rustig rijden op de Bik hè? Nou ja, met die trekker lukt dat wel.",
       "Ik spaar ook voor een trekker. Eerst een kleintje, voor op de plank.",
       "Mooie dag om buiten te klussen."]},
-  {"id": "alesha", "name": "Alesha", "nickname": "", "kind": "adult", "playable": true, "household": "kenn", "at": "home_kenn_kitchen",
+  {"id": "alesha", "name": "Alesha", "nickname": "", "kind": "adult", "household": "kenn", "at": "home_kenn_kitchen",
     "look": {"skin": "#d8a27c", "hair": "#4a2f22", "hair_style": "long", "top": "#8a6fa8", "bottom": "#35445a", "shoes": "#e0d9cd",
       "height": 1.70, "hat": "none", "glasses": false, "beard": false, "build": "slim", "top_style": "tee"},
     "chatter": [

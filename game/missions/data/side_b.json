@@ -525,7 +525,7 @@
     },
     {
      "type": "collect",
-     "text": "Vis de vijf badeendjes op",
+     "text": "Haal de vijf badeendjes uit het water",
      "item": "rubber_duck",
      "label": "Badeendje",
      "at": [[-1815, 1472], [-1846, 1450], [-1760, 1500], [-1742, 1530], [-1828, 1488]]

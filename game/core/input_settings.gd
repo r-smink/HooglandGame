@@ -31,6 +31,9 @@ func register_defaults() -> void:
 	_bind("cancel_mission", [_key(KEY_BACKSPACE)])
 	_bind("refuel", [_key(KEY_T), _button(JOY_BUTTON_DPAD_RIGHT)])
 	_bind("eat", [_key(KEY_G), _button(JOY_BUTTON_DPAD_DOWN)])
+	_bind("attack", [_mouse(MOUSE_BUTTON_LEFT), _button(JOY_BUTTON_B)])
+	_bind("aim", [_mouse(MOUSE_BUTTON_RIGHT), _button(JOY_BUTTON_LEFT_SHOULDER)])
+	_bind("switch_weapon", [_key(KEY_Q), _button(JOY_BUTTON_LEFT_STICK)])
 	_bind("toggle_help", [_key(KEY_H)])
 	_bind("toggle_debug_overlay", [_key(KEY_F3)])
 	_bind("toggle_teleport_menu", [_key(KEY_F1)])
@@ -49,6 +52,13 @@ func _bind(action: StringName, events: Array[InputEvent]) -> void:
 func _key(keycode: Key) -> InputEventKey:
 	var event := InputEventKey.new()
 	event.physical_keycode = keycode
+	return event
+
+
+func _mouse(index: MouseButton) -> InputEventMouseButton:
+	var event := InputEventMouseButton.new()
+	event.device = -1
+	event.button_index = index
 	return event
 
 
