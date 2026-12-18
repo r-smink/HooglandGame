@@ -53,6 +53,18 @@ Measured with the release exe on a GTX 960 at 1080p, again with an older copy of
 
 Not tested: races, a controller, the feel of aiming, sounds, refuelling a stolen car, a mission in a stolen car.
 
+## Shops, police and time, version 0.4.0: built, waits for the user's test (2026-12-18)
+- Story order: Teun, the bike, the scooter of Ali (new), the rats at Roy. The air rifle comes after the rats, pellets from Roy
+- Four shops that can be entered, with food for health and stamina, and a till that can be robbed
+- Police officer Robert with a wanted level, chases, fines and a lift home
+- Traffic lights that traffic obeys, a safe in every home, day and night with a clock, street lamps and headlights
+
+Tested: 443 GUT tests and 97 pytest tests pass, the robot finishes all 92 missions. Screenshots of day, night and all shops viewed.
+Frame rate with two older copies of the game and an agent using the graphics card: 47 to 67 fps average, slowest 1 percent 7 fps.
+Not measured on a free machine.
+
+Not tested by a person: the siren and all other sounds, an arrest on the scooter, a robbery followed by a chase, races.
+
 ## Next
 Feedback from the user on the map, then finish M3.
 
@@ -69,5 +81,7 @@ Feedback from the user on the map, then finish M3.
 - Water can be walked through.
 - Trees, houses and props have few variations. Traffic lights are always red, street lamps give no light.
 - The minimap colors roads by surface, so asphalt side streets look like main roads.
-- There is no police yet.
+- The wanted level is not saved. At level 3 traffic does not pull over.
+- At night the view through the windows of a home still shows a sunny garden.
+- The village centre has no traffic lights, as in reality: the nearest is 760 m from the origin.
 - `test_places.gd` failed once in three runs on the engine warning "Jolt Physics job system exceeded the maximum number of jobs". Cause unknown. Not seen in 12 runs of the exe.

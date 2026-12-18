@@ -39,8 +39,11 @@ var has_driver: bool = false:
 
 ## Headlight of the vehicle that is driven, only made when it gets dark.
 const LAMP_RANGE: float = 32.0
-const LAMP_ANGLE: float = 38.0
-const LAMP_ENERGY: float = 5.0
+const LAMP_ANGLE: float = 44.0
+const LAMP_ENERGY: float = 16.0
+## Higher than the real lamps and tilted down, otherwise the light only grazes the road.
+const LAMP_HEIGHT: float = 1.7
+const LAMP_TILT: float = -13.0
 
 var _lamp: SpotLight3D = null
 var _lamp_place := Vector3.ZERO
@@ -85,7 +88,7 @@ func _ready() -> void:
 			rear_z = wheel.position.z
 	_wheelbase = absf(rear_z - front_z)
 	var ahead := signf(front_z - rear_z)
-	_lamp_place = Vector3(0.0, 0.75, front_z + ahead * 0.7)
+	_lamp_place = Vector3(0.0, LAMP_HEIGHT, front_z + ahead * 0.7)
 	_lamp_turn = PI if ahead > 0.0 else 0.0
 	EventBus.time_changed.connect(_update_lamp.unbind(1))
 
@@ -110,7 +113,7 @@ func _update_lamp() -> void:
 			return
 		_lamp = SpotLight3D.new()
 		_lamp.position = _lamp_place
-		_lamp.rotation = Vector3(deg_to_rad(-4.0), _lamp_turn, 0.0)
+		_lamp.rotation = Vector3(deg_to_rad(LAMP_TILT), _lamp_turn, 0.0)
 		_lamp.spot_range = LAMP_RANGE
 		_lamp.spot_angle = LAMP_ANGLE
 		_lamp.light_color = Color(1.0, 0.95, 0.82)

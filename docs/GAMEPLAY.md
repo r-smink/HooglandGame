@@ -61,6 +61,20 @@ The player is Boone (`who`: `boone`), a farmer. Fictional people use other ids, 
   sold only at Roy's home. Without pellets it does not fire, but it can still be aimed.
 - **Scooter**: reward of `story_toetje` (story mission 3), flag `scooter`. From then on it stands at the hero's home.
 - **Safe**: every home has one. Items and money can be put in and taken out, saved in `GameState.extra["safe"]`.
+- **Story order**: 23 missions: 1 `story_01`, 2 `story_bike`, 3 `story_toetje`, 4 `rats_01`, then `story_02` to `story_20`.
+  The chain `rats` only holds `rats_02`. A step may have `"give": {"pellets": 50}` (items lent for the step) and `vehicle`
+  accepts `scooter` or any vehicle type id.
+- **Pellets**: a tin of 50 costs 12 euros at the crate in Roy's hall (`ammo_crate` in `homes.json`), 6 when Roy is the hero.
+- **Safe**: field `safe` in `homes.json`; the key of the farm is `farm`.
+- **Shops**: optional fields `till`, `apron`, `staff` (a person id instead of a fictional cashier) and `group` on a good.
+  Event `shop_robbed` (`shop`, `euros`). The old food (bread, cheese, coffee, sausage roll) keeps its fixed effect from
+  the `food` list in `prices.json`. Ali is in `people/data/toetje.json`.
+- **Scooter**: `vehicle_entered` has `vehicle: scooter`; saved in `GameState.extra["scooter"]`.
+- **Police**: scene `police/police.tscn`. Crimes: `reckless` (also running a red light), `car_theft`, `assault`, `hit_and_run`,
+  `robbery`, `officer`. `Police.is_excused` lets a caller switch crimes off, as the test robot does.
+- **Traffic lights**: `Traffic.is_red_for(position, direction)` and the signal `Traffic.ran_red_light(position)`.
+- **Clock**: `DayNight.get_hour()`, `get_day()` (`GameState.extra["day"]`), `is_night()`, `get_lamp_power()`, `set_hour()`.
+  Start option `--hour=22`.
 - New HUD parts are a `CanvasLayer` inside the scene of the system itself, not in `ui/hud.tscn`.
 
 ## Choosing a hero (`core/cast.gd`)

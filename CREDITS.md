@@ -23,3 +23,6 @@ The file `tools/mapgen/data/osm_hoogland.json.gz` and the generated world are de
 | People, animals, tractor, crops, homes and furniture | Made in code for this project |
 | Props of the stolen bike mission (lock, bags, trumpet, keys, bike) and the pickup sounds | Made in code for this project |
 | Street furniture, trees, ground and facade textures | Made in code for this project |
+
+- Street photos of the Hamseweg, Sportlaan and Zevenhuizerstraat: Mapillary contributors, CC-BY-SA 4.0. Used as reference for building looks only, not part of the game.
+- Police car: own model built in code, styled after a reference photo from the owner. No brand logo or emblem.
