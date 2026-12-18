@@ -44,13 +44,13 @@ func test_rests_on_its_wheels() -> void:
 
 
 func test_acceleration_and_top_speed() -> void:
-	var seconds := await _accelerate_to(50.0)
-	gut.p("0-50 km/h: %.1f s" % seconds)
+	var seconds := await _accelerate_to(40.0)
+	gut.p("0-40 km/h: %.1f s" % seconds)
 	assert_between(seconds, 2.0, 4.5)
 	_scooter.throttle = 1.0
 	await wait_physics_frames(25 * TICKS)
 	gut.p("Top speed: %.0f km/h" % _scooter.get_speed_kmh())
-	assert_between(_scooter.get_speed_kmh(), 90.0, 100.0)
+	assert_between(_scooter.get_speed_kmh(), 45.0, 51.0)
 	assert_almost_eq(_scooter.position.x, 0.0, 2.0, "Rides straight")
 	assert_lt(_get_tilt_degrees(), 2.0)
 

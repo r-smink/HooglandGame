@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="VehicleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://vehicles/vehicle_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Snorrie 180 Afgesteld"
+type_id = &"scooter"
+mass = 170.0
+body_size = Vector3(0.7, 1.2, 1.9)
+center_of_mass = Vector3(0, 0.3, 0)
+seats = 1
+has_radio = false
+crash_speed = 5.0
+crash_damage = 5.0
+camera_distance = 4.2
+engine_force = 1400.0
+top_speed_kmh = 120.0
+reverse_speed_kmh = 6.0
+rear_drive_share = 1.0
+brake_force = 1900.0
+air_drag = 0.035
+engine_brake_force = 110.0
+fuel_type = &"petrol"
+fuel_capacity = 8.0
+fuel_per_km = 0.35
+start_fuel = 8.0
+empty_speed_kmh = 8.0
+front_grip = 1.7
+rear_grip = 1.75
+handbrake_grip = 0.7
+handbrake_force = 500.0
+drift_recovery_time = 0.5
+lateral_response = 0.6
+max_steer_degrees = 38.0
+steer_acceleration = 9.5
+steer_speed = 4.2
+steer_return_speed = 8.0
+suspension_length = 0.16
+suspension_frequency = 2.6
+suspension_damping = 0.55
+anti_roll = 1500.0
+roll_reduction = 1.0
+air_control = 0.6

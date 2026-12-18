@@ -1,11 +1,18 @@
 class_name ScooterOwner
 extends Node3D
-## Looks after the scooters: the delivery scooter of the cafetaria during its mission, and the scooter that the
-## player gets afterwards. That one stands at the home of the hero, is saved, and can be called back there.
+## Looks after the scooters: the delivery scooter of the cafetaria during its mission, the broken scooter that Ali
+## gives afterwards (flag scooter_wreck), and the working scooter once Colin tuned it (flag scooter). Both stand at
+## the home of the hero, at the runtime point hero_scooter. The working one is saved and can be called back there.
+## An old save with only the flag scooter keeps its working scooter and never sees the broken one.
 
 const SCOOTER: PackedScene = preload("res://vehicles/scooter.tscn")
-const FLAG: StringName = &"scooter"
+## The scooter after the tuning: faster than the old one.
+const TUNED_DATA: VehicleData = preload("res://vehicles/data/scooter_tuned.tres")
+const FLAG: StringName = ScooterParts.FLAG
+const WRECK_FLAG: StringName = ScooterParts.WRECK_FLAG
 const MISSION: StringName = &"story_toetje"
+## The helper waits this far beside the scooter, to the right of it.
+const HELPER_OFFSET := Vector3(1.4, 0, 0)
 ## Key in GameState.extra.
 const SAVE_KEY: String = "scooter"
 const OWN_BLIP: StringName = &"Scooter"
@@ -40,8 +47,13 @@ const PARKED_SIZE := Vector3(0.9, 1.0, 2.1)
 ## After the mission it disappears when the player is this far away.
 @export var forget_distance: float = 150.0
 
+@export_group("Broken scooter")
+## Share of grey in the paint of the broken scooter.
+@export var wreck_fade: float = 0.45
+
 var scooter: Scooter = null
 var delivery: Scooter = null
+var wreck: ScooterWreck = null
 
 var _since_check: float = 0.0
 var _is_delivering: bool = false
@@ -55,7 +67,7 @@ var _home: Transform3D = Transform3D.IDENTITY
 
 
 func _ready() -> void:
-	_home = get_home_place(0)
+	_set_home(get_home_place(0))
 	_return_zone.interacted.connect(func(_user: Player) -> void: bring_home())
 	_return_zone.enabled = false
 	EventBus.flag_set.connect(_on_flag_set)
@@ -64,6 +76,8 @@ func _ready() -> void:
 	EventBus.mission_failed.connect(_on_mission_failed)
 	if GameState.has_flag(FLAG):
 		_create_own()
+	elif ScooterParts.has_wreck():
+		_create_wreck()
 
 
 func _exit_tree() -> void:
@@ -77,8 +91,24 @@ static func get_home_place(index: int) -> Transform3D:
 	return start.translated_local(HOME_SPOTS[index]).rotated_local(Vector3.UP, PI / 2.0)
 
 
+## Where the helper waits beside a scooter that stands at `home`, looking at it.
+static func get_helper_place(home: Transform3D) -> Transform3D:
+	return home.translated_local(HELPER_OFFSET).rotated_local(Vector3.UP, -PI / 2.0)
+
+
 func has_scooter() -> bool:
 	return scooter != null
+
+
+func has_wreck() -> bool:
+	return wreck != null
+
+
+## The home spot of the scooter: the runtime points of the missions follow it.
+func _set_home(place: Transform3D) -> void:
+	_home = place
+	WorldPoints.register(ScooterParts.POINT, place)
+	WorldPoints.register(ScooterParts.HELPER_POINT, get_helper_place(place))
 
 
 ## Puts the own scooter back at home, wherever it is. The player steps off first.
@@ -109,6 +139,8 @@ func _physics_process(delta: float) -> void:
 	_since_check = 0.0
 	if scooter != null:
 		_watch_own()
+	if wreck != null:
+		_watch_wreck()
 	if delivery != null:
 		_watch_delivery()
 
@@ -117,11 +149,16 @@ func _physics_process(delta: float) -> void:
 
 func _on_flag_set(flag: StringName) -> void:
 	if flag == FLAG and scooter == null:
+		_remove_wreck()
 		_create_own()
+	elif flag == WRECK_FLAG and wreck == null and ScooterParts.has_wreck():
+		_create_wreck()
+	elif wreck != null and String(flag).begins_with(ScooterParts.PART_FLAG_PREFIX):
+		wreck.update_look()
 
 
 func _create_own() -> void:
-	scooter = _create("Scooter", own_paint, false)
+	scooter = _create("Scooter", own_paint, false, TUNED_DATA if ScooterParts.is_tuned() else null)
 	var saved := _get_saved()
 	if saved.is_empty():
 		_needs_home_spot = true
@@ -139,7 +176,7 @@ func _watch_own() -> void:
 	_settle(scooter)
 	if _needs_home_spot and not scooter.freeze:
 		_needs_home_spot = false
-		_home = _find_free_home()
+		_set_home(_find_free_home(scooter.get_rid()))
 		_park(scooter, _home)
 		_settle(scooter)
 	_return_zone.global_position = _home.origin + Vector3.UP
@@ -152,15 +189,15 @@ func _watch_own() -> void:
 	_remember()
 
 
-## The first place at home with nothing in the way.
-func _find_free_home() -> Transform3D:
+## The first place at home with nothing in the way. `own` is the body that stands there itself.
+func _find_free_home(own: RID) -> Transform3D:
 	var space := get_world_3d().direct_space_state
 	var query := PhysicsShapeQueryParameters3D.new()
 	var box := BoxShape3D.new()
 	box.size = PARKED_SIZE
 	query.shape = box
 	query.collision_mask = PhysicsLayers.WORLD | PhysicsLayers.VEHICLES | PhysicsLayers.PROPS
-	query.exclude = [scooter.get_rid()]
+	query.exclude = [own]
 	for index in HOME_SPOTS.size():
 		var place := get_home_place(index)
 		var ground := _find_ground(place.origin)
@@ -203,6 +240,63 @@ static func _get_saved() -> Dictionary:
 
 static func _is_number(value: Variant) -> bool:
 	return value is float or value is int
+
+
+# --- The broken scooter ---------------------------------------------------------------------
+
+func _create_wreck() -> void:
+	wreck = ScooterWreck.new()
+	wreck.name = "BrokenScooter"
+	wreck.paint = own_paint.lerp(Color(0.5, 0.5, 0.5), wreck_fade)
+	add_child(wreck)
+	wreck.inspected.connect(show_checklist)
+	wreck.global_transform = _home
+	_needs_home_spot = true
+
+
+func _remove_wreck() -> void:
+	if wreck == null:
+		return
+	wreck.queue_free()
+	wreck = null
+
+
+## Stands at home as soon as the ground is there, on the first free spot. No E while a mission plays a game at it.
+func _watch_wreck() -> void:
+	var ground := _find_ground(wreck.global_position)
+	if ground.is_finite() and _needs_home_spot:
+		_needs_home_spot = false
+		var collision: StaticBody3D = wreck.get_node("Collision")
+		_set_home(_find_free_home(collision.get_rid()))
+		ground = _find_ground(_home.origin)
+		wreck.global_transform = _home
+	if ground.is_finite():
+		wreck.global_position.y = ground.y
+	wreck.set_inspectable(not _is_game_at_scooter())
+	EventBus.blip_changed.emit(OWN_BLIP, wreck.global_position, own_blip_color.darkened(0.4))
+
+
+## Shows the checklist of the parts in the dialogue box, or as a message when there are no missions (tests).
+func show_checklist() -> void:
+	var lines := ScooterParts.get_checklist_lines()
+	var missions := _get_missions()
+	if missions != null and missions.say_lines(lines):
+		return
+	for line: Dictionary in lines:
+		EventBus.message_requested.emit(str(line["text"]))
+
+
+func _get_missions() -> Missions:
+	return get_tree().get_first_node_in_group(Missions.GROUP) as Missions if is_inside_tree() else null
+
+
+## True when the running mission waits for a minigame at the scooter: then E is for that game.
+func _is_game_at_scooter() -> bool:
+	var missions := _get_missions()
+	if missions == null or missions.run == null:
+		return false
+	var step := missions.run.get_step()
+	return step.has("minigame") and str(step.get("at", "")) == String(ScooterParts.POINT)
 
 
 # --- The delivery scooter -------------------------------------------------------------------
@@ -266,9 +360,11 @@ func _remove_delivery() -> void:
 
 # --- Shared ---------------------------------------------------------------------------------
 
-func _create(node_name: String, paint: Color, has_box: bool) -> Scooter:
+func _create(node_name: String, paint: Color, has_box: bool, data: VehicleData = null) -> Scooter:
 	var made: Scooter = SCOOTER.instantiate()
 	made.name = node_name
+	if data != null:
+		made.data = data
 	made.paint = paint
 	made.has_box = has_box
 	add_child(made)

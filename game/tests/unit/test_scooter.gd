@@ -196,17 +196,17 @@ func test_a_scooter_that_fell_out_of_the_world_comes_home() -> void:
 
 
 func test_a_scooter_waits_in_the_air_until_the_ground_is_loaded() -> void:
-	# The farm of Boone lies outside the ground of this test.
-	GameState.hero = Cast.BOONE
+	# The home of Colin in Nieuwland lies outside the ground of this test (Jolt keeps a world boundary finite).
+	GameState.hero = &"colin"
 	_owner.free()
 	_vehicles.clear()
 	_owner = _add_owner()
 	GameState.set_flag(ScooterOwner.FLAG)
 	await _wait_seconds(2.0)
 	var scooter := _owner.scooter
-	var farm := HomeManager.get_home_start(Cast.BOONE).origin
+	var home := HomeManager.get_home_start(&"colin").origin
 	assert_true(scooter.freeze)
-	assert_lt(_get_flat_distance(scooter.global_position, farm), 10.0)
+	assert_lt(_get_flat_distance(scooter.global_position, home), 10.0)
 	assert_almost_eq(scooter.global_position.y, 0.25, 0.01, "It does not fall")
 	var ground := StaticBody3D.new()
 	var shape := CollisionShape3D.new()
@@ -214,7 +214,7 @@ func test_a_scooter_waits_in_the_air_until_the_ground_is_loaded() -> void:
 	box.size = Vector3(60, 1, 60)
 	shape.shape = box
 	ground.add_child(shape)
-	ground.position = Vector3(farm.x, -0.5, farm.z)
+	ground.position = Vector3(home.x, -0.5, home.z)
 	add_child_autofree(ground)
 	await _wait_seconds(2.0)
 	assert_false(scooter.freeze)
@@ -348,7 +348,8 @@ func test_the_delivery_mission_is_valid_and_never_needs_an_item() -> void:
 	assert_eq(str(mission["chain"]), "story")
 	assert_eq(int(mission["order"]), 3)
 	assert_eq(mission["requires"], ["story_bike"])
-	assert_has(mission["reward"]["flags"], String(ScooterOwner.FLAG))
+	# Ali gives the broken scooter; the working one comes after the tuning (chain scooter).
+	assert_eq(mission["reward"]["flags"], [String(ScooterOwner.WRECK_FLAG)])
 	assert_gt(float(mission["seconds"]), 300.0, "A relaxed time limit")
 	assert_true(PeopleManager.load_people().has(&"ali"))
 	var steps: Array = mission["steps"]

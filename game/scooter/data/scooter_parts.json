@@ -1,0 +1,20 @@
+{
+	"helper": "colin",
+	"helper_if_hero": {"colin": "roy"},
+	"tune_mission": "scooter_06",
+	"parts": [
+		{"item": "scooter_plug", "name": "Bougie en kabel"},
+		{"item": "scooter_belt", "name": "Aandrijfriem"},
+		{"item": "scooter_carb", "name": "Carburateur"},
+		{"item": "scooter_exhaust", "name": "Uitlaat"},
+		{"item": "scooter_tyre", "name": "Voorband"}
+	],
+	"checklist": {
+		"who": "Checklist",
+		"title": "De scooter van Ali, 180cc. Wat er nog aan moet:",
+		"fitted": "%s: zit erop",
+		"missing": "%s: ontbreekt",
+		"not_running": "Zonder alle onderdelen start hij niet.",
+		"needs_tuning": "Loopt, maar slecht. Iemand die er verstand van heeft moet hem afstellen."
+	}
+}

@@ -1,0 +1,255 @@
+{
+ "missions": [
+  {
+   "id": "scooter_01",
+   "chain": "scooter",
+   "order": 1,
+   "title": "Een vonkje",
+   "summary": "Colin heeft een bougie met kabel gevonden voor de kapotte scooter van Ali. Haal hem op in Nieuwland en zet hem erin.",
+   "requires": ["story_02"],
+   "requires_flags": ["scooter_wreck"],
+   "start": {"person": "colin", "message": {"from": "colin", "text": "Boone! Ali zei dat jij zijn oude scooter hebt. Ik heb nog een bougie met kabel liggen, nieuw in de doos. Kom maar halen, ik ben thuis.", "from_if_hero": "roy", "text_if_hero": "Boone, ik hoorde van die scooter van Ali. Ik heb een bougie met kabel voor je. Kom maar halen op De Bik."}},
+   "reward": {"euros": 60, "flags": ["scooter_part_1"]},
+   "intro": [
+    {"who": "colin", "text": "Daar is hij. Bougie en kabel, nog in de doos. Gekocht voor een scooter die ik nooit heb gehad."},
+    {"who": "boone", "text": "Waarom koop je een bougie zonder scooter?"},
+    {"who": "colin", "text": "Voorbereid zijn. En kijk wie er nu een scooter heeft. Hij ligt bij de deur, pak maar."}
+   ],
+   "outro": [
+    {"who": "boone", "text": "Bougie erin, kapje erop. Hij doet nog niks, maar hij kijkt al iets vrolijker."}
+   ],
+   "steps": [
+    {"type": "collect", "text": "Pak de bougie en de kabel bij de deur", "item": "scooter_plug", "label": "Bougie en kabel", "at": "door_vanleeuwen"},
+    {"type": "deliver", "text": "Breng de bougie naar je scooter in de tuin", "item": "scooter_plug", "at": "hero_scooter", "radius": 4},
+    {"type": "event", "text": "Draai de bougie vast. Niet te los, niet te vast", "event": "minigame_won", "match": {"game": "scooter_plug"}, "minigame": "scooter_plug", "at": "hero_scooter", "radius": 3, "params": {"title": "SCOOTER_PLUG_TITLE", "hits": 2, "misses": 3, "speed": 0.75, "zone": 0.16, "tight": 0.12}}
+   ],
+   "own": {
+    "start": {"person": "roy", "message": {"from": "roy", "text": "Kale, ik hoorde van die scooter van Ali. Ik heb een bougie met kabel voor je, nog in de doos. Kom maar halen op De Bik.", "from_if_hero": "colin", "text_if_hero": "Ik heb een bougie met kabel voor je. Kom maar halen."}},
+    "summary": "Roy heeft een bougie met kabel gevonden voor de kapotte scooter van Ali. Haal hem op bij Roy en zet hem erin.",
+    "intro": [
+     {"who": "roy", "text": "Daar is de monteur. Bougie en kabel, nog in de doos. Lag in de schuur."},
+     {"who": "boone", "text": "Waarom heb jij een bougie in de schuur?"},
+     {"who": "roy", "text": "Niet vragen waarom. Hij ligt achter, bij de kratten. Pak maar."}
+    ],
+    "steps": [
+     {"type": "collect", "text": "Pak de bougie en de kabel in de schuur van Roy", "item": "scooter_plug", "label": "Bougie en kabel", "at": [-404.5, 876.5]},
+     {"type": "deliver", "text": "Breng de bougie naar je scooter in de tuin", "item": "scooter_plug", "at": "hero_scooter", "radius": 4},
+     {"type": "event", "text": "Draai de bougie vast. Niet te los, niet te vast", "event": "minigame_won", "match": {"game": "scooter_plug"}, "minigame": "scooter_plug", "at": "hero_scooter", "radius": 3, "params": {"title": "SCOOTER_PLUG_TITLE", "hits": 2, "misses": 3, "speed": 0.75, "zone": 0.16, "tight": 0.12}}
+    ]
+   }
+  },
+  {
+   "id": "scooter_02",
+   "chain": "scooter",
+   "order": 2,
+   "title": "Niet aanbellen",
+   "summary": "Iemand op de Kraailandhof verkoopt een aandrijfriem. Hij staat bij de deur. Niet aanbellen.",
+   "requires": ["story_06"],
+   "start": {"at": "scooter_kraailandhof", "message": {"from": "colin", "text": "Boone, riem gevonden! Iemand op de Kraailandhof verkoopt er een, ik heb hem al betaald. Hij zet hem bij de deur. Niet aanbellen, zei hij. Drie keer.", "from_if_hero": "roy", "text_if_hero": "Boone, ik heb een aandrijfriem voor je scooter. Iemand op de Kraailandhof zet hem bij de deur. Niet aanbellen, zei hij. Ik weet ook niet waarom."}},
+   "reward": {"euros": 70, "flags": ["scooter_part_2"]},
+   "intro": [
+    {"who": "boone", "text": "Een pakje bij de deur. Het gordijn beweegt. Ik bel niet aan. Ik zwaai wel."}
+   ],
+   "outro": [
+    {"who": "boone", "text": "Riem erom, deksel erop. Netjes. Nu nog de rest."}
+   ],
+   "steps": [
+    {"type": "collect", "text": "Pak de aandrijfriem bij de deur", "item": "scooter_belt", "label": "Aandrijfriem", "at": "scooter_kraailandhof"},
+    {"type": "deliver", "text": "Breng de riem naar je scooter in de tuin", "item": "scooter_belt", "at": "hero_scooter", "radius": 4},
+    {"type": "event", "text": "Leg de riem om de poelies voor hij terugschiet", "event": "minigame_won", "match": {"game": "scooter_belt"}, "minigame": "scooter_belt", "at": "hero_scooter", "radius": 3, "params": {"keys": 5, "seconds": 9, "misses": 2}}
+   ]
+  },
+  {
+   "id": "scooter_03",
+   "chain": "scooter",
+   "order": 3,
+   "title": "Iets uit de stapel",
+   "summary": "Op de sloperij in Isselt ligt een carburateur die het nog doet. Waarschijnlijk.",
+   "requires": ["story_10"],
+   "start": {"at": "scooter_scrapyard", "message": {"from": "colin", "text": "Boone, ik heb een carburateur op de kop getikt! Bij de sloperij in Isselt, aan de Radiumweg. Hij ligt apart voor je. Ik heb hem zelf getest. Nou ja, bekeken.", "from_if_hero": "roy", "text_if_hero": "Boone, op de sloperij in Isselt ligt een carburateur voor je scooter. Aan de Radiumweg. Ik heb hem laten apart leggen."}},
+   "reward": {"euros": 90, "flags": ["scooter_part_3"]},
+   "intro": [
+    {"who": "Sloper Bram", "text": "Jij komt voor die carburateur? Hij ligt bij het hek, op de stapel."},
+    {"who": "boone", "text": "Doet hij het nog?"},
+    {"who": "Sloper Bram", "text": "Hij doet het. Waarschijnlijk. Hier liggen alleen dingen die het waarschijnlijk doen."}
+   ],
+   "outro": [
+    {"who": "boone", "text": "Alle slangetjes zitten. Hij ruikt al een beetje naar benzine. Dat is goed, toch?"}
+   ],
+   "steps": [
+    {"type": "collect", "text": "Pak de carburateur van de stapel bij het hek", "item": "scooter_carb", "label": "Carburateur", "at": "scooter_scrapyard"},
+    {"type": "deliver", "text": "Breng de carburateur naar je scooter in de tuin", "item": "scooter_carb", "at": "hero_scooter", "radius": 4},
+    {"type": "event", "text": "Sluit de slangetjes aan op de goede aansluiting", "event": "minigame_won", "match": {"game": "scooter_carb"}, "minigame": "scooter_carb", "at": "hero_scooter", "radius": 3, "params": {"hoses": 4, "seconds": 30, "penalty": 4}}
+   ]
+  },
+  {
+   "id": "scooter_04",
+   "chain": "scooter",
+   "order": 4,
+   "title": "Niet vragen waarom",
+   "summary": "Er ligt nog een uitlaat in een schuur op De Bik. Niet vragen waarom.",
+   "requires": ["story_13"],
+   "start": {"at": "door_smink_bik", "message": {"from": "colin", "text": "Boone, uitlaat geregeld! Hij ligt in een schuur op De Bik, achter de kratten. Ik vroeg hoe hij daar kwam. Niet vragen waarom, zeiden ze. Ga maar langs.", "from_if_hero": "roy", "text_if_hero": "Boone, die uitlaat voor je scooter? Ik weet waar hij ligt. Kom even langs op De Bik, dan vertel ik het."}},
+   "reward": {"euros": 80, "flags": ["scooter_part_4"]},
+   "intro": [],
+   "outro": [
+    {"who": "boone", "text": "Vier bouten, kruislings vast. Die oude roestpijp mag eindelijk met pensioen."}
+   ],
+   "steps": [
+    {
+     "type": "talk",
+     "person": "roy",
+     "text": "Vraag Roy naar de uitlaat",
+     "lines": [
+      {"who": "roy", "text": "Een uitlaat? Die ligt nog in de schuur, achter de kratten."},
+      {"who": "boone", "text": "Waarom heb jij een scooteruitlaat in je schuur?"},
+      {"who": "roy", "text": "Niet vragen waarom. Pak hem nou maar."},
+      {"who": "michelle", "text": "Hij weet het zelf ook niet meer."}
+     ],
+     "if_hero": {
+      "roy": {
+       "person": "michelle",
+       "text": "Vraag Michelle naar de uitlaat",
+       "lines": [
+        {"who": "michelle", "text": "Colin belde. Er ligt een uitlaat in jouw schuur, zegt hij."},
+        {"who": "boone", "text": "In mijn schuur? Hoe weet hij dat?"},
+        {"who": "michelle", "text": "Hij ligt er al drie jaar, Boone. Ik heb hem elke week opzij geschoven. Niet vragen waarom."}
+       ]
+      },
+      "colin": {
+       "text": "Vraag Roy waar de uitlaat ligt",
+       "lines": [
+        {"who": "roy", "text": "Daar ben je. Die uitlaat? Die ligt niet hier."},
+        {"who": "boone", "text": "Je zei dat je wist waar hij lag."},
+        {"who": "roy", "text": "Klopt. Bij jou in de garage. Je hebt hem vorig jaar van mij geleend en nooit teruggebracht."},
+        {"who": "boone", "text": "Dus ik ben helemaal hierheen gereden voor mijn eigen garage."},
+        {"who": "roy", "text": "Ik vond het netjes om het persoonlijk te zeggen."}
+       ]
+      }
+     }
+    },
+    {
+     "type": "collect",
+     "text": "Pak de uitlaat in de schuur achter het huis",
+     "item": "scooter_exhaust",
+     "label": "Uitlaat",
+     "at": [-404.5, 876.5],
+     "if_hero": {
+      "colin": {"text": "Pak de uitlaat in je eigen garage", "at": "door_vanleeuwen"}
+     }
+    },
+    {"type": "deliver", "text": "Breng de uitlaat naar je scooter in de tuin", "item": "scooter_exhaust", "at": "hero_scooter", "radius": 4},
+    {"type": "event", "text": "Draai de vier bouten kruislings vast", "event": "minigame_won", "match": {"game": "scooter_exhaust"}, "minigame": "scooter_exhaust", "at": "hero_scooter", "radius": 3, "params": {"rounds": 2, "misses": 2}}
+   ]
+  },
+  {
+   "id": "scooter_05",
+   "chain": "scooter",
+   "order": 5,
+   "title": "Al opgepompt",
+   "summary": "Colin heeft een voorband gevonden, en hij is al opgepompt. Zegt hij.",
+   "requires": ["story_14"],
+   "start": {"person": "colin", "message": {"from": "colin", "text": "Boone, het laatste onderdeel! Een voorband, met velg en al. Ik heb hem zelfs al opgepompt. Kom maar halen.", "from_if_hero": "roy", "text_if_hero": "Boone, het laatste onderdeel: een voorband. Al opgepompt ook. Kom maar halen op De Bik."}},
+   "reward": {"euros": 80, "flags": ["scooter_part_5"]},
+   "intro": [
+    {"who": "colin", "text": "Kijk eens. Voorband, velg erbij. En al opgepompt, door mij persoonlijk."},
+    {"who": "boone", "text": "Hij voelt een beetje zacht."},
+    {"who": "colin", "text": "Dat is de stijl. Hij staat bij de deur. Thuis nog even bijpompen, dan."}
+   ],
+   "outro": [
+    {"who": "boone", "text": "Hij staat op twee wielen. Geen krat meer onder de neus. Nu moet hij alleen nog lopen."}
+   ],
+   "steps": [
+    {"type": "collect", "text": "Pak de voorband bij de deur", "item": "scooter_tyre", "label": "Voorband", "at": "door_vanleeuwen"},
+    {"type": "deliver", "text": "Breng de voorband naar je scooter in de tuin", "item": "scooter_tyre", "at": "hero_scooter", "radius": 4},
+    {"type": "event", "text": "Pomp de band op tot tussen de streepjes. Niet te hard", "event": "minigame_won", "match": {"game": "scooter_tyre"}, "minigame": "scooter_tyre", "at": "hero_scooter", "radius": 3, "params": {"start": 0.3, "low": 0.62, "high": 0.74, "burst": 0.9, "stroke": 0.04, "leak": 0.01}}
+   ],
+   "own": {
+    "start": {"person": "roy", "message": {"from": "roy", "text": "Kale, het laatste onderdeel: een voorband, met velg en al. Al opgepompt ook. Kom maar halen op De Bik.", "from_if_hero": "colin", "text_if_hero": "Ik heb een voorband voor je. Kom maar halen."}},
+    "summary": "Roy heeft een voorband gevonden, en hij is al opgepompt. Zegt hij.",
+    "intro": [
+     {"who": "roy", "text": "Voorband, velg erbij. Al opgepompt."},
+     {"who": "boone", "text": "Hij voelt een beetje zacht."},
+     {"who": "roy", "text": "Hij lag in de schuur. Daar is alles een beetje zacht. Thuis even bijpompen."}
+    ],
+    "steps": [
+     {"type": "collect", "text": "Pak de voorband in de schuur van Roy", "item": "scooter_tyre", "label": "Voorband", "at": [-404.5, 876.5]},
+     {"type": "deliver", "text": "Breng de voorband naar je scooter in de tuin", "item": "scooter_tyre", "at": "hero_scooter", "radius": 4},
+     {"type": "event", "text": "Pomp de band op tot tussen de streepjes. Niet te hard", "event": "minigame_won", "match": {"game": "scooter_tyre"}, "minigame": "scooter_tyre", "at": "hero_scooter", "radius": 3, "params": {"start": 0.3, "low": 0.62, "high": 0.74, "burst": 0.9, "stroke": 0.04, "leak": 0.01}}
+    ]
+   }
+  },
+  {
+   "id": "scooter_06",
+   "chain": "scooter",
+   "order": 6,
+   "title": "Laat een kenner maar komen",
+   "summary": "De scooter loopt, maar slecht. Iemand die er verstand van heeft moet hem afstellen. Wie zou je bellen?",
+   "requires": ["story_16"],
+   "start": {"at": "hero_scooter"},
+   "reward": {"euros": 100, "flags": ["scooter"]},
+   "intro": [],
+   "outro": [
+    {"who": "boone", "text": "Hij spint. Een 180cc die spint. Ali gaat dit niet geloven."},
+    {"who": "boone", "text": "Sneller dan de oude ook. Rustig aan op de Hamseweg, Boone. Rustig aan."}
+   ],
+   "steps": [
+    {
+     "type": "call",
+     "person": "colin",
+     "meet": "scooter_helper",
+     "text": "Bel Colin. Als iemand verstand heeft van scooters, is hij het",
+     "lines": [
+      {"who": "boone", "text": "Kale, alle onderdelen zitten erop. Hij loopt. Maar hij loopt als een koe op het ijs."},
+      {"who": "colin", "text": "Hij loopt? Dan moet hij afgesteld worden. Blijf bij de scooter, ik kom eraan."},
+      {"who": "colin", "text": "Op de fiets, dus geef me even. Niet zelf aan de schroefjes zitten."}
+     ],
+     "if_hero": {
+      "colin": {
+       "person": "roy",
+       "text": "Bel Roy. Hij weet meer van scooters dan hij zegt",
+       "lines": [
+        {"who": "boone", "text": "Ed, alle onderdelen zitten erop. Hij loopt. Maar hij loopt als een koe op het ijs."},
+        {"who": "roy", "text": "Dan moet hij afgesteld worden. Blijf bij de scooter, ik kom eraan."},
+        {"who": "roy", "text": "Niet vragen hoe ik dat weet."}
+       ]
+      }
+     }
+    },
+    {
+     "type": "talk",
+     "person": "colin",
+     "text": "Wacht bij de scooter tot Colin er is en praat met hem",
+     "lines": [
+      {"who": "colin", "text": "Daar ben ik. Even luisteren."},
+      {"who": "colin", "text": "Hoor je dat? Hij hoest. Dat is de stelschroef van de carburateur."},
+      {"who": "colin", "text": "Jij draait, ik luister. Hou de naald in het groen. Rustig."}
+     ],
+     "if_hero": {
+      "colin": {
+       "person": "roy",
+       "text": "Wacht bij de scooter tot Roy er is en praat met hem",
+       "lines": [
+        {"who": "roy", "text": "Zo. Laat eens horen."},
+        {"who": "roy", "text": "Hij hoest. Dat is de stelschroef. Jij draait, ik luister."}
+       ]
+      }
+     }
+    },
+    {
+     "type": "event",
+     "text": "Stel de scooter af: hou de naald in het groen",
+     "event": "minigame_won",
+     "match": {"game": "scooter_tune"},
+     "minigame": "scooter_tune",
+     "at": "hero_scooter",
+     "radius": 3,
+     "params": {"helper": "Colin", "seconds": 45, "hold": 8, "band": 0.2, "drift": 0.06, "turn_speed": 0.5, "wobble": 0.04},
+     "if_hero": {
+      "colin": {"params": {"helper": "Roy", "seconds": 45, "hold": 8, "band": 0.2, "drift": 0.06, "turn_speed": 0.5, "wobble": 0.04}}
+     }
+    }
+   ]
+  }
+ ]
+}
