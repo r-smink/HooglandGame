@@ -180,6 +180,15 @@ func _add_gameplay() -> void:
 	var gym: Gym = preload("res://gym/gym.tscn").instantiate()
 	gym.player = _player
 	add_child(gym)
+	var buddy := Buddy.new()
+	buddy.name = "Buddy"
+	buddy.player = _player
+	buddy.homes = _homes
+	buddy.people = people
+	buddy.missions = _missions
+	buddy.gym = gym
+	buddy.bikes = bikes
+	add_child(buddy)
 	var fishing: Fishing = preload("res://fishing/fishing.tscn").instantiate()
 	fishing.name = "Fishing"
 	fishing.player = _player
