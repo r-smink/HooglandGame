@@ -44,7 +44,7 @@
 			{"who": "rosan", "text": "Boone, goed dat je er bent. We hebben hier een dringende bestelling."},
 			{"who": "hanna", "text": "Ik wil een koekje. Een koe-koekje!"},
 			{"who": "rosan", "text": "Een koekje in de vorm van een koe dus. Jorrit heeft al een vierkant aangeboden, dat werd afgekeurd."},
-			{"who": "boone", "text": "Oom Teun had vroeger een koekvormpje van een koe. Dat ligt vast nog bij de boerderij."},
+			{"who": "boone", "text": "Ome Teun had vroeger een koekvormpje van een koe. Dat ligt vast nog ergens bij Henk op de boerderij."},
 			{"who": "rosan", "text": "Neem dan ook verse melk mee voor het deeg. Hanna en ik zetten de kom alvast klaar."}
 		],
 		"steps": [
@@ -58,7 +58,7 @@
 		"outro": [
 			{"who": "rosan", "text": "Goedgekeurd door de strengste jury van de Sportlaan."},
 			{"who": "hanna", "text": "Nog een koe!"},
-			{"who": "boone", "text": "Zo gaat het bij mij op de boerderij ook. Eén is geen één."},
+			{"who": "boone", "text": "Zo gaat het bij Henk op de boerderij ook. Eén is geen één."},
 			{"who": "rosan", "text": "Hier, neem een zakje mee voor onderweg."}
 		]
 	},
@@ -72,7 +72,7 @@
 		"start": {"person": "jorrit"},
 		"reward": {"euros": 80},
 		"intro": [
-			{"who": "jorrit", "text": "Ik kwam langs jouw weiland, Boone. Die maaibanen. Heb je die met je ogen dicht gemaakt?"},
+			{"who": "jorrit", "text": "Ik kwam langs het weiland van Henk, Boone. Hij zegt dat jij daar gemaaid hebt. Met je ogen dicht?"},
 			{"who": "boone", "text": "Dat heet landelijk, Duitser. Een koe ziet het verschil niet."},
 			{"who": "jorrit", "text": "Ik wel. Mijn rolmaat ligt op tafel. Maai een stuk, meet het na en breng mij het eerlijke cijfer."},
 			{"who": "boone", "text": "En als het recht is?"},
@@ -106,7 +106,7 @@
 			{"who": "rosan", "text": "Boone, we zijn Loetje kwijt. De knuffelkoe van Hugo."},
 			{"who": "hugo", "text": "Boe?"},
 			{"who": "rosan", "text": "Na het wandelen zat ze niet meer in de tas. We waren bij de speeltuin en bij de supermarkt."},
-			{"who": "boone", "text": "Een koe zoeken is mijn vak, Rosan. Meestal hoef ik alleen te luisteren."},
+			{"who": "boone", "text": "Koeien zoeken doe ik elke week bij Henk, Rosan. Meestal hoef ik alleen te luisteren."},
 			{"who": "jorrit", "text": "Ik heb de route voor je uitgetekend. Met tijden."}
 		],
 		"steps": [
@@ -269,13 +269,13 @@
 			{"who": "wouter", "text": "Het is zover, Boone. Het Groot Hooglands Viskampioenschap!"},
 			{"who": "boone", "text": "Hoeveel deelnemers?"},
 			{"who": "wouter", "text": "Jij. Ik ben de jury, en een jury moet neutraal zijn. Dus ik blijf boven."},
-			{"who": "boone", "text": "Dan heb ik een goede kans. Ik heb nog een bootje van oom Teun op het erf liggen."},
+			{"who": "boone", "text": "Dan heb ik een goede kans. Henk heeft nog een bootje van ome Teun op het erf liggen."},
 			{"who": "wouter", "text": "Mooi! Breng dat met de tractor naar de vijver en hang er vlaggetjes op."},
 			{"who": "wouter", "text": "En denk aan de jury. De jury houdt van saucijzenbroodjes."}
 		],
 		"steps": [
 			{"type": "goto", "at": "farm_tractor", "radius": 15, "vehicle": "tractor", "text": "Haal de tractor op bij de boerderij"},
-			{"type": "collect", "item": "rowing_boat", "at": "farm_yard", "label": "Roeibootje", "text": "Laad het bootje van oom Teun op"},
+			{"type": "collect", "item": "rowing_boat", "at": "farm_yard", "label": "Roeibootje", "text": "Laad het bootje van ome Teun op"},
 			{"type": "goto", "at": [-235, 1037], "radius": 9, "vehicle": "tractor", "text": "Rijd met de tractor naar de vijver bij Het Fortuyn", "lines": [{"who": "boone", "text": "Een boot op een tractor. Als dit maar niemand filmt."}]},
 			{"type": "deliver", "item": "rowing_boat", "at": [-235, 1037], "text": "Laad het bootje uit"},
 			{"type": "collect", "item": "pennant", "at": [[-244, 1016], [-241, 1064], [-256, 1082], [-283, 1028]], "label": "Vlaggetje", "text": "Raap de vlaggetjes rond de vijver op", "lines": [{"who": "boone", "text": "De vlaggetjes zijn al uitgewaaid. Letterlijk."}]},
@@ -288,7 +288,7 @@
 		],
 		"outro": [
 			{"who": "wouter", "text": "Hierbij benoem ik jou tot Kampioen van de Vijver."},
-			{"who": "boone", "text": "Ik draag hem op aan oom Teun. En aan het visje."},
+			{"who": "boone", "text": "Ik draag hem op aan ome Teun. En aan het visje."},
 			{"who": "wouter", "text": "Volgend jaar doe ik ook mee. Dan wint Vis, dat staat nu al vast."},
 			{"who": "wouter", "text": "Hier is het prijzengeld. De beker volgt, daar zit nu nog koffie in."}
 		]
@@ -298,7 +298,7 @@
 		"chain": "smink_koop",
 		"order": 1,
 		"title": "Kaas van De Koop",
-		"summary": "Esmee wil zelf kaas maken met melk van Boones koeien.",
+		"summary": "Esmee wil zelf kaas maken met melk van de koeien van Henk.",
 		"requires": ["story_06"],
 		"start": {"person": "esmee"},
 		"reward": {"euros": 80, "items": {"cheese": 1}},
@@ -306,7 +306,7 @@
 			{"who": "esmee", "text": "Boone, ik ga zelf kaas maken! Echte kaas, hier in de keuken op De Koop."},
 			{"who": "rick", "text": "Ik ga proeven. Iemand moet het doen."},
 			{"who": "esmee", "text": "Ik heb veertig liter melk nodig. Zo vers mogelijk."},
-			{"who": "boone", "text": "Verser dan bij mij krijg je het niet. Hij zit nu nog in de koe."},
+			{"who": "boone", "text": "Verser dan bij Henk krijg je het niet. Hij zit nu nog in de koe."},
 			{"who": "rick", "text": "Niet onderweg verkopen hè, Boone!"}
 		],
 		"steps": [
@@ -314,7 +314,7 @@
 			{"type": "deliver", "item": "milk", "count": 40, "at": "home_smink_koop_kitchen", "text": "Breng 40 liter melk naar de keuken op De Koop"},
 			{"type": "work", "at": "home_smink_koop_kitchen", "seconds": 12, "label": "Roeren", "text": "Roer in de kaaspan", "lines": [{"who": "esmee", "text": "Rustig roeren. Altijd dezelfde kant op."}, {"who": "boone", "text": "Welke kant?"}, {"who": "esmee", "text": "Die van net."}]},
 			{"type": "collect", "item": "homemade_cheese", "at": "home_smink_koop_table", "label": "Kaasje", "text": "Pak het eerste kaasje van de tafel"},
-			{"type": "talk", "person": "rick", "text": "Laat Rick het kaasje proeven", "lines": [{"who": "rick", "text": "Mmm. Zacht. Romig. Een vleugje weiland."}, {"who": "boone", "text": "Dat weiland, dat is van mij."}, {"who": "rick", "text": "Ik proef ook een koe met een goed humeur."}]}
+			{"type": "talk", "person": "rick", "text": "Laat Rick het kaasje proeven", "lines": [{"who": "rick", "text": "Mmm. Zacht. Romig. Een vleugje weiland."}, {"who": "boone", "text": "Dat weiland is van Henk. Het maaien was van mij."}, {"who": "rick", "text": "Ik proef ook een koe met een goed humeur."}]}
 		],
 		"outro": [
 			{"who": "esmee", "text": "Nou, Pagga? Een cijfer graag."},
@@ -356,13 +356,13 @@
 		"chain": "smink_koop",
 		"order": 3,
 		"title": "Het geheim van groene vingers",
-		"summary": "Esmee wil De Koop laten bloeien. Boones koeien helpen mee.",
+		"summary": "Esmee wil De Koop laten bloeien. De koeien van Henk helpen mee.",
 		"requires": [],
 		"start": {"person": "esmee"},
 		"reward": {"euros": 90},
 		"intro": [
 			{"who": "esmee", "text": "Boone, De Koop moet bloeien. Bloemen in elke bocht."},
-			{"who": "boone", "text": "Dan heb je goede mest nodig. Daar ben ik toevallig groot in."},
+			{"who": "boone", "text": "Dan heb je goede mest nodig. Daar heeft Henk toevallig een hele berg van."},
 			{"who": "rick", "text": "Mijn neus en ik blijven binnen."},
 			{"who": "esmee", "text": "Haal drie emmers bij de koeien en koop een bos bloemen met wortels."},
 			{"who": "boone", "text": "Emmers met een geurtje. Komt voor elkaar."}
@@ -447,7 +447,7 @@
 			{"who": "jurn", "text": "Uitstekend. Kniel, Boone van Hoogland."},
 			{"who": "boone", "text": "Als ik nu kniel, sta ik na al die trappen niet meer op."},
 			{"who": "jurn", "text": "Dan blijf je staan. Hierbij ben je hofleverancier."},
-			{"who": "boone", "text": "Mijn koeien gaan dit niet geloven."}
+			{"who": "boone", "text": "De koeien van Henk gaan dit niet geloven."}
 		]
 	},
 	{
@@ -468,7 +468,7 @@
 		],
 		"steps": [
 			{"type": "collect", "item": "orange_flag", "at": [[-2.6, 109.7], [40.5, 98.2], [-66.1, 172.1], [-24.6, 66.1], [16.9, -12.3], [-38.2, -1.9]], "label": "Oranje vlaggetje", "text": "Verzamel 6 oranje vlaggetjes in de buurt", "lines": [{"who": "jurn", "text": "Links! Nee, jouw andere links! Ik zwaai wel vanaf boven!"}]},
-			{"type": "work", "at": [-2.6, 109.7], "seconds": 7, "label": "Knopen", "text": "Knoop de vlaggetjes weer aan elkaar", "lines": [{"who": "boone", "text": "Een dubbele knoop. Daar hield oom Teun vroeger de halve boerderij mee bij elkaar."}]},
+			{"type": "work", "at": [-2.6, 109.7], "seconds": 7, "label": "Knopen", "text": "Knoop de vlaggetjes weer aan elkaar", "lines": [{"who": "boone", "text": "Een dubbele knoop. Daar hield ome Teun vroeger de halve boerderij mee bij elkaar."}]},
 			{"type": "deliver", "item": "orange_flag", "count": 6, "at": "home_tolsma_living", "text": "Breng de vlaggetjes naar Jurns woonkamer"},
 			{"type": "work", "at": "home_tolsma_sofa", "seconds": 7, "label": "Ophangen", "text": "Hang de vlaggetjes op bij de bank"}
 		],
@@ -490,7 +490,7 @@
 		"reward": {"euros": 150},
 		"intro": [
 			{"who": "jurn", "text": "Boone, een koning hoort een rijtoer te hebben. Met een gouden koets."},
-			{"who": "boone", "text": "Ik heb een tractor met een roestige uitlaat."},
+			{"who": "boone", "text": "Henk heeft een tractor met een roestige uitlaat. Die mag ik lenen."},
 			{"who": "jurn", "text": "Van een afstand is roest ook goud. Jij rijdt, ik zwaai vanaf het Zuivelhof."},
 			{"who": "jurn", "text": "De route: Zevenhuizerstraat, Kerklaan, Engweg, Sportlaan en weer naar huis. Met bloemen op de motorkap."},
 			{"who": "boone", "text": "En als de mensen vragen waar de koning is?"},
@@ -525,7 +525,7 @@
 			{"who": "jurn", "text": "Er ontbreekt nog iets, Boone. Een troon, vlaggetjes, een rijtoer. Wat heb ik nog niet?"},
 			{"who": "boone", "text": "Een koe op het balkon?"},
 			{"who": "jurn", "text": "Een kroon! Een gouden!"},
-			{"who": "boone", "text": "Goud heb ik niet. Wel een veld vol graan. Dat glimt ook als de zon schijnt."},
+			{"who": "boone", "text": "Goud heb ik niet. Henk heeft wel een veld vol graan. Dat glimt ook als de zon schijnt."},
 			{"who": "jurn", "text": "Een kroon van Hooglands graan. Beter dan goud. Regel ook koekjes, er komt volk naar de kroning!"}
 		],
 		"steps": [
@@ -542,7 +542,7 @@
 			{"who": "jurn", "text": "Voortaan is dit een feestdag. Ik noem hem Boonedag."},
 			{"who": "boone", "text": "Krijg ik dan vrij?"},
 			{"who": "jurn", "text": "Nee, iemand moet de koekjes halen."},
-			{"who": "jurn", "text": "Hier is de koninklijke beloning. Lang leve de boer!"},
+			{"who": "jurn", "text": "Hier is de koninklijke beloning. Lang leve de hofleverancier!"},
 			{"who": "boone", "text": "En lang leve koning Willem. Pas op voor hongerige duiven."}
 		]
 	}

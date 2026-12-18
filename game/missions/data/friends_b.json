@@ -82,17 +82,17 @@
     "reward": {"euros": 130, "items": {"cookies": 1}},
     "intro": [
       {"who": "colin", "text": "Cherly en ik willen pannenkoeken bakken. Echte. Met melk die nog weet hoe de koe heet."},
-      {"who": "boone", "text": "Dan zit je goed. Mijn koeien stellen zich altijd netjes voor."},
+      {"who": "boone", "text": "Dan zit je goed. De koeien van Henk stellen zich altijd netjes voor."},
       {"who": "colin", "text": "Tien liter melk en wat eieren, lukt dat?"},
       {"who": "boone", "text": "Tien liter? Hoeveel pannenkoeken worden dat?"},
       {"who": "colin", "text": "Dat zien we wel als het beslag op is."}
     ],
     "steps": [
-      {"type": "event", "text": "Melk de koeien op je boerderij: 40 liter", "event": "cow_milked", "count": 40, "sum": "liters", "lines": [
-        {"who": "boone", "text": "Veertig liter melken, tien voor Colin. De rest is voor mijn eigen melktank."}
+      {"type": "event", "text": "Melk 40 liter bij de koeien van Henk", "event": "cow_milked", "count": 40, "sum": "liters", "lines": [
+        {"who": "boone", "text": "Veertig liter melken, tien voor Colin. De rest gaat in de melktank op het erf."}
       ]},
       {"type": "collect", "text": "Raap de eieren rond het erf", "item": "egg", "at": [[-1179, 759], [-1189, 779], [-1199, 749]], "label": "Ei", "lines": [
-        {"who": "boone", "text": "Oom Teun zei altijd: een ei ligt nooit waar je het zoekt. Dus zoek ik ernaast."}
+        {"who": "boone", "text": "Ome Teun zegt altijd: een ei ligt nooit waar je het zoekt. Dus zoek ik ernaast."}
       ]},
       {"type": "deliver", "text": "Breng 10 liter melk naar de keuken in Nieuwland", "item": "milk", "count": 10, "at": "home_vanleeuwen_kitchen", "radius": 4},
       {"type": "deliver", "text": "Leg de eieren op het aanrecht", "item": "egg", "count": 3, "at": "home_vanleeuwen_kitchen", "radius": 4},
@@ -175,7 +175,7 @@
     "intro": [
       {"who": "colin", "text": "Boone, we hebben een plan. Een groot plan. Met rieten manden."},
       {"who": "cherly", "text": "De buurt wil een keer picknicken in de polder. Bij een echte boer."},
-      {"who": "boone", "text": "Bij mij? Ik heb gras, koeien en twee stoelen."},
+      {"who": "boone", "text": "Bij Henk? Die heeft gras, koeien en twee stoelen."},
       {"who": "colin", "text": "Perfect. Maai een mooi veld, leg wat hooibalen neer, en wij brengen de buurt."},
       {"who": "cherly", "text": "Haal jij koffie en koekjes? Dan doen wij de rest. Echt waar."}
     ],
@@ -211,7 +211,7 @@
     "outro": [
       {"who": "colin", "text": "De buurt heeft voor je ingezameld, voor de boerderij."},
       {"who": "cherly", "text": "En ze willen weten wanneer de volgende is."},
-      {"who": "boone", "text": "Zodra het gras weer lang is. Bij mij duurt dat ongeveer tot dinsdag."}
+      {"who": "boone", "text": "Zodra het gras weer lang is. Bij Henk duurt dat ongeveer tot dinsdag."}
     ]
   },
   {
@@ -272,7 +272,7 @@
         {"who": "boone", "text": "Rond, geel, muis. Dat moet wel kaas zijn."}
       ]},
       {"type": "event", "text": "Koop 2 keer: ik begon als graan en eindig met hagelslag", "event": "bought", "count": 2, "match": {"item": "bread"}, "sum": "count", "lines": [
-        {"who": "boone", "text": "Begonnen als graan... Brood! Als boer mag ik die niet fout hebben."}
+        {"who": "boone", "text": "Begonnen als graan... Brood! Als hulpboer mag ik die niet fout hebben."}
       ]},
       {"type": "event", "text": "Koop: ik zit in de trommel, maar nooit lang", "event": "bought", "count": 1, "match": {"item": "cookies"}, "sum": "count", "lines": [
         {"who": "boone", "text": "In de trommel, nooit lang. Koekjes. Dat weet ik uit eigen ervaring."}
@@ -529,7 +529,7 @@
       {"who": "kenn", "text": "Ik heb de naam bedacht. Dat zei ik net."}
     ],
     "steps": [
-      {"type": "event", "text": "Melk 40 liter bij je koeien op de boerderij", "event": "cow_milked", "count": 40, "sum": "liters", "lines": [
+      {"type": "event", "text": "Melk 40 liter bij de koeien van Henk", "event": "cow_milked", "count": 40, "sum": "liters", "lines": [
         {"who": "boone", "text": "Goedemorgen dames. Vandaag gaan jullie aan huis bezorgen."}
       ]},
       {"type": "deliver", "text": "Breng 5 liter melk naar Rick en Esmee op De Koop", "item": "milk", "count": 5, "at": "door_smink_koop", "radius": 5},
@@ -624,7 +624,7 @@
       {"type": "talk", "text": "Vraag Alesha of het mooi is", "person": "alesha", "lines": [
         {"who": "alesha", "text": "Kijk nou, de hele straat straalt!"},
         {"who": "kenn", "text": "Je kunt het vast zien vanuit Nieuwland."},
-        {"who": "boone", "text": "Mijn koeien denken straks dat het al ochtend is."},
+        {"who": "boone", "text": "De koeien van Henk denken straks dat het al ochtend is."},
         {"who": "alesha", "text": "Dan heb je in ieder geval vroeg melk."}
       ]}
     ],
@@ -652,7 +652,7 @@
       {"who": "alesha", "text": "Maïsslingers! Nog beter. En hooibalen om op te zitten, graag."}
     ],
     "steps": [
-      {"type": "event", "text": "Oogst 100 kg maïs op je maïsveld", "event": "crop_harvested", "count": 100, "match": {"crop": "maize"}, "sum": "kg", "lines": [
+      {"type": "event", "text": "Oogst 100 kg maïs op het maïsveld van Henk", "event": "crop_harvested", "count": 100, "match": {"crop": "maize"}, "sum": "kg", "lines": [
         {"who": "boone", "text": "Het maïsveld ligt ten noorden van de boerderij. Daar gaan we."}
       ]},
       {"type": "collect", "text": "Haal 3 hooibalen van het grasveld", "item": "hay_bale", "at": [[-1236, 639], [-1226, 659], [-1206, 639]], "label": "Hooibaal"},

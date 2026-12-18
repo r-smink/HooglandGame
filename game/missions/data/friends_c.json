@@ -12,7 +12,7 @@
       {"who": "mitch", "text": "Boone! Jij weet van weer. De app zegt zon, maar mijn sokken zeggen regen."},
       {"who": "boone", "text": "Hoe zeggen sokken dat?"},
       {"who": "mitch", "text": "Ze hingen buiten. Daarom bouw ik nu een eigen weerstation, gewoon voor de deur."},
-      {"who": "boone", "text": "Op de boerderij vragen we het aan de koeien."},
+      {"who": "boone", "text": "Bij Henk op de boerderij vragen we het aan de koeien."},
       {"who": "mitch", "text": "Dan hebben we straks twee bronnen! Haal jij de onderdelen? De windzak heeft zichzelf al getest."}
     ],
     "steps": [
@@ -52,13 +52,13 @@
     "reward": {"euros": 110, "items": {"cookies": 1}},
     "intro": [
       {"who": "lusanne", "text": "Boone, lust jij ontbijt?"},
-      {"who": "boone", "text": "Ik ben boer. Ik heb er elke ochtend twee."},
+      {"who": "boone", "text": "Ik help bij Henk op de boerderij. Ik heb er elke ochtend twee."},
       {"who": "lusanne", "text": "Mooi. Ik wil één lange tafel op De Koop, voor de hele straat."},
       {"who": "mitch", "text": "Ik heb de stoelen al geteld. Het zijn er vier. Ze staan alleen nog bij de buren."},
       {"who": "lusanne", "text": "Breng jij brood, kaas en verse melk mee? Dan zorg ik voor het tafelkleed."}
     ],
     "steps": [
-      {"type": "event", "text": "Melk de koeien op je boerderij: 25 liter", "event": "cow_milked", "count": 25, "sum": "liters", "lines": [
+      {"type": "event", "text": "Melk 25 liter bij de koeien van Henk", "event": "cow_milked", "count": 25, "sum": "liters", "lines": [
         {"who": "boone", "text": "Dames, we leveren vandaag aan een heel deftig adres. Met tafelkleed."}
       ]},
       {"type": "event", "text": "Koop 3 broden bij de supermarkt of de Peut", "event": "bought", "count": 3, "match": {"item": "bread"}, "sum": "count", "lines": [
@@ -99,13 +99,13 @@
     "reward": {"euros": 140},
     "intro": [
       {"who": "mitch", "text": "Boone, ik heb iets uitgevonden. Het ligbed van de toekomst. Van hooi."},
-      {"who": "boone", "text": "Mijn koeien liggen al hun hele leven op hooi."},
+      {"who": "boone", "text": "De koeien van Henk liggen al hun hele leven op hooi."},
       {"who": "mitch", "text": "Precies! En heb jij ooit een koe horen klagen over haar rug?"},
       {"who": "lusanne", "text": "Ik heb gezegd dat het mag, als het voor de deur past."},
       {"who": "mitch", "text": "Vers gemaaid, drie balen, en met de tractor bezorgd. Dat is beter voor de beleving."}
     ],
     "steps": [
-      {"type": "event", "text": "Maai 250 m2 gras met de tractor op je grasveld", "event": "grass_mown", "count": 250, "sum": "m2", "lines": [
+      {"type": "event", "text": "Maai 250 m2 gras met de tractor op het grasveld van Henk", "event": "grass_mown", "count": 250, "sum": "m2", "lines": [
         {"who": "boone", "text": "Voor een zacht bed moet je rustig maaien. Haastig hooi prikt."}
       ]},
       {"type": "collect", "text": "Laad 3 hooibalen op van het grasveld", "item": "hay_bale", "at": [[-1236, 639], [-1226, 659], [-1206, 639]], "label": "Hooibaal"},
@@ -142,14 +142,14 @@
     "chain": "vastenburg",
     "order": 4,
     "title": "De deftigste vogelverschrikker",
-    "summary": "Lusanne vindt dat de maïs van Boone een bewaker met stijl verdient.",
+    "summary": "Lusanne vindt dat de maïs van Henk een bewaker met stijl verdient.",
     "requires": ["story_12"],
     "start": {"person": "lusanne"},
     "reward": {"euros": 200, "items": {"coffee": 2}},
     "intro": [
-      {"who": "lusanne", "text": "Boone, ik reed langs je maïs. Er zaten kraaien in. Ze zwaaiden."},
+      {"who": "lusanne", "text": "Boone, ik reed langs de maïs van Henk. Er zaten kraaien in. Ze zwaaiden."},
       {"who": "boone", "text": "Die zijn brutaal, ja. Ze kennen mij te goed."},
-      {"who": "lusanne", "text": "Jij hebt een vogelverschrikker nodig. Maar dan wel een nette. Het oog wil ook wat."},
+      {"who": "lusanne", "text": "Henk heeft een vogelverschrikker nodig. Maar dan wel een nette. Het oog wil ook wat."},
       {"who": "mitch", "text": "Ik heb een bezemsteel en een oude emmer. Dat is al bijna een heel persoon."},
       {"who": "lusanne", "text": "Oogst jij wat maïs voor de vulling? Dan vragen we de vrienden om kleren."}
     ],
@@ -178,7 +178,7 @@
         {"who": "mitch", "text": "De emmer is het hoofd. Hij kijkt nu al slimmer dan ik op maandag."}
       ]},
       {"type": "collect", "text": "Neem de vogelverschrikker mee", "item": "scarecrow", "at": [-179, 1151], "label": "Vogelverschrikker"},
-      {"type": "deliver", "text": "Breng hem naar je maïsveld", "item": "scarecrow", "count": 1, "at": "field_maize", "radius": 6, "lines": [
+      {"type": "deliver", "text": "Breng hem naar het maïsveld van Henk", "item": "scarecrow", "count": 1, "at": "field_maize", "radius": 6, "lines": [
         {"who": "boone", "text": "Gordel om, collega. Jij mag voorin."}
       ]},
       {"type": "work", "text": "Zet de vogelverschrikker stevig in de grond", "at": "field_maize", "seconds": 8, "label": "Vogelverschrikker neerzetten", "radius": 4, "lines": [
@@ -194,7 +194,7 @@
     "outro": [
       {"who": "mitch", "text": "Dus de kraaien zijn er nog?"},
       {"who": "boone", "text": "Ja, maar ze gedragen zich nu. Ze eten met mes en vork, bij wijze van spreken."},
-      {"who": "lusanne", "text": "Zie je wel. Stijl helpt altijd. Hier, voor je nieuwe collega. En koffie voor zijn baas."}
+      {"who": "lusanne", "text": "Zie je wel. Stijl helpt altijd. Hier, voor je nieuwe collega. En koffie voor jou en zijn baas."}
     ]
   }
 ]}

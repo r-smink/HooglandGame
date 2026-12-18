@@ -14,7 +14,7 @@
     "chatter": [
       "Hoi Boone! Voeten vegen, ik zie modder uit de hele polder.",
       "Wil je een koekje? Ze zijn net uit de oven.",
-      "Hanna vraagt elke dag hoe het met jouw koeien gaat.",
+      "Hanna vraagt elke dag hoe het met de koeien van Henk gaat.",
       "Lekker weertje hè? Straks even naar buiten met z'n allen.",
       "Neem je de volgende keer verse melk mee? Die van jou is de lekkerste."]},
   {"id": "hanna", "name": "Hanna", "nickname": "", "kind": "child", "household": "rodel", "at": "home_rodel_play",
@@ -50,7 +50,7 @@
     "look": {"skin": "#dda67e", "hair": "#54392a", "hair_style": "short", "top": "#a8453c", "bottom": "#35445c", "shoes": "#4c382b",
       "height": 1.83, "hat": "cap", "hat_color": "#2d4057", "glasses": false, "beard": false, "build": "regular", "top_style": "shirt", "pattern": "plaid"},
     "chatter": [
-      "Boone, ouwe boer! Alles goed op het erf?",
+      "Boone, ouwe hulpboer! Alles goed op het erf van Henk?",
       "Hoogland City, jongen. Hier gebeurt het allemaal.",
       "Pagga is er klaar voor. Waarvoor? Maakt niet uit!",
       "Als jij het gras maait, help ik met kijken.",
@@ -71,9 +71,9 @@
     "chatter": [
       "Boone! Zeg maar Willem hoor, dat doet iedereen.",
       "Wonen op de Zuivelhof, dan hoort een glas melk erbij.",
-      "Mooi uitzicht hè? Ik kan bijna jouw koeien tellen.",
+      "Mooi uitzicht hè? Ik kan bijna de koeien van Henk tellen.",
       "Trap op, trap af. Zo blijf ik fit zonder sportschool.",
-      "Wie het eerst bij de boerderij is? Wacht, jij hebt een trekker. Dan win ik."]},
+      "Wie het eerst bij de boerderij is? Wacht, jij rijdt op de trekker van Henk. Dan win ik."]},
 
   {"id": "colin", "name": "Colin", "nickname": "Kale", "kind": "adult", "playable": true, "household": "vanleeuwen", "at": "home_vanleeuwen_living",
     "look": {"skin": "#dba37b", "hair": "#4a3527", "hair_style": "bald", "top": "#4b5563", "bottom": "#2f3b4e", "shoes": "#e2dcd1",
@@ -109,7 +109,7 @@
     "chatter": [
       "Hé Boone! Precies op tijd, de thee is klaar.",
       "Is dat modder of chocola op je laars? Laat maar, ik weet het al.",
-      "Zin in de Boerendag? Ik wel hoor!",
+      "Zin in het Dorpsfeest? Ik wel hoor!",
       "Als je toch naar de winkel gaat: brood is bijna op.",
       "Fijn dat je even langskomt. Het hele dorp kent jou al."]},
 

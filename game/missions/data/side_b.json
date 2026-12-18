@@ -13,7 +13,7 @@
     {"who": "pb_klaas", "text": "Ze scheuren hier voorbij, Boone! Gisteren nog een wielrenner. Met een bel!"},
     {"who": "boone", "text": "Schandalig. En nu?"},
     {"who": "pb_klaas", "text": "Ik heb een flitspaal gemaakt. Van een koelkastdoos en een zaklamp."},
-    {"who": "pb_klaas", "text": "Jij gaat hem testen. Zo hard als je tractor kan."}
+    {"who": "pb_klaas", "text": "Jij gaat hem testen. Zo hard als de tractor van Henk kan."}
    ],
    "outro": [
     {"who": "pb_klaas", "text": "Achtentwintig! De paal werkt. Nou ja, ik werk."},
@@ -202,7 +202,7 @@
      "event": "fuel_bought",
      "count": 1,
      "match": {"vehicle": "jerrycan"},
-     "lines": [{"who": "boone", "text": "Niet in mijn eigen tank gieten, Boone. Deze is voor Bram."}]
+     "lines": [{"who": "boone", "text": "Niet in de tank van Annie gieten, Boone. Deze is voor Bram."}]
     },
     {
      "type": "deliver",
@@ -289,7 +289,7 @@
    "steps": [
     {
      "type": "event",
-     "text": "Melk twee koeien in je eigen wei",
+     "text": "Melk twee koeien in de wei van Henk",
      "event": "cow_milked",
      "count": 2,
      "lines": [{"who": "boone", "text": "Dames, vandaag gaan jullie op reis. Nou ja, jullie melk."}]
@@ -485,7 +485,7 @@
    "steps": [
     {
      "type": "event",
-     "text": "Maai 500 m2 gras op je eigen land",
+     "text": "Maai 500 m2 gras op het land van Henk",
      "event": "grass_mown",
      "count": 500,
      "sum": "m2",
@@ -665,7 +665,7 @@
     }
    ],
    "steps": [
-    {"type": "event", "text": "Melk drie koeien in je eigen wei", "event": "cow_milked", "count": 3},
+    {"type": "event", "text": "Melk drie koeien in de wei van Henk", "event": "cow_milked", "count": 3},
     {
      "type": "deliver",
      "text": "Breng 60 liter melk naar Tonia aan de Coelhorsterweg",
@@ -738,7 +738,7 @@
    "chain": "side",
    "order": 25,
    "title": "Popcorn voor de polder",
-   "summary": "Joop wil een schuurbioscoop met zelfgemaakte popcorn. Van jouw mais.",
+   "summary": "Joop wil een schuurbioscoop met zelfgemaakte popcorn. Van de mais van Henk.",
    "requires": ["story_12"],
    "start": {"person": "pb_joop"},
    "reward": {"euros": 140},
@@ -756,7 +756,7 @@
    "steps": [
     {
      "type": "event",
-     "text": "Oogst 250 kg mais op je eigen land",
+     "text": "Oogst 250 kg mais op het land van Henk",
      "event": "crop_harvested",
      "count": 250,
      "match": {"crop": "maize"},
@@ -1067,12 +1067,12 @@
    "chain": "side",
    "order": 28,
    "title": "De graancirkel",
-   "summary": "In jouw graan ligt ineens een grote cirkel. Wandelaar Fenna weet het zeker: ruimtewezens.",
+   "summary": "In het graan van Henk ligt ineens een grote cirkel. Wandelaar Fenna weet het zeker: ruimtewezens.",
    "requires": ["story_12"],
    "start": {"at": [-1105, 1060], "who": "Wandelaar Fenna"},
    "reward": {"euros": 145},
    "intro": [
-    {"who": "Wandelaar Fenna", "text": "Boer Boone! Er ligt een cirkel in uw graan! Met een pijl erin!"},
+    {"who": "Wandelaar Fenna", "text": "U werkt toch bij Boer Henk? Er ligt een cirkel in zijn graan! Met een pijl erin!"},
     {"who": "boone", "text": "Dat was gisteren nog gewoon graan."},
     {"who": "Wandelaar Fenna", "text": "Ruimtewezens. Ik wist het. Ik heb speciaal mijn muts van aluminiumfolie op."},
     {"who": "boone", "text": "Ik kijk eerst even. Daarna praten we over de muts."}
@@ -1117,7 +1117,7 @@
        "who": "pb_nigel",
        "text": "Ah! U heeft mijn pijl gevonden! Voor als ik weer verdwaal. Dan ziet de helikopter mij."
       },
-      {"who": "boone", "text": "Die pijl wijst naar mijn boerderij, Nigel."},
+      {"who": "boone", "text": "Die pijl wijst naar de boerderij van Henk, Nigel."},
       {"who": "pb_nigel", "text": "Yes. Daar is het altijd gezellig."}
      ]
     },
@@ -1311,7 +1311,7 @@
     },
     {
      "type": "work",
-     "text": "Was de tractor op je eigen erf",
+     "text": "Was de tractor op het erf van Henk",
      "at": "farm_yard",
      "seconds": 10,
      "label": "Tractor wassen",

@@ -454,7 +454,7 @@
    "reward": {"euros": 80},
    "intro": [
     {"who": "va_anneke", "text": "Boone, ik vroeg de klas waar melk vandaan komt. 'Uit schap vier,' zeiden ze."},
-    {"who": "boone", "text": "Dat doet een boer pijn."},
+    {"who": "boone", "text": "Dat doet een hulpboer pijn."},
     {"who": "va_anneke", "text": "Breng jij echte melk? Dertig liter, rechtstreeks van de koe."},
     {"who": "boone", "text": "Ik vraag het de dames in de wei."}
    ],
@@ -481,7 +481,7 @@
      "seconds": 9,
      "label": "Melk inschenken",
      "lines": [
-      {"who": "De klas", "text": "Ha boer Boone! Hij is nog warm!"},
+      {"who": "De klas", "text": "Ha melkboer Boone! Hij is nog warm!"},
       {"who": "va_anneke", "text": "Een voor een. En niet blazen, het is geen soep."}
      ]
     },
@@ -692,7 +692,7 @@
      "at": [224, 25],
      "seconds": 12,
      "label": "Pompen",
-     "lines": [{"who": "boone", "text": "Dat ding is groter dan mijn stal."}]
+     "lines": [{"who": "boone", "text": "Dat ding is groter dan de stal van Henk."}]
     },
     {
      "type": "work",
@@ -712,14 +712,14 @@
    "chain": "side",
    "order": 12,
    "title": "Tribune van hooi",
-   "summary": "De voetbalclub speelt een derby en heeft geen tribune. Wel een boer.",
+   "summary": "De voetbalclub speelt een derby en heeft geen tribune. Wel een hulpboer.",
    "requires": ["story_05"],
    "start": {"person": "va_truus"},
    "reward": {"euros": 120},
    "intro": [
     {"who": "va_truus", "text": "Zondag de derby, Boone. Driehonderd man publiek en vier klapstoeltjes."},
     {"who": "boone", "text": "Dat wordt staan."},
-    {"who": "va_truus", "text": "Of zitten op hooi. Jij hebt gras, wij hebben billen."},
+    {"who": "va_truus", "text": "Of zitten op hooi. Henk heeft gras, jij hebt een tractor en wij hebben billen."},
     {"who": "boone", "text": "Dat is de raarste bestelling van dit jaar. Doen we."}
    ],
    "outro": [
@@ -728,7 +728,7 @@
     {"who": "va_truus", "text": "We verloren met vier nul, maar iedereen zat heerlijk. Hier, uit de kantinekas."}
    ],
    "steps": [
-    {"type": "event", "text": "Maai 400 m2 gras op je eigen land", "event": "grass_mown", "sum": "m2", "count": 400},
+    {"type": "event", "text": "Maai 400 m2 gras op het land van Henk", "event": "grass_mown", "sum": "m2", "count": 400},
     {
      "type": "goto",
      "text": "Rijd met de tractor naar het sportpark aan de Engweg",
@@ -958,14 +958,14 @@
    ],
    "outro": [
     {"who": "Jurylid Toos", "text": "Binnen de tijd! En je hebt geen paaltje geraakt."},
-    {"who": "boone", "text": "Mijn tractor kent de weg. Ik zat er alleen maar op."},
+    {"who": "boone", "text": "De tractor van Henk kent de weg. Ik zat er alleen maar op."},
     {"who": "Jurylid Toos", "text": "Dan is de beker voor de tractor. Het prijzengeld is voor jou."}
    ],
    "steps": [
     {"type": "event", "text": "Melk een koe", "event": "cow_milked"},
     {
      "type": "event",
-     "text": "Verkoop de melk bij de melktank op je erf",
+     "text": "Verkoop de melk bij de melktank op het erf van Henk",
      "event": "sold",
      "match": {"item": "milk"}
     },

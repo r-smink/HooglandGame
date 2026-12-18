@@ -29,7 +29,7 @@
 				{"who": "rick", "text": "Terug voor revanche? Mooi zo. Ik doe het dit keer met een half oog dicht."}
 			],
 			"win": [
-				{"who": "rick", "text": "Hahaha! Schaakmat. Door een boer nog wel. Netjes hoor."},
+				{"who": "rick", "text": "Hahaha! Schaakmat. Door een hulpboer nog wel. Netjes hoor."},
 				{"who": "rick", "text": "Afspraak is afspraak. Geef je telefoon eens."},
 				{"who": "boone", "text": "Wat ga je ermee doen?"},
 				{"who": "rick", "text": "Even knutselen. Niet kijken... tik, tik, vegen... klaar. Alsjeblieft."},
@@ -105,7 +105,7 @@
 				],
 				"loses": [
 					"Schaakmat? Echt? Netjes gedaan!",
-					"Verloren van een boer. Dat vertel ik aan niemand."
+					"Verloren van een hulpboer. Dat vertel ik aan niemand."
 				],
 				"draw": [
 					"Remise. Niemand wint, niemand huilt."

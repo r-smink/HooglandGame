@@ -7,7 +7,7 @@
    "title": "Het tikkende pakket",
    "summary": "Op De Koop staat een pakket voor Boone. Het tikt, er zit een slotje op en niemand durft het open te maken.",
    "requires": ["story_02"],
-   "start": {"person": "esmee", "message": {"from": "esmee", "text": "Boone, met Esmee. Er staat op De Koop een pakket voor 'Boer Boone'. Het tikt. Rick zegt dat het een wekker is, ik zeg een kuiken. Kom je het halen voor wij gaan wedden?"}},
+   "start": {"person": "esmee", "message": {"from": "esmee", "text": "Boone, met Esmee. Er staat op De Koop een pakket voor 'Boone, hulpboer bij Henk'. Het tikt. Rick zegt dat het een wekker is, ik zeg een kuiken. Kom je het halen voor wij gaan wedden?"}},
    "reward": {"euros": 55},
    "intro": [
     {"who": "esmee", "text": "Daar ben je. Het staat buiten, bij de stapel pallets. Ik wilde het niet binnen hebben."},
@@ -197,7 +197,7 @@
    "outro": [
     {"who": "lusanne", "text": "Van hout? Ik heb drie kwartier achter het gordijn gestaan voor een plank met ogen."},
     {"who": "mitch", "text": "Een meter en vier centimeter, hoor ik net. Mijn duim zat er dus vier centimeter naast."},
-    {"who": "boone", "text": "Ik ga naar huis. Daar zijn de dieren tenminste echt."}
+    {"who": "boone", "text": "Ik ga terug naar de koeien van Henk. Die zijn tenminste echt."}
    ],
    "steps": [
     {
@@ -273,11 +273,11 @@
    "title": "De vogeltjesdans",
    "summary": "Midden in de maïs gaat al een uur een telefoon af. Van wie is hij, en hoe komt hij daar?",
    "requires": ["story_12"],
-   "start": {"at": "field_maize", "who": "boone", "message": {"from": "rick", "from_if_hero": "esmee", "text": "Boone, ik fietste net langs jouw maïs. Er gaat daar een telefoon af, midden in het veld. Het deuntje is de vogeltjesdans. Doe er iets aan, ik krijg hem niet meer uit mijn hoofd."}},
+   "start": {"at": "field_maize", "who": "boone", "message": {"from": "rick", "from_if_hero": "esmee", "text": "Boone, ik fietste net langs de maïs van Henk. Er gaat daar een telefoon af, midden in het veld. Het deuntje is de vogeltjesdans. Doe er iets aan, ik krijg hem niet meer uit mijn hoofd."}},
    "reward": {"euros": 110},
    "intro": [
     {"who": "boone", "text": "Daar. Hoor. Ergens tussen de stengels."},
-    {"who": "boone", "text": "De vogeltjesdans. Mijn maïs heeft een betere smaak dan dat."}
+    {"who": "boone", "text": "De vogeltjesdans. De maïs van Henk heeft een betere smaak dan dat."}
    ],
    "outro": [
     {"who": "boone", "text": "Stil. Eindelijk. Alleen nog de wind."},
@@ -297,8 +297,8 @@
      "meet": [-187, -1782],
      "text": "Op het hoesje staat een waterjuffer. Dat is Nieuwland. Bel Colin, die kent daar iedereen",
      "lines": [
-      {"who": "boone", "text": "Kale, ik heb een telefoon gevonden in mijn maïs. Geel hoesje, een sticker van een waterjuffer, en hij speelt de vogeltjesdans."},
-      {"who": "colin", "text": "De vogeltjesdans? Dat is buurman Ton, van de straat hierachter. Die is hem kwijt sinds zijn fietstocht langs jouw land."},
+      {"who": "boone", "text": "Kale, ik heb een telefoon gevonden in de maïs van Henk. Geel hoesje, een sticker van een waterjuffer, en hij speelt de vogeltjesdans."},
+      {"who": "colin", "text": "De vogeltjesdans? Dat is buurman Ton, van de straat hierachter. Die is hem kwijt sinds zijn fietstocht langs het land van Henk."},
       {"who": "boone", "text": "Hoe raakt iemand zijn telefoon kwijt midden in een maïsveld?"},
       {"who": "colin", "text": "Hij wilde een foto van een kolf. Van heel dichtbij. Breng hem maar naar de Waterspin, ik wacht je buiten op."}
      ],
@@ -356,16 +356,16 @@
    "title": "Bel een vriend",
    "summary": "Dorpsquiz bij De Noot. Team De Bertha's mist iemand die alles weet, of iemand die weet wie hij moet bellen.",
    "requires": ["story_15"],
-   "start": {"at": [-81.6, 863], "who": "Quizmaster Henk", "message": {"from": "kenn", "from_if_hero": "alesha", "text": "Boone, dorpsquiz bij De Noot en ons team mist iemand. Teamnaam: De Bertha's. Jij weet alles van koeien, wij de rest. Ongeveer. Kom je? We staan buiten op de stoep."}},
+   "start": {"at": [-81.6, 863], "who": "Quizmaster Frits", "message": {"from": "kenn", "from_if_hero": "alesha", "text": "Boone, dorpsquiz bij De Noot en ons team mist iemand. Teamnaam: De Bertha's. Jij weet alles van koeien, wij de rest. Ongeveer. Kom je? We staan buiten op de stoep."}},
    "reward": {"euros": 150},
    "intro": [
-    {"who": "Quizmaster Henk", "text": "Welkom bij de Grote Hooglandse Dorpsquiz! Drie vragen, en elk team mag drie keer de joker inzetten: bel een vriend."},
+    {"who": "Quizmaster Frits", "text": "Welkom bij de Grote Hooglandse Dorpsquiz! Drie vragen, en elk team mag drie keer de joker inzetten: bel een vriend."},
     {"who": "kenn", "text": "Daar is hij! Boone, ik heb het potlood al geslepen. Twee keer."},
     {"who": "alesha", "text": "We staan laatste. Maar er is ook nog geen vraag gesteld."},
-    {"who": "Quizmaster Henk", "text": "Bellen mag alleen hier buiten, op de stoep. Vraag een!"}
+    {"who": "Quizmaster Frits", "text": "Bellen mag alleen hier buiten, op de stoep. Vraag een!"}
    ],
    "outro": [
-    {"who": "Quizmaster Henk", "text": "Drie vragen, drie goed. De Bertha's winnen de Dorpsquiz! Al hebben ze meer gebeld dan gequizt."},
+    {"who": "Quizmaster Frits", "text": "Drie vragen, drie goed. De Bertha's winnen de Dorpsquiz! Al hebben ze meer gebeld dan gequizt."},
     {"who": "kenn", "text": "Ik zei toch dat hij alles wist. Van mensen die alles weten."},
     {"who": "alesha", "text": "De prijs is de pot en een rookworst. De worst is al op. Die lag te dicht bij het potlood."},
     {"who": "boone", "text": "Dan neem ik de pot. En de volgende keer bel ik weer."}
@@ -399,7 +399,7 @@
      "person": "roy",
      "text": "Vraag 2: hoeveel takten heeft een tweetaktmotor? Bel Roy",
      "lines": [
-      {"who": "Quizmaster Henk", "text": "Goed! Vraag twee, voor de techneuten. Hoeveel takten heeft een tweetaktmotor?"},
+      {"who": "Quizmaster Frits", "text": "Goed! Vraag twee, voor de techneuten. Hoeveel takten heeft een tweetaktmotor?"},
       {"who": "boone", "text": "Ed, dorpsquiz. Hoeveel takten heeft een tweetaktmotor?"},
       {"who": "roy", "text": "Twee."},
       {"who": "boone", "text": "Zeker weten? Het klinkt als een strikvraag."},
@@ -410,7 +410,7 @@
        "person": "michelle",
        "text": "Vraag 2: hoeveel takten heeft een tweetaktmotor? Bel Michelle",
        "lines": [
-        {"who": "Quizmaster Henk", "text": "Goed! Vraag twee, voor de techneuten. Hoeveel takten heeft een tweetaktmotor?"},
+        {"who": "Quizmaster Frits", "text": "Goed! Vraag twee, voor de techneuten. Hoeveel takten heeft een tweetaktmotor?"},
         {"who": "boone", "text": "Michelle, dorpsquiz. Hoeveel takten heeft een tweetaktmotor?"},
         {"who": "michelle", "text": "Is dit een raadsel? Daar ben ik goed in. Twee."},
         {"who": "boone", "text": "Zeker weten?"},
@@ -424,7 +424,7 @@
      "person": "wouter",
      "text": "Vraag 3: wat is de grootste zoetwatervis van Nederland? Bel Wouter",
      "lines": [
-      {"who": "Quizmaster Henk", "text": "Ook goed! De laatste. Wat is de grootste zoetwatervis van Nederland?"},
+      {"who": "Quizmaster Frits", "text": "Ook goed! De laatste. Wat is de grootste zoetwatervis van Nederland?"},
       {"who": "boone", "text": "Vis, laatste vraag. Wat is de grootste zoetwatervis van Nederland?"},
       {"who": "wouter", "text": "De meerval. Die wordt wel twee meter. Schrijf er even bij dat de mijne groter was."},
       {"who": "boone", "text": "Wanneer heb jij een meerval gevangen?"},
@@ -435,7 +435,7 @@
        "person": "jurn",
        "text": "Vraag 3: wat is de grootste zoetwatervis van Nederland? Bel Jurn",
        "lines": [
-        {"who": "Quizmaster Henk", "text": "Ook goed! De laatste. Wat is de grootste zoetwatervis van Nederland?"},
+        {"who": "Quizmaster Frits", "text": "Ook goed! De laatste. Wat is de grootste zoetwatervis van Nederland?"},
         {"who": "boone", "text": "Willem, laatste vraag. Wat is de grootste zoetwatervis van Nederland?"},
         {"who": "jurn", "text": "De meerval. Twee meter. Dat is langer dan mijn fiets."},
         {"who": "boone", "text": "Hoe weet jij dat nou?"},

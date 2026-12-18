@@ -6,7 +6,7 @@ zijmissies die beginnen met een bericht. De data staat in `game/missions/data/`,
 - 11 missies hebben een belstap: 6 bestaande missies en 5 nieuwe.
 - 13 belstappen in totaal: 8 keer Colin, 3 keer Wouter, 2 keer Roy.
 - 5 missies beginnen met een bericht, allemaal in de nieuwe keten `phone`.
-- Het spel telt nu 99 missies (was 94).
+- Het spel telde toen 99 missies (was 94). Met verhaal v2 (Boer Henk en het Dorpsfeest Hoogland) zijn het er 113.
 
 Bellen lukt tijdens een belstap altijd: de vriend neemt meteen op, ook 's nachts. Geen voicemail, geen tijdsdruk.
 De eerste keer dat een missie om een telefoontje vraagt legt het spel uit hoe bellen werkt.
@@ -20,7 +20,7 @@ De eerste keer dat een missie om een telefoontje vraagt legt het spel uit hoe be
 | `side_21` | Waar is het kasteel? | `side` (21) | Persoon: Nigel, in Vliegerveld | Colin, voor het Engelse woord voor zandkasteel | Vertaalt, en bedenkt het plan: bouw er een en neem koekjes mee | 110 euro | Na `story_05` en `side_20` |
 | `side_26` | De schat van schipper Barend | `side` (26) | Persoon: Nel, in Zeldert | Wouter, want hij kent elk stukje oever van de Eem | Vertelt waar de weg ophoudt: zijn eigen visstek | 145 euro | Na `story_12` en `side_25` |
 | `kenn_04` | Licht op De Bik | `kenn` (4) | Persoon: Alesha, op De Bik | Colin, want de slingers blijven donker | Weet welk lampje het is: altijd het eerste | 130 euro | Na `story_06` en `kenn_03` |
-| `story_11` | Hooi voor elkaar | `story` (14) | Persoon: Jorrit, Sportlaan | Colin, om hem en Cherly te vragen voor de krijgsraad | Zegt ja en komt die avond naar de schuur | 100 euro | Na `story_10` |
+| `story_11` | Hooi voor elkaar | `story` (16) | Persoon: Jorrit, Sportlaan | Colin, om hem en Cherly te vragen voor de krijgsraad | Zegt ja en komt die avond naar de schuur | 100 euro | Na `story_10` |
 
 In elke missie is de belstap een extra stap midden in het bestaande verhaal. De rest van de missie is gelijk
 gebleven, op een paar regels tekst na die op het telefoontje aansluiten. In `kenn_04` is er ook een korte werkstap
@@ -33,10 +33,10 @@ een bericht op de telefoon.
 
 | Id | Titel | Keten | Start | Wie je belt en waarom | Wat de vriend doet | Beloning | Komt vrij |
 |---|---|---|---|---|---|---|---|
-| `phone_01` | Het tikkende pakket | `phone` (1) | Bericht van Esmee, daarna persoon: Esmee op De Koop | Colin, want zijn handschrift staat op het pakket en er zit een cijferslot op | Vertelt de code. Het pakket is zijn cadeau voor de boerderij | 55 euro | Na `story_02` (vroeg) |
+| `phone_01` | Het tikkende pakket | `phone` (1) | Bericht van Esmee, daarna persoon: Esmee op De Koop | Colin, want zijn handschrift staat op het pakket en er zit een cijferslot op | Vertelt de code. Het pakket is zijn cadeau voor jouw werk op de boerderij van Henk | 55 euro | Na `story_02` (vroeg) |
 | `phone_02` | Boomvlieger | `phone` (2) | Bericht van Rosan, daarna persoon: Rosan op de Sportlaan | Colin, want hij heeft de langste ladder van Hoogland | Komt zelf naar de speeltuin en houdt de ladder vast terwijl jij klimt | 80 euro | Na `story_06` en `phone_01` |
 | `phone_03` | Karel ligt op het gras | `phone` (3) | Bericht van Lusanne, daarna persoon: Lusanne op De Koop | Wouter, want de enge vis bij de plas blijkt van hout | Herkent de wisseltrofee van de hengelclub en komt naar beneden om hem aan te nemen | 95 euro | Na `story_09` en `phone_02` (midden) |
-| `phone_04` | De vogeltjesdans | `phone` (4) | Bericht van Rick, daarna plek: het maïsveld | Colin, want de gevonden telefoon komt uit Nieuwland | Weet van wie hij is en wacht je op aan de Waterspin | 110 euro | Na `story_12` en `phone_03` |
+| `phone_04` | De vogeltjesdans | `phone` (4) | Bericht van Rick, daarna plek: het maïsveld van Henk | Colin, want de gevonden telefoon komt uit Nieuwland | Weet van wie hij is en wacht je op aan de Waterspin | 110 euro | Na `story_12` en `phone_03` |
 | `phone_05` | Bel een vriend | `phone` (5) | Bericht van Kenn, daarna plek: de stoep voor De Noot | Colin, Roy en Wouter: drie quizvragen, drie jokers | Colin weet het Engelse woord voor boerenkool, Roy het aantal takten, Wouter de grootste vis | 150 euro | Na `story_15` en `phone_04` (laat) |
 
 ## Als je zelf de vriend bent
