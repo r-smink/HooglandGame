@@ -336,5 +336,37 @@
 		"alesha": ["Dit is de voicemail van Alesha. Spreek iets in. Het liefst de naam van een koe."],
 		"mitch": ["Miettch, met twee keer een t. Hij neemt niet op. Zijn reserve ook niet."],
 		"lusanne": ["Dit is de voicemail van Lusanne. Ik geef de planten water, dus het gaat zo regenen."]
+	},
+	"blue_heart": {
+		"jorrit": {
+			"chance": 0.8,
+			"calls": [
+				[{"who": "friend", "text": "Moin! Ah, jij bent het. Ik kan nu echt niet."},
+				 {"who": "boone", "text": "Wat ga je dan doen?"},
+				 {"who": "friend", "text": "Sorry, staat een blauw hartje in mijn agenda."}],
+				[{"who": "friend", "text": "Hee! Kort hoor, ik kijk net in mijn agenda."},
+				 {"who": "boone", "text": "En?"},
+				 {"who": "friend", "text": "Een blauw hartje. Dan kan ik niet. Afspraak is afspraak."}],
+				[{"who": "friend", "text": "Duitser hier. Vandaag gaat niet, makker."},
+				 {"who": "boone", "text": "Hoezo niet?"},
+				 {"who": "friend", "text": "Blauw hartje in de agenda. Meer zeg ik er niet over. Tschuss!"}],
+				[{"who": "friend", "text": "Moin moin. Heel even maar, hoor."},
+				 {"who": "boone", "text": "Kom je langs?"},
+				 {"who": "friend", "text": "Kan niet, er staat een blauw hartje. En een blauw hartje gaat voor alles."}],
+				[{"who": "friend", "text": "Ik zie jouw naam en ik word er meteen blij van."},
+				 {"who": "boone", "text": "Zin om iets te doen?"},
+				 {"who": "friend", "text": "Zin wel. Maar er staat een blauw hartje in mijn agenda. Volgende keer!"}]
+			],
+			"voicemail": [
+				"Moin, dit is Duitser. Ik neem niet op, er staat een blauw hartje in mijn agenda. Spreek maar in!"
+			],
+			"messages": [
+				"Sorry, staat een blauw hartje in mijn agenda.",
+				"Kan niet, blauw hartje in de agenda. Je snapt het.",
+				"Vandaag niet, er staat een blauw hartje. Morgen weer!",
+				"Blauw hartje in mijn agenda. Daar ga ik niet aan tornen.",
+				"Ach, net nu. Er staat een blauw hartje in de agenda."
+			]
+		}
 	}
 }

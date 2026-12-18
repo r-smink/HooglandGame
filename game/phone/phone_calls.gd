@@ -22,6 +22,8 @@ static var _talking: Missions = null
 static var _random: RandomNumberGenerator = RandomNumberGenerator.new()
 static var _last: Dictionary[String, int] = {}
 static var _ring: AudioStreamWAV = null
+## Decides whether a friend with a "blauw hartje" in the agenda says no. A test gives it a seed.
+static var blue_heart_random: RandomNumberGenerator = RandomNumberGenerator.new()
 
 
 ## The hero calls somebody. Does nothing while another call goes on. Without a phone in the tree, as in a test,
@@ -75,12 +77,50 @@ static func picks_up(person: StringName, hour: float) -> bool:
 
 ## The lines of a call that nobody took over, as Missions.say_lines() wants them: [{"who", "text"}].
 static func get_call_lines(person: StringName, is_answered: bool) -> Array[Dictionary]:
-	var lines: Array[Dictionary] = []
 	var key := "calls" if is_answered else "voicemail"
 	var options := get_options(get_data().get(key), person)
 	if options.is_empty():
-		return lines
-	var chosen: Variant = options[pick_index("%s_%s" % [key, person], options.size())]
+		return [] as Array[Dictionary]
+	return _to_lines(options[pick_index("%s_%s" % [key, person], options.size())], person)
+
+
+## The table of somebody who now and then has a blue heart in the agenda: {"chance", "calls", "voicemail",
+## "messages"}. Empty for everybody else.
+static func get_blue_heart(person: StringName) -> Dictionary:
+	var table: Variant = get_data().get("blue_heart")
+	var own: Variant = (table as Dictionary).get(String(person)) if table is Dictionary else null
+	return own if own is Dictionary else {}
+
+
+## True when somebody says no because of the blue heart in the agenda: only outside missions, never for the hero
+## himself, and only as often as "chance" says (4 of 5 times for Jorrit). Rolls the dice of blue_heart_random.
+static func has_blue_heart(person: StringName, is_mission_running: bool) -> bool:
+	var table := get_blue_heart(person)
+	if table.is_empty() or is_mission_running or person == GameState.hero:
+		return false
+	return blue_heart_random.randf() < float(table.get("chance", 0.0))
+
+
+## The lines of a call when the blue heart says no, as get_call_lines() gives them.
+static func get_blue_heart_lines(person: StringName, is_answered: bool) -> Array[Dictionary]:
+	var key := "calls" if is_answered else "voicemail"
+	var options: Variant = get_blue_heart(person).get(key)
+	if not options is Array or (options as Array).is_empty():
+		return [] as Array[Dictionary]
+	return _to_lines((options as Array)[pick_index("blue_%s_%s" % [key, person], (options as Array).size())], person)
+
+
+## The answer to a message when the blue heart says no. Empty when the person has none.
+static func get_blue_heart_text(person: StringName) -> String:
+	var options: Variant = get_blue_heart(person).get("messages")
+	if not options is Array or (options as Array).is_empty():
+		return ""
+	return str((options as Array)[pick_index("blue_messages_%s" % person, (options as Array).size())])
+
+
+## One option of a table as lines: a text of the person, or [{"who", "text"}] where "friend" is the person.
+static func _to_lines(chosen: Variant, person: StringName) -> Array[Dictionary]:
+	var lines: Array[Dictionary] = []
 	if chosen is String:
 		lines.append({"who": String(person), "text": chosen})
 	elif chosen is Array:
@@ -167,7 +207,12 @@ static func _pick_up(person: StringName, phone: Phone) -> void:
 			_end()
 			return
 	var missions: Missions = phone.parts.missions if phone != null and phone.parts != null else null
-	var lines := get_call_lines(person, picks_up(person, DayNight.get_hour()))
+	var is_answered := picks_up(person, DayNight.get_hour())
+	var lines: Array[Dictionary] = []
+	if has_blue_heart(person, missions != null and missions.run != null):
+		lines = get_blue_heart_lines(person, is_answered)
+	if lines.is_empty():
+		lines = get_call_lines(person, is_answered)
 	if missions == null or lines.is_empty() or not missions.say_lines(lines, func() -> void: _end()):
 		_end()
 		return

@@ -1,0 +1,76 @@
+{
+ "missions": [
+  {
+   "id": "jorrit_night_01",
+   "chain": "jorrit_night",
+   "order": 1,
+   "title": "Blauw hartje",
+   "summary": "Rosan vraagt of je even bij Jorrit kijkt. Hij ligt al een uur in de achtertuin naar het gras te kijken.",
+   "requires": ["story_06"],
+   "start": {"at": "door_rodel", "message": {"from": "rosan", "text": "Hoi Boone, kun je even bij Jorrit kijken? Hij ligt al een uur in de tuin naar het gras te kijken. Hij zegt dat het gras terugkijkt. Ik ga slapen, de kinderen liggen er al in. Achterom is open!"}},
+   "reward": {"euros": 100},
+   "intro": [
+    {"who": "boone", "text": "Achterom, zei Rosan. Even om het huis lopen dan."}
+   ],
+   "outro": [
+    {"who": "jorrit", "text": "Welkom terug! Je was even heel ver weg. Tot aan de Eem, denk ik."},
+    {"who": "boone", "text": "Het gras heeft inderdaad een mening."},
+    {"who": "jorrit", "text": "Zie je wel. Die andere zegel is voor jou. Leg hem maar in je kluis, dan raakt hij niet kwijt."},
+    {"who": "jorrit", "text": "Ik blijf nog even liggen. Het gras en ik zijn nog niet uitgepraat. Slaap lekker, makker."}
+   ],
+   "steps": [
+    {
+     "type": "goto",
+     "at": "jorrit_garden",
+     "radius": 5,
+     "vehicle": "foot",
+     "text": "Loop om het huis naar de achtertuin van Jorrit"
+    },
+    {
+     "type": "talk",
+     "person": "jorrit",
+     "text": "Praat met Jorrit",
+     "lines": [
+      {"who": "boone", "text": "Jorrit? Alles goed daar beneden?"},
+      {"who": "jorrit", "text": "Boone! Kom liggen. Nee, wacht, kijk eerst. Elk sprietje heeft een eigen mening."},
+      {"who": "boone", "text": "En wat vinden ze?"},
+      {"who": "jorrit", "text": "Dat ik te lang niet gemaaid heb. Maar ze zeggen het heel lief."},
+      {"who": "jorrit", "text": "Dit is het groenste groen van heel Hoogland. Misschien van heel Duitsland."},
+      {"who": "jorrit", "text": "Zeg, die kachel daar. Het vuur praat best hard. Wil jij het even uitmaken? Ik lig hier net zo goed."}
+     ]
+    },
+    {
+     "type": "work",
+     "at": "jorrit_stove",
+     "seconds": 4,
+     "radius": 2.5,
+     "label": "Vuur doven",
+     "text": "Doof het vuur in de buitenkachel"
+    },
+    {
+     "type": "talk",
+     "person": "jorrit",
+     "text": "Praat met Jorrit",
+     "lines": [
+      {"who": "jorrit", "text": "Stil. Hoor je dat? Nu hoor je het gras pas echt."},
+      {"who": "boone", "text": "Ik hoor vooral de buren hun gordijnen dichtdoen."},
+      {"who": "jorrit", "text": "Dank je, makker. Hier, voor jou. Twee LSD-zegels. Eentje voor nu, eentje voor later."},
+      {"who": "boone", "text": "Eentje voor nu dan. Voor de gezelligheid."},
+      {"who": "jorrit", "text": "Ga maar liggen. Het gras vangt je wel."}
+     ]
+    },
+    {
+     "type": "event",
+     "event": "minigame_won",
+     "match": {"game": "trip_hole"},
+     "minigame": "trip_hole",
+     "at": "jorrit_garden",
+     "radius": 5,
+     "gift": {"lsd_tab": 1},
+     "params": {"hits": 12, "misses": 5, "seconds": 2.2, "fastest": 1.3, "speed_up": 0.07},
+     "text": "Je zakt weg in een tripgat. Druk snel de letters die je ziet"
+    }
+   ]
+  }
+ ]
+}

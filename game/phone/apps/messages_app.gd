@@ -176,6 +176,8 @@ func write(contact: StringName, message_id: String) -> bool:
 		_is_writing = false
 		_choices = pick_choices(contact)
 		var answer := _pick_answer(contact, message)
+		if not answer.is_empty() and PhoneCalls.has_blue_heart(contact, _is_mission_running()):
+			answer = PhoneCalls.get_blue_heart_text(contact)
 		if not answer.is_empty():
 			var seconds: Variant = PhoneCalls.get_data().get("answer_seconds")
 			var left := 0.0
@@ -223,6 +225,11 @@ func _pick_answer(contact: StringName, message: Dictionary) -> String:
 	if options.is_empty():
 		return ""
 	return str(options[PhoneCalls.pick_index("answer_%s_%s" % [message["id"], contact], options.size())])
+
+
+## True while a mission runs: then nobody has a blue heart in the agenda.
+func _is_mission_running() -> bool:
+	return phone != null and phone.parts != null and phone.parts.missions != null and phone.parts.missions.run != null
 
 
 ## A text from the data with the names of who plays which role: "Boone" becomes the name of the hero.
