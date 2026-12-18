@@ -23,18 +23,10 @@ msgstr ""
 "Shift - Sprinten\n"
 "Spatie - Springen / handrem\n"
 "E - In- en uitstappen\n"
+"F - Actiemenu: eten, luchtbuks, telefoon en meer\n"
 "Linkermuis - Slaan of schieten\n"
 "Rechtermuis - Richten met de luchtbuks\n"
-"Q - Luchtbuks pakken of opbergen\n"
-"R - Voertuig rechtzetten\n"
-"T - Tanken vanuit het voertuig\n"
-"G - Iets eten\n"
-"Tab - Lijst met missies\n"
-"L - Niveaus\n"
-"P - Telefoon\n"
-"K - Sigaret opsteken\n"
 "Backspace - Missie stoppen\n"
-"V - Camera-afstand\n"
 "F1 - Ga naar een plek\n"
 "F3 - Prestaties\n"
 "Esc - Menu\n"
@@ -2074,3 +2066,39 @@ msgstr "Hij staat voor de deur. Kost je niks: samen zweten telt bij mij ook als 
 
 msgid "BLOM_NO_BIKE"
 msgstr "Op de fiets, Maat, zei ik toch. Zonder fiets heb ik niks om aan te sleutelen. Zet hem voor de deur en kom dan binnen."
+
+msgid "WHEEL_HINT"
+msgstr "Kies"
+
+msgid "WHEEL_EAT"
+msgstr "Eten"
+
+msgid "WHEEL_WEAPON"
+msgstr "Luchtbuks"
+
+msgid "WHEEL_REFUEL"
+msgstr "Tanken"
+
+msgid "WHEEL_BELL"
+msgstr "Bel"
+
+msgid "WHEEL_PHONE"
+msgstr "Telefoon"
+
+msgid "WHEEL_SMOKE"
+msgstr "Roken"
+
+msgid "WHEEL_UPRIGHT"
+msgstr "Rechtzetten"
+
+msgid "WHEEL_MISSIONS"
+msgstr "Missies"
+
+msgid "WHEEL_SKILLS"
+msgstr "Niveaus"
+
+msgid "WHEEL_CAMERA"
+msgstr "Camera"
+
+msgid "WHEEL_HELP"
+msgstr "Hulp"

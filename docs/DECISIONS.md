@@ -52,3 +52,4 @@
 | 48 | While a mission runs every shop is open, and an unseen break-in is no crime | A mission may never become impossible. The police rules stay "seen or not". |
 | 49 | The item name of cigarettes is in `prices.json`, like the other goods, not in `nl.po` | Follows the existing goods. |
 | 50 | The navigation HUD uses canvas layer 2; a car facing the wrong way in a one-way street still gets a route | It must sit above the minimap, and no route is worse than a strange one. |
+| 51 | The action menu opens with F, not with E, and the old keys keep working | E is used by nearly every system for what is in front of the hero, also held down for work. The help list only shows the main keys now; the controller eats through the menu. |

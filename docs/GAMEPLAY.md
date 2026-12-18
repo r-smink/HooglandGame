@@ -178,6 +178,11 @@ The owner's overviews in Dutch are `docs/STORYLINE.md` (every mission and side q
 - **Smoking** (`smoking/`, numbers in `smoking/data/smoking.json`): good `cigarettes` (pack of 20, 11 euros) at Peut and Esso.
   Action `smoke` (K). Refused indoors, while driving, running, in a dialogue or near a child. Costs a little health, a
   cough and short breath after too many. Event `smoked {}`, state in `GameState.extra["smoking"]`.
+- **Action menu** (`ui/action_wheel.gd`, entries and sizes in `ui/data/action_wheel.json`): action `action_menu` (F, d-pad down) opens a
+  round menu. Hold, point and let go chooses at once; a tap leaves it open for a click or accept. An entry has `id`, `action`,
+  `label` and `when` (`any`, `foot`, `vehicle`, `motor`, `bike`); choosing sends that input action, so the owning system decides
+  what happens. A new action for the hero gets an entry here instead of a line in the help list. `ActionWheel.blockers`
+  keeps it away. E stays "use what is in front of you". Start option `--wheel`.
 - **Start options**: `--ebike`, `--phone`, `--phone=<app>`, `--phone=notice`, `--waypoint=x,z` (add `,map` to open the map),
   `--scanner-demo=<2|3>`.
 

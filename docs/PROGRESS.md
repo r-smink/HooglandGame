@@ -86,6 +86,7 @@ Not tested by a person: the siren and all other sounds, an arrest on the scooter
 - Shops have opening hours and a board at the door.
 - Kenn invites for smoked salmon; after 5 good evenings he buys fish.
 - Cigarettes at Peut and at a second, manned station; a third, unmanned station without a shop.
+- A round action menu (F): eating, air rifle, phone, smoking, missions, levels, camera and help; in a vehicle also refuelling, setting upright and the bell.
 - Not played by hand: all of the above. The numbers (alarm time, hack, chess strength, salmon) are first guesses.
 - Known gaps: at night the cashier is hidden but still has a collider, and a robbery with the air rifle still works in a dark shop. A controller needs a share button or touchpad for the phone and cannot reach the buttons under the map. Chess has no sound. The service lanes of the two new stations are not known to traffic or navigation.
 

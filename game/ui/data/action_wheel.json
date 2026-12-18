@@ -1,0 +1,21 @@
+{
+	"radius": 210.0,
+	"inner_radius": 78.0,
+	"dead_zone": 40.0,
+	"hold_seconds": 0.3,
+	"stick_dead_zone": 0.45,
+	"font_size": 20,
+	"entries": [
+		{"id": "eat", "action": "eat", "label": "WHEEL_EAT", "when": "any"},
+		{"id": "weapon", "action": "switch_weapon", "label": "WHEEL_WEAPON", "when": "foot"},
+		{"id": "refuel", "action": "refuel", "label": "WHEEL_REFUEL", "when": "motor"},
+		{"id": "bell", "action": "bike_bell", "label": "WHEEL_BELL", "when": "bike"},
+		{"id": "phone", "action": "phone", "label": "WHEEL_PHONE", "when": "any"},
+		{"id": "smoke", "action": "smoke", "label": "WHEEL_SMOKE", "when": "foot"},
+		{"id": "upright", "action": "vehicle_reset", "label": "WHEEL_UPRIGHT", "when": "vehicle"},
+		{"id": "missions", "action": "mission_log", "label": "WHEEL_MISSIONS", "when": "any"},
+		{"id": "skills", "action": "skills", "label": "WHEEL_SKILLS", "when": "any"},
+		{"id": "camera", "action": "camera_zoom", "label": "WHEEL_CAMERA", "when": "any"},
+		{"id": "help", "action": "toggle_help", "label": "WHEEL_HELP", "when": "any"}
+	]
+}

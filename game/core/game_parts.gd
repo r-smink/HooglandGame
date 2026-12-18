@@ -16,6 +16,7 @@ const PARTS: PackedStringArray = [
 	"res://smoking/smoking.gd",
 	"res://economy/fuel_stations.gd",
 	"res://navigation/navigation.gd",
+	"res://ui/action_wheel.gd",
 ]
 
 var player: Player = null

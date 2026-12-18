@@ -30,7 +30,9 @@ func register_defaults() -> void:
 	_bind("mission_log", [_key(KEY_TAB), _button(JOY_BUTTON_DPAD_LEFT)])
 	_bind("cancel_mission", [_key(KEY_BACKSPACE)])
 	_bind("refuel", [_key(KEY_T), _button(JOY_BUTTON_DPAD_RIGHT)])
-	_bind("eat", [_key(KEY_G), _button(JOY_BUTTON_DPAD_DOWN)])
+	# The controller eats through the action menu: its button opens that menu instead.
+	_bind("eat", [_key(KEY_G)])
+	_bind("action_menu", [_key(KEY_F), _button(JOY_BUTTON_DPAD_DOWN)])
 	_bind("attack", [_mouse(MOUSE_BUTTON_LEFT), _button(JOY_BUTTON_B)])
 	_bind("aim", [_mouse(MOUSE_BUTTON_RIGHT), _button(JOY_BUTTON_LEFT_SHOULDER)])
 	_bind("switch_weapon", [_key(KEY_Q), _button(JOY_BUTTON_LEFT_STICK)])
