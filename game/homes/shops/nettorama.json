@@ -1,0 +1,24 @@
+{
+	"nettorama": {
+		"door": "door_nettorama", "yaw": -74.6, "wall": 1.2, "sign": "Nettorama", "color": "d3322a", "shop": true,
+		"plan": "res://homes/shops/nettorama_plan.gd",
+		"spots": {
+			"entrance": [0, 0, -1.8, 0], "counter": [1.25, 0, -3.5, -90], "cashier": [3.55, 0, -3.5, 90],
+			"drinks": [8.75, 0, -12.0, -90], "bread": [4.5, 0, -18.4, 0], "aisle": [0, 0, -12.0, 0],
+			"dairy": [-9.0, 0, -9.5, 90], "freezer": [-4.5, 0, -18.0, 0], "bottles": [-8.5, 0, -1.9, 180]
+		},
+		"goods": [
+			{"item": "bread", "name": "Brood", "price": 2.0, "health": 15, "stamina": 15},
+			{"item": "cheese", "name": "Kaas", "price": 5.0, "health": 20, "stamina": 10},
+			{"item": "coffee", "name": "Koffie", "price": 2.0, "health": 5, "stamina": 30},
+			{"item": "sausage_roll", "name": "Saucijzenbroodje", "price": 3.0, "health": 20, "stamina": 20},
+			{"item": "cookies", "name": "Koekjes", "price": 2.0, "health": 8, "stamina": 10},
+			{"item": "soda_crate", "name": "Krat fris", "price": 5.0, "health": 10, "stamina": 60},
+			{"item": "crisps", "name": "Chips XXL", "price": 1.0, "health": 8, "stamina": 8},
+			{"item": "ice_cream", "name": "IJsje", "price": 1.0, "health": 10, "stamina": 5},
+			{"item": "liquorice", "name": "Kilo drop", "price": 2.0, "health": 5, "stamina": 15},
+			{"item": "flowers", "name": "Bos bloemen", "price": 7.0, "health": 0, "stamina": 0},
+			{"item": "jerrycan", "name": "Jerrycan", "price": 14.0, "health": 0, "stamina": 0}
+		]
+	}
+}

@@ -1,0 +1,102 @@
+{
+	"missions": [
+		{
+			"id": "story_toetje",
+			"chain": "story",
+			"order": 3,
+			"title": "Warm bezorgd",
+			"summary": "Ali van 't Toetje zit zonder bezorger. Breng twee bestellingen rond op zijn scooter, voor de friet koud is.",
+			"requires": ["story_bike"],
+			"requires_flags": [],
+			"start": {"person": "ali"},
+			"reward": {"euros": 120, "flags": ["scooter"]},
+			"seconds": 480,
+			"intro": [
+				{"who": "ali", "text": "Daar ben je! Precies op tijd. Je weet het zelf nog niet, maar je komt mij helpen."},
+				{"who": "boone", "text": "Ik kwam eigenlijk voor een frikandel."},
+				{"who": "ali", "text": "Die komt goed. Eerst dit: mijn bezorger is op vakantie, en mijn frituur kan niet rijden."},
+				{"who": "boone", "text": "Wat moet er gebeuren?"},
+				{"who": "ali", "text": "Twee bestellingen. Eén naar de Gerstekamp, één naar de Lijsterbeslaan. De scooter staat voor de deur."},
+				{"who": "boone", "text": "Ik heb nog nooit op een scooter gezeten. Wel op een trekker."},
+				{"who": "ali", "text": "Zelfde idee, minder wielen. Gas geven is leuk, remmen is verstandig."},
+				{"who": "ali", "text": "En denk erom: koude friet is geen friet, dat is een belediging. Hup, de klok loopt!"}
+			],
+			"steps": [
+				{
+					"type": "event",
+					"text": "Stap op de bezorgscooter voor 't Toetje",
+					"event": "vehicle_entered",
+					"match": {"vehicle": "scooter"}
+				},
+				{
+					"type": "goto",
+					"text": "Breng de eerste bestelling naar de Gerstekamp",
+					"at": [-212.3, 188.8],
+					"radius": 6,
+					"vehicle": "any",
+					"lines": [
+						{"who": "boone", "text": "Hij trilt, hij pruttelt en hij ruikt naar mayonaise. Volgens mij heeft hij er zin in."}
+					]
+				},
+				{
+					"type": "work",
+					"text": "Stap af en bel aan (hou E ingedrukt)",
+					"at": [-212.3, 188.8],
+					"seconds": 2,
+					"label": "Aanbellen",
+					"radius": 6
+				},
+				{
+					"type": "goto",
+					"text": "Breng de tweede bestelling naar de Lijsterbeslaan",
+					"at": [286.6, 56.3],
+					"radius": 6,
+					"vehicle": "any",
+					"lines": [
+						{"who": "Meneer in badjas", "text": "Eindelijk! Ik sta hier al sinds ik heb gebeld. Dat was vier minuten geleden."},
+						{"who": "boone", "text": "Twee patat met en een kroket. Eet smakelijk."},
+						{"who": "Meneer in badjas", "text": "Nog warm ook. Zeg maar tegen Ali dat ik hem vergeef. Waarvoor weet ik nog niet."}
+					]
+				},
+				{
+					"type": "work",
+					"text": "Stap af en bel aan (hou E ingedrukt)",
+					"at": [286.6, 56.3],
+					"seconds": 2,
+					"label": "Aanbellen",
+					"radius": 6
+				},
+				{
+					"type": "goto",
+					"text": "Rij terug naar 't Toetje",
+					"at": [-31, -22],
+					"radius": 8,
+					"vehicle": "any",
+					"lines": [
+						{"who": "Mevrouw met hondje", "text": "Dat is snel! De vorige bezorger kwam altijd pas als ik zelf al gekookt had."},
+						{"who": "boone", "text": "Een berenhap, een bamischijf en een frikandel zonder iets. Die laatste is zeker voor de hond?"},
+						{"who": "Mevrouw met hondje", "text": "Die is voor mij. De bamischijf is voor Bobbie. Niet verder vertellen."}
+					]
+				},
+				{
+					"type": "talk",
+					"text": "Ga naar binnen en vertel Ali hoe het ging",
+					"person": "ali",
+					"lines": [
+						{"who": "boone", "text": "Alles bezorgd, alles warm. En de groeten van een meneer in badjas."},
+						{"who": "ali", "text": "Kijk, dat noem ik personeel! Je bent aangenomen en meteen weer vrij. Zo doe ik zaken."},
+						{"who": "boone", "text": "En mijn frikandel?"},
+						{"who": "ali", "text": "Beter. Achter staat nog een scooter van mij. 180 cc, loopt als een zonnetje en drinkt bijna niks."},
+						{"who": "ali", "text": "Die is van jou. Hij staat straks bij jou thuis voor de deur. Vraag niet hoe, ik bezorg alles."}
+					]
+				}
+			],
+			"outro": [
+				{"who": "boone", "text": "Een hele scooter? Voor twee zakken friet rondbrengen?"},
+				{"who": "ali", "text": "En 120 euro erbij. Wie goed betaalt, ziet zijn mensen terug. En wie terugkomt, krijgt vanzelf honger."},
+				{"who": "boone", "text": "Slim. En die frikandel?"},
+				{"who": "ali", "text": "Die kost twee vijfentwintig. Zaken zijn zaken."}
+			]
+		}
+	]
+}

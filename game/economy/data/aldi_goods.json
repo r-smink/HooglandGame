@@ -1,0 +1,18 @@
+{
+	"supermarket": {
+		"goods": [
+			{"item": "bread", "name": "Brood", "price": 2.8, "health": 15, "stamina": 15},
+			{"item": "cheese", "name": "Kaas", "price": 6.0, "health": 20, "stamina": 10},
+			{"item": "coffee", "name": "Koffie", "price": 2.5, "health": 5, "stamina": 35},
+			{"item": "sausage_roll", "name": "Worstenbroodje", "price": 3.5, "health": 20, "stamina": 20},
+			{"item": "cookies", "name": "Koekjes", "price": 2.2, "health": 8, "stamina": 12},
+			{"item": "flowers", "name": "Bos bloemen", "price": 8.0, "health": 0, "stamina": 0},
+			{"item": "jerrycan", "name": "Jerrycan", "price": 15.0, "health": 0, "stamina": 0},
+			{"item": "water", "name": "Flesje water", "price": 0.6, "health": 3, "stamina": 20},
+			{"item": "apple", "name": "Appel", "price": 0.4, "health": 8, "stamina": 5},
+			{"item": "energy_drink", "name": "Blikje energiedrank", "price": 0.9, "health": 0, "stamina": 45},
+			{"item": "syrup_waffles", "name": "Pak stroopwafels", "price": 1.3, "health": 10, "stamina": 18},
+			{"item": "frozen_pizza", "name": "Diepvriespizza", "price": 2.2, "health": 30, "stamina": 15}
+		]
+	}
+}

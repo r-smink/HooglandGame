@@ -13,6 +13,9 @@ uniform vec3 glass_color : source_color = vec3(0.09, 0.115, 0.13);
 // Share of windows that glow, for the day and night cycle.
 uniform float lit_share : hint_range(0.0, 1.0) = 0.0;
 uniform vec3 lit_color : source_color = vec3(1.0, 0.78, 0.45);
+// A few windows have the cold light of a screen.
+uniform vec3 lit_color_cold : source_color = vec3(0.6, 0.75, 1.0);
+uniform float lit_power = 1.25;
 
 varying flat vec4 wall_color;
 varying flat vec2 wall_size;
@@ -78,6 +81,7 @@ void fragment() {
 			float lintel = box(p - vec2(0.0, half_size.y + 0.15), vec2(half_size.x + 0.15, 0.08), pixel) * exists;
 			float sill = box(p + vec2(0.0, half_size.y + 0.1), vec2(half_size.x + 0.12, 0.04), pixel) * exists;
 			float chance = hash(vec2(column * 3.1 + wall_seed, storey * 7.7 + wall_seed * 0.37));
+			float coverage_share = 2.0 * half_size.x * 1.5 / (cell * level) * exists;
 
 			vec3 pane = glass_color * mix(0.55, 1.5, chance);
 			// Curtains or blinds behind some windows.
@@ -104,9 +108,14 @@ void fragment() {
 			float glass = inner * is_glass * fade;
 			rough = mix(rough, 0.12, glass);
 			specular = mix(specular, 0.45, glass);
-			glow = lit_color * glass * step(fract(chance * 17.0), lit_share);
+			// Every window has its own moment to switch on, so the pattern is the same every night.
+			float is_lit = step(fract(chance * 17.0) + 0.0001, lit_share);
+			vec3 lamp_light = mix(lit_color, lit_color_cold, step(0.86, fract(chance * 29.0)));
+			glow = lamp_light * lit_power * mix(0.55, 1.0, fract(chance * 53.0)) * glass * is_lit;
+			// Far away the lit windows of a wall blend into a soft glow.
+			glow = mix(lit_color * lit_power * lit_share * coverage_share, glow, fade);
 			// Far away the windows become an even tone.
-			float coverage = 2.0 * half_size.x * 1.5 / (cell * level) * exists;
+			float coverage = coverage_share;
 			color = mix(color, mix(color, glass_color * 1.6, coverage), 1.0 - fade);
 		}
 	} else if (wall_color.a > 0.25) {

@@ -26,8 +26,8 @@ msgstr ""
 "Linkermuis - Slaan of schieten\n"
 "Rechtermuis - Richten met de luchtbuks\n"
 "Q - Luchtbuks pakken of opbergen\n"
-"R - Auto rechtzetten\n"
-"T - Tanken vanuit de auto\n"
+"R - Voertuig rechtzetten\n"
+"T - Tanken vanuit het voertuig\n"
 "G - Iets eten\n"
 "Tab - Lijst met missies\n"
 "Backspace - Missie stoppen\n"
@@ -442,3 +442,192 @@ msgstr "Dat is mijn auto! Vergeet niet te tanken!"
 
 msgid "PROMPT_STEAL_CAR"
 msgstr "E - Auto stelen"
+
+msgid "NETTO_SIGN_BOTTLES"
+msgstr "Lege flessen"
+
+msgid "NETTO_SIGN_FREEZER"
+msgstr "Diepvries"
+
+msgid "NETTO_SIGN_DRINKS"
+msgstr "Frisdrank"
+
+msgid "NETTO_PRICE_SODA"
+msgstr "Krat fris\n5 euro"
+
+msgid "NETTO_PRICE_CRISPS"
+msgstr "Chips XXL\n1 euro"
+
+msgid "NETTO_PRICE_LIQUORICE"
+msgstr "Kilo drop\n2 euro"
+
+msgid "NETTO_PRICE_ICE"
+msgstr "IJsje\n1 euro"
+
+msgid "NETTO_PRICE_DEAL"
+msgstr "3 halen\n3 betalen"
+
+msgid "NETTO_PRICE_ROUND"
+msgstr "Alles lekker rond\n1 - 2 - 5 euro"
+
+msgid "SHOP_SIGN_OFFERS"
+msgstr "Aanbiedingen"
+
+msgid "SHOP_SIGN_DRINKS"
+msgstr "Dranken"
+
+msgid "SHOP_SIGN_PACKING"
+msgstr "Inpaktafel"
+
+msgid "SHOP_SIGN_CLOSED"
+msgstr "Gesloten"
+
+msgid "SHOP_SIGN_BYE"
+msgstr "Tot ziens!"
+
+msgid "PROMPT_ENTER_SCOOTER"
+msgstr "E - Opstappen"
+
+msgid "PROMPT_SCOOTER_RETURN"
+msgstr "E - Scooter terugzetten"
+
+msgid "SCOOTER_RETURNED"
+msgstr "Je scooter staat weer thuis voor de deur."
+
+msgid "SCOOTER_DELIVERY_BACK"
+msgstr "Ali heeft de bezorgscooter weer voor de deur gezet."
+
+msgid "SCOOTER_BOX_SIGN"
+msgstr "'t Toetje"
+
+msgid "NEED_SCOOTER"
+msgstr "Hiervoor heb je de scooter nodig."
+
+msgid "PROMPT_BUY"
+msgstr "E - Kopen"
+
+msgid "SHOP_EFFECT_HEALTH"
+msgstr "+%d gezondheid"
+
+msgid "SHOP_EFFECT_STAMINA"
+msgstr "+%d energie"
+
+msgid "SHOP_EFFECT_OLD"
+msgstr "gezondheid en 1 minuut volle energie"
+
+msgid "FOOD_EATEN_EFFECT"
+msgstr "%s: lekker! %s"
+
+msgid "FOOD_FULL"
+msgstr "Je zit vol. Bewaar het eten maar voor later."
+
+msgid "ROBBERY_REASON"
+msgstr "Kassa van %s"
+
+msgid "ROBBERY_LINE_1"
+msgstr "Kassa: \"Rustig maar! Neem de la maar mee, het is toch niet mijn geld.\""
+
+msgid "ROBBERY_LINE_2"
+msgstr "Kassa: \"Een luchtbuks? Nou, vooruit dan. Wil je er een tasje bij?\""
+
+msgid "ROBBERY_LINE_3"
+msgstr "Kassa: \"Hier, alles. Spaar je ook zegels?\""
+
+msgid "ROBBERY_LINE_ALI"
+msgstr "Ali: \"Jongen toch. Hier, de kassa. De frikandellen blijven hier.\""
+
+msgid "ROBBERY_EMPTY"
+msgstr "Kassa: \"De la is al leeg. Kom morgen maar terug.\""
+
+msgid "ROBBERY_EMPTY_ALI"
+msgstr "Ali: \"Twee keer op een dag? De la is leeg, vriend.\""
+
+msgid "SHOP_REFUSED_1"
+msgstr "Kassa: \"Jij krijgt vandaag niks meer. Morgen weer, en dan zonder buks.\""
+
+msgid "SHOP_REFUSED_2"
+msgstr "Kassa: \"Eerst de kassa leeghalen en dan afrekenen? Vandaag niet meer.\""
+
+msgid "SHOP_REFUSED_ALI"
+msgstr "Ali: \"Vandaag bak ik niks meer voor jou. Morgen zijn we weer vrienden.\""
+
+msgid "PROMPT_SAFE"
+msgstr "E - Kluis"
+
+msgid "PROMPT_BUY_PELLETS"
+msgstr "E - Kogeltjes kopen"
+
+msgid "ITEM_PELLETS"
+msgstr "Kogeltjes"
+
+msgid "ITEM_MILK"
+msgstr "Melk (liter)"
+
+msgid "ITEM_GRASS"
+msgstr "Gras (m2)"
+
+msgid "ITEM_MAIZE"
+msgstr "Maïs (kg)"
+
+msgid "ITEM_GRAIN"
+msgstr "Graan (kg)"
+
+msgid "AIRGUN_PELLETS"
+msgstr "Kogeltjes: %d"
+
+msgid "AIRGUN_NO_PELLETS"
+msgstr "Klik. De kogeltjes zijn op. Een blikje koop je bij Roy thuis aan De Bik, uit de kist in de gang."
+
+msgid "AIRGUN_NO_PELLETS_AT_HOME"
+msgstr "Klik. De kogeltjes zijn op. Thuis in de gang staat een kist vol."
+
+msgid "AIRGUN_SPARE_PELLETS"
+msgstr "Op. Gelukkig zitten er nog %d kogeltjes in je jaszak."
+
+msgid "AIRGUN_NOT_WITH_YOU"
+msgstr "Je hebt de luchtbuks niet bij je. Ligt hij nog in een kluis?"
+
+msgid "PELLETS_NOT_YET"
+msgstr "Deze kist gaat pas open als de ratten bij de schuur weg zijn."
+
+msgid "PELLETS_TOO_EXPENSIVE"
+msgstr "Een blikje kogeltjes kost %s. Zoveel heb je niet bij je."
+
+msgid "PELLETS_BOUGHT"
+msgstr "Blikje met %d kogeltjes gekocht voor %s. Je hebt er nu %d."
+
+msgid "SAFE_TITLE"
+msgstr "Kluis"
+
+msgid "SAFE_CARRIED"
+msgstr "Bij je"
+
+msgid "SAFE_INSIDE"
+msgstr "In de kluis"
+
+msgid "SAFE_MONEY"
+msgstr "Geld"
+
+msgid "SAFE_ALL"
+msgstr "Alles"
+
+msgid "SAFE_CLOSE"
+msgstr "Sluiten"
+
+msgid "SAFE_HELP"
+msgstr "Een rij verplaatst één stuk, geld gaat per 10 euro. Alles verplaatst alles."
+
+msgid "SAFE_PUT_IN"
+msgstr "In de kluis gelegd: %s"
+
+msgid "SAFE_TAKEN_OUT"
+msgstr "Uit de kluis gepakt: %s"
+
+msgid "SAFE_LOCKED"
+msgstr "Dat heb je nodig voor je missie."
+
+msgid "SAFE_MISSION"
+msgstr "(missie)"
+
+msgid "CLOCK_TEXT"
+msgstr "Dag %d - %02d:%02d"

@@ -1,0 +1,23 @@
+{
+	"toetje": {
+		"door": "door_toetje", "yaw": 72.0, "wall": 1.2, "sign": "'t Toetje", "color": "c8452f", "shop": true,
+		"plan": "res://homes/shops/toetje_plan.gd",
+		"texts": {"snack_wall": "Uit de muur", "drinks": "Koud fris"},
+		"spots": {
+			"entrance": [0, 0, -1.3, 0], "counter": [0, 0, -4.0, 0], "cashier": [0, 0, -6.35, 180],
+			"table": [2.5, 0, -1.05, -90], "fridge": [3.85, 0, -3.8, 0], "kitchen": [-2.5, 0, -7.4, 0],
+			"snack_wall": [-3.6, 0, -2.7, 90]
+		},
+		"goods": [
+			{"item": "fries", "name": "Patat", "group": "Patat", "price": 2.75, "health": 15, "stamina": 20},
+			{"item": "fries_mayo", "name": "Patat met", "group": "Patat", "price": 3.5, "health": 25, "stamina": 30},
+			{"item": "frikandel", "name": "Frikandel", "group": "Snacks", "price": 2.25, "health": 12, "stamina": 15},
+			{"item": "croquette", "name": "Kroket", "group": "Snacks", "price": 2.4, "health": 12, "stamina": 15},
+			{"item": "cheese_souffle", "name": "Kaassoufflé", "group": "Snacks", "price": 2.5, "health": 14, "stamina": 14},
+			{"item": "meatball_roll", "name": "Broodje bal", "group": "Snacks", "price": 4.25, "health": 30, "stamina": 25},
+			{"item": "milkshake", "name": "Milkshake", "group": "Drinken", "price": 3.25, "health": 10, "stamina": 35},
+			{"item": "soda_can", "name": "Blikje fris", "group": "Drinken", "price": 2.0, "health": 5, "stamina": 25},
+			{"item": "coffee", "name": "Koffie", "group": "Drinken", "price": 2.5, "health": 5, "stamina": 30}
+		]
+	}
+}

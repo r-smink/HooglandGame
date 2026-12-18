@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://economy/shop_menu.tscn" id="3"]
 [ext_resource type="Script" path="res://economy/shop.gd" id="4"]
 [ext_resource type="Script" path="res://economy/save_game.gd" id="5"]
+[ext_resource type="Script" path="res://economy/shops/shop_counters.gd" id="6"]
 
 [sub_resource type="BoxShape3D" id="counter"]
 size = Vector3(1.6, 2, 3)
@@ -36,3 +37,7 @@ unique_name_in_owner = true
 [node name="SaveGame" type="Node" parent="."]
 unique_name_in_owner = true
 script = ExtResource("5")
+
+[node name="Counters" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("6")

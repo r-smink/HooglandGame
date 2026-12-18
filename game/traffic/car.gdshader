@@ -7,6 +7,8 @@ shader_type spatial;
 instance uniform vec4 paint = vec4(0.0);
 // Turn of the wheels, steering angle, 1 with a driver, 1 when braking.
 instance uniform vec4 motion = vec4(0.0);
+// 0 by day, 1 at night: the lamps of cars with a driver are on.
+uniform float night = 0.0;
 
 varying flat vec3 paint_color;
 
@@ -50,7 +52,7 @@ void fragment() {
 	} else if (kind < 0.3) {
 		// The red lamps at the back shine when the car brakes.
 		float is_red = step(COLOR.g + 0.3, COLOR.r);
-		EMISSION = ALBEDO * mix(0.5, 0.35 + motion.w * 2.5, is_red);
+		EMISSION = ALBEDO * (mix(0.5, 0.35 + motion.w * 2.5, is_red) + night * motion.z * mix(4.0, 1.2, is_red));
 		ROUGHNESS = 0.3;
 	}
 }

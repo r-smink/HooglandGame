@@ -34,7 +34,17 @@ var has_driver: bool = false:
 		has_driver = value
 		if _door != null:
 			_door.enabled = not value
+		if is_inside_tree():
+			_update_lamp()
 
+## Headlight of the vehicle that is driven, only made when it gets dark.
+const LAMP_RANGE: float = 32.0
+const LAMP_ANGLE: float = 38.0
+const LAMP_ENERGY: float = 5.0
+
+var _lamp: SpotLight3D = null
+var _lamp_place := Vector3.ZERO
+var _lamp_turn: float = 0.0
 var _wheels: Array[RaycastWheel] = []
 var _wheelbase: float = 2.5
 var _steer_position: float = 0.0
@@ -74,6 +84,10 @@ func _ready() -> void:
 		else:
 			rear_z = wheel.position.z
 	_wheelbase = absf(rear_z - front_z)
+	var ahead := signf(front_z - rear_z)
+	_lamp_place = Vector3(0.0, 0.75, front_z + ahead * 0.7)
+	_lamp_turn = PI if ahead > 0.0 else 0.0
+	EventBus.time_changed.connect(_update_lamp.unbind(1))
 
 	var wheel_mass := data.mass / _wheels.size()
 	var angular_frequency := TAU * data.suspension_frequency
@@ -86,6 +100,24 @@ func _ready() -> void:
 	_door.interacted.connect(_on_door_interacted)
 	EventBus.player_entered_vehicle.connect(_on_player_entered)
 	_safe_pose = global_transform
+
+
+## The headlight follows the darkness outside. Only the driven vehicle has a real light.
+func _update_lamp() -> void:
+	var power := DayNight.get_lamp_power() if has_driver else 0.0
+	if _lamp == null:
+		if power < 0.01:
+			return
+		_lamp = SpotLight3D.new()
+		_lamp.position = _lamp_place
+		_lamp.rotation = Vector3(deg_to_rad(-4.0), _lamp_turn, 0.0)
+		_lamp.spot_range = LAMP_RANGE
+		_lamp.spot_angle = LAMP_ANGLE
+		_lamp.light_color = Color(1.0, 0.95, 0.82)
+		_lamp.shadow_enabled = false
+		add_child(_lamp)
+	_lamp.visible = power >= 0.01
+	_lamp.light_energy = LAMP_ENERGY * power
 
 
 func get_forward_speed() -> float:

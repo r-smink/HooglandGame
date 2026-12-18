@@ -1,0 +1,27 @@
+{
+	"ah": {
+		"door": [-25.19, 6.27], "yaw": 155.8, "wall": 1.2, "sign": "AH", "color": "2d5f9a", "shop": true,
+		"plan": "res://homes/shops/ah_plan.gd",
+		"texts": {"service": "Servicebalie"},
+		"spots": {
+			"entrance": [0, 0, -1.8, 0], "counter": [4.5, 0, -3.6, -90], "cashier": [6.6, 0, -3.6, 90],
+			"fruit": [-8.0, 0, -7.4, 90], "bread": [-8.4, 0, -17.0, 90], "aisle": [-0.1, 0, -12.3, 0],
+			"dairy": [5.7, 0, -20.45, 0], "drinks": [12.5, 0, -12.8, -90], "service": [-7.5, 0, -3.2, 180]
+		},
+		"goods": [
+			{"item": "bread", "name": "Brood", "price": 2.8, "health": 15, "stamina": 20},
+			{"item": "cheese", "name": "Kaas", "price": 6.0, "health": 20, "stamina": 15},
+			{"item": "coffee", "name": "Koffie", "price": 2.5, "health": 5, "stamina": 30},
+			{"item": "sausage_roll", "name": "Saucijzenbroodje", "price": 3.5, "health": 20, "stamina": 20},
+			{"item": "apple", "name": "Appel", "price": 0.6, "health": 10, "stamina": 5},
+			{"item": "banana", "name": "Banaan", "price": 0.5, "health": 6, "stamina": 12},
+			{"item": "water", "name": "Flesje water", "price": 1.0, "health": 5, "stamina": 20},
+			{"item": "energy_drink", "name": "Energiedrank", "price": 1.8, "health": 0, "stamina": 45},
+			{"item": "chocolate", "name": "Reep chocolade", "price": 1.5, "health": 5, "stamina": 18},
+			{"item": "ready_meal", "name": "Kant-en-klaarmaaltijd", "price": 5.5, "health": 40, "stamina": 30},
+			{"item": "cookies", "name": "Koekjes", "price": 2.2, "health": 8, "stamina": 10},
+			{"item": "flowers", "name": "Bloemen", "price": 8.0, "health": 0, "stamina": 0},
+			{"item": "jerrycan", "name": "Jerrycan", "price": 15.0, "health": 0, "stamina": 0}
+		]
+	}
+}

@@ -2,19 +2,21 @@
  "missions": [
   {
    "id": "rats_01",
-   "chain": "rats",
-   "order": 1,
+   "chain": "story",
+   "order": 4,
    "title": "Ratten achter het huis",
    "summary": "Roy heeft ratten bij de schuur en een luchtbuks die nog nooit iets geraakt heeft.",
-   "requires": ["story_06"],
+   "requires": ["story_toetje"],
    "start": {"person": "roy"},
-   "reward": {"euros": 90, "items": {"air_rifle": 1}},
+   "reward": {"euros": 90, "items": {"air_rifle": 1, "pellets": 50}},
    "intro": [
-    {"who": "roy", "text": "Boone, goed dat je er bent. Er scharrelen ratten rond de schuur."},
+    {"who": "roy", "text": "Boone! Dus het is waar, je bent terug in het dorp. Je komt als geroepen."},
+    {"who": "boone", "text": "Dat hoor ik niet vaak. Wat is er aan de hand?"},
+    {"who": "roy", "text": "Ratten. Ze scharrelen rond de schuur achter het huis."},
     {"who": "boone", "text": "Bij jou? Wat komen die hier doen?"},
     {"who": "roy", "text": "Buurvrouw Dien voert haar kippen, en ze strooit met een heel ruime hand."},
     {"who": "michelle", "text": "De kippen krijgen het ontbijt, de ratten de lunch en het diner."},
-    {"who": "roy", "text": "Bij de schuur ligt een luchtbuks. Alleen voor blikjes en ratten. Afgesproken?"},
+    {"who": "roy", "text": "Bij de schuur ligt mijn luchtbuks. Die mag je lenen. Alleen voor blikjes en ratten. Afgesproken?"},
     {"who": "boone", "text": "Afgesproken. En de kippen?"},
     {"who": "roy", "text": "Die hebben niets gedaan. Behalve knoeien."}
    ],
@@ -32,12 +34,14 @@
      "event": "rat_shot",
      "match": {"target": "can"},
      "count": 5,
+     "give": {"pellets": 50},
      "spawn": {
       "kind": "can",
       "at": [-397, 880],
       "points": [[-400.2, 888.5], [-398.6, 889.2], [-397, 889.5], [-395.4, 889.2], [-393.8, 888.5]]
      },
      "lines": [
+      {"who": "roy", "text": "Hier, een vol blikje kogeltjes erbij. Vijftig stuks, dus mis gerust een keer."},
       {"who": "roy", "text": "Eerst oefenen op blikjes! Goed richten, rustig ademen en dan pas schieten."},
       {"who": "boone", "text": "Blikjes lopen in elk geval niet weg."}
      ]
@@ -71,8 +75,10 @@
    "outro": [
     {"who": "michelle", "text": "Dien heeft gebeld. Haar kippen willen nu ook op schietles."},
     {"who": "roy", "text": "Zeg maar nee. Die knoeien al genoeg."},
-    {"who": "roy", "text": "Hou de luchtbuks maar, Boone. Op een boerderij komt zo'n ding altijd van pas."},
-    {"who": "boone", "text": "Als de koeien het maar niet verkeerd opvatten."}
+    {"who": "roy", "text": "Hou de luchtbuks maar, Boone. Jij raakt er tenminste iets mee."},
+    {"who": "boone", "text": "En als de kogeltjes op zijn?"},
+    {"who": "roy", "text": "Dan pak je een blikje uit de kist in de gang. Vijftig stuks, voor de vriendenprijs."},
+    {"who": "michelle", "text": "Hij heeft maar één prijs."}
    ],
    "own": {
     "start": {"at": [-412.5, 879]},
@@ -102,12 +108,16 @@
       "event": "rat_shot",
       "match": {"target": "can"},
       "count": 5,
+      "give": {"pellets": 50},
       "spawn": {
        "kind": "can",
        "at": [-397, 880],
        "points": [[-400.2, 888.5], [-398.6, 889.2], [-397, 889.5], [-395.4, 889.2], [-393.8, 888.5]]
       },
-      "lines": [{"who": "boone", "text": "Eerst oefenen op blikjes. Die lopen in elk geval niet weg."}]
+      "lines": [
+       {"who": "boone", "text": "En een vol blikje kogeltjes erbij. Vijftig stuks, dat moet genoeg zijn."},
+       {"who": "boone", "text": "Eerst oefenen op blikjes. Die lopen in elk geval niet weg."}
+      ]
      },
      {
       "type": "event",
@@ -139,23 +149,25 @@
      {"who": "michelle", "text": "Dien heeft gebeld. Haar kippen willen nu ook op schietles."},
      {"who": "boone", "text": "Zeg maar nee. Die knoeien al genoeg."},
      {"who": "michelle", "text": "En de luchtbuks?"},
-     {"who": "boone", "text": "Die hou ik bij me. Op de boerderij ligt ook graan, en dat vinden ratten altijd."}
+     {"who": "boone", "text": "Die hou ik voortaan bij me. En in de gang staat nog een kist vol kogeltjes."},
+     {"who": "michelle", "text": "Die kist staat daar al twee jaar. Ik zet er altijd de boodschappen op."}
     ]
    }
   },
   {
    "id": "rats_02",
    "chain": "rats",
-   "order": 2,
+   "order": 1,
    "title": "Graan met pootjes",
    "summary": "Op het erf ritselt het graan. Dat hoort graan niet te doen.",
-   "requires": ["rats_01"],
+   "requires": ["rats_01", "story_06"],
    "start": {"at": "farm_yard", "who": "boone"},
    "reward": {"euros": 75},
    "intro": [
     {"who": "boone", "text": "Ik hoor geritsel bij de schuur. Sinds wanneer heeft graan pootjes?"},
     {"who": "Koe Klaartje", "text": "Boe."},
-    {"who": "boone", "text": "Dank je, Klaartje. Zo erg is het dus."}
+    {"who": "boone", "text": "Dank je, Klaartje. Zo erg is het dus."},
+    {"who": "boone", "text": "Kogeltjes zijn te koop aan De Bik, uit de kist in de gang. Voor als het een lange middag wordt."}
    ],
    "steps": [
     {

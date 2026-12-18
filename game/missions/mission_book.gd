@@ -14,7 +14,7 @@ const EVENTS: Array[String] = [
 const SPAWN_KINDS: Array[String] = ["can", "rat"]
 ## Parts of a mission that can be different for a hero who would otherwise give it to himself.
 const OWN_FIELDS: Array[String] = ["start", "summary", "intro", "outro", "steps"]
-const VEHICLES: Array[String] = ["", "any", "foot", "car", "tractor"]
+const VEHICLES: Array[String] = ["", "any", "foot", "car", "tractor", "scooter"]
 
 ## Missions per chain, in playing order.
 var chains: Dictionary[String, Array] = {}
@@ -158,6 +158,11 @@ static func _check_step(step: Dictionary, label: String, mistakes: PackedStringA
 		_check_point(point, label, mistakes)
 	if step.has("spawn"):
 		_check_spawn(step["spawn"], label, mistakes)
+	if step.has("give"):
+		var goods: Variant = step["give"]
+		if not goods is Dictionary or goods.is_empty() or goods.values().any(func(count: Variant) -> bool:
+				return not (count is float or count is int) or count <= 0):
+			mistakes.append(label + ": give needs items with a count")
 	for line: Dictionary in step.get("lines", []):
 		_check_line(line, label, mistakes)
 

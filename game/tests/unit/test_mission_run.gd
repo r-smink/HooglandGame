@@ -129,6 +129,95 @@ func test_goal_follows_somebody_who_appears_during_the_mission() -> void:
 	assert_null(missions.run)
 
 
+func _make_missions(player_at: Vector3) -> Missions:
+	var root: Node3D = add_child_autofree(Node3D.new())
+	var player: Player = load("res://player/player.tscn").instantiate()
+	player.process_mode = Node.PROCESS_MODE_DISABLED
+	root.add_child(player)
+	var homes: HomeManager = load("res://homes/home_manager.tscn").instantiate()
+	homes.player = player
+	root.add_child(homes)
+	var people := FakePeople.new()
+	root.add_child(people)
+	var missions: Missions = load("res://missions/missions.tscn").instantiate()
+	missions.player = player
+	missions.homes = homes
+	missions.people = people
+	root.add_child(missions)
+	player.global_position = player_at
+	return missions
+
+
+func test_lent_items_go_back_and_the_reward_stays() -> void:
+	var missions := _make_missions(Vector3(50, 0, 50))
+	GameState.add_item(&"cookies", 2.0)
+	missions.start_mission({"id": "rats_01", "title": "T", "intro": [], "outro": [],
+		"reward": {"items": {"pellets": 50, "air_rifle": 1}}, "steps": [
+			{"type": "collect", "item": "air_rifle", "at": [50.0, 50.0], "text": "Pak"},
+			{"type": "talk", "person": "kevin", "text": "Praat", "give": {"pellets": 20}}]})
+	assert_eq(GameState.count_item(&"pellets"), 0.0, "Not before the step starts")
+	missions._process(0.01)
+	assert_eq(missions.run.get_type(), "talk")
+	assert_eq(GameState.count_item(&"pellets"), 20.0)
+	assert_eq(missions.get_carried(&"pellets"), 20.0)
+	assert_eq(missions.get_carried(&"air_rifle"), 1.0)
+	assert_eq(missions.get_carried(&"cookies"), 0.0, "The own things are free")
+	GameState.take_item(&"pellets", 5.0)
+	assert_eq(missions.get_carried(&"pellets"), 15.0, "Shot pellets are gone")
+	var was_finished: Array[bool] = []
+	var note := func(item: StringName, count: float) -> void:
+		if item == &"air_rifle" and count > 0.0:
+			was_finished.append(GameState.is_finished(&"rats_01"))
+	EventBus.inventory_changed.connect(note)
+	EventBus.person_talked.emit(&"kevin")
+	EventBus.inventory_changed.disconnect(note)
+	assert_null(missions.run)
+	assert_eq(GameState.count_item(&"pellets"), 50.0, "The rest went back, the reward is a full tin")
+	assert_eq(GameState.count_item(&"air_rifle"), 1.0)
+	assert_eq(GameState.count_item(&"cookies"), 2.0)
+	assert_eq(was_finished, [true] as Array[bool], "The mission is finished before its reward arrives")
+
+
+func test_lent_items_go_back_when_the_mission_is_cancelled() -> void:
+	var missions := _make_missions(Vector3(50, 0, 50))
+	GameState.add_item(&"pellets", 7.0)
+	missions.start_mission({"id": "t", "title": "T", "intro": [], "outro": [], "reward": {}, "steps": [
+		{"type": "talk", "person": "kevin", "text": "Praat", "give": {"pellets": 20, "air_rifle": 1}}]})
+	assert_eq(GameState.count_item(&"pellets"), 27.0)
+	missions.call("_fail", "MISSION_CANCELLED")
+	assert_eq(GameState.count_item(&"pellets"), 7.0)
+	assert_eq(GameState.count_item(&"air_rifle"), 0.0)
+
+
+func test_any_kind_of_vehicle_can_be_asked_for() -> void:
+	var missions := _make_missions(Vector3(50, 0, 50))
+	var scooter: RaycastVehicle = autofree(RaycastVehicle.new())
+	scooter.data = VehicleData.new()
+	scooter.data.type_id = &"scooter"
+	assert_false(missions.call("_has_vehicle", {"vehicle": "scooter"}), "On foot")
+	missions.player.vehicle = scooter
+	assert_true(missions.call("_has_vehicle", {"vehicle": "scooter"}))
+	assert_false(missions.call("_has_vehicle", {"vehicle": "car"}))
+	assert_false(missions.call("_has_vehicle", {"vehicle": "foot"}))
+	assert_true(missions.call("_has_vehicle", {}))
+	missions.player.vehicle = null
+	var mission := _make_own_mission()
+	mission["steps"] = [{"type": "goto", "at": "centrum", "text": "Rij", "vehicle": "scooter"}]
+	assert_eq(MissionBook.find_mistakes(mission).size(), 0)
+	mission["steps"][0]["vehicle"] = "vliegtuig"
+	assert_gt(MissionBook.find_mistakes(mission).size(), 0)
+
+
+func test_mistakes_in_lent_items_are_found() -> void:
+	var mission := _make_own_mission()
+	mission.erase("own")
+	for goods: Variant in [{}, {"pellets": 0}, {"pellets": "veel"}, ["pellets"]]:
+		mission["steps"] = [{"type": "goto", "at": "centrum", "text": "Ga", "give": goods}]
+		assert_gt(MissionBook.find_mistakes(mission).size(), 0, str(goods))
+	mission["steps"] = [{"type": "goto", "at": "centrum", "text": "Ga", "give": {"pellets": 50}}]
+	assert_eq(MissionBook.find_mistakes(mission).size(), 0)
+
+
 # Own version of a mission, for the hero who would otherwise give it to himself
 
 func _make_own_mission() -> Dictionary:

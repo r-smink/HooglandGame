@@ -177,6 +177,8 @@ func test_hits_a_player_who_jumps_in_front() -> void:
 	var hurt: Array = get_signal_parameters(EventBus, "player_hurt")
 	assert_gt(float(hurt[0]), 8.0)
 	assert_eq(hurt[1], &"car")
+	# The car needs a moment to stand still after the hit.
+	await wait_physics_frames(30)
 	assert_lt(car.speed, 1.0)
 
 

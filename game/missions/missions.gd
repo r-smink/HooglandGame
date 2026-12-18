@@ -2,6 +2,7 @@ class_name Missions
 extends Node3D
 ## Offers the missions, runs the active one and shows its markers.
 
+const GROUP: StringName = &"missions"
 const START_COLORS: Dictionary[String, Color] = {"story": Color(1.0, 0.8, 0.2), "side": Color(0.35, 0.75, 1.0)}
 const FRIEND_COLOR: Color = Color(0.95, 0.45, 0.8)
 const GOAL_COLOR: Color = Color(1.0, 0.5, 0.15)
@@ -41,6 +42,7 @@ var _name_jokes: Dictionary[StringName, bool] = {}
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	book = MissionBook.load_all()
 	book.use_own_versions(Cast.get_hero())
 	for household in HomeManager.load_homes():
@@ -77,6 +79,11 @@ func _unhandled_input(event: InputEvent) -> void:
 ## The targets that the step needs, see AirgunTargets. Empty when there are none.
 func get_spawn() -> Dictionary:
 	return run.get_step().get("spawn", {}) if run != null else {}
+
+
+## How many of an item the player carries for the running mission: picked up or lent, and not delivered yet.
+func get_carried(item: StringName) -> float:
+	return minf(_carried.get(item, 0.0), GameState.count_item(item))
 
 
 func is_talking() -> bool:
@@ -211,6 +218,7 @@ func _say(lines: Array, then: Callable) -> void:
 
 func _on_step_started(step: Dictionary) -> void:
 	_clear_goal()
+	_lend(step.get("give", {}))
 	var type := run.get_type()
 	if type == "talk":
 		_talk_position = player.global_position
@@ -220,6 +228,13 @@ func _on_step_started(step: Dictionary) -> void:
 		_say(step["lines"], _begin_step)
 	else:
 		_begin_step()
+
+
+## Items that somebody lends for the mission. What is left goes back when the mission ends.
+func _lend(goods: Dictionary) -> void:
+	for item: String in goods:
+		GameState.add_item(StringName(item), float(goods[item]))
+		_carried[StringName(item)] = _carried.get(StringName(item), 0.0) + float(goods[item])
 
 
 func _begin_step() -> void:
@@ -322,13 +337,11 @@ func _is_at_goal(radius: float) -> bool:
 
 func _has_vehicle(step: Dictionary) -> bool:
 	var fits := true
-	match str(step.get("vehicle", "any")):
-		"foot":
-			fits = not player.is_driving()
-		"car":
-			fits = player.is_driving() and player.vehicle.data.type_id == &"car"
-		"tractor":
-			fits = player.is_driving() and player.vehicle.data.type_id == &"tractor"
+	var wanted := str(step.get("vehicle", "any"))
+	if wanted == "foot":
+		fits = not player.is_driving()
+	elif wanted != "any":
+		fits = player.is_driving() and player.vehicle.data.type_id == StringName(wanted)
 	if not fits and not _was_wrong_vehicle:
 		EventBus.message_requested.emit(tr("NEED_" + str(step["vehicle"]).to_upper()))
 	_was_wrong_vehicle = not fits
@@ -397,12 +410,13 @@ func _finish() -> void:
 	var mission := run.mission
 	var reward: Dictionary = mission["reward"]
 	_end_run()
+	# Finished first: the reward may be something that only the finished mission unlocks.
+	GameState.finished_missions[StringName(str(mission["id"]))] = true
 	var items: Dictionary = reward.get("items", {})
 	for item: String in items:
 		GameState.add_item(StringName(item), float(items[item]))
 	for flag: String in reward.get("flags", []):
 		GameState.set_flag(StringName(flag))
-	GameState.finished_missions[StringName(str(mission["id"]))] = true
 	GameState.earn(float(reward.get("euros", 0.0)), _get_title(mission))
 	hud.show_result(tr("MISSION_DONE"), _get_title(mission))
 	EventBus.mission_finished.emit(StringName(str(mission["id"])))

@@ -35,6 +35,9 @@ const REST_SPEED: float = 0.25
 const BACK_DISTANCE: float = 4.5
 const GHOST_SECONDS: float = 4.0
 const JAM_SECONDS: float = 18.0
+## A car stops with its nose this far before the stop line, and has passed the line this far over it.
+const STOP_GAP: float = 0.7
+const PASSED: float = 1.0
 
 static var _shapes: Dictionary[StringName, ConvexPolygonShape3D] = {}
 static var _look_box := BoxShape3D.new()
@@ -76,6 +79,8 @@ var _block_distance: float = INF
 var _block_speed: float = 0.0
 var _leader: TrafficCar = null
 var _waited: float = 0.0
+## Whether the car stops or stands for a traffic light.
+var _held: bool = false
 var _stuck: float = 0.0
 var _idle: float = 0.0
 var _since_honk: float = INF
@@ -160,6 +165,7 @@ func _reset() -> void:
 	_stuck = 0.0
 	_idle = 0.0
 	_waited = 0.0
+	_held = false
 	_ghost = 0.0
 	_pause = 0.0
 	_rest = 0.0
@@ -493,13 +499,27 @@ func get_arrival(link: LaneGraph.Way) -> float:
 	return INF
 
 
-## Stops before the first link that is not free yet.
+## Whether the car stands or brakes for a traffic light.
+func is_held() -> bool:
+	return _held
+
+
+## Stops before the first traffic light that is not green, and before the first link that is not free yet.
 func _get_junction_speed(delta: float) -> float:
 	var ahead := -place
+	var reach := speed * speed / (2.0 * traffic.settings.braking) + 8.0
+	_held = false
 	for way in route:
+		if way.light != null:
+			var line := ahead + way.stop - half.z
+			if line > reach + STOP_GAP:
+				return INF
+			if line > -PASSED and _must_stop(way, line - STOP_GAP):
+				_held = true
+				return _get_speed_before(line - STOP_GAP, 0.0) if line > STOP_GAP else 0.0
 		if way.is_link and way not in _granted and not (way.first.is_empty() and way.crossing.is_empty()):
 			var room := ahead - half.z - 0.5
-			if room > speed * speed / (2.0 * traffic.settings.braking) + 8.0:
+			if room > reach:
 				return INF
 			if ahead <= 0.0 or (steps % 4 == 0 and _may_enter(way)):
 				way.users.append(self)
@@ -510,9 +530,28 @@ func _get_junction_speed(delta: float) -> float:
 					_waited += delta
 				return _get_speed_before(room, 0.0) if room > 0.0 else 0.0
 		ahead += way.length
-		if ahead > LOOK_MAX:
+		if ahead > maxf(LOOK_MAX, reach + half.z):
 			break
 	return INF
+
+
+## Whether the light of a lane tells the car to stop, with `room` meters left to do that.
+## Yellow stops who can do that calmly and who would not reach the line before red. Nobody brakes when that
+## cannot work any more.
+func _must_stop(way: LaneGraph.Way, room: float) -> bool:
+	var light := way.light.get_light(way.phase, traffic.light_time)
+	if light == TrafficSignal.Light.GREEN:
+		return false
+	var needed := speed * speed / (2.0 * maxf(room, 0.05))
+	if needed <= traffic.settings.yellow_braking or speed < 2.0:
+		return true
+	if needed > traffic.settings.emergency_braking:
+		return false
+	if light == TrafficSignal.Light.RED:
+		return true
+	# A bend at the junction makes the last meters slow.
+	var pace := (speed + minf(speed, way.get_limit(way.stop))) * 0.5
+	return room / pace > way.light.get_seconds_to_red(way.phase, traffic.light_time) - 0.3
 
 
 func _may_enter(link: LaneGraph.Way) -> bool:
@@ -528,8 +567,8 @@ func _may_enter(link: LaneGraph.Way) -> bool:
 		for id in link.first:
 			var other := traffic.graph.get_way(id)
 			for car in other.coming:
-				# Who also waits there does not count for long.
-				if car != self and not (car.speed < 0.5 and _waited > 1.5) \
+				# Who also waits there does not count for long, who waits for a red light not at all.
+				if car != self and not car._held and not (car.speed < 0.5 and _waited > 1.5) \
 						and car.get_arrival(other) < traffic.settings.give_way_seconds:
 					return false
 	# Keep the junction free when there is no room behind it.
@@ -551,6 +590,8 @@ func _update_patience(delta: float) -> void:
 			_stuck = 0.0
 		return
 	_idle += delta
+	if _is_at_a_light():
+		_idle = 0.0
 	if _idle > JAM_SECONDS and _is_only_traffic():
 		_ghost = GHOST_SECONDS
 		_idle = 0.0
@@ -576,6 +617,18 @@ static func _is_empty(body: Node3D) -> bool:
 	if body is RaycastVehicle:
 		return not (body as RaycastVehicle).has_driver
 	return body is TrafficCar and (body as TrafficCar).state != State.DRIVING
+
+
+## Whether the car or the queue in front of it waits for a traffic light.
+func _is_at_a_light() -> bool:
+	var car := self
+	for i in 12:
+		if car._held:
+			return true
+		if car._leader == null or not is_instance_valid(car._leader) or car._leader.state != State.DRIVING:
+			return false
+		car = car._leader
+	return false
 
 
 ## Whether a queue only waits for itself, and not for the player or something on the road.

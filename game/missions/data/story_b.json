@@ -3,7 +3,7 @@
 		{
 			"id": "story_11",
 			"chain": "story",
-			"order": 12,
+			"order": 14,
 			"title": "Hooi voor elkaar",
 			"summary": "Roep alle vrienden bij elkaar voor een krijgsraad op de boerderij.",
 			"start": {"person": "jorrit"},
@@ -94,7 +94,7 @@
 		{
 			"id": "story_12",
 			"chain": "story",
-			"order": 13,
+			"order": 15,
 			"title": "Goud op stelen",
 			"summary": "Oogst maïs en graan met Annie en verkoop het bij Sjaan.",
 			"start": {"person": "st_sjaan"},
@@ -178,7 +178,7 @@
 		{
 			"id": "story_13",
 			"chain": "story",
-			"order": 14,
+			"order": 16,
 			"title": "Een schuur vol kwasten",
 			"summary": "Haal eten en tafels voor de schilderavond in de schuur.",
 			"start": {"person": "rick"},
@@ -260,7 +260,7 @@
 		{
 			"id": "story_14",
 			"chain": "story",
-			"order": 15,
+			"order": 17,
 			"title": "Duizend krabbels",
 			"summary": "Haal de handtekeningen op in alle wijken en breng ze op tijd bij Bep.",
 			"start": {"person": "st_bep"},
@@ -359,7 +359,7 @@
 		{
 			"id": "story_15",
 			"chain": "story",
-			"order": 16,
+			"order": 18,
 			"title": "De vergeten rivier",
 			"summary": "Bewijs dat er op de kaart van Grijpstaal een hele rivier ontbreekt.",
 			"start": {"person": "jurn"},
@@ -442,7 +442,7 @@
 		{
 			"id": "story_16",
 			"chain": "story",
-			"order": 17,
+			"order": 19,
 			"title": "De verkeerde kant op",
 			"summary": "Iemand draait alle borden van de Boerendag om. Zoek uit wie, en los het vriendelijk op.",
 			"start": {"person": "michelle"},
@@ -546,7 +546,7 @@
 		{
 			"id": "story_17",
 			"chain": "story",
-			"order": 18,
+			"order": 20,
 			"title": "Annie tegen de toekomst",
 			"summary": "Versla met Annie de tijd van de fluisterstille tractor van Grijpstaal.",
 			"start": {"person": "kenn"},
@@ -627,7 +627,7 @@
 		{
 			"id": "story_18",
 			"chain": "story",
-			"order": 19,
+			"order": 21,
 			"title": "Tegenwind",
 			"summary": "De storm heeft het feestterrein omgegooid. Ruim op en regel een nieuwe tent.",
 			"start": {"person": "st_sjaan"},
@@ -713,7 +713,7 @@
 		{
 			"id": "story_19",
 			"chain": "story",
-			"order": 20,
+			"order": 22,
 			"title": "De avond ervoor",
 			"summary": "Maak de feestwei klaar voor de Hooglandse Boerendag.",
 			"start": {"person": "alesha"},
@@ -802,7 +802,7 @@
 		{
 			"id": "story_20",
 			"chain": "story",
-			"order": 21,
+			"order": 23,
 			"title": "De Hooglandse Boerendag",
 			"summary": "De grote dag. Vind het Dorpsbriefje en red Hoogland-West.",
 			"start": {"at": [-1190, 772], "who": "Bertha 7"},

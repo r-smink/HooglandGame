@@ -3,20 +3,24 @@ extends Node3D
 ## Everything about money in one scene: the pump, the shops, food and the saved game.
 
 const LOW_FUEL_RATIO: float = 0.15
-const SUPERMARKET_POINT: StringName = &"home_supermarket_counter"
-const SUPERMARKET_DISTANCE: float = 150.0
-const CHECK_SECONDS: float = 1.0
+## Above this ratio the player needs nothing.
+const FULL_RATIO: float = 0.995
 
 @export var player: Player
 @export var vehicles: Array[RaycastVehicle] = []
 
 var _food_seconds: float = 0.0
-var _since_check: float = 0.0
-var _supermarket: Shop = null
 var _low_fuel_vehicle: RaycastVehicle = null
+## The counter of the Aldi, for older code that asks for it.
+@warning_ignore("unused_private_class_variable")
+var _supermarket: Shop:
+	get:
+		var counter := counters.get_counter(&"supermarket")
+		return counter.shop if counter != null else null
 
 @onready var station: FuelStation = %Station
 @onready var save_game: SaveGame = %SaveGame
+@onready var counters: ShopCounters = %Counters
 @onready var _kiosk: Shop = %Kiosk
 @onready var _menu: ShopMenu = %ShopMenu
 
@@ -24,11 +28,13 @@ var _low_fuel_vehicle: RaycastVehicle = null
 func _ready() -> void:
 	station.player = player
 	station.vehicles = vehicles.duplicate()
+	counters.player = player
 	save_game.player = player
 	save_game.vehicles = vehicles
 	save_game.enabled = player != null and SaveGame.is_allowed(get_tree())
 	save_game.load_state()
 	_kiosk.interacted.connect(_on_shop_used.bind(_kiosk))
+	counters.used.connect(_on_counter_used)
 	EventBus.player_entered_vehicle.connect(_on_player_entered)
 	for vehicle in vehicles:
 		vehicle.fuel_changed.connect(_warn_about_fuel.bind(vehicle))
@@ -53,10 +59,6 @@ func start_new_game() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	_since_check += delta
-	if _since_check >= CHECK_SECONDS:
-		_since_check = 0.0
-		_place_supermarket()
 	if _food_seconds > 0.0:
 		_food_seconds -= delta
 		player.stamina.refill()
@@ -67,40 +69,73 @@ func _unhandled_input(event: InputEvent) -> void:
 		eat()
 
 
-## Eats one piece of food. Gives health, and the player does not get tired for a while after that.
+## Eats the food that helps most with what the player lacks. Returns false when nothing was eaten.
 func eat() -> bool:
 	if player != null and not player.can_act():
 		return false
-	for food in PriceList.get_food():
-		if GameState.take_item(food):
-			_food_seconds = PriceList.get_food_seconds()
-			if player != null:
-				player.feed()
-			EventBus.message_requested.emit(tr("FOOD_EATEN") % Shop.get_item_name(food))
-			return true
-	EventBus.message_requested.emit(tr("FOOD_NONE"))
-	return false
+	var food := choose_food()
+	if food.is_empty():
+		EventBus.message_requested.emit(tr("FOOD_NONE"))
+		return false
+	if player != null and _get_gain(food) <= 0.0:
+		EventBus.message_requested.emit(tr("FOOD_FULL"))
+		return false
+	GameState.take_item(food)
+	if PriceList.is_old_food(food):
+		_food_seconds = PriceList.get_food_seconds()
+		if player != null:
+			player.feed()
+		EventBus.message_requested.emit(tr("FOOD_EATEN") % Shop.get_item_name(food))
+		return true
+	var good := PriceList.get_good(food)
+	if player != null:
+		player.health.heal(float(good["health"]))
+		var stamina := player.stamina
+		stamina.current = minf(stamina.current + float(good["stamina"]), stamina.capacity)
+		stamina.is_exhausted = stamina.is_exhausted and stamina.get_ratio() < stamina.restart_ratio
+	EventBus.message_requested.emit(tr("FOOD_EATEN_EFFECT") % [Shop.get_item_name(food), Shop.get_effect_text(food)])
+	return true
+
+
+## The food in the pockets that gives most of what is missing, empty without food. The cheapest wins a draw.
+func choose_food() -> StringName:
+	var best: StringName = &""
+	for food in PriceList.get_edible():
+		if GameState.count_item(food) < 1.0:
+			continue
+		var is_better := _get_gain(food) > _get_gain(best) + 0.01
+		var is_cheaper := is_equal_approx(_get_gain(food), _get_gain(best)) and PriceList.get_price(food) < PriceList.get_price(best)
+		if best.is_empty() or is_better or is_cheaper:
+			best = food
+	return best
+
+
+## How much health and stamina a food would really add now.
+func _get_gain(food: StringName) -> float:
+	if player == null or food.is_empty():
+		return 0.0
+	var health_room := player.health.capacity - player.health.current
+	var stamina_room := player.stamina.capacity - player.stamina.current
+	if health_room < player.health.capacity * (1.0 - FULL_RATIO):
+		health_room = 0.0
+	if stamina_room < player.stamina.capacity * (1.0 - FULL_RATIO):
+		stamina_room = 0.0
+	if PriceList.is_old_food(food):
+		return minf(player.data.food_health, health_room) + stamina_room
+	var good := PriceList.get_good(food)
+	return minf(float(good["health"]), health_room) + minf(float(good["stamina"]), stamina_room)
 
 
 func _on_shop_used(_user: Player, shop: Shop) -> void:
 	_menu.open(shop)
 
 
-## The counter is known when the homes are built, so look for it when the player comes near.
-func _place_supermarket() -> void:
-	if player == null or not WorldPoints.has_point(SUPERMARKET_POINT):
-		return
-	var counter := WorldPoints.resolve(SUPERMARKET_POINT)
-	var offset := counter.origin - player.global_position
-	if Vector2(offset.x, offset.z).length() > SUPERMARKET_DISTANCE:
-		return
-	if _supermarket == null:
-		_supermarket = Shop.new()
-		_supermarket.shop_id = &"supermarket"
-		_supermarket.add_zone(Vector3(3.0, 2.0, 3.0))
-		_supermarket.interacted.connect(_on_shop_used.bind(_supermarket))
-		add_child(_supermarket)
-	_supermarket.global_transform = counter
+## A shop that was robbed today sells nothing to the player.
+func _on_counter_used(shop: Shop) -> void:
+	if shop.is_refusing():
+		EventBus.message_requested.emit(counters.get_counter(shop.shop_id).get_refusal())
+	else:
+		_menu.open(shop)
 
 
 ## Warns once when the tank of the player gets low, and again when it is empty.

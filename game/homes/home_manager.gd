@@ -18,6 +18,8 @@ const BLOCKS: Array[StringName] = [&"degraaf", &"tolsma", &"supermarket"]
 ## Home of Boone. He has no interior, so his notebook stands against the front of the house: x, y, z, yaw.
 const FARM_POINT: StringName = &"farm_house"
 const FARM_SAVE_POINT: Array[float] = [-1196.08, 0.0, 753.94, -35.0]
+## His safe stands beside it.
+const FARM_SAFE: Array[float] = [-1195.56, 0.0, 754.3, -35.0]
 ## Beside the front door, in meters from the door spot.
 const VISITOR_OFFSET := Vector3(2.1, 0, -0.2)
 ## The car of the hero, in meters from the start: on the other side of the door than the visitor.
@@ -41,6 +43,7 @@ var _is_moving: bool = false
 var _since_update: float = INF
 var _outside_camera: Dictionary[String, float] = {}
 var _hidden_suns: Array[DirectionalLight3D] = []
+var _safe_menu: SafeMenu = null
 
 @onready var _fade: ColorRect = %Fade
 ## The lamps cast no shadows, so Boone gets a soft spot below his feet.
@@ -115,6 +118,12 @@ static func create_plan(household: StringName) -> HomeFurniture:
 	if home.has("save_point"):
 		var at: Array = home["save_point"]
 		plan.save_point(at[0], at[1], at[2], at[3])
+	if home.has("safe"):
+		var at: Array = home["safe"]
+		plan.safe(at[0], at[1], at[2], at[3])
+	if home.has("ammo_crate"):
+		var at: Array = home["ammo_crate"]
+		plan.ammo_crate(at[0], at[1], at[2], at[3])
 	return plan
 
 
@@ -126,6 +135,9 @@ func _ready() -> void:
 			WorldPoints.register(StringName("home_%s_%s" % [household, spot]), get_spot(household, spot))
 		_add_outside_door(household)
 	_add_farm_save_point()
+	_safe_menu = SafeMenu.new()
+	_safe_menu.get_locked = _get_mission_goods
+	add_child(_safe_menu)
 
 
 func _exit_tree() -> void:
@@ -148,6 +160,27 @@ func get_current_home() -> StringName:
 ## The door outside, for the map.
 func get_entrance(household: StringName) -> Vector3:
 	return _get_door(household).origin if _homes.has(household) else Vector3.INF
+
+
+## True inside a shop, where the air rifle may be aimed.
+func is_in_shop() -> bool:
+	return is_inside() and _homes[_inside].get("shop", false)
+
+
+## Opens the safe of a home, or of the farm with Safe.FARM.
+func open_safe(household: StringName) -> void:
+	if not _is_moving:
+		_safe_menu.open(household)
+
+
+func get_safe_menu() -> SafeMenu:
+	return _safe_menu
+
+
+## How many of an item the player carries for the running mission.
+func _get_mission_goods(item: StringName) -> float:
+	var missions := get_tree().get_first_node_in_group(Missions.GROUP) as Missions
+	return missions.get_carried(item) if missions != null else 0.0
 
 
 func get_spot(household: StringName, spot: String) -> Transform3D:
@@ -270,6 +303,10 @@ func _finish_building() -> void:
 	_interior.add_child(way_out)
 	if _homes[_interior_home].has("save_point"):
 		_add_save_zone(_interior, _homes[_interior_home]["save_point"])
+	if _homes[_interior_home].has("safe"):
+		_add_safe_zone(_interior, _homes[_interior_home]["safe"], _interior_home)
+	if _homes[_interior_home].has("ammo_crate"):
+		_add_ammo_zone(_interior, _homes[_interior_home]["ammo_crate"])
 	add_child(_interior)
 
 
@@ -283,12 +320,33 @@ func _add_save_zone(parent: Node3D, at: Array) -> void:
 	parent.add_child(zone)
 
 
+func _add_safe_zone(parent: Node3D, at: Array, household: StringName) -> void:
+	var zone := _create_zone("PROMPT_SAFE", Vector3(0.8, 2.0, 0.9))
+	zone.name = "SafeZone"
+	zone.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(float(at[3]))), Vector3(at[0], at[1], at[2]))
+	zone.translate_object_local(Vector3(0, 0, 0.5))
+	zone.interacted.connect(func(_who: Player) -> void: open_safe(household))
+	parent.add_child(zone)
+
+
+## The air rifle listens to this event, see airgun/airgun.gd.
+func _add_ammo_zone(parent: Node3D, at: Array) -> void:
+	var zone := _create_zone("PROMPT_BUY_PELLETS", Vector3(1.0, 2.0, 0.9))
+	zone.name = "AmmoZone"
+	zone.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(float(at[3]))), Vector3(at[0], at[1], at[2]))
+	zone.translate_object_local(Vector3(0, 0, 0.55))
+	zone.interacted.connect(func(_who: Player) -> void: EventBus.game_event.emit(&"pellets_requested", {}))
+	parent.add_child(zone)
+
+
 func _add_farm_save_point() -> void:
 	var parts := HomeFurniture.new()
 	parts.save_point(FARM_SAVE_POINT[0], FARM_SAVE_POINT[1], FARM_SAVE_POINT[2], FARM_SAVE_POINT[3])
+	parts.safe(FARM_SAFE[0], FARM_SAFE[1], FARM_SAFE[2], FARM_SAFE[3])
 	var table := parts.commit()
 	table.name = "FarmSavePoint"
 	_add_save_zone(table, FARM_SAVE_POINT)
+	_add_safe_zone(table, FARM_SAFE, Safe.FARM)
 	add_child(table)
 
 

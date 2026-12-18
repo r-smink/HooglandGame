@@ -233,6 +233,47 @@ func save_point(x: float, y: float, z: float, yaw: float) -> void:
 	_solid(0, 0.17, 0.54, 0.34, 0.75)
 
 
+## Small steel safe with a brass dial, for the items and the money of the player.
+func safe(x: float, y: float, z: float, yaw: float) -> void:
+	_place(x, y, z, yaw)
+	var steel := Color("4d5a55")
+	var brass := Color("d9b45a")
+	var flat := Basis(Vector3.RIGHT, PI * 0.5)
+	for side in CORNERS:
+		_block(side.x * 0.17, 0, 0.19 + side.y * 0.13, 0.06, 0.04, 0.06, DARK, 0.0)
+	_block(0, 0.04, 0.19, 0.46, 0.5, 0.36, steel, 0.025)
+	_block(0, 0.08, 0.375, 0.38, 0.42, 0.014, steel.lightened(0.12), 0.008)
+	for spot: float in [0.14, 0.4]:
+		_block(-0.2, spot, 0.378, 0.03, 0.07, 0.02, DARK, 0.006)
+	cylinder(Vector3(-0.04, 0.33, 0.382), 0.065, 0.02, brass, -1.0, 18, PLAIN, flat)
+	cylinder(Vector3(-0.04, 0.33, 0.4), 0.03, 0.022, DARK, -1.0, 12, PLAIN, flat)
+	box(Vector3(-0.04, 0.38, 0.404), Vector3(0.012, 0.03, 0.004), WHITE)
+	_rod(Vector3(0.11, 0.24, 0.4), Vector3(0.11, 0.38, 0.4), 0.014, brass)
+	_block(0.11, 0.3, 0.382, 0.03, 0.03, 0.02, brass, 0.004)
+	_block(0, 0.47, 0.378, 0.16, 0.035, 0.006, brass, 0.002)
+	_solid(0, 0.19, 0.46, 0.38, 0.54)
+
+
+## Army green crate with open tins of pellets on it. Here the player buys pellets for the air rifle.
+func ammo_crate(x: float, y: float, z: float, yaw: float) -> void:
+	_place(x, y, z, yaw)
+	var green := Color("5c6b3c")
+	_block(0, 0, 0.22, 0.74, 0.4, 0.42, green, 0.015)
+	_block(0, 0.4, 0.22, 0.78, 0.05, 0.46, green.darkened(0.12), 0.012)
+	for side: float in [-1.0, 1.0]:
+		_block(side * 0.26, 0, 0.435, 0.07, 0.4, 0.012, green.darkened(0.25), 0.0)
+		_rod(Vector3(side * 0.38, 0.2, 0.14), Vector3(side * 0.38, 0.2, 0.3), 0.014, CREAM)
+	_block(0, 0.16, 0.433, 0.3, 0.14, 0.008, YELLOW, 0.0)
+	_block(0, 0.2, 0.438, 0.22, 0.025, 0.004, DARK, 0.0)
+	var tins: PackedColorArray = [RED, YELLOW, STEEL]
+	for i in 3:
+		var at := Vector3(-0.22 + i * 0.2, 0.45, 0.2 + 0.06 * (i % 2))
+		cylinder(at, 0.055, 0.028, tins[i], -1.0, 14)
+		cylinder(at + Vector3.UP * 0.028, 0.045, 0.003, DARK, -1.0, 14)
+	cylinder(Vector3(0.24, 0.45, 0.3), 0.055, 0.008, RED.darkened(0.15), -1.0, 14)
+	_solid(0, 0.22, 0.78, 0.46, 0.5)
+
+
 # --- Kitchen and dining ---------------------------------------------------------------------
 
 func mug(at: Vector3, color: Color) -> void:

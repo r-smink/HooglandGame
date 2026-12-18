@@ -1,6 +1,9 @@
 class_name Traffic
 extends Node3D
-## Cars that drive and stand near the player, and what happens when the player takes or hits one.
+## Cars that drive and stand near the player, the traffic lights, and what happens when the player takes or hits a car.
+
+## The player drove through a red light, at the stop line.
+signal ran_red_light(position: Vector3)
 
 const POPULATION_INTERVAL: float = 0.1
 const LANES_INTERVAL: float = 1.0
@@ -15,6 +18,14 @@ const DOOR_DISTANCE: float = 0.9
 const HIT_PAUSE: float = 1.5
 const CRASH_REACH: float = 9.0
 const CRASH_MIN_SPEED: float = 0.4
+const LIGHTS_INTERVAL: float = 0.1
+## The lights follow the game clock, and jump to it when they differ more than this many seconds.
+const CLOCK_SLACK: float = 4.0
+const START_HOUR: float = 9.0
+## A light counts for who is at most this far before, past or beside its stop line.
+const LIGHT_BEFORE: float = 30.0
+const LIGHT_PAST: float = 4.0
+const LIGHT_BESIDE: float = 6.0
 
 @export var player: Player
 ## Vehicles that are not traffic. Cars that the player takes are added to this list, and removed again.
@@ -28,6 +39,9 @@ var graph: LaneGraph = null
 var cars: Array[TrafficCar] = []
 var stolen: Array[StreetCar] = []
 var parked: ParkedCars = null
+var lights: SignalLights = null
+## Seconds since the start of the game day, the time of the traffic lights.
+var light_time: float = 0.0
 var random := RandomNumberGenerator.new()
 var shape_query := PhysicsShapeQueryParameters3D.new()
 var obstacle_mask: int = PhysicsLayers.PLAYER | PhysicsLayers.VEHICLES | PhysicsLayers.CHARACTERS | PhysicsLayers.PROPS
@@ -45,6 +59,11 @@ var _fill_left: float = FILL_SECONDS
 var _since_hit: float = INF
 var _steal_target: TrafficCar = null
 var _stolen_count: int = 0
+var _since_lights: float = INF
+var _last_clock: float = -1.0
+## The stop line that the player drives up to, and the distance to it.
+var _player_way: LaneGraph.Way = null
+var _player_room: float = 0.0
 
 @onready var _door: Interactable = %Door
 @onready var _horn: AudioStreamPlayer3D = %Horn
@@ -54,10 +73,24 @@ func _ready() -> void:
 	if graph == null:
 		graph = LaneGraph.load_from()
 	random.randomize()
+	EventBus.time_changed.connect(_show_night.unbind(1))
+	_show_night()
 	parked = ParkedCars.new()
 	parked.name = "Parked"
 	add_child(parked)
 	parked.setup(self)
+	for item in graph.signals:
+		item.setup(settings)
+	add_to_group(&"traffic")
+	lights = SignalLights.new()
+	lights.name = "Lights"
+	add_child(lights)
+	lights.setup(graph.signals)
+	_last_clock = _get_clock()
+	light_time = _last_clock
+	if streamer != null:
+		streamer.chunk_loaded.connect(_on_chunk_loaded)
+		lights.hide_props(streamer)
 	_door.prompt_key = PROMPT_KEY
 	_door.enabled = false
 	_door.interacted.connect(_on_door_used)
@@ -70,6 +103,7 @@ func _exit_tree() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_update_lights(delta)
 	if player == null or not player.can_process():
 		return
 	var center := Vector2(player.global_position.x, player.global_position.z)
@@ -89,6 +123,7 @@ func _physics_process(delta: float) -> void:
 	parked.update(center, velocity * 0.5, delta)
 	_update_door()
 	_update_stolen()
+	_check_red_light()
 
 
 func _start_at(center: Vector2) -> void:
@@ -102,7 +137,91 @@ func _start_at(center: Vector2) -> void:
 	_since_lanes = INF
 
 
+# --- Traffic lights -------------------------------------------------------------------------
+
+## Seconds of the game day on the game clock. Without a clock it is always morning.
+func _get_clock() -> float:
+	var hour := float(GameState.extra.get("clock", START_HOUR))
+	return fposmod(hour, 24.0) / 24.0 * TrafficSignal.DAY_SECONDS
+
+
+func _update_lights(delta: float) -> void:
+	light_time = fposmod(light_time + delta, TrafficSignal.DAY_SECONDS)
+	var clock := _get_clock()
+	# A clock that stands still is not followed, the lights then keep their own time.
+	if clock != _last_clock:
+		_last_clock = clock
+		var late := fposmod(clock - light_time + TrafficSignal.DAY_SECONDS * 0.5, TrafficSignal.DAY_SECONDS) \
+				- TrafficSignal.DAY_SECONDS * 0.5
+		if absf(late) > CLOCK_SLACK:
+			light_time = clock
+	_since_lights += delta
+	if _since_lights >= LIGHTS_INTERVAL:
+		_since_lights = 0.0
+		lights.update(light_time)
+
+
+func _on_chunk_loaded(_chunk: Vector2i) -> void:
+	lights.hide_props(streamer)
+
+
+## The lane with a traffic light that somebody at a position drives on, in that direction. Null without one.
+func find_light_lane(at: Vector3, direction: Vector3) -> LaneGraph.Way:
+	var spot := Vector2(at.x, at.z)
+	var heading := Vector2(direction.x, direction.z).normalized()
+	var reach := LIGHT_BEFORE + 60.0
+	var best: LaneGraph.Way = null
+	var nearest := LIGHT_BESIDE
+	for item in graph.signals:
+		if item.at.distance_squared_to(spot) > reach * reach:
+			continue
+		for id in item.lanes:
+			var way := graph.get_way(id)
+			var along := way.project(spot)
+			if along > way.stop + LIGHT_PAST or along < way.stop - LIGHT_BEFORE:
+				continue
+			var pose := way.sample(along)
+			var beside := spot.distance_to(Vector2(pose.x, pose.y))
+			if beside < nearest and heading.dot(Vector2(pose.z, pose.w)) > 0.5:
+				best = way
+				nearest = beside
+	return best
+
+
+## Whether the traffic light is red for somebody who drives at a position in a direction: from 30 m before
+## the stop line until just past it. False where there is no light, and for green and yellow.
+func is_red_for(at: Vector3, direction: Vector3) -> bool:
+	var way := find_light_lane(at, direction)
+	return way != null and way.light.get_light(way.phase, light_time) == TrafficSignal.Light.RED
+
+
+## Tells when the player drives over a stop line while the light is red.
+func _check_red_light() -> void:
+	if not player.is_driving():
+		_player_way = null
+		return
+	var vehicle := player.vehicle
+	var velocity := vehicle.linear_velocity
+	var way := find_light_lane(vehicle.global_position, velocity) if velocity.length_squared() > 1.0 else null
+	if way == null:
+		_player_way = null
+		return
+	var room := way.stop - way.project(Vector2(vehicle.global_position.x, vehicle.global_position.z))
+	if way == _player_way and _player_room > 0.0 and room <= 0.0 \
+			and way.light.get_light(way.phase, light_time) == TrafficSignal.Light.RED:
+		var pose := way.sample(way.stop)
+		ran_red_light.emit(Vector3(pose.x, 0.0, pose.y))
+	_player_way = way
+	_player_room = room
+
+
 # --- Cars -----------------------------------------------------------------------------------
+
+## Cars with a driver switch their lamps on when it gets dark.
+func _show_night() -> void:
+	var material := load("res://traffic/car_material.tres") as ShaderMaterial
+	material.set_shader_parameter(&"night", DayNight.get_lamp_power())
+
 
 func create_car(type: CarType, paint: Color) -> TrafficCar:
 	var car: TrafficCar = _pool.pop_back() if not _pool.is_empty() else TrafficCar.new()
@@ -223,6 +342,10 @@ func _add_car() -> void:
 	for vehicle in vehicles:
 		if vehicle.global_position.distance_squared_to(spot) < 196.0:
 			return
+	# Nobody appears right before a light that is not green.
+	if way.light != null and distance < way.stop and way.stop - distance < LIGHT_BEFORE \
+			and way.light.get_light(way.phase, light_time) != TrafficSignal.Light.GREEN:
+		return
 	var type := _choose_type()
 	var car := create_car(type, type.colors[random.randi_range(0, type.colors.size() - 1)])
 	car.start_driving(way, distance)

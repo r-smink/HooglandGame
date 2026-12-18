@@ -43,6 +43,9 @@ func test_every_shop_item_has_a_price_and_a_name() -> void:
 			assert_false(Shop.get_item_name(item).begins_with("ITEM_"), "%s has a Dutch name" % item)
 	for food in PriceList.get_food():
 		assert_gt(PriceList.get_price(food), 0.0, food)
+		assert_true(PriceList.is_old_food(food), food)
+		assert_false(Shop.get_effect_text(food).is_empty(), food)
+	assert_eq(Shop.get_effect_text(&"jerrycan"), "")
 
 
 func test_dutch_format() -> void:
@@ -106,7 +109,7 @@ func test_shop_menu_buys_and_restores_the_mouse() -> void:
 	menu.open(shop)
 	assert_true(get_tree().paused)
 	var goods: VBoxContainer = menu.get_node("%Goods")
-	assert_eq(goods.get_child_count(), shop.get_goods().size())
+	assert_eq(goods.find_children("*", "Button", false, false).size(), shop.get_goods().size())
 	var first: Button = goods.get_child(0)
 	assert_true(first.has_focus())
 	first.pressed.emit()

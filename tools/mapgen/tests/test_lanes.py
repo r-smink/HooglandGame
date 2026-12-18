@@ -10,8 +10,8 @@ import shapely
 
 from mapgen import osm, roads
 from mapgen.config import CACHE_DIR
-from mapgen.lanes import (BODY, CAR_LENGTH, CAR_WIDTH, EXIT, KINDS, OUTPUT, ROUNDABOUT, _is_near_edge, _outline,
-                          named_positions, unpack)
+from mapgen.lanes import (BODY, CAR_LENGTH, CAR_WIDTH, EXIT, KINDS, OUTPUT, ROUNDABOUT, SAME_AXIS, SIGNAL_REACH, WALK,
+                          _is_near_edge, _outline, named_positions, unpack)
 from mapgen.locate import ground
 
 needs_map = pytest.mark.skipif(not (CACHE_DIR / "addresses.json").exists(), reason="map data is not downloaded")
@@ -189,3 +189,93 @@ def test_spots_keep_away_from_junctions(spots, road_list):
     centers = [shapely.Point(j.at) for j in roads.find_junctions(open_roads).values() if len(j.arms) >= 3
                and len({id(r) for _, r in j.arms}) >= 2 and all(r.is_car for _, r in j.arms)]
     assert not len(shapely.STRtree(spots).query(centers, predicate="dwithin", distance=8.0)[0])
+
+
+# --- Traffic lights ---------------------------------------------------------------------------
+
+def _heads(signal: list) -> list[list[int]]:
+    return [signal[3][i:i + 7] for i in range(0, len(signal[3]), 7)]
+
+
+def _pose_at(points: np.ndarray, distance: float) -> tuple[np.ndarray, np.ndarray]:
+    line = shapely.LineString(points)
+    a, b = (np.asarray(line.interpolate(min(max(distance + step, 0.0), line.length)).coords[0]) for step in (-0.5, 0.5))
+    return np.asarray(line.interpolate(distance).coords[0]), (b - a) / np.linalg.norm(b - a)
+
+
+def _paths(data: dict, lanes: list[np.ndarray], lane: int, guarded: set[int]) -> set[int]:
+    """Links that a car can take from a stop line before it has left the junction."""
+    found, todo = set(), [(lane, 0)]
+    while todo:
+        current, depth = todo.pop()
+        for link in data["lanes"][current][3]:
+            found.add(link)
+            target = data["links"][link][1]
+            short = shapely.LineString(lanes[target]).length < SIGNAL_REACH
+            if depth < 3 and short and target not in guarded:
+                todo.append((target, depth + 1))
+    return found
+
+
+def test_there_are_traffic_lights(data):
+    assert len(data["signals"]) >= 15
+    seen = [head[0] for signal in data["signals"] for head in _heads(signal)]
+    assert len(seen) == len(set(seen)), "A lane has one stop line"
+    assert len(seen) >= 50
+
+
+def test_every_light_has_a_stop_line_before_the_junction(data, lanes):
+    for signal in data["signals"]:
+        for lane, stop, _, x, z, yaw, _ in _heads(signal):
+            points = lanes[lane]
+            length = shapely.LineString(points).length
+            assert not data["lanes"][lane][2] & ROUNDABOUT
+            assert 2.0 <= stop / 100 < length, lane
+            at, ahead = _pose_at(points, stop / 100)
+            # The pole stands beside the line on the right hand side and its lamps face the driver.
+            offset = np.array([x, z]) / 100 - at
+            assert 1.0 < float(offset @ np.array([-ahead[1], ahead[0]])) < 14.0, lane
+            assert abs(float(offset @ ahead)) < 9.5, lane
+            front = np.array([-math.sin(yaw / 1000), -math.cos(yaw / 1000)])
+            assert float(front @ ahead) < -0.95, lane
+
+
+def test_every_light_gets_green_and_people_get_time(data):
+    for signal in data["signals"]:
+        phases = signal[2]
+        used = {head[2] for head in _heads(signal)}
+        driving = {index for index, kind in enumerate(phases) if kind != WALK}
+        assert used == driving, signal[:2]
+        assert len(phases) >= 2, "A light that never turns red is no light"
+        assert 0 in phases
+
+
+def test_crossing_directions_are_never_green_together(data, lanes):
+    """Lights of one phase only meet cars from the same or from the opposite direction."""
+    checked = 0
+    for signal in data["signals"]:
+        heads = _heads(signal)
+        guarded = {head[0] for head in heads}
+        paths = {head[0]: _paths(data, lanes, head[0], guarded) for head in heads}
+        ahead = {head[0]: _pose_at(lanes[head[0]], head[1] / 100)[1] for head in heads}
+        for a in heads:
+            for b in heads:
+                if a[0] >= b[0]:
+                    continue
+                in_the_way = {other for link in paths[a[0]] for other in data["links"][link][2] + data["links"][link][3]}
+                if not in_the_way & paths[b[0]]:
+                    continue
+                checked += 1
+                along = abs(float(ahead[a[0]] @ ahead[b[0]]))
+                if a[2] == b[2]:
+                    assert along > SAME_AXIS - 0.01, (signal[:2], a[0], b[0])
+    assert checked > 20
+
+
+def test_lights_of_two_junctions_do_not_share_a_lane(data, lanes):
+    """A car that got green does not meet a second stop line of the same junction."""
+    for signal in data["signals"]:
+        guarded = {head[0] for head in _heads(signal)}
+        for lane in guarded:
+            for link in data["lanes"][lane][3]:
+                assert data["links"][link][1] not in guarded, lane

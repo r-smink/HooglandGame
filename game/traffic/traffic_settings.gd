@@ -43,6 +43,19 @@ extends Resource
 @export var around_empty_seconds: float = 1.2
 @export var around_speed: float = 4.0
 
+@export_group("Traffic lights")
+## Seconds of green for the main road and for a side road of a junction.
+@export var green_main: float = 20.0
+@export var green_side: float = 13.0
+## Seconds of green at a crossing for people, and the seconds that the cars wait there.
+@export var green_crossing: float = 36.0
+@export var walk_seconds: float = 8.0
+@export var yellow_seconds: float = 3.5
+## Seconds that all lights are red after yellow, so the junction gets empty.
+@export var clear_seconds: float = 2.5
+## A driver stops for yellow when that takes less braking than this, in m/s2.
+@export var yellow_braking: float = 4.0
+
 @export_group("Player")
 ## Slower than this a car can be taken.
 @export var steal_speed: float = 3.5

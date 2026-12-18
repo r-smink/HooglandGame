@@ -64,10 +64,10 @@
 		{
 			"id": "story_02",
 			"chain": "story",
-			"order": 3,
+			"order": 5,
 			"title": "De lange weg naar huis",
 			"summary": "Rij met de auto naar de boerderij aan de Droevendalsesteeg, met een stop bij Sjaan.",
-			"requires": ["story_bike"],
+			"requires": ["rats_01"],
 			"requires_flags": [],
 			"start": {"person": "st_teun"},
 			"reward": {"euros": 75},
@@ -118,7 +118,7 @@
 		{
 			"id": "story_03",
 			"chain": "story",
-			"order": 4,
+			"order": 6,
 			"title": "Grote schoonmaak",
 			"summary": "Maak het erf van de boerderij weer toonbaar.",
 			"requires": ["story_02"],
@@ -171,7 +171,7 @@
 		{
 			"id": "story_04",
 			"chain": "story",
-			"order": 5,
+			"order": 7,
 			"title": "Dorst",
 			"summary": "De trekker staat droog en de auto lust ook wel wat. Ga tanken bij Peut.",
 			"requires": ["story_03"],
@@ -224,7 +224,7 @@
 		{
 			"id": "story_05",
 			"chain": "story",
-			"order": 6,
+			"order": 8,
 			"title": "Bertha, Bertha en Bertha",
 			"summary": "Melk de koeien, maai gras met Annie en verdien je eerste echte boerengeld.",
 			"requires": ["story_04"],
@@ -290,7 +290,7 @@
 		{
 			"id": "story_06",
 			"chain": "story",
-			"order": 7,
+			"order": 9,
 			"title": "Oranje paaltjes",
 			"summary": "Iemand heeft paaltjes in jouw gras gezet. Vraag je vrienden om raad.",
 			"requires": ["story_05"],
@@ -364,7 +364,7 @@
 		{
 			"id": "story_07",
 			"chain": "story",
-			"order": 8,
+			"order": 10,
 			"title": "Een bod met een strik",
 			"summary": "Maak kennis met Diederik van Grijpstaal en zijn maquette.",
 			"requires": ["story_06"],
@@ -445,7 +445,7 @@
 		{
 			"id": "story_08",
 			"chain": "story",
-			"order": 9,
+			"order": 11,
 			"title": "Het gerucht van Hoogland",
 			"summary": "Het dorp denkt dat jij getekend hebt. Haal de flyers weg en zet het recht.",
 			"requires": ["story_07"],
@@ -544,7 +544,7 @@
 		{
 			"id": "story_09",
 			"chain": "story",
-			"order": 10,
+			"order": 12,
 			"title": "Lampjes voor de regen",
 			"summary": "De Boerendag moet terugkomen. Verzamel spullen bij vrienden en blijf de bui voor.",
 			"requires": ["story_08"],
@@ -627,7 +627,7 @@
 		{
 			"id": "story_10",
 			"chain": "story",
-			"order": 11,
+			"order": 13,
 			"title": "Rood goud",
 			"summary": "Voor de oogst is veel diesel nodig. Bewijs dat je een echte boer bent en tank rood bij Peut.",
 			"requires": ["story_09"],

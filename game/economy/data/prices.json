@@ -4,12 +4,22 @@
   "jerrycan_liters": 10.0,
   "goods": {
     "coffee": 2.50, "sausage_roll": 3.50, "bread": 2.80, "cheese": 6.00,
-    "flowers": 8.00, "cookies": 2.20, "jerrycan": 15.00
+    "flowers": 8.00, "cookies": {"price": 2.20, "health": 8, "stamina": 10}, "jerrycan": 15.00
   },
   "shops": {
     "peut": ["coffee", "sausage_roll", "cookies", "flowers", "jerrycan"],
     "supermarket": ["bread", "cheese", "coffee", "sausage_roll", "cookies", "flowers", "jerrycan"]
   },
   "food": ["coffee", "sausage_roll", "bread", "cheese"],
-  "food_seconds": 60.0
+  "food_seconds": 60.0,
+  "shop_settings": {
+    "supermarket": {"till": 140, "apron": "2f4f9a"},
+    "ah": {"till": 220, "apron": "2f8fd0"},
+    "nettorama": {"till": 180, "apron": "d9a520"},
+    "toetje": {"till": 90, "staff": "ali"}
+  },
+  "default_till": 100,
+  "default_apron": "4d6b48",
+  "goods_aliases": {"aldi": "supermarket"},
+  "robbery": {"seconds": 3.0, "distance": 6.0, "aim_radius": 0.9, "hands_seconds": 6.0}
 }

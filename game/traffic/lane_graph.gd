@@ -37,6 +37,10 @@ class Way:
 	var cars: Array[TrafficCar] = []
 	var users: Array[TrafficCar] = []
 	var coming: Array[TrafficCar] = []
+	## Only for lanes with a traffic light: the junction, its phase and the stop line in meters from the start.
+	var light: TrafficSignal = null
+	var phase: int = 0
+	var stop: float = 0.0
 
 	## Position (x, y) and direction (z, w) at a distance from the start. Goes straight on past the ends.
 	func sample(distance: float) -> Vector4:
@@ -66,11 +70,14 @@ class Way:
 var lane_count: int = 0
 ## x, z, yaw and 1 for a pavement, per parking spot, as in the file.
 var spots: Array = []
+var signals: Array[TrafficSignal] = []
 
 var _lanes: Array = []
 var _links: Array = []
 var _ways: Dictionary[int, Way] = {}
 var _cells: Dictionary[Vector2i, PackedInt32Array] = {}
+## Per lane with a traffic light: the number of the signal and of its head.
+var _heads: Dictionary[int, Vector2i] = {}
 
 
 static func load_from(file: String = FILE) -> LaneGraph:
@@ -81,14 +88,19 @@ static func load_from(file: String = FILE) -> LaneGraph:
 	return LaneGraph.new()
 
 
-static func from_dictionary(data: Dictionary) -> LaneGraph:
+static func from_dictionary(dictionary: Dictionary) -> LaneGraph:
 	var graph := LaneGraph.new()
-	graph._lanes = data["lanes"]
-	graph._links = data["links"]
-	graph.spots = data.get("spots", [])
+	graph._lanes = dictionary["lanes"]
+	graph._links = dictionary["links"]
+	graph.spots = dictionary.get("spots", [])
 	graph.lane_count = graph._lanes.size()
 	for id in graph.lane_count:
 		graph._add_to_cells(id)
+	for data: Array in dictionary.get("signals", []):
+		var item := TrafficSignal.from_data(data)
+		for head in item.lanes.size():
+			graph._heads[item.lanes[head]] = Vector2i(graph.signals.size(), head)
+		graph.signals.append(item)
 	return graph
 
 
@@ -141,6 +153,10 @@ func _create_lane(id: int) -> Way:
 	way.flags = int(data[2])
 	way.next = _to_ids(data[3])
 	_set_points(way, data)
+	if _heads.has(id):
+		way.light = signals[_heads[id].x]
+		way.phase = way.light.phases[_heads[id].y]
+		way.stop = way.light.stops[_heads[id].y]
 	return way
 
 

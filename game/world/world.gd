@@ -14,6 +14,7 @@ const OUTSKIRTS_MATERIAL: String = "res://world/materials/meadow.tres"
 var info: WorldInfo = null
 
 @onready var streamer: WorldStreamer = %Streamer
+@onready var _day_night: DayNight = %DayNight
 
 
 func _ready() -> void:
@@ -24,6 +25,11 @@ func _ready() -> void:
 	streamer.setup(info, generated_folder)
 	_build_walls(info.bounds)
 	_build_outskirts(info.get_chunk_area())
+
+
+func _process(_delta: float) -> void:
+	# No time passes while the player is not in the world yet, for example while choosing a hero.
+	_day_night.is_running = is_instance_valid(streamer.target)
 
 
 func _build_walls(bounds: Rect2) -> void:

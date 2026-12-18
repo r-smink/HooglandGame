@@ -12,6 +12,7 @@ extends RefCounted
 ## --select             show the choice, also in an automated run. --hero picks who is in front
 ## --walk               run forward first, for use with the other options
 ## --benchmark          measure the frame rate without vsync and quit
+## --hour=<0 to 24>     set the clock, for example 22 or 6.5
 ## --place=<number>     start at this place of world.json
 ## --drive              drive the car first, for use with the other options
 
@@ -27,6 +28,8 @@ var mission: StringName = &""
 var tractor: bool = false
 var hero: StringName = &""
 var select: bool = false
+## Negative keeps the clock as it is.
+var hour: float = -1.0
 var screenshot_path: String = ""
 
 
@@ -41,6 +44,8 @@ static func from_args(args: PackedStringArray) -> LaunchOptions:
 			options.drive = true
 		elif arg == "--walk":
 			options.walk = true
+		elif arg.begins_with("--hour="):
+			options.hour = arg.trim_prefix("--hour=").to_float()
 		elif arg.begins_with("--at="):
 			options.point = arg.trim_prefix("--at=")
 		elif arg.begins_with("--home="):

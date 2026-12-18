@@ -59,6 +59,8 @@ func _ready() -> void:
 		_title_card.hide()
 	elif _world.info != null:
 		await _choose_hero(options)
+		if options.hour >= 0.0:
+			DayNight.set_hour(options.hour)
 		_add_gameplay()
 		await _enter_world(options)
 		if not options.home.is_empty():
@@ -135,6 +137,10 @@ func _add_gameplay() -> void:
 	_missions.homes = _homes
 	_missions.vehicles = _vehicles
 	add_child(_missions)
+	var scooters: ScooterOwner = preload("res://scooter/scooter_owner.tscn").instantiate()
+	scooters.player = _player
+	scooters.vehicles = _vehicles
+	add_child(scooters)
 	var traffic: Traffic = preload("res://traffic/traffic.tscn").instantiate()
 	traffic.player = _player
 	traffic.vehicles = _vehicles
@@ -143,6 +149,7 @@ func _add_gameplay() -> void:
 	var air_gun: AirGun = preload("res://airgun/airgun.tscn").instantiate()
 	air_gun.player = _player
 	air_gun.missions = _missions
+	air_gun.homes = _homes
 	add_child(air_gun)
 	_player.can_punch = func() -> bool: return not _missions.hud.dialogue.visible and not air_gun.is_active()
 	var pass_out: PassOut = preload("res://player/pass_out.tscn").instantiate()

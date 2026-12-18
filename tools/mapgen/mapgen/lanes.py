@@ -8,7 +8,11 @@ Format of lanes.json, all positions in whole centimeters (x east, z south):
   lanes: [kind, speed in km/h, flags, next links, x, z, dx, dz, dx, dz, ...]   flags: 1 roundabout, 2 leaves the map
   links: [from lane, to lane, links that go first, other links in the way, x, z, dx, dz, ...]
   spots: [x, z, yaw in thousandths of a radian, 1 on a pavement or 0, x, z, yaw, ...]
+  signals: [x, z, kind per phase, heads]   kind: 0 main road, 1 side road, 2 people cross and all cars wait
+    heads: [lane, stop line in cm from the start of the lane, phase, pole x, pole z, pole yaw in thousandths of a
+            radian, 1 when a traffic_light prop of the world stands at the pole, lane, ...]
 A link is the way over a junction from the end of one lane to the start of the next.
+A signal is one junction or crossing with traffic lights. Its phases get green one after the other.
 """
 
 from __future__ import annotations
@@ -57,6 +61,14 @@ PARALLEL_STEP, PERPENDICULAR_STEP = 6.0, 2.6
 STREET_STEP = 24.0
 JUNCTION_MARGIN = 9.0
 POINT_MARGIN, PUMP_MARGIN = 6.5, 16.0
+# A stop line further than this before the end of its lane belongs to a crossing for people.
+SIGNAL_REACH = 45.0
+# Stop lines whose junctions are closer together than this share one set of phases.
+SIGNAL_CLUSTER = 40.0
+# Directions that differ less than about 40 degrees, or are opposite, get green together.
+SAME_AXIS = 0.766
+MAIN, SIDE, WALK = 0, 1, 2
+POLE_REACH = 9.0
 PROP_MARGINS = {"street_lamp": 0.35, "traffic_light": 0.35, "bollard": 0.35, "bench": 0.9, "bin": 0.6, "post_box": 0.7,
                 "bus_stop": 2.5, "power_tower": 4.0, "shrub": 0.4}
 
@@ -82,6 +94,8 @@ class Lane:
     piece: int
     rank: float
     alive: bool = True
+    # OSM nodes along the lane, in driving direction.
+    refs: tuple[int, ...] = ()
 
 
 @dataclass
@@ -262,7 +276,8 @@ def build_lanes(pieces: list[Piece], give_way: set[int]) -> list[Lane]:
             flags = ROUNDABOUT if piece.road.is_roundabout else 0
             if len(arms[refs[-1]]) == 1 and _is_near_edge(points[-1]):
                 flags |= EXIT
-            lanes.append(Lane(kind, piece.speed, flags, line.simplify(0.06), refs[0], refs[-1], index, rank))
+            lanes.append(Lane(kind, piece.speed, flags, line.simplify(0.06), refs[0], refs[-1], index, rank,
+                              refs=tuple(refs)))
     return lanes
 
 
@@ -413,6 +428,137 @@ def prune(lanes: list[Lane], links: list[Link]) -> tuple[list[Lane], list[Link]]
     for link in kept:
         link.source, link.target = number[link.source], number[link.target]
     return [lane for lane in lanes if lane.alive], kept
+
+
+# --- Traffic lights ---------------------------------------------------------------------------
+
+@dataclass
+class Head:
+    """One light: where a lane stops, and the pole on the right hand side of the road."""
+
+    lane: int
+    stop: float
+    phase: int
+    pole: np.ndarray
+    yaw: float
+    has_prop: bool
+
+
+@dataclass
+class Signal:
+    at: np.ndarray
+    phases: list[int]
+    heads: list[Head]
+
+
+def _pose(line: LineString, distance: float) -> tuple[np.ndarray, np.ndarray]:
+    """Position and direction at a distance along a line."""
+    a, b = (np.asarray(line.interpolate(float(np.clip(distance + step, 0.0, line.length))).coords[0])
+            for step in (-0.5, 0.5))
+    return np.asarray(line.interpolate(distance).coords[0]), _unit(b - a)
+
+
+def find_stops(nodes: list, road_list: list[roads.Road], lanes: list[Lane]) -> dict[int, tuple[float, roads.Road]]:
+    """Per lane with a traffic light: the distance of the stop line from its start, and the road of the light."""
+    tagged = {node.id: node for node in nodes if node.tags.get("highway") == "traffic_signals"}
+    ways: dict[int, tuple[roads.Road, np.ndarray]] = {}
+    for road in road_list:
+        coords = np.asarray(road.line.coords)
+        for index, ref in enumerate(road.refs):
+            if ref in tagged and ref not in ways:
+                ways[ref] = road, _unit(coords[min(index + 1, len(coords) - 1)] - coords[max(index - 1, 0)])
+    stops = {}
+    for index, lane in enumerate(lanes):
+        if lane.flags & ROUNDABOUT:
+            continue
+        for ref in lane.refs[1:]:
+            if ref not in ways:
+                continue
+            road, forward = ways[ref]
+            distance = min(lane.line.project(tagged[ref].shape), lane.line.length - 0.3)
+            tag = tagged[ref].tags.get("traffic_signals:direction", tagged[ref].tags.get("direction", ""))
+            along = float(_pose(lane.line, distance)[1] @ forward)
+            if distance < 2.0 or (tag == "forward" and along < 0) or (tag == "backward" and along > 0):
+                continue
+            # With two lights on one lane the one at the junction counts.
+            if index not in stops or distance > stops[index][0]:
+                stops[index] = distance, road
+    return stops
+
+
+def build_signals(nodes: list, road_list: list[roads.Road], lanes: list[Lane], light_props: list) -> list[Signal]:
+    stops = find_stops(nodes, road_list, lanes)
+    order = sorted(stops)
+    # A light close before the end of its lane guards that junction, another one guards the place where it stands.
+    guarded = {}
+    for index in order:
+        line = lanes[index].line
+        at_junction = line.length - stops[index][0] <= SIGNAL_REACH
+        guarded[index] = np.asarray(line.coords[-1]) if at_junction else _pose(line, stops[index][0])[0], at_junction
+    parent = {index: index for index in order}
+
+    def find(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for a in order:
+        for b in order:
+            if a < b and np.linalg.norm(guarded[a][0] - guarded[b][0]) < SIGNAL_CLUSTER:
+                parent[find(a)] = find(b)
+    groups: dict[int, list[int]] = defaultdict(list)
+    for index in order:
+        groups[find(index)].append(index)
+
+    free_props = list(light_props)
+    signals = []
+    for members in groups.values():
+        directions = {index: _pose(lanes[index].line, stops[index][0])[1] for index in members}
+        ranks = {index: RANKS.get(KINDS[lanes[index].kind], 0) for index in members}
+        axes: list[np.ndarray] = []
+        phase_of = {}
+        # The largest road sets the first direction.
+        for index in sorted(members, key=lambda i: (-ranks[i], i)):
+            phase = next((p for p, axis in enumerate(axes) if abs(float(axis @ directions[index])) > SAME_AXIS), None)
+            if phase is None:
+                phase = len(axes)
+                axes.append(directions[index])
+            phase_of[index] = phase
+        best = max(ranks.values())
+        phases = [MAIN if any(ranks[i] == best for i in members if phase_of[i] == p) else SIDE
+                  for p in range(len(axes))]
+        if not any(guarded[index][1] for index in members) or len(phases) == 1:
+            # Nobody drives across, so the cars wait for people now and then.
+            phases.append(WALK)
+        heads = []
+        for index in members:
+            distance, road = stops[index]
+            at, direction = _pose(lanes[index].line, distance)
+            yaw = math.atan2(direction[0], direction[1])
+            prop = _find_prop(free_props, at, yaw)
+            if prop is not None:
+                free_props.remove(prop)
+                pole = np.array([prop[0], prop[1]])
+            else:
+                pole = at + _right(direction) * (road.width / 2 - _offset(road) + 0.6)
+            heads.append(Head(index, distance, phase_of[index], pole, yaw, prop is not None))
+        middle = np.mean([guarded[index][0] for index in members], axis=0)
+        signals.append(Signal(middle, phases, heads))
+    return sorted(signals, key=lambda signal: (signal.at[0], signal.at[1]))
+
+
+def _find_prop(light_props: list, at: np.ndarray, yaw: float):
+    """The nearest traffic light of the world on the right hand side that faces the same way."""
+    best, nearest = None, POLE_REACH
+    heading = np.array([math.sin(yaw), math.cos(yaw)])
+    for prop in light_props:
+        offset = np.array([prop[0], prop[1]]) - at
+        distance = float(np.linalg.norm(offset))
+        turn = abs((prop[2] - yaw + math.pi) % math.tau - math.pi)
+        if distance < nearest and turn < 0.9 and float(offset @ _right(heading)) > 0.5:
+            best, nearest = prop, distance
+    return best
 
 
 # --- Parking ----------------------------------------------------------------------------------
@@ -582,9 +728,13 @@ def build() -> dict:
     blocked = shapely.GeometryCollection([*polygons(street_area), *walls, *water])
     junctions = roads.find_junctions(all_roads)
     posts = [Point(s["x"], s["z"]).buffer(0.35) for s in roads.build_name_signs(all_roads, junctions, blocked)]
+    light_props = []
     for chunk in props.build_props(data, all_roads, blocked, urban).values():
         for name, items in chunk.items():
             posts += [Point(item[0], item[2]).buffer(PROP_MARGINS.get(name, 0.5)) for item in items]
+            if name == "traffic_light":
+                light_props += [(item[0], item[2], item[3]) for item in items]
+    signals = build_signals(data.nodes, [road for road in all_roads if is_open(road)], lanes, light_props)
     crossings = [Point(j.at).buffer(JUNCTION_MARGIN) for j in junctions.values()
                  if len([r for _, r in j.arms if r.is_car and r.kind != "service"]) >= 3]
     barriers = [w.shape.buffer(0.3) for w in data.lines if w.tags.get("barrier") in landcover.BARRIERS]
@@ -598,7 +748,7 @@ def build() -> dict:
                               for p in polygons(a.shape)])
     spots = place_spots(parking_candidates(data.areas, aisles), street_candidates(all_roads, urban, inside), inside,
                         obstacles, roads.build_sidewalks(all_roads, urban))
-    return {"lanes": lanes, "links": links, "spots": spots}
+    return {"lanes": lanes, "links": links, "spots": spots, "signals": signals}
 
 
 def _packed(line: LineString) -> list[int]:
@@ -616,6 +766,10 @@ def to_json(data: dict) -> dict:
         "lanes": [[lane.kind, lane.speed, lane.flags, onward[i], *_packed(lane.line)] for i, lane in enumerate(data["lanes"])],
         "links": [[link.source, link.target, link.first, link.crossing, *_packed(link.line)] for link in data["links"]],
         "spots": data["spots"],
+        "signals": [[round(signal.at[0] * 100), round(signal.at[1] * 100), signal.phases, [
+            value for head in signal.heads for value in (
+                head.lane, round(head.stop * 100), head.phase, round(head.pole[0] * 100), round(head.pole[1] * 100),
+                round(head.yaw * 1000), int(head.has_prop))]] for signal in data.get("signals", [])],
     }
 
 
@@ -631,7 +785,8 @@ def main() -> None:
     target.write_text(json.dumps(to_json(data), separators=(",", ":")), encoding="utf8", newline="\n")
     length = sum(lane.line.length for lane in data["lanes"]) / 1000
     print(f"{len(data['lanes'])} lanes of {length:.0f} km, {len(data['links'])} links, "
-          f"{len(data['spots']) // 4} parking spots, {target.stat().st_size / 1024:.0f} KB")
+          f"{len(data['spots']) // 4} parking spots, {len(data['signals'])} signals with "
+          f"{sum(len(signal.heads) for signal in data['signals'])} lights, {target.stat().st_size / 1024:.0f} KB")
 
 
 if __name__ == "__main__":

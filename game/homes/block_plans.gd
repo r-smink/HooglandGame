@@ -4,6 +4,7 @@ extends HomeFurniture
 
 const TOP: float = STOREY * 2.0
 const SHOP_CEILING: float = 3.4
+const CARTON := Color("b8956a")
 
 
 func build(household: StringName) -> void:
@@ -256,48 +257,70 @@ func _tolsma() -> void:
 	plant(4.45, TOP, 1.65, 1.0, orange)
 
 
+## The discount supermarket below Wouter: goods in their cartons, pallets on the floor, odd offers in the middle.
 func _supermarket() -> void:
 	var out := Color("a9654c")
-	var paint := Color("f6f0e0")
-	var green := Color("6fa055")
+	var paint := Color("f3f1ea")
+	var slate := Color("4f5d6b")
+	var sand := Color("d8cdb4")
+	var offer := Color("b8483a")
 	backdrop(Vector3(1, 0, -7.5), 8)
 	slab(-7, -15, 9, 0, 0, &"floor_tiles")
 	slab(-7, -15, 9, 0, SHOP_CEILING + STOREY - CEILING, &"concrete")
-	wall(Vector2(-7, 0), Vector2(9, 0), 0, out, paint, [window(3.0, 4.4, 0.7, 2.6), closed_door(7.0, green, true),
+	wall(Vector2(-7, 0), Vector2(9, 0), 0, out, paint, [window(3.0, 4.4, 0.7, 2.6), closed_door(7.0, slate, true),
 			window(11.6, 5.2, 0.7, 2.6)], SHOP_CEILING)
 	wall(Vector2(-7, -15), Vector2(9, -15), 0, paint, out, [], SHOP_CEILING)
-	wall(Vector2(-7, -15), Vector2(-7, 0), 0, out, green.lightened(0.45), [], SHOP_CEILING)
-	wall(Vector2(9, -15), Vector2(9, 0), 0, paint, out, [], SHOP_CEILING)
+	wall(Vector2(-7, -15), Vector2(-7, 0), 0, out, sand, [], SHOP_CEILING)
+	wall(Vector2(9, -15), Vector2(9, 0), 0, sand, out, [], SHOP_CEILING)
 	door_mat(0, 0, -0.7, 0, DARK)
+	_place(0, 0, -0.08, 180)
+	label("SHOP_SIGN_BYE", Vector3(0, 2.5, 0), 0.26, slate)
 
-	# Counter near the door. The customer stands on the shop side.
-	checkout(4.6, 0, -2.0, 180)
-	_hanging_sign("SHOP_SIGN_COUNTER", 4.6, -2.4, 180, RED)
+	# Two checkouts with a long belt. The customer of the first one stands on the shop side.
+	_checkout(4.6, -2.0, 180, 1, true, slate)
+	_checkout(4.6, -5.6, 180, 2, false, slate)
+	_hanging_sign("SHOP_SIGN_COUNTER", 4.6, -2.4, 180, slate)
 	basket_stack(1.7, 0, -0.6)
-	flower_stand(-3.6, 0, -0.35, 180)
-	plant(8.5, 0, -0.5, 1.5, green)
+	plant(8.5, 0, -0.5, 1.5, slate)
+	_packing_table(-4.0, -0.1, 180, 3.6)
+	_hanging_sign("SHOP_SIGN_PACKING", -4.0, -0.9, 0, slate)
+	flower_stand(-1.45, 0, -0.35, 180)
 
 	fruit_stand(-6.9, 0, -4.4, 90, 3.6)
-	fruit_stand(-3.6, 0, -3.1, 180, 2.4, 3)
-	_hanging_sign("SHOP_SIGN_FRUIT", -5.3, -4.4, 90, green)
+	_hanging_sign("SHOP_SIGN_FRUIT", -5.3, -4.4, 90, slate)
+	_pallet(-6.3, -7.1, 90, 2, 11)
 	bread_rack(-6.9, 0, -9.6, 90, 3.2)
-	_hanging_sign("SHOP_SIGN_BREAD", -5.6, -9.6, 90, Color("b9773a"))
+	_hanging_sign("SHOP_SIGN_BREAD", -5.6, -9.6, 90, slate)
+	_pallet(-6.4, -12.2, 90, 3, 12)
+	_pallet(-6.4, -13.6, 90, 2, 13)
+
+	# Two rows of shelves with the offers between them.
+	var rows: PackedFloat32Array = [-2.9, 4.4]
+	for i in rows.size():
+		_carton_shelf(rows[i], -10.0, -90, 4.8, i * 2 + 1)
+		_carton_shelf(rows[i], -10.0, 90, 4.8, i * 2 + 2)
+		for end: float in [-7.575, -12.425]:
+			_place(rows[i], 0, end, 0)
+			_block(0, 0, 0, 0.94, 1.5, 0.05, slate, 0.0)
+	_pallet(-2.9, -7.1, 0, 3, 14)
+	for i in 5:
+		_offer_bin(0.75, -8.15 - i * 0.95, i, offer)
+	_hanging_sign("SHOP_SIGN_OFFERS", 0.75, -10.05, 90, offer)
+	_hanging_sign("SHOP_SIGN_OFFERS", 0.75, -7.6, 0, offer)
+	_pallet(6.65, -8.7, 90, 3, 15)
+	_pallet(6.65, -10.0, 90, 2, 16)
+	_carton_shelf(8.9, -7.6, -90, 5.4, 7, 1.9)
+
+	# Drinks stay on their pallets, the cold goods stand along the back wall.
+	var drinks: PackedColorArray = [Color("5e9c8f"), Color("c7a24a"), Color("8a5a86")]
 	for i in 3:
-		var x := -2.9 + i * 3.3
-		shop_shelf(x, 0, -8.6, -90, 5.0, i * 2)
-		shop_shelf(x, 0, -8.6, 90, 5.0, i * 2 + 1)
-		_place(x, 0, -6.02, 0)
-		_block(0, 0, 0, 0.9, 1.56, 0.06, green)
-		_block(0, 0.9, 0.035, 0.6, 0.4, 0.01, YELLOW, 0.0)
-		_place(x, 0, -11.18, 0)
-		_block(0, 0, 0, 0.9, 1.56, 0.06, green)
-	shop_shelf(8.9, 0, -8.0, -90, 6.4, 7, 1.9)
+		_drinks_pallet(8.4, -11.3 - i * 1.3, -90, 3 - i % 2, drinks[i])
+	_hanging_sign("SHOP_SIGN_DRINKS", 7.4, -12.6, 90, slate)
 	fridge_wall(1.0, 0, -14.9, 0, 12.0)
-	_hanging_sign("SHOP_SIGN_DAIRY", 1.0, -13.6, 0, BLUE)
-	for spot: Vector2 in [Vector2(-4.4, -3), Vector2(0.6, -3), Vector2(5.5, -3), Vector2(-4.4, -8.6), Vector2(0.6, -8.6), Vector2(5.5, -8.6), Vector2(-2, -13), Vector2(4, -13)]:
+	_hanging_sign("SHOP_SIGN_DAIRY", 1.0, -13.6, 0, slate)
+	for spot: Vector2 in [Vector2(-4.4, -3), Vector2(0.6, -3.4), Vector2(5.5, -3.8), Vector2(-4.4, -8.6), Vector2(0.6, -7.0), Vector2(5.5, -8.6), Vector2(-2, -13), Vector2(4, -13)]:
 		_place(spot.x, SHOP_CEILING, spot.y, 0)
 		_block(0, -0.05, 0, 1.8, 0.05, 0.34, WHITE, 0.0)
-		_block(0, -0.06, 0, 1.7, 0.02, 0.26, Color("fffbee"), 0.0)
 		box(Vector3(0, -0.062, 0), Vector3(1.7, 0.02, 0.26), Color("fffdf4"), 0.0, GLOW)
 		light(Vector3(0, -0.5, 0), Color("fff1dc"), 0.85, 7.0)
 
@@ -310,3 +333,170 @@ func _hanging_sign(key: String, x: float, z: float, yaw: float, color: Color) ->
 	label(key, Vector3(0, 0.2, 0.03), 0.26, WHITE)
 	pen = pen * Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO)
 	label(key, Vector3(0, 0.2, 0.03), 0.26, WHITE)
+
+
+## Open carton that stands on `at`, with the goods sticking out by `fill`.
+func _carton(at: Vector3, size: Vector3, goods: Color, fill: float = 0.04) -> void:
+	_block(at.x, at.y, at.z, size.x, size.y, size.z, CARTON, 0.0)
+	_block(at.x, at.y + size.y, at.z, size.x - 0.05, fill, size.z - 0.05, goods, 0.0)
+	_block(at.x, at.y + size.y * 0.25, at.z + size.z * 0.5, size.x * 0.55, size.y * 0.5, 0.006, goods.lightened(0.35), 0.0)
+
+
+func _pallet_base() -> void:
+	for i in 3:
+		_block(-0.52 + i * 0.52, 0, 0, 0.12, 0.1, 0.8, PINE, 0.0)
+	_block(0, 0.1, 0, 1.2, 0.04, 0.8, PINE, 0.0)
+
+
+## Pallet of 1.2 by 0.8 m around the pen, with layers of cartons.
+func _pallet(x: float, z: float, yaw: float, layers: int, seed_value: int) -> void:
+	_place(x, 0, z, yaw)
+	_pallet_base()
+	var random := RandomNumberGenerator.new()
+	random.seed = seed_value
+	for layer in layers:
+		var color := _random_color(random)
+		for i in 4:
+			_carton(Vector3(-0.3 + (i % 2) * 0.6, 0.14 + layer * 0.32, -0.2 + (i >> 1) * 0.4), Vector3(0.57, 0.3, 0.37), color)
+	_solid(0, 0, 1.2, 0.8, 0.24 + layers * 0.32)
+
+
+## Pallet with packs of bottles.
+func _drinks_pallet(x: float, z: float, yaw: float, layers: int, color: Color) -> void:
+	_place(x, 0, z, yaw)
+	_pallet_base()
+	for layer in layers:
+		var base := 0.14 + layer * 0.33
+		for i in 6:
+			var at := Vector3(-0.4 + (i % 3) * 0.4, base, -0.2 + floorf(i / 3.0) * 0.4)
+			_block(at.x, at.y, at.z, 0.37, 0.26, 0.36, color, 0.02)
+			_block(at.x, at.y + 0.08, at.z, 0.376, 0.09, 0.366, WHITE, 0.0)
+			if layer == layers - 1:
+				for cap in 6:
+					cylinder(at + Vector3(-0.12 + (cap % 3) * 0.12, 0.26, -0.09 + floorf(cap / 3.0) * 0.18), 0.045, 0.07, color.lightened(0.25), 0.018, 6)
+		if layer < layers - 1:
+			_block(0, base + 0.29, 0, 1.2, 0.02, 0.8, CARTON, 0.0)
+	_solid(0, 0, 1.2, 0.8, 0.24 + layers * 0.33)
+
+
+## Plain shelf with the goods in their cartons on the +Z side.
+func _carton_shelf(x: float, z: float, yaw: float, width: float, seed_value: int, height: float = 1.5) -> void:
+	_place(x, 0, z, yaw)
+	var random := RandomNumberGenerator.new()
+	random.seed = seed_value
+	_block(0, 0, 0.02, width, height, 0.04, WHITE, 0.0)
+	var posts := roundi(width / 1.2)
+	for i in posts + 1:
+		_block(-width * 0.5 + width * i / posts, 0, 0.42, 0.04, height, 0.04, STEEL, 0.0)
+	var levels := roundi((height - 0.1) / 0.36)
+	var step := (height - 0.1) / levels
+	var count := roundi(width / 0.6)
+	var part := width / count
+	for level in levels:
+		var base := 0.1 + level * step
+		_block(0, base, 0.23, width, 0.03, 0.42, STEEL, 0.0)
+		_block(0, base - 0.03, 0.445, width, 0.05, 0.01, WHITE, 0.0)
+		for i in count:
+			_carton(Vector3(-width * 0.5 + part * (i + 0.5), base + 0.03, 0.23), Vector3(part - 0.06, 0.13, 0.36), _random_color(random), 0.1)
+	_solid(0, 0.22, width, 0.46, height)
+
+
+## Checkout with a long belt on the +Z side. The cashier sits behind the scanner, at the back of the pen.
+func _checkout(x: float, z: float, yaw: float, number: int, is_open: bool, color: Color) -> void:
+	_place(x, 0, z, yaw)
+	_block(-0.4, 0, 0.35, 4.4, 0.84, 0.7, color, 0.02)
+	_block(-0.4, 0.84, 0.35, 4.46, 0.05, 0.76, STEEL, 0.015)
+	_block(-1.45, 0.89, 0.38, 2.2, 0.012, 0.5, DARK, 0.0)
+	box(Vector3(0, 0.897, 0.38), Vector3(0.46, 0.014, 0.42), Color("bfe3d8"), 0.0, GLOW if is_open else PLAIN)
+	_block(1.05, 0.89, 0.38, 1.4, 0.012, 0.56, STEEL.darkened(0.2), 0.0)
+	_block(1.78, 0.89, 0.38, 0.04, 0.09, 0.6, STEEL, 0.0)
+	_block(-0.4, 0.89, 0.72, 4.4, 0.07, 0.03, STEEL, 0.0)
+	_block(0.5, 0.89, 0.14, 0.08, 0.2, 0.08, DARK, 0.0)
+	var tilt := Basis(Vector3.RIGHT, 0.2)
+	box(Vector3(0.5, 1.2, 0.14), Vector3(0.36, 0.28, 0.04), DARK, 0.015, PLAIN, [], tilt)
+	box(Vector3(0.5, 1.2, 0.113), Vector3(0.31, 0.23, 0.01), Color("a6e0c0") if is_open else DARK.lightened(0.1), 0.0,
+			GLOW if is_open else PLAIN, [], tilt)
+	_block(0.75, 0.89, 0.6, 0.1, 0.12, 0.16, DARK, 0.01)
+	_rod(Vector3(1.7, 0.89, 0.1), Vector3(1.7, 2.0, 0.1), 0.02, STEEL)
+	box(Vector3(1.7, 2.14, 0.1), Vector3(0.3, 0.3, 0.3), Color("8ad79a") if is_open else DARK, 0.02, GLOW if is_open else PLAIN)
+	label(str(number), Vector3(1.7, 2.14, 0.26), 0.22, DARK if is_open else WHITE)
+	if is_open:
+		for i in 3:
+			_block(-0.6 - i * 0.62, 0.9, 0.38, 0.04, 0.05, 0.42, RED, 0.0)
+		_carton(Vector3(-0.9, 0.9, 0.38), Vector3(0.3, 0.14, 0.22), YELLOW)
+		cylinder(Vector3(-1.5, 0.9, 0.3), 0.045, 0.22, LEAF, 0.02, 8)
+		box(Vector3(-1.55, 0.96, 0.5), Vector3(0.3, 0.1, 0.12), Color("d59a55"), 0.045)
+		_block(-2.15, 0.9, 0.38, 0.2, 0.14, 0.12, BLUE, 0.01)
+	else:
+		_block(-1.4, 0.9, 0.38, 0.7, 0.26, 0.03, WHITE, 0.0)
+		label("SHOP_SIGN_CLOSED", Vector3(-1.4, 1.03, 0.4), 0.12, DARK)
+		cylinder(Vector3(0, 0, -0.65), 0.2, 0.04, DARK, -1.0, 10)
+		cylinder(Vector3(0, 0.04, -0.65), 0.03, 0.46, STEEL, -1.0, 8)
+		cylinder(Vector3(0, 0.5, -0.65), 0.19, 0.07, DARK, -1.0, 12)
+		_solid(0, -0.65, 0.4, 0.4, 0.57)
+	_solid(-0.4, 0.36, 4.46, 0.76, 1.0)
+
+
+func _packing_table(x: float, z: float, yaw: float, width: float) -> void:
+	_place(x, 0, z, yaw)
+	_block(0, 0.86, 0.3, width, 0.05, 0.56, STEEL, 0.01)
+	_block(0, 0.3, 0.3, width - 0.1, 0.03, 0.5, STEEL.darkened(0.12), 0.0)
+	for corner in CORNERS:
+		_block(corner.x * (width * 0.5 - 0.05), 0, 0.3 + corner.y * 0.23, 0.04, 0.86, 0.04, STEEL, 0.0)
+	_block(-width * 0.3, 0.91, 0.3, 0.44, 0.24, 0.32, CARTON, 0.0)
+	_block(-width * 0.3, 1.15, 0.3, 0.38, 0.004, 0.26, DARK, 0.0)
+	_block(width * 0.1, 0.33, 0.3, 0.5, 0.3, 0.36, CARTON, 0.0)
+	_block(width * 0.32, 0.91, 0.28, 0.3, 0.36, 0.16, Color("c9ad82"), 0.01)
+	_solid(0, 0.3, width, 0.58, 0.95)
+
+
+## Wire bin of 1.0 by 0.9 m around the pen with one kind of offer: gnomes, drills, ski socks, boots or bird houses.
+func _offer_bin(x: float, z: float, kind: int, accent: Color) -> void:
+	_place(x, 0, z, 0)
+	for corner in CORNERS:
+		_block(corner.x * 0.48, 0, corner.y * 0.43, 0.04, 0.8, 0.04, STEEL, 0.0)
+	_block(0, 0.45, 0, 0.98, 0.03, 0.88, STEEL.darkened(0.1), 0.0)
+	for bar in 3:
+		for side: float in [-1.0, 1.0]:
+			_block(side * 0.48, 0.55 + bar * 0.11, 0, 0.02, 0.02, 0.88, STEEL, 0.0)
+			_block(0, 0.55 + bar * 0.11, side * 0.43, 0.98, 0.02, 0.02, STEEL, 0.0)
+	_rod(Vector3(0, 0.48, 0.43), Vector3(0, 1.3, 0.43), 0.012, STEEL)
+	_block(0, 1.3, 0.43, 0.012, 0.26, 0.36, WHITE, 0.0)
+	_block(0, 1.5, 0.43, 0.016, 0.06, 0.36, accent, 0.0)
+	for i in 4:
+		var at := Vector3(-0.23 + (i % 2) * 0.46, 0.48, -0.2 + (i >> 1) * 0.36)
+		match kind:
+			0:
+				_gnome(at, [BLUE, LEAF_DARK, Color("8a5a86"), YELLOW][i])
+			1:
+				_block(at.x, at.y, at.z, 0.4, 0.11, 0.3, Color("2f6d5e"), 0.015)
+				_block(at.x, at.y + 0.11, at.z, 0.12, 0.03, 0.04, DARK, 0.0)
+				if i == 1:
+					_block(at.x, at.y + 0.2, at.z, 0.2, 0.07, 0.07, Color("2f6d5e"), 0.015)
+					_rod(Vector3(at.x + 0.1, at.y + 0.235, at.z), Vector3(at.x + 0.2, at.y + 0.235, at.z), 0.022, DARK)
+					_block(at.x - 0.06, at.y + 0.11, at.z, 0.05, 0.1, 0.06, DARK, 0.01)
+			2:
+				for pair in 3:
+					var color: Color = [RED, BLUE, LEAF, YELLOW, PINK][(i + pair) % 5]
+					_block(at.x, at.y + pair * 0.05, at.z, 0.32, 0.05, 0.13, color, 0.015)
+					for stripe in 2:
+						_block(at.x - 0.08 + stripe * 0.12, at.y + pair * 0.05, at.z, 0.03, 0.052, 0.134, WHITE, 0.0)
+			3:
+				var rubber: Color = [YELLOW, LEAF_DARK, RED, BLUE][i]
+				for side: float in [-1.0, 1.0]:
+					cylinder(at + Vector3(side * 0.07, 0, -0.04), 0.05, 0.3, rubber, 0.058, 8)
+					_block(at.x + side * 0.07, at.y, at.z + 0.03, 0.1, 0.07, 0.2, rubber, 0.02)
+			4:
+				_block(at.x, at.y, at.z, 0.2, 0.2, 0.18, PINE, 0.0)
+				for side: float in [-1.0, 1.0]:
+					box(Vector3(at.x, at.y + 0.26, at.z + side * 0.065), Vector3(0.24, 0.02, 0.19), RED.darkened(0.1), 0.0, PLAIN, [],
+							Basis(Vector3.RIGHT, side * 0.75))
+					_block(at.x + side * 0.101, at.y + 0.1, at.z, 0.004, 0.06, 0.06, DARK, 0.0)
+	_solid(0, 0, 1.0, 0.9, 0.86)
+
+
+func _gnome(at: Vector3, coat: Color) -> void:
+	cylinder(at, 0.08, 0.17, coat, 0.055, 8)
+	ball(at + Vector3(0, 0.21, 0), Vector3(0.055, 0.055, 0.055), Color("e8b48c"), 8, 6)
+	ball(at + Vector3(0, 0.17, 0.04), Vector3(0.05, 0.06, 0.03), WHITE, 8, 5)
+	cylinder(at + Vector3(0, 0.24, 0), 0.06, 0.17, RED, 0.004, 8)

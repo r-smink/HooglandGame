@@ -1,0 +1,34 @@
+{
+	"people": [
+		{
+			"id": "ali",
+			"name": "Ali",
+			"nickname": "",
+			"kind": "adult",
+			"household": "toetje",
+			"at": "home_toetje_cashier",
+			"look": {
+				"skin": "#dcab85",
+				"hair": "#2e2622",
+				"hair_style": "short",
+				"top": "#f1eee6",
+				"bottom": "#2f3440",
+				"shoes": "#2a2624",
+				"height": 1.78,
+				"hat": "none",
+				"glasses": false,
+				"beard": false,
+				"build": "regular",
+				"top_style": "shirt"
+			},
+			"chatter": [
+				"Welkom bij 't Toetje! Honger maken we hier niet, die brengen de mensen zelf mee.",
+				"Patat met? Goed gekozen. Dat zeg ik tegen iedereen, en ik heb altijd gelijk.",
+				"Mijn geheim? Vers vet, eerlijke porties en nooit zeggen dat het op is.",
+				"Bij mij is niks te laat. Het is hooguit extra lang warm gehouden.",
+				"Een goeie zaak is als een goeie kroket: knapperig van buiten, en binnen weet niemand precies hoe het zit.",
+				"Kom gerust nog eens langs. Kijken is gratis, ruiken ook. Voor de rest heb ik een kassa."
+			]
+		}
+	]
+}

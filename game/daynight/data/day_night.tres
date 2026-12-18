@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="DayNightSettings" format=3]
+
+[ext_resource type="Script" path="res://daynight/day_night_settings.gd" id="1"]
+
+[sub_resource type="Gradient" id="sky_top"]
+offsets = PackedFloat32Array(0, 0.2, 0.22917, 0.25, 0.29167, 0.375, 0.70833, 0.79167, 0.83333, 0.8625, 0.9, 1)
+colors = PackedColorArray(0.02, 0.035, 0.09, 1, 0.02, 0.035, 0.09, 1, 0.1, 0.16, 0.33, 1, 0.22, 0.36, 0.62, 1, 0.3, 0.48, 0.74, 1, 0.32, 0.5, 0.74, 1, 0.32, 0.5, 0.74, 1, 0.3, 0.44, 0.7, 1, 0.2, 0.28, 0.52, 1, 0.08, 0.12, 0.3, 1, 0.02, 0.035, 0.09, 1, 0.02, 0.035, 0.09, 1)
+
+[sub_resource type="Gradient" id="sky_horizon"]
+offsets = PackedFloat32Array(0, 0.2, 0.225, 0.25, 0.29167, 0.375, 0.70833, 0.79167, 0.83333, 0.8625, 0.9, 1)
+colors = PackedColorArray(0.06, 0.085, 0.16, 1, 0.06, 0.085, 0.16, 1, 0.2, 0.24, 0.38, 1, 0.86, 0.62, 0.48, 1, 0.8, 0.76, 0.74, 1, 0.72, 0.79, 0.85, 1, 0.72, 0.79, 0.85, 1, 0.84, 0.74, 0.62, 1, 0.88, 0.56, 0.4, 1, 0.3, 0.3, 0.48, 1, 0.06, 0.085, 0.16, 1, 0.06, 0.085, 0.16, 1)
+
+[sub_resource type="Gradient" id="horizon_glow"]
+offsets = PackedFloat32Array(0, 0.20833, 0.22917, 0.25, 0.29167, 0.33333, 0.76667, 0.80417, 0.83333, 0.85833, 0.88333, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.25, 0.1, 1, 1, 0.5, 0.2, 1, 0.3, 0.2, 0.1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.3, 0.12, 1, 1, 0.45, 0.18, 1, 0.5, 0.15, 0.12, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="Gradient" id="light_color"]
+offsets = PackedFloat32Array(0, 0.25, 0.3125, 0.375, 0.70833, 0.775, 0.83333, 1)
+colors = PackedColorArray(1, 0.6, 0.34, 1, 1, 0.6, 0.34, 1, 1, 0.86, 0.7, 1, 1, 0.96, 0.88, 1, 1, 0.96, 0.88, 1, 1, 0.86, 0.68, 1, 1, 0.55, 0.3, 1, 1, 0.55, 0.3, 1)
+
+[sub_resource type="Gradient" id="sun_disc_color"]
+offsets = PackedFloat32Array(0, 0.25, 0.3125, 0.375, 0.70833, 0.78333, 0.83333, 1)
+colors = PackedColorArray(1, 0.45, 0.18, 1, 1, 0.45, 0.18, 1, 1, 0.85, 0.6, 1, 1, 0.97, 0.9, 1, 1, 0.97, 0.9, 1, 1, 0.8, 0.5, 1, 1, 0.42, 0.16, 1, 1, 0.42, 0.16, 1)
+
+[resource]
+script = ExtResource("1")
+sky_top = SubResource("sky_top")
+sky_horizon = SubResource("sky_horizon")
+horizon_glow = SubResource("horizon_glow")
+light_color = SubResource("light_color")
+sun_disc_color = SubResource("sun_disc_color")

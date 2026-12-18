@@ -9,6 +9,16 @@ extends Resource
 ## People and vehicles this close to the line of fire block the shot.
 @export var safety_radius: float = 0.3
 
+@export_group("Pellets")
+## Pellets in a tin, and its price in euros at the crate. Who lives there pays the lower price.
+@export var tin_size: int = 50
+@export var tin_price: float = 12.0
+@export var tin_price_at_home: float = 6.0
+## Handed out when the pellets run out during a mission step with targets.
+@export var spare_pellets: int = 10
+## Time after a dry click.
+@export var dry_seconds: float = 0.4
+
 @export_group("Aiming camera")
 @export var camera_distance: float = 1.7
 @export var camera_shoulder: float = 0.5

@@ -11,6 +11,9 @@ var _main: Node = null
 var _player: Player = null
 var _missions: Missions = null
 var _shown: Array[PackedStringArray] = []
+## A vehicle that stands in for a kind that the scene does not have, and its real data.
+var _stand_in: RaycastVehicle = null
+var _stand_in_data: VehicleData = null
 
 
 func before_each() -> void:
@@ -20,6 +23,8 @@ func before_each() -> void:
 func after_each() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	Input.action_release("interact")
+	_leave_vehicle()
+	get_tree().paused = false
 	GameState.reset()
 
 
@@ -30,17 +35,26 @@ func test_all_missions_can_be_finished() -> void:
 	await _start_main()
 	var total := _missions.book.by_id.size()
 	var finished := 0
+	var order: Array[String] = []
 	while finished < total:
 		var available := _missions.book.get_available()
 		if available.is_empty():
 			fail_test("No mission available after %d" % finished)
 			return
 		for mission in available:
+			order.append(str(mission["id"]))
+			if str(mission["id"]) != "rats_01":
+				assert_eq(GameState.count_item(&"air_rifle") > 0.0, GameState.is_finished(&"rats_01"),
+						"%s: the air rifle belongs to who finished the rats mission" % mission["id"])
 			if not await _play(mission):
 				return
 			finished += 1
 	assert_eq(GameState.finished_missions.size(), total)
 	assert_true(GameState.has_flag(&"red_diesel"))
+	assert_eq(order.slice(0, 5), ["story_01", "story_bike", "story_toetje", "rats_01", "story_02"] as Array[String],
+			"Teun, the bike, the scooter, the rats, and then the farm")
+	assert_eq(GameState.count_item(&"air_rifle"), 1.0)
+	assert_gt(GameState.count_item(&"pellets"), 0.0)
 	gut.p("Finished %d missions, %.2f euros left" % [finished, GameState.get_euros()])
 
 
@@ -246,7 +260,8 @@ func _do_step(run: MissionRun, id: String) -> void:
 		fail_test("%s: nobody knows where %s is" % [id, step["person"]])
 	if goal.is_finite():
 		_player.global_position = goal
-	elif run.get_type() != "pay" and str(step.get("event", "")) != "rat_shot":
+	elif run.get_type() not in ["pay", "event"]:
+		# An event can happen anywhere, the robot fakes it.
 		fail_test("%s: no goal position for step %s" % [id, step])
 	match run.get_type():
 		"talk":
@@ -276,7 +291,8 @@ func _do_event(step: Dictionary) -> void:
 		"crop_harvested":
 			GameState.add_item(StringName(str(wanted.get("crop", "maize"))), 50.0)
 		"bought":
-			GameState.add_item(StringName(str(wanted["item"])))
+			if wanted.has("item"):
+				GameState.add_item(StringName(str(wanted["item"])))
 		"fuel_bought":
 			if wanted.get("vehicle", "") == "jerrycan":
 				GameState.add_item(&"diesel_can")
@@ -287,10 +303,34 @@ func _use_vehicle(type: String) -> void:
 	_leave_vehicle()
 	if type == "car" or type == "tractor":
 		_player.vehicle = _main.get_node("%Tractor" if type == "tractor" else "%Hatchback")
+	elif type not in ["", "any", "foot"]:
+		_player.vehicle = _find_vehicle(_main, StringName(type))
+		if _player.vehicle == null:
+			# The scene has no vehicle of this kind (yet): the car plays it.
+			_stand_in = _main.get_node("%Hatchback")
+			_stand_in_data = _stand_in.data
+			_stand_in.data = _stand_in_data.duplicate()
+			_stand_in.data.type_id = StringName(type)
+			_player.vehicle = _stand_in
+
+
+func _find_vehicle(node: Node, type: StringName) -> RaycastVehicle:
+	var vehicle := node as RaycastVehicle
+	if vehicle != null and vehicle.data != null and vehicle.data.type_id == type:
+		return vehicle
+	for child in node.get_children():
+		var found := _find_vehicle(child, type)
+		if found != null:
+			return found
+	return null
 
 
 func _leave_vehicle() -> void:
-	_player.vehicle = null
+	if is_instance_valid(_player):
+		_player.vehicle = null
+	if is_instance_valid(_stand_in):
+		_stand_in.data = _stand_in_data
+	_stand_in = null
 
 
 func test_friends_are_at_home() -> void:
