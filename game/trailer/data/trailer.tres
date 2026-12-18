@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="TrailerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://trailer/trailer_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+bed_size = Vector3(1.6, 0.1, 2.6)
+bed_height = 0.55
+bed_center_z = -0.1
+wheel_radius = 0.3
+wheel_track = 1.9
+hitch_length = 3.0
+coupling_height = 0.45
+paint = Color(0.32, 0.34, 0.36, 1)
+wood = Color(0.55, 0.42, 0.26, 1)
+tow_types = Array[StringName]([&"car", &"tractor"])
+hitch_gap = 0.2
+hitch_reach = 1.4
+hitch_max_speed = 1.5
+hitch_max_angle = 50.0
+max_bend_degrees = 75.0
+drag_per_speed = 45.0
+jump_distance = 2.5
+ground_follow = 18.0
+slots = Array[Vector3]([Vector3(-0.4, 0, -0.1), Vector3(0.4, 0, -0.1)])
+load_reach = 4.0
+unload_gap = 0.9
+release_distance = 0.5
+home_spots = Array[Vector3]([Vector3(5, 0, -7.2), Vector3(12.6, 0, -2), Vector3(-10.6, 0, -2), Vector3(-6.2, 0, -7.8), Vector3(5, 0, -10.2)])
+spot_margin = 0.9
+blip_color = Color(0.85, 0.7, 0.35, 1)
+check_seconds = 0.2
+rehitch_seconds = 10.0

@@ -24,6 +24,8 @@ const FALL_LIMIT: float = -8.0
 const HOME_SPOTS: Array[Vector3] = [
 	Vector3(-4.3, 0, -1.3), Vector3(8.4, 0, -2.0), Vector3(2.2, 0, -3.8), Vector3(-2.6, 0, -4.2), Vector3(5.0, 0, -5.0)]
 const PARKED_SIZE := Vector3(0.9, 1.0, 2.1)
+## When the wreck is this far from its home spot, its spot moves along.
+const WRECK_MOVED_DISTANCE: float = 3.0
 
 @export var player: Player
 ## Shared with the missions and the traffic. The scooters are added to it while they exist.
@@ -272,6 +274,9 @@ func _watch_wreck() -> void:
 		wreck.global_transform = _home
 	if ground.is_finite():
 		wreck.global_position.y = ground.y
+	# Moved away, for example on the trailer: the missions at the scooter follow it.
+	if not _needs_home_spot and wreck.global_position.distance_to(_home.origin) > WRECK_MOVED_DISTANCE:
+		_set_home(wreck.global_transform)
 	wreck.set_inspectable(not _is_game_at_scooter())
 	EventBus.blip_changed.emit(OWN_BLIP, wreck.global_position, own_blip_color.darkened(0.4))
 
