@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="CarType" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://traffic/car_type.gd" id="1"]
+[ext_resource type="Script" path="res://vehicles/vehicle_data.gd" id="2"]
+
+[sub_resource type="Resource" id="vehicle"]
+script = ExtResource("2")
+display_name = "Politie"
+type_id = &"car"
+mass = 1500.0
+body_size = Vector3(1.8, 1.58, 4.4)
+
+[resource]
+script = ExtResource("1")
+id = &"patrol"
+vehicle = SubResource("vehicle")
+share = 0.0
+colors = PackedColorArray(0.93, 0.94, 0.95, 1)
+wheel_radius = 0.33
+front_axle = -1.35
+rear_axle = 1.3
+sill = 0.25
+nose = 0.84
+waist = 1.0
+windscreen = Vector2(-1.4, -0.42)
+rear_window = Vector2(2.12, 1.86)
+lean = 0.15

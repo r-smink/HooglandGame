@@ -28,6 +28,9 @@ const SPACE_BETWEEN: float = 5.0
 ## Share of the spots at the far edge that is passed over, so most people walk close by.
 const FAR_REFUSAL: float = 0.85
 const DRIVER_SECONDS: float = 3.6
+## The police asks this group who saw a crime.
+const WITNESS_GROUP: StringName = &"witnesses"
+const WITNESS_MIN_DISTANCE: float = 0.6
 const GREET_LINES: Array[String] = ["RESIDENT_HELLO_1", "RESIDENT_HELLO_2", "RESIDENT_HELLO_3", "RESIDENT_HELLO_4",
 	"RESIDENT_HELLO_5", "RESIDENT_HELLO_6", "RESIDENT_HELLO_7", "RESIDENT_HELLO_8", "RESIDENT_HELLO_9", "RESIDENT_HELLO_10"]
 const DRIVER_LINES: Array[String] = ["RESIDENT_DRIVER_1", "RESIDENT_DRIVER_2", "RESIDENT_DRIVER_3", "RESIDENT_DRIVER_4"]
@@ -66,6 +69,7 @@ var _frustum: Array[Plane] = []
 
 func _ready() -> void:
 	_random.seed = crowd_seed
+	add_to_group(WITNESS_GROUP)
 	if network == null:
 		if _village == null:
 			_village = WalkNetwork.load_from()
@@ -82,6 +86,20 @@ func get_active() -> Array[Resident]:
 
 func get_wanted_count() -> int:
 	return _wanted
+
+
+## Whether somebody on the street can see a place. Who lies on the ground or stands on that very spot sees nothing.
+func has_witness(at: Vector3, distance: float) -> bool:
+	var space := get_world_3d().direct_space_state
+	for resident in _active:
+		var offset := resident.global_position.distance_to(at)
+		if offset > distance or offset < WITNESS_MIN_DISTANCE or resident.is_down():
+			continue
+		var query := PhysicsRayQueryParameters3D.create(
+				resident.global_position + Vector3.UP * 1.6, at + Vector3.UP * 1.1, PhysicsLayers.WORLD)
+		if space.intersect_ray(query).is_empty():
+			return true
+	return false
 
 
 func _physics_process(delta: float) -> void:

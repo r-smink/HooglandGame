@@ -423,6 +423,12 @@ func _finish() -> void:
 	_update_offers()
 
 
+## Ends the active mission as failed, for example after an arrest.
+func fail(reason_key: String) -> void:
+	if run != null:
+		_fail(reason_key)
+
+
 func _fail(reason_key: String) -> void:
 	var mission := run.mission
 	_end_run()

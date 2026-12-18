@@ -532,6 +532,9 @@ func tumble(vehicle: StreetVehicle) -> void:
 	_alarm(vehicle.body.global_position, 8.0)
 	_start_fall(motion, 3.4, 9.0)
 	was_hit.emit(self)
+	var driven := vehicle.body as RaycastVehicle
+	if driven != null and driven.has_driver:
+		EventBus.crime_committed.emit(&"hit_and_run", _at)
 
 
 ## Stops everything because of a danger.

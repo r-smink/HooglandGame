@@ -64,6 +64,10 @@ func _start_main() -> void:
 	_player = _main.get_node("%Player")
 	await wait_until(func() -> bool: return not _main.get("_is_travelling"), 60.0)
 	_missions = _main.get("_missions")
+	# The robot jumps around and takes cars: Robert looks the other way.
+	var police := _main.get_node_or_null("Police") as Police
+	if police != null:
+		police.is_excused = func(_kind: StringName) -> bool: return true
 	assert_not_null(_missions)
 	_main.set_physics_process(false)
 	_player.process_mode = Node.PROCESS_MODE_DISABLED

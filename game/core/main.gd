@@ -152,6 +152,16 @@ func _add_gameplay() -> void:
 	air_gun.homes = _homes
 	add_child(air_gun)
 	_player.can_punch = func() -> bool: return not _missions.hud.dialogue.visible and not air_gun.is_active()
+	var police: Police = preload("res://police/police.tscn").instantiate()
+	police.name = "Police"
+	police.player = _player
+	police.vehicles = _vehicles
+	police.traffic = traffic
+	police.travel = _bring_home
+	police.is_busy = _missions.is_talking
+	police.arrested.connect(func(_level: int, _fine: float) -> void: _missions.fail("MISSION_ARRESTED"))
+	add_child(police)
+	traffic.ran_red_light.connect(func(at: Vector3) -> void: EventBus.crime_committed.emit(&"reckless", at))
 	var pass_out: PassOut = preload("res://player/pass_out.tscn").instantiate()
 	pass_out.player = _player
 	pass_out.travel = _bring_home

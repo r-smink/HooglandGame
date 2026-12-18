@@ -631,3 +631,24 @@ msgstr "(missie)"
 
 msgid "CLOCK_TEXT"
 msgstr "Dag %d - %02d:%02d"
+
+msgid "PROMPT_GREET_ROBERT"
+msgstr "E - Robert groeten"
+
+msgid "POLICE_SEEN"
+msgstr "Iemand heeft je gezien. Robert komt eraan."
+
+msgid "POLICE_LOST"
+msgstr "Robert is je kwijt. Voor nu."
+
+msgid "POLICE_HOME"
+msgstr "Robert heeft je thuis afgezet."
+
+msgid "POLICE_FINE"
+msgstr "Boete van Robert"
+
+msgid "POLICE_LOOT"
+msgstr "Buit terug naar de winkel"
+
+msgid "MISSION_ARRESTED"
+msgstr "Robert heeft je aangehouden."

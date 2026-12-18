@@ -1,0 +1,75 @@
+{
+	"officer": {
+		"id": "robert",
+		"name": "Robert",
+		"kind": "adult",
+		"look": {
+			"skin": "#e3b190",
+			"hair": "#4a3626",
+			"hair_style": "short",
+			"top": "#1d2f5c",
+			"bottom": "#1a2238",
+			"shoes": "#141414",
+			"height": 1.86,
+			"hat": "cap",
+			"hat_color": "#1a2440",
+			"glasses": false,
+			"beard": false,
+			"build": "regular",
+			"top_style": "shirt",
+			"pattern": "none"
+		}
+	},
+	"chatter": [
+		"Goedendag. Alles rustig in Hoogland. Precies zoals ik het graag heb.",
+		"Ik heb vandaag al drie keer de rotonde gecontroleerd. Hij is nog steeds rond.",
+		"Weet je wat het mooiste aan dit werk is? Alles. Behalve het papierwerk. Nee, dat ook.",
+		"Hou je aan de snelheid, dan hoef ik niet te rennen. Ik kan het wel, hoor. Ik wil het alleen niet.",
+		"Mijn auto heeft een zwaailicht. Ik gebruik het zelden. Ik kijk er wel vaak naar.",
+		"Zie je iets verdachts, zeg het dan. Zie je niets, zeg het ook. Ik vind het gezellig.",
+		"Ik ben de enige agent hier. Dat scheelt een hoop vergaderen.",
+		"Mooie dag voor een bekeuring. Maar een dag zonder is ook mooi.",
+		"Ik sta hier niet zomaar. Ik sta hier met beleid."
+	],
+	"punched": [
+		"Dat voelde ik. Vooral in mijn administratie. Dat wordt een ster.",
+		"Een agent slaan. Origineel is het niet. Opschrijven doe ik het wel.",
+		"Au is een groot woord. Maar ik noteer het even."
+	],
+	"punched_again": [
+		"Ja, die had ik al genoteerd.",
+		"Rustig aan. Mijn pen kan dit tempo niet bijhouden."
+	],
+	"shouts": [
+		"Stoppen graag! Ik vraag het nu nog netjes.",
+		"Hier spreekt Robert. Aan de kant, alsjeblieft.",
+		"Ik heb de hele dag de tijd. En een volle tank.",
+		"Je mag ook gewoon blijven staan. Dat is voor ons allebei rustiger."
+	],
+	"arrest": {
+		"1": [
+			["Zo. Daar zijn we dan. Goedendag.", "Je weet waarom ik je staande houd. Ik weet het ook. Dat is wel zo handig."],
+			["Rustig maar, ik bijt niet. Ik schrijf alleen.", "Een kleine misstap. Daar heb ik een klein formulier voor."]
+		],
+		"2": [
+			["Dat was me het ritje wel, zeg.", "Ik heb er een half bonnenboekje aan besteed. Mijn pen is er warm van."],
+			["Jij liep hard. Ik ook. Laten we dat nooit meer doen.", "Twee sterren. Voor een hotel is dat weinig. Bij mij is het veel."]
+		],
+		"3": [
+			["Drie sterren. Dat heeft Hoogland nog nooit gezien. Ik ben bijna trots.", "Bijna. Het wordt toch een boete."],
+			["Ik heb vandaag heel Hoogland gezien. Twee keer. Met zwaailicht.", "Bedankt voor de rondleiding. Die breng ik wel in rekening."]
+		]
+	},
+	"indoors": "Klop klop. Politie. Ik kom er even bij staan.",
+	"loot": "De buit van %s gaat terug naar de winkel. Zij tellen het na. Ik ook.",
+	"cars": "De auto gaat terug naar de eigenaar. Die was er nogal aan gehecht.",
+	"fine": [
+		"Dat is dan %s. Pinnen hoeft niet, ik haal het zo van je saldo.",
+		"De boete is %s. Je krijgt er geen zegeltjes bij."
+	],
+	"broke": [
+		"Je hebt geen cent. Dan wordt het een waarschuwing. En zaterdag was jij mijn dienstauto. Met een tandenborstel.",
+		"Lege zakken. Dan krijg je een waarschuwing mee. En je mag een week lang mijn pennen sorteren. Op kleur."
+	],
+	"home": "Kom, ik zet je thuis af. Gordel om, ook achterin."
+}

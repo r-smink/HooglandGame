@@ -66,6 +66,8 @@ func _strike() -> void:
 		var at := target.global_position.lerp(_puncher.global_position, 0.3)
 		at.y = _puncher.global_position.y + CHEST_HEIGHT + 0.15
 		target.call("take_hit", _puncher.global_position, _strength)
+		if target is Resident:
+			EventBus.crime_committed.emit(&"assault", target.global_position)
 		_show_effect(at)
 	elif target.has_method("shy_away"):
 		target.call("shy_away", _puncher.global_position)
