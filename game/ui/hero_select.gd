@@ -14,6 +14,9 @@ const TURN_SPEED: float = 0.45
 ## A new figure starts by looking just past the player.
 const FIRST_YAW: float = PI - 0.45
 
+const NAME_SIZE: int = 26
+const SUB_NAME_SIZE: int = 15
+
 var _people: Dictionary[StringName, Dictionary] = {}
 var _buttons: Dictionary[StringName, Button] = {}
 var _current: StringName = &""
@@ -24,6 +27,7 @@ var _figure: Boone = null
 @onready var _pivot: Node3D = %Pivot
 @onready var _heroes: GridContainer = %Heroes
 @onready var _name: Label = %HeroName
+@onready var _real_name: Label = %HeroRealName
 @onready var _trade: Label = %Trade
 @onready var _start: Button = %Start
 
@@ -71,7 +75,7 @@ func open(people: Dictionary[StringName, Dictionary], first: StringName = Cast.B
 	var group := ButtonGroup.new()
 	for id in get_choices(people):
 		var button := Button.new()
-		button.text = _get_name(id)
+		_fill_button(button, id)
 		button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		button.custom_minimum_size = BUTTON_SIZE
 		button.toggle_mode = true
@@ -97,7 +101,8 @@ func show_hero(id: StringName) -> void:
 	_buttons[id].set_pressed_no_signal(true)
 	var hero_name := _get_name(id)
 	var nickname := str(_get_data(id).get("nickname", ""))
-	_name.text = hero_name if nickname.is_empty() else "%s \"%s\"" % [hero_name, nickname]
+	_name.text = hero_name if nickname.is_empty() else nickname
+	_real_name.text = "" if nickname.is_empty() else hero_name
 	if id == Cast.BOONE:
 		_trade.text = tr("HERO_IS_BOONE")
 	else:
@@ -107,6 +112,31 @@ func show_hero(id: StringName) -> void:
 	_start.focus_neighbor_top = _start.get_path_to(_buttons[id])
 	_start.focus_previous = _start.focus_neighbor_top
 	_show_figure(id)
+
+
+## The nickname in large letters with the real name small below it.
+func _fill_button(button: Button, id: StringName) -> void:
+	var nickname := str(_get_data(id).get("nickname", ""))
+	var lines := VBoxContainer.new()
+	lines.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	lines.alignment = BoxContainer.ALIGNMENT_CENTER
+	lines.add_theme_constant_override(&"separation", -2)
+	lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var texts := PackedStringArray([_get_name(id)])
+	if not nickname.is_empty():
+		texts.insert(0, nickname)
+	for i in texts.size():
+		var label := Label.new()
+		label.text = texts[i]
+		label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		label.add_theme_font_size_override(&"font_size", NAME_SIZE if i == 0 else SUB_NAME_SIZE)
+		if i > 0:
+			label.modulate.a = 0.7
+		lines.add_child(label)
+	button.add_child(lines)
+	button.tooltip_text = ""
 
 
 func _get_data(id: StringName) -> Dictionary:
