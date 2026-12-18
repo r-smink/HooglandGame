@@ -24,7 +24,7 @@ The friends of the owner are in the game at the owner's request. They are real p
 | vanleeuwen | `colin` (Colin, Kale), `cherly` (Cherly) | Waterschorpioen in Nieuwland, `door_vanleeuwen` |
 | smink_bik | `roy` (Roy, Ed), `michelle` (Michelle) | De Bik, `door_smink_bik` |
 | kenn | `kenn` (Kenn, Mark), `alesha` (Alesha) | De Bik, `door_kenn` |
-| vastenburg | `mitch` (Mitch, Mitetchh), `lusanne` (Lusanne) | De Koop, `door_vastenburg` |
+| vastenburg | `mitch` (Mitch, Miettch), `lusanne` (Lusanne) | De Koop, `door_vastenburg` |
 The player is Boone (`who`: `boone`), a farmer. Fictional people use other ids, in their own file in `people/data/`.
 
 ## Life on the street
@@ -38,6 +38,30 @@ The player is Boone (`who`: `boone`), a farmer. Fictional people use other ids, 
   stamina by sprinting, punching and `EventBus.effort_spent` (hard work). Without health the player wakes up at home.
 - **Air rifle** (`airgun/`): an item (`air_rifle`) for rats and tin cans only. It cannot be fired at people or animals other than rats.
 - **Saving**: in every home at the point "Opslaan", and after every mission.
+
+## Shops, police and time (version 0.4)
+- **Real names at the owner's request**, as plain text without logos or house styles: cafetaria 't Toetje (`toetje`, Kraailandhof,
+  point `door_toetje`), AH (`ah`, Kraailandhof, `door_ah`), Aldi (the existing `supermarket`, below Wouter, `supermarket_door`),
+  Nettorama (`nettorama`, Hamseweg, `door_nettorama`). No house numbers on screen. Staff are fictional and have no names, except Ali.
+- **Ali** runs 't Toetje. He is a real person: always friendly, funny and capable, never described by origin. Id `ali`.
+- **Robert** is the only police officer, always him. He is a real person: fair, calm, dry humor, a bit too fond of his job, never a fool
+  or a brute. Id `robert`. He cannot be hit, shot or run over. Arresting is gentle: a talk, a fine and a lift to the front of the home.
+- **A shop is one file** `homes/shops/<id>.json` in the format of `homes.json`, plus `"plan": "res://homes/shops/<id>_plan.gd"`
+  (a script that extends `HomeFurniture` with `build(household: StringName)`), `"shop": true`, the spots `entrance`, `counter`
+  (customer, 1 m in front of the till, facing it) and `cashier`, and
+  `"goods": [{"item": "fries", "name": "Patat met", "price": 3.5, "health": 25, "stamina": 30}]`.
+  Food and drink give health and stamina when eaten with G. The economy places the counter, the cashier and the menu.
+- **Robbery**: aiming the air rifle at the cashier for a few seconds. Nobody is shot. The cashier raises the hands and hands over the
+  till, then `EventBus.crime_committed.emit(&"robbery", position)`. A shop can be robbed once per game day.
+- **Police**: `EventBus.crime_committed(kind, position)` raises the wanted level, `EventBus.wanted_changed(level)` tells everybody.
+  Crimes only count when Robert or a resident is near enough to see them.
+- **Time**: one game day takes 48 minutes. `EventBus.time_changed(hour)`; the clock is saved in `GameState.extra["clock"]` (hour as float).
+  A new game starts at 9.0. Systems that need the hour without waiting read that value.
+- **Air rifle**: the player only owns it after the rats mission (`rats_01`, story mission 4). Pellets are the item `pellets`,
+  sold only at Roy's home. Without pellets it does not fire, but it can still be aimed.
+- **Scooter**: reward of `story_toetje` (story mission 3), flag `scooter`. From then on it stands at the hero's home.
+- **Safe**: every home has one. Items and money can be put in and taken out, saved in `GameState.extra["safe"]`.
+- New HUD parts are a `CanvasLayer` inside the scene of the system itself, not in `ui/hud.tscn`.
 
 ## Choosing a hero (`core/cast.gd`)
 At a new game the player chooses who to be: Boone, or a person with `"playable": true` in the people data: `jorrit`, `rick`, `wouter`, `jurn`, `kenn`, `colin`, `roy` and `mitch`.

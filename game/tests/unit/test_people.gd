@@ -8,7 +8,7 @@ const VISUAL: PackedScene = preload("res://people/person_visual.tscn")
 const FRIENDS: Dictionary[String, String] = {
 	"jorrit": "Duitser", "rosan": "Rosan", "hanna": "Hanna", "hugo": "Hugo", "wouter": "Vis", "rick": "Pagga",
 	"esmee": "Esmee", "jurn": "Willem", "colin": "Kale", "cherly": "Cherly", "roy": "Ed", "michelle": "Michelle",
-	"kenn": "Mark", "alesha": "Alesha", "mitch": "Mitetchh", "lusanne": "Lusanne"}
+	"kenn": "Mark", "alesha": "Alesha", "mitch": "Miettch", "lusanne": "Lusanne"}
 const PLAYABLE: Array[StringName] = [&"jorrit", &"wouter", &"rick", &"jurn", &"colin", &"roy", &"kenn", &"mitch"]
 const SPOT := Vector3(4000, 300, 4000)
 
@@ -535,7 +535,7 @@ func test_names_and_lines_of_the_hero() -> void:
 	assert_eq(lines.size(), 5)
 	assert_false(lines.has(own))
 	GameState.hero = &"mitch"
-	assert_eq(_people.get_hero_names(), PackedStringArray(["Mitetchh", "Mitch"]))
+	assert_eq(_people.get_hero_names(), PackedStringArray(["Miettch", "Mitch"]))
 
 
 func test_only_the_chosen_friends_can_be_the_hero() -> void:

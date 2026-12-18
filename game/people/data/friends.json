@@ -132,12 +132,12 @@
       "Kom gerust binnen, er staat altijd een stoel klaar.",
       "Frisse lucht en een beetje mest. Zo weet je dat je thuis bent."]},
 
-  {"id": "mitch", "name": "Mitch", "nickname": "Mitetchh", "kind": "adult", "playable": true, "household": "vastenburg", "at": "home_vastenburg_living",
+  {"id": "mitch", "name": "Mitch", "nickname": "Miettch", "kind": "adult", "playable": true, "household": "vastenburg", "at": "home_vastenburg_living",
     "look": {"skin": "#e2ae87", "hair": "#7b5a3c", "hair_style": "short", "top": "#7f8c45", "bottom": "#39465c", "shoes": "#e4ded3",
       "height": 1.83, "hat": "none", "glasses": false, "beard": false, "build": "regular", "top_style": "hoodie"},
     "chatter": [
       "Ha Boone! Loop door, de bank is nog vrij.",
-      "Mitetchh, met twee keer een h. Eentje is reserve.",
+      "Miettch, met twee keer een t. Eentje is reserve.",
       "De Koop is een rondje. Wie verdwaalt, komt vanzelf weer langs.",
       "Hoor je dat? Helemaal niks. En heel in de verte een tractor.",
       "Mocht je ooit een koe over hebben: ik meet de tuin nog een keer op."]},

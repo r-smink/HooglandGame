@@ -28,4 +28,10 @@ signal effort_spent(amount: float)
 signal health_changed(ratio: float)
 ## The player took a car from traffic. The street places the driver here, on foot.
 signal driver_left(position: Vector3, yaw: float)
+## Something the police cares about: car_theft, assault, robbery, hit_and_run, reckless. See docs/GAMEPLAY.md.
+signal crime_committed(kind: StringName, position: Vector3)
+## 0 is free, 1 to 3 is wanted.
+signal wanted_changed(level: int)
+## Hour of the day, 0.0 to 24.0, sent about once per game minute.
+signal time_changed(hour: float)
 @warning_ignore_restore("unused_signal")

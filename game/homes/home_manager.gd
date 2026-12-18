@@ -5,6 +5,8 @@ extends Node3D
 ## entrance door, where -Z goes into the building.
 
 const FILE: String = "res://homes/homes.json"
+## One JSON file per shop, in the same format, with "plan": the script that builds its interior.
+const SHOP_FOLDER: String = "res://homes/shops"
 const HEIGHT: float = 300.0
 ## Above this height the player is inside.
 const INSIDE_HEIGHT: float = 200.0
@@ -51,6 +53,11 @@ static func load_homes() -> Dictionary[StringName, Dictionary]:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FILE))
 	for household: String in data:
 		result[StringName(household)] = data[household]
+	for file in ResourceLoader.list_directory(SHOP_FOLDER):
+		if file.ends_with(".json"):
+			var shops: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SHOP_FOLDER.path_join(file)))
+			for shop: String in shops:
+				result[StringName(shop)] = shops[shop]
 	return result
 
 
@@ -92,7 +99,12 @@ static func get_door(home: Dictionary) -> Transform3D:
 ## Plain data of an interior, safe to call in a thread.
 static func create_plan(household: StringName) -> HomeFurniture:
 	var plan: HomeFurniture
-	if household in BLOCKS:
+	var home: Dictionary = load_homes().get(household, {})
+	if home.has("plan"):
+		var script: GDScript = load(str(home["plan"]))
+		plan = script.new()
+		plan.call("build", household)
+	elif household in BLOCKS:
 		var block := BlockPlans.new()
 		block.build(household)
 		plan = block
@@ -100,7 +112,6 @@ static func create_plan(household: StringName) -> HomeFurniture:
 		var house := HousePlans.new()
 		house.build(household)
 		plan = house
-	var home: Dictionary = load_homes().get(household, {})
 	if home.has("save_point"):
 		var at: Array = home["save_point"]
 		plan.save_point(at[0], at[1], at[2], at[3])
