@@ -18,7 +18,7 @@ import numpy as np
 import shapely
 from shapely.geometry import Polygon
 
-from .config import BBOX, CACHE_DIR
+from .config import BBOX, CACHE_DIR, ROOT
 from .projection import ORIGIN_RD, chunk_of, wgs_to_game
 
 # Raise this number when the parsing below changes, so old cache files are ignored.
@@ -41,6 +41,18 @@ TILES_OLD = [(0.62, 0.29, 0.19), (0.55, 0.26, 0.19), (0.35, 0.33, 0.32)]
 TILES_MODERN = [(0.25, 0.25, 0.27), (0.31, 0.29, 0.28), (0.57, 0.28, 0.20), (0.40, 0.25, 0.21)]
 FLAT_ROOFS = [(0.31, 0.31, 0.32), (0.38, 0.38, 0.37), (0.45, 0.44, 0.42)]
 
+# Looks of single buildings, taken from street photos. See data/building_looks.json.
+LOOKS_FILE = ROOT / "data" / "building_looks.json"
+ID_PREFIX = "NL.IMBAG.Pand."
+# The wall style is added to uv2.x of a wall in steps of this size, the wall width stays below it.
+STYLE_STEP = 1024.0
+WALL_MATERIALS = {"brick": 0, "plaster": 1, "wood": 2, "panels": 3}
+DARK_FRAMES = 4
+SHOP_FRONTS = {"dark": 8, "light": 16}
+ROOF_MATERIALS = {"tiles": 0.0, "thatch": 1.0}
+# A shop front is only drawn on walls that face the given compass heading within this angle.
+FRONT_ANGLE = 65.0
+
 
 @dataclass
 class _Building:
@@ -55,6 +67,68 @@ class _Building:
     # Outer ring and holes per face, as (n, 3) arrays in game coordinates.
     faces: list[list[np.ndarray]]
     footprints: list[Polygon]
+
+
+@dataclass(frozen=True)
+class Look:
+    """Override of the year based look of one building. Every field that is None keeps the default."""
+
+    wall: str | None = None
+    wall_color: tuple[float, float, float] | None = None
+    roof: str | None = None
+    roof_color: tuple[float, float, float] | None = None
+    flat_color: tuple[float, float, float] | None = None
+    frames: str | None = None
+    shop_front: str | None = None
+    # Compass heading in degrees that the shop front faces: 0 north, 90 east. None is all sides.
+    front: float | None = None
+    windows: bool | None = None
+    row: bool = False
+
+    @property
+    def style(self) -> int:
+        return (WALL_MATERIALS.get(self.wall or "brick", 0) + (DARK_FRAMES if self.frames == "dark" else 0)
+                + SHOP_FRONTS.get(self.shop_front or "", 0))
+
+    @property
+    def changes_wall(self) -> bool:
+        return self.wall is not None or self.shop_front is not None or self.windows is not None
+
+
+def _color(value, palette: dict) -> tuple[float, float, float] | None:
+    if value is None:
+        return None
+    value = palette.get(value, value)
+    if not (isinstance(value, str) and len(value) == 7 and value[0] == "#"):
+        raise ValueError(f"unknown color {value!r}, use a palette name or #rrggbb")
+    return tuple(int(value[i:i + 2], 16) / 255 for i in (1, 3, 5))
+
+
+def load_looks(path: Path = LOOKS_FILE) -> dict[str, Look]:
+    """Read the looks file. Keys are 3D BAG building ids without the "NL.IMBAG.Pand." prefix."""
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding="utf8"))
+    palette = data.get("colors", {})
+    looks: dict[str, Look] = {}
+    for item in data.get("buildings", []):
+        name = str(item["id"]).removeprefix(ID_PREFIX)
+        try:
+            if name in looks:
+                raise ValueError("listed twice")
+            for key, allowed in (("wall", {*WALL_MATERIALS, "metal"}), ("roof", ROOF_MATERIALS),
+                                 ("frames", ("light", "dark")), ("shop_front", SHOP_FRONTS)):
+                if item.get(key) is not None and item[key] not in allowed:
+                    raise ValueError(f"{key} must be one of {sorted(allowed)}")
+            looks[name] = Look(
+                item.get("wall"), _color(item.get("wall_color"), palette), item.get("roof"),
+                _color(item.get("roof_color"), palette), _color(item.get("flat_color"), palette),
+                item.get("frames"), item.get("shop_front"),
+                None if item.get("front") is None else float(item["front"]),
+                item.get("windows"), bool(item.get("row", False)))
+        except ValueError as error:
+            raise ValueError(f"building_looks.json, building {name}: {error}") from None
+    return looks
 
 
 @dataclass
@@ -83,7 +157,11 @@ class Buildings:
         tiles = sorted((CACHE_DIR / "bag").glob("*.city.json.gz"))
         if not tiles:
             raise FileNotFoundError("No 3D BAG tiles in cache/bag, run the download step first")
-        key = hashlib.sha256(repr((CACHE_VERSION, BBOX, ORIGIN_RD, [t.name for t in tiles])).encode()).hexdigest()
+        looks = load_looks()
+        parts = (CACHE_VERSION, BBOX, ORIGIN_RD, [t.name for t in tiles])
+        if looks:
+            parts = (*parts, sorted(looks.items()))
+        key = hashlib.sha256(repr(parts).encode()).hexdigest()
         cache = CACHE_DIR / f"buildings_{key[:12]}.pickle"
         if cache.exists():
             self.count, self.footprints, self.heights, self._chunks = pickle.loads(cache.read_bytes())
@@ -93,7 +171,7 @@ class Buildings:
         self.count = len(buildings)
         self.footprints: list[Polygon] = [p for b in buildings for p in b.footprints]
         self.heights: list[float] = [b.height for b in buildings]
-        self._chunks = _build_chunks(buildings)
+        self._chunks = _build_chunks(buildings, looks)
         if time.time() - started > SLOW_PARSE_SECONDS:
             cache.write_bytes(pickle.dumps(
                 (self.count, self.footprints, self.heights, self._chunks), pickle.HIGHEST_PROTOCOL))
@@ -271,18 +349,45 @@ def _colors(building: _Building, kind: str, place: tuple[int, int]):
 
 # --- Meshes ---------------------------------------------------------------------------------
 
-def _build_chunks(buildings: list[_Building]) -> dict:
+def _assign_looks(buildings: list[_Building], groups: list[int], looks: dict[str, Look]) -> list[Look | None]:
+    """Give every building its own look, or the look of a building in its row that has "row" set."""
+    own = [looks.get(b.id.removeprefix(ID_PREFIX)) for b in buildings]
+    rows: dict[int, Look] = {}
+    for look, group in zip(own, groups):
+        if look is not None and look.row:
+            rows.setdefault(group, look)
+    return [look if look is not None else rows.get(group) for look, group in zip(own, groups)]
+
+
+def _build_chunks(buildings: list[_Building], looks: dict[str, Look] | None = None) -> dict:
     chunks: dict = defaultdict(lambda: defaultdict(_Surface))
     groups = _group_rows(buildings)
     centers = [_centroid(b.footprints) for b in buildings]
-    for building, group, center in zip(buildings, groups, centers):
+    assigned = _assign_looks(buildings, groups, looks or {})
+    for building, group, center, look in zip(buildings, groups, centers, assigned):
         surfaces = chunks[chunk_of(*center)]
         place = (math.floor(centers[group][0] / 150), math.floor(centers[group][1] / 150))
         kind = _kind(building)
         wall, tile, flat = _colors(building, kind, place)
         alpha = {"home": KIND_HOME, "industrial": KIND_INDUSTRIAL}.get(kind, KIND_PLAIN)
+        if look is None:
+            for rings in building.faces:
+                _add_face(surfaces, rings, (*wall, alpha), (*tile, 1.0), (*flat, 1.0))
+            continue
+        wall, tile, flat = look.wall_color or wall, look.roof_color or tile, look.flat_color or flat
+        if look.wall == "metal":
+            alpha = KIND_INDUSTRIAL
+        elif look.windows is False:
+            alpha = KIND_PLAIN
+        elif look.changes_wall:
+            alpha = KIND_HOME
+        front = None
+        if look.front is not None:
+            front = (math.sin(math.radians(look.front)), -math.cos(math.radians(look.front)))
         for rings in building.faces:
-            _add_face(surfaces, rings, (*wall, alpha), (*tile, 1.0), (*flat, 1.0))
+            _add_face(surfaces, rings, (*wall, alpha), (*tile, 1.0), (*flat, 1.0),
+                      look.style if alpha == KIND_HOME else look.style & 3,
+                      ROOF_MATERIALS.get(look.roof or "tiles", 0.0), front)
     return {key: {name: s.merged() for name, s in surfaces.items()} for key, surfaces in chunks.items()}
 
 
@@ -307,7 +412,8 @@ def _triangulate(rings: list[np.ndarray], right: np.ndarray, up: np.ndarray) -> 
     return np.asarray(earcut.triangulate_float64(flat, ends)).reshape(-1, 3)
 
 
-def _add_face(surfaces, rings: list[np.ndarray], wall, tile, flat) -> None:
+def _add_face(surfaces, rings: list[np.ndarray], wall, tile, flat, style: int = 0, roof_style: float = 0.0,
+              front: tuple[float, float] | None = None) -> None:
     rings = [r for r in rings if len(r) >= 3]
     if not rings:
         return
@@ -333,11 +439,16 @@ def _add_face(surfaces, rings: list[np.ndarray], wall, tile, flat) -> None:
         if low < 0.6:
             points = points.copy()
             points[points[:, 1] < low + 0.05, 1] = WALL_FOOT
+        width = along.max()
+        if style:
+            if front is not None and normal[0] * front[0] + normal[2] * front[1] < math.cos(math.radians(FRONT_ANGLE)):
+                style &= ~sum(SHOP_FRONTS.values())
+            width = width + STYLE_STEP * style
         surfaces["facade"].add(points, normal, np.column_stack([along, points[:, 1]]),
-                               (along.max(), max(eave, 0.0)), wall, triangles)
+                               (width, max(eave, 0.0)), wall, triangles)
     elif normal[1] > FLAT_ROOF_NORMAL:
         surfaces["roof_flat"].add(points, normal, (0.0, 0.0), (0.0, 0.0), flat, triangles)
     else:
         along, slope = points @ right, points @ up
         surfaces["roof_tile"].add(points, normal, np.column_stack([along - along.min(), slope - slope.min()]),
-                                  (0.0, 0.0), tile, triangles)
+                                  (roof_style, 0.0), tile, triangles)

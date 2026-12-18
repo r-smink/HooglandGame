@@ -77,6 +77,30 @@ The player is Boone (`who`: `boone`), a farmer. Fictional people use other ids, 
   Start option `--hour=22`.
 - New HUD parts are a `CanvasLayer` inside the scene of the system itself, not in `ui/hud.tscn`.
 
+## Going out, sport and fishing (version 0.5)
+- **Places**, real names at the owner's request, plain text without logos, no house numbers on screen:
+  gyms `gym_altis` (Schothorsterlaan, `door_gym_altis`) and `gym_hamseweg` (above the building market, `door_gym_hamseweg`);
+  bars `noot` (Cafe de Noot, `door_noot`), `faam` (De Faam, `door_faam`), `kolk` (De Kolk, `door_kolk`);
+  cafetaria `hamse` (De Hamse, `door_hamse`); restaurant `happy_garden` (Happy Garden, up a stair, `door_happy_garden`);
+  car garages at `garage_lunsen` and `garage_smink` (outside, no interior). The door points may be moved by the agent
+  that builds the place: it reports the new coordinates.
+- **Interiors** are files in `homes/shops/` as in version 0.4. Everybody who works there is fictional and has no name,
+  except Ali. Nobody is described by origin, and nobody talks with an accent.
+- **Skills**: `Skills` in `core/skills.gd`: `fitness`, `shooting`, `fishing`, level 1 to 10, `Skills.add_xp(skill, amount)`,
+  `Skills.get_level(skill)`, `EventBus.skill_changed(skill, level)`. Steps per level are in `core/data/skills.json`.
+- **Fitness**: training in a gym gives fitness experience. Each level makes stamina drain slower.
+- **Alcohol**: a good with `"alcohol": 1.0` (one glass) is drunk at the counter at once and is never carried.
+  The level is kept by the `Drunk` system (`game/drunk/`), falls with time, and is told with `EventBus.drunk_changed(amount)`
+  (0.0 to 1.0). Drunk gives a blurred, swaying screen and wobbly walking. Driving drunk is a crime `reckless` when seen.
+- **Fishing**: items `fishing_rod`, `spade`, baits `worms`, `corn`, `bread`, `roach` (voorn as live bait); fish `carp`, `bream`,
+  `pike`, `roach`. Worms catch bream; corn and bread catch carp or roach; roach catches pike, from fishing level 5.
+  Corn and bread come from the supermarkets, worms are dug with the spade on grass.
+- **Shooting**: hits with the air rifle give shooting experience. From level 5 Roy sells a scope (item `scope`).
+- **Respray**: a garage gives the vehicle you drive another colour for money. Unseen, it also ends the wanted level.
+  After half of all missions the player can do it for free at Roy's garage.
+- **Bike**: vehicle type `bike`, the player owns one at home from the start. It can break; Willem (the nickname of `jurn`)
+  repairs it at his home. When the hero is Jurn he repairs it himself.
+
 ## Choosing a hero (`core/cast.gd`)
 At a new game the player chooses who to be: Boone, or a person with `"playable": true` in the people data: `jorrit`, `rick`, `wouter`, `jurn`, `kenn`, `colin`, `roy` and `mitch`.
 The chosen person becomes the farmer. The hero keeps living at their own address: start, saving and waking up happen there. Boone plays the hero's role in

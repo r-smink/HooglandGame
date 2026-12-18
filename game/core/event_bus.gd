@@ -34,4 +34,8 @@ signal crime_committed(kind: StringName, position: Vector3)
 signal wanted_changed(level: int)
 ## Hour of the day, 0.0 to 24.0, sent about once per game minute.
 signal time_changed(hour: float)
+## A level of an activity changed, see core/skills.gd.
+signal skill_changed(skill: StringName, level: int)
+## How drunk the player is, 0.0 sober to 1.0 very drunk.
+signal drunk_changed(amount: float)
 @warning_ignore_restore("unused_signal")

@@ -1,0 +1,8 @@
+{
+  "max_level": 10,
+  "skills": {
+    "fitness": {"name": "SKILL_FITNESS", "step": 100},
+    "shooting": {"name": "SKILL_SHOOTING", "step": 30},
+    "fishing": {"name": "SKILL_FISHING", "step": 40}
+  }
+}

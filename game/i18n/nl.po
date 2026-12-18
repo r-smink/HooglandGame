@@ -652,3 +652,12 @@ msgstr "Buit terug naar de winkel"
 
 msgid "MISSION_ARRESTED"
 msgstr "Robert heeft je aangehouden."
+
+msgid "SKILL_FITNESS"
+msgstr "Conditie"
+
+msgid "SKILL_SHOOTING"
+msgstr "Schieten"
+
+msgid "SKILL_FISHING"
+msgstr "Vissen"
