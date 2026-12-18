@@ -3,18 +3,20 @@
 		{
 			"id": "story_11",
 			"chain": "story",
-			"order": 14,
+			"order": 16,
 			"title": "Hooi voor elkaar",
-			"summary": "Roep alle vrienden bij elkaar voor een krijgsraad op de boerderij.",
+			"summary": "Roep alle vrienden, Henk en Yusuf bij elkaar voor een krijgsraad op de boerderij.",
+			"requires": ["story_10"],
+			"requires_flags": [],
 			"start": {"person": "jorrit"},
 			"reward": {"euros": 100},
 			"intro": [
-				{"who": "jorrit", "text": "Boone! Ik hoorde het van Sjaan. Je hebt rode diesel, een Boerendag en nog geen enkel plan."},
+				{"who": "jorrit", "text": "Ik hoorde het van Sjaan. Rode diesel, een Dorpsfeest zonder vergunning en nog geen enkel plan."},
 				{"who": "boone", "text": "Ik heb wel een plan. Het staat achterop een bonnetje van Peut. Er staat: hulp vragen."},
-				{"who": "jorrit", "text": "Kort, maar goed. Iedereen heeft je al een keer geholpen. Alleen nog nooit allemaal tegelijk."},
-				{"who": "boone", "text": "Diederik heeft een maquette, een folderrek en een kast vol nette schoenen. Wat heb ik nou?"},
-				{"who": "jorrit", "text": "Annie, een stal vol Bertha's en ons. Vanavond krijgsraad. Bij jou in de schuur, naast Emmer."},
-				{"who": "rosan", "text": "Met koekjes. Dat is een eis van Hanna, en die onderhandelt harder dan heel Grijpstaal Vastgoed."}
+				{"who": "jorrit", "text": "Kort, maar goed. Al zal Henk het er niet mee eens zijn."},
+				{"who": "boone", "text": "Henk vraagt nooit om hulp. Dus doe ik het voor hem. Diederik heeft een maquette en een gemeentehuis vol stempels. Wat hebben wij?"},
+				{"who": "jorrit", "text": "Annie, een stal vol Bertha's en ons. Vanavond krijgsraad. In de schuur van Henk, naast Emmer. En die Yusuf ook."},
+				{"who": "rosan", "text": "Met koekjes. Dat is een eis van Hanna, en die onderhandelt harder dan de hele gemeenteraad."}
 			],
 			"steps": [
 				{
@@ -45,7 +47,7 @@
 					"text": "Vraag Jurn aan de Zuivelhof voor de krijgsraad",
 					"lines": [
 						{"who": "jurn", "text": "Krijgsraad? Ik ben erbij. Heb je al een naam? Een clubje zonder naam is gewoon een file."},
-						{"who": "boone", "text": "Ik dacht aan 'de mensen die mij helpen'."},
+						{"who": "boone", "text": "Ik dacht aan 'de mensen die Henk helpen'."},
 						{"who": "jurn", "text": "Daar krijg je geen spandoek mee vol. Wacht. Hooi. Voor. Elkaar."},
 						{"who": "boone", "text": "Willem, die is zo slecht dat hij goed is."},
 						{"who": "jurn", "text": "Dat worden de beste spandoeken. Ik neem een kwast mee."}
@@ -57,19 +59,19 @@
 					"text": "Haal Wouter op, boven de supermarkt",
 					"lines": [
 						{"who": "wouter", "text": "Ik zag je al aankomen. Je parkeert alsof er nog een maaier achter je hangt."},
-						{"who": "boone", "text": "Macht der gewoonte. Krijgsraad vanavond, in de schuur. Kom je?"},
+						{"who": "boone", "text": "Macht der gewoonte. Krijgsraad vanavond, in de schuur van Henk. Kom je?"},
 						{"who": "wouter", "text": "Natuurlijk. Ik bel Rick en Esmee, Roy en Michelle, en Kenn en Alesha. Colin moet jij zelf bellen."},
 						{"who": "wouter", "text": "Bij mij neemt hij niet meer op. Hij denkt dat ik weer over vis begin. En dat klopt."},
-						{"who": "wouter", "text": "En ik neem laarzen mee. Ik heb gehoord wat jouw erf met schoenen doet."}
+						{"who": "wouter", "text": "En ik neem laarzen mee. Ik heb gehoord wat dat erf met schoenen doet."}
 					],
 					"if_hero": {
 						"colin": {
 							"lines": [
 								{"who": "wouter", "text": "Ik zag je al aankomen. Je parkeert alsof er nog een maaier achter je hangt."},
-								{"who": "boone", "text": "Macht der gewoonte. Krijgsraad vanavond, in de schuur. Kom je?"},
+								{"who": "boone", "text": "Macht der gewoonte. Krijgsraad vanavond, in de schuur van Henk. Kom je?"},
 								{"who": "wouter", "text": "Natuurlijk. Ik bel Rick en Esmee, en Kenn en Alesha. Roy moet jij zelf bellen."},
 								{"who": "wouter", "text": "Bij mij neemt hij niet meer op. Hij denkt dat ik weer over vis begin. En dat klopt."},
-								{"who": "wouter", "text": "En ik neem laarzen mee. Ik heb gehoord wat jouw erf met schoenen doet."}
+								{"who": "wouter", "text": "En ik neem laarzen mee. Ik heb gehoord wat dat erf met schoenen doet."}
 							]
 						}
 					}
@@ -79,7 +81,7 @@
 					"person": "colin",
 					"text": "Bel Colin en vraag hem en Cherly voor de krijgsraad",
 					"lines": [
-						{"who": "boone", "text": "Kale! Krijgsraad vanavond, bij mij in de schuur. Komen jullie?"},
+						{"who": "boone", "text": "Kale! Krijgsraad vanavond, in de schuur van Henk. Komen jullie?"},
 						{"who": "colin", "text": "Een krijgsraad? In een schuur? Daar zeg ik geen nee tegen. Wat moet ik meenemen?"},
 						{"who": "boone", "text": "Jezelf, Cherly en een goed humeur."},
 						{"who": "colin", "text": "Cherly neemt boerenkool mee, zegt ze. We hebben nog."},
@@ -90,7 +92,7 @@
 							"person": "roy",
 							"text": "Bel Roy en vraag hem en Michelle voor de krijgsraad",
 							"lines": [
-								{"who": "boone", "text": "Ed! Krijgsraad vanavond, bij mij in de schuur. Komen jullie?"},
+								{"who": "boone", "text": "Ed! Krijgsraad vanavond, in de schuur van Henk. Komen jullie?"},
 								{"who": "roy", "text": "Ed komt. Roy ook. Moet er gesjouwd worden of is het echt alleen vergaderen?"},
 								{"who": "boone", "text": "Alleen vergaderen. Met koekjes."},
 								{"who": "roy", "text": "Dan neem ik Michelle mee, die kan vergaderen. Tot vanavond."}
@@ -108,39 +110,41 @@
 					"lines": [
 						{"who": "rick", "text": "Is dit de goede schuur? Er staat een koe voor de deur die niet aan de kant wil."},
 						{"who": "boone", "text": "Dat is Bertha 7. Gewoon knikken, dan mag je erlangs."},
-						{
-							"who": "st_bep",
-							"text": "Punt een, opening. Punt twee, het Dorpsbriefje. Zolang er een Boerendag is, blijft West boerenland."
-						},
-						{"who": "kenn", "text": "Dan is het simpel. We geven een Boerendag waar ze in Bunschoten volgend jaar nog over praten."},
+						{"who": "henk", "text": "Ik heb niemand uitgenodigd. Ik wil het even gezegd hebben. Er is koffie."},
+						{"who": "st_bep", "text": "Punt een, opening. Punt twee, het Dorpsbriefje. Zolang Hoogland elk jaar zijn Dorpsfeest houdt, blijft West boerenland."},
+						{"who": "yusuf", "text": "En voor de begraafplaats zoeken Bep en ik samen een goede plek. Niet als breekijzer, maar netjes."},
+						{"who": "kenn", "text": "Dan is het simpel. We geven een Dorpsfeest waar ze in Bunschoten volgend jaar nog over praten."},
 						{"who": "colin", "text": "Simpel, zegt hij, en ondertussen vangt Emmer de regen op, midden op tafel."}
 					]
 				}
 			],
 			"outro": [
 				{"who": "michelle", "text": "Zo zitten we voor het eerst allemaal aan een tafel. Het is een deur op twee kratten, maar toch."},
-				{"who": "alesha", "text": "Taken dan. Eten, handtekeningen, borden, muziek. En iemand moet dat Dorpsbriefje vinden."},
-				{"who": "st_bep", "text": "In mijn archief zat alleen een lege map. En Teun zegt: ergens veilig. Verder komt hij niet."},
+				{"who": "alesha", "text": "Taken dan. Eten, handtekeningen, borden, een vergunning. En iemand moet dat Dorpsbriefje vinden."},
+				{"who": "st_bep", "text": "In het archief lag alleen een recept voor appeltaart, en Kees had een kopie met een koffievlek. Teun zegt: ergens veilig."},
 				{"who": "roy", "text": "Wat Teun veilig opbergt, vindt niemand terug. Dat is ook precies het idee."},
 				{"who": "jurn", "text": "Handen op de kaart. Op drie. Een, twee..."},
 				{"who": "Iedereen", "text": "Hooi voor elkaar!"},
+				{"who": "henk", "text": "...hooi voor elkaar. Maar ik heb niks gevraagd."},
 				{"who": "Bertha 7", "text": "Boe."}
 			]
 		},
 		{
 			"id": "story_12",
 			"chain": "story",
-			"order": 15,
+			"order": 17,
 			"title": "Goud op stelen",
-			"summary": "Oogst maïs en graan met Annie en verkoop het bij Sjaan.",
+			"summary": "Oogst de maïs en het graan van Henk met Annie en verkoop het bij Sjaan.",
+			"requires": ["story_11"],
+			"requires_flags": [],
 			"start": {"person": "st_sjaan"},
 			"reward": {"euros": 150},
 			"intro": [
-				{"who": "st_sjaan", "text": "Ga zitten, Boone. Niet daar, daar staat de koffie. Die heeft die plek nodig."},
-				{"who": "boone", "text": "Sjaan, ik heb uitgerekend wat een Boerendag kost. Daarna heb ik het papiertje opgegeten."},
-				{"who": "st_sjaan", "text": "En ondertussen staan je maïs en je graan al weken naar je te zwaaien."},
+				{"who": "st_sjaan", "text": "Ga zitten. Niet daar, daar staat de koffie. Die heeft die plek nodig."},
+				{"who": "boone", "text": "Sjaan, ik heb uitgerekend wat een Dorpsfeest kost. Daarna heb ik het papiertje opgegeten."},
+				{"who": "st_sjaan", "text": "En ondertussen staan de maïs en het graan van Henk al weken naar je te zwaaien."},
 				{"who": "boone", "text": "Ik dacht dat ze vriendelijk waren. Ik zwaaide steeds terug."},
-				{"who": "st_sjaan", "text": "Dat is geen zwaaien, dat is rijp. Pak Annie, rijd het veld op en haal het eraf."},
+				{"who": "st_sjaan", "text": "Dat is geen zwaaien, dat is rijp. Pak Annie, rijd het veld op en haal het eraf. Henk zegt dat het jouw centen zijn."},
 				{"who": "st_sjaan", "text": "Ik betaal 18 cent voor een kilo maïs en 24 cent voor een kilo graan. Eerlijk gewogen."}
 			],
 			"steps": [
@@ -178,7 +182,7 @@
 					"text": "Rij met Annie naar het graanveld aan de Weerhorsterweg",
 					"lines": [
 						{"who": "st_sjaan", "text": "Keurige maïs. Er zat een oranje paaltje tussen, maar dat heb ik niet meegewogen."},
-						{"who": "boone", "text": "Hal 7 blijft maar opkomen. Net onkruid. Nu het graan."}
+						{"who": "boone", "text": "Kavel 7 blijft maar opkomen. Net onkruid. Nu het graan."}
 					]
 				},
 				{
@@ -195,37 +199,116 @@
 					"person": "st_sjaan",
 					"text": "Praat met Sjaan",
 					"lines": [
-						{"who": "st_sjaan", "text": "Kijk nou. Je kwam hier met een brief en een leeg gezicht. En nu ruik je naar graan."},
+						{"who": "st_sjaan", "text": "Kijk nou. Je kwam hier met een sleutelbos en een brief. En nu ruik je naar graan."},
 						{"who": "boone", "text": "Is dat een compliment?"},
 						{"who": "st_sjaan", "text": "Het is het mooiste dat ik heb. Teun rook er ook naar, toen hij nog weleens van dat bankje kwam."},
-						{
-							"who": "st_sjaan",
-							"text": "Van dit graan laat ik meel malen. Dan eet heel Hoogland brood van het land dat Diederik wil bestraten."
-						}
+						{"who": "st_sjaan", "text": "Van dit graan laat ik meel malen. Dan eet heel Hoogland brood van het land waar Diederik zijn plan op wil tekenen."}
 					]
 				}
 			],
 			"outro": [
 				{"who": "boone", "text": "Dat is geen brood. Dat is een bewijsstuk met een korst."},
 				{"who": "st_sjaan", "text": "Zet die maar op een bord. En kom terug als er weer wat rijp is, ik koop alles wat je oogst."},
-				{"who": "st_sjaan", "text": "Hier, een voorschot voor de Boerendag. Neem de koffie ook mee. Niet de lepel, die zit vast."}
+				{"who": "st_sjaan", "text": "Hier, een voorschot voor het Dorpsfeest. Neem de koffie ook mee. Niet de lepel, die zit vast."}
+			]
+		},
+		{
+			"id": "story_permit",
+			"chain": "story",
+			"order": 18,
+			"title": "Een vergunning in drievoud",
+			"summary": "Vraag de vergunning voor het Dorpsfeest aan. Haal alles op en lever het in op het stadhuis voor het loket sluit.",
+			"requires": ["story_12"],
+			"requires_flags": [],
+			"start": {"person": "st_bep"},
+			"reward": {"euros": 160},
+			"seconds": 900,
+			"intro": [
+				{"who": "st_bep", "text": "Diederik zegt dat er geen vergunning is. Dat klopt. Er is er nog geen aangevraagd. Dat doen we nu, volgens het boekje."},
+				{"who": "st_bep", "text": "Voor een feesttent wil de gemeente drie dingen: een EHBO-ploeg, twee verkeersregelaars en een offerte voor de tent."},
+				{"who": "boone", "text": "En wanneer moet het binnen zijn?"},
+				{"who": "st_bep", "text": "Het loket op het stadhuis sluit om vijf uur. Je hebt een kwartier. Het formulier heb ik al ingevuld. In drievoud."},
+				{"who": "boone", "text": "Waarom in drievoud?"},
+				{"who": "st_bep", "text": "Een voor de gemeente, een voor mij, en een voor als Diederik er koffie over gooit."}
+			],
+			"steps": [
+				{
+					"type": "collect",
+					"text": "Haal de handtekening van de EHBO-ploeg op bij de kerk",
+					"item": "ehbo_note",
+					"label": "Handtekening EHBO",
+					"at": [502.5, -335.1],
+					"lines": [{"who": "Mevrouw van de EHBO", "text": "Een EHBO-ploeg voor het Dorpsfeest? Wij staan er elk jaar. Pleisters, ijs en een luisterend oor. Ik leg het formulier klaar."}]
+				},
+				{
+					"type": "talk",
+					"text": "Vraag Gerard als verkeersregelaar",
+					"person": "gerard",
+					"give": {"traffic_note": 1},
+					"lines": [
+						{"who": "gerard", "text": "Verkeersregelaar? Ik? Ik zie alles, ik hoor alles en ik heb al een hesje. Het is van mijn fiets, maar dat telt."},
+						{"who": "boone", "text": "Je moet wel stil kunnen staan, Gerard."},
+						{"who": "gerard", "text": "Stilstaan is voor amateurs. Ik regel in beweging. Hier, mijn handtekening. Met een krul."}
+					]
+				},
+				{
+					"type": "talk",
+					"text": "Vraag Kevin als tweede verkeersregelaar",
+					"person": "kevin",
+					"give": {"traffic_note": 1},
+					"lines": [
+						{"who": "kevin", "text": "Verkeersregelaar? Leuk. Ik weet altijd een kortere route. Soms duurt hij wel wat langer."},
+						{"who": "boone", "text": "Je hoeft niemand een kortere route te wijzen. Gewoon de goede."},
+						{"who": "kevin", "text": "Ook goed. Hier, mijn handtekening. Ik had toevallig een pen bij me."}
+					]
+				},
+				{
+					"type": "collect",
+					"text": "Haal de offerte voor de tent op bij Feestverhuur Hoogland aan de Wolframkade",
+					"item": "tent_quote",
+					"label": "Offerte voor de tent",
+					"at": [-1225, 1637],
+					"lines": [{"who": "Feestverhuur Hoogland", "text": "Een paarse tent met vier punten en vlaggetjes? Die hebben we. De offerte ligt buiten. Niet kreuken, dan wordt hij duurder."}]
+				},
+				{"type": "deliver", "text": "Lever de handtekening van de EHBO in bij het loket op het stadhuis", "item": "ehbo_note", "count": 1, "at": "story_city_hall", "radius": 8},
+				{"type": "deliver", "text": "Lever de twee verkeersregelaars in", "item": "traffic_note", "count": 2, "at": "story_city_hall", "radius": 8},
+				{"type": "deliver", "text": "Lever de offerte voor de tent in", "item": "tent_quote", "count": 1, "at": "story_city_hall", "radius": 8},
+				{
+					"type": "talk",
+					"text": "Vraag Diederik hoe het verder gaat",
+					"person": "st_diederik",
+					"lines": [
+						{"who": "st_diederik", "text": "Kijk eens aan, de hulp van meneer Hans. Een vergunningaanvraag. In drievoud. Wat grondig."},
+						{"who": "boone", "text": "Alles zit erbij. EHBO, verkeersregelaars, een offerte. En het is nog geen vijf uur."},
+						{"who": "st_diederik", "text": "Prachtig. Dan zet ik hem in behandeling. Dat is een heel bijzondere stapel. Er komt zelden iets uit terug."},
+						{"who": "boone", "text": "Hoe lang duurt in behandeling?"},
+						{"who": "st_diederik", "text": "Dat hangt ervan af. Van mij, vooral."}
+					]
+				}
+			],
+			"outro": [
+				{"who": "Bep (telefoon)", "text": "In behandeling? Dan is hij op tijd binnen, en dat telt. Wie op tijd is, heeft recht op een antwoord."},
+				{"who": "boone", "text": "En als het antwoord nee is?"},
+				{"who": "Bep (telefoon)", "text": "Dan gaan we in bezwaar. Ook in drievoud. Ik heb papier genoeg."}
 			]
 		},
 		{
 			"id": "story_13",
 			"chain": "story",
-			"order": 16,
+			"order": 19,
 			"title": "Een schuur vol kwasten",
-			"summary": "Haal eten en tafels voor de schilderavond in de schuur.",
+			"summary": "Haal eten en tafels voor de schilderavond in de schuur van Henk.",
+			"requires": ["story_permit"],
+			"requires_flags": [],
 			"start": {"person": "rick"},
 			"reward": {"euros": 125},
 			"intro": [
-				{"who": "rick", "text": "Boone, vanavond schilderen we met z'n allen borden voor de Boerendag. In jouw schuur."},
+				{"who": "rick", "text": "Vanavond schilderen we met z'n allen borden voor het Dorpsfeest. In de schuur van Henk."},
 				{"who": "boone", "text": "Mooi. Hoeveel borden?"},
 				{"who": "rick", "text": "Twintig. Of drie, als we eerst honger krijgen. Op een lege maag schildert niemand recht."},
 				{"who": "esmee", "text": "Dus: vier broden, twee stukken kaas en zes koffie. Dat red je met veertig euro."},
-				{"who": "boone", "text": "Zes koffie? Ik heb nog een thermoskan van Sjaan staan."},
-				{"who": "esmee", "text": "We willen schilderen, Boone. Niet door het dak."}
+				{"who": "boone", "text": "Zes koffie? Henk heeft nog een thermoskan van Sjaan staan."},
+				{"who": "esmee", "text": "We willen schilderen. Niet door het dak."}
 			],
 			"steps": [
 				{"type": "event", "event": "bought", "match": {"item": "bread"}, "sum": "count", "count": 4, "text": "Koop 4 broden in de supermarkt"},
@@ -269,8 +352,8 @@
 					"radius": 5,
 					"text": "Schenk de koffie in",
 					"lines": [
-						{"who": "kenn", "text": "Wie heeft er 'Hooglandse Boeren' geschreven en toen geen plek meer gehad voor 'dag'?"},
-						{"who": "colin", "text": "Dat is moderne kunst. De dag moet je er zelf bij denken."}
+						{"who": "kenn", "text": "Wie heeft er 'Dorpsfeest Hoog' geschreven en toen geen plek meer gehad voor 'land'?"},
+						{"who": "colin", "text": "Dat is moderne kunst. Het land moet je er zelf bij denken."}
 					]
 				},
 				{
@@ -280,8 +363,8 @@
 					"label": "Bord schilderen",
 					"text": "Schilder je eigen bord",
 					"lines": [
-						{"who": "cherly", "text": "Niet zo voorzichtig, Boone. Het is een koe, geen handtekening."},
-						{"who": "boone", "text": "Het is geen koe. Het is een pijl naar de parkeerplaats."},
+						{"who": "cherly", "text": "Niet zo voorzichtig. Het is een koe, geen handtekening."},
+						{"who": "boone", "text": "Het is geen koe. Het is een pijl naar de feesttent."},
 						{"who": "cherly", "text": "Dan is het een pijl met uiers. Laat maar, die onthoudt iedereen."}
 					]
 				}
@@ -290,23 +373,26 @@
 				{"who": "esmee", "text": "Twintig borden. En maar een met een spelfout."},
 				{"who": "jurn", "text": "'Hier parkern'. Als je het snel zegt, hoor je er niets van."},
 				{"who": "rick", "text": "De verf zit op de deur, op Emmer en op Bertha 3. Dat noem ik een geslaagde avond."},
-				{"who": "esmee", "text": "We hebben ook een pot op tafel gezet, en die zat zo vol. Voor de Boerendag, Boone."}
+				{"who": "henk", "text": "Emmer is nu groen. Ik heb niks gevraagd, maar het staat haar goed."},
+				{"who": "esmee", "text": "We hebben ook een pot op tafel gezet, en die zat zo vol. Voor het Dorpsfeest."}
 			]
 		},
 		{
 			"id": "story_14",
 			"chain": "story",
-			"order": 17,
+			"order": 20,
 			"title": "Duizend krabbels",
-			"summary": "Haal de handtekeningen op in alle wijken en breng ze op tijd bij Bep.",
+			"summary": "Haal de handtekeningen op in alle wijken, ook in Nieuwland bij Yusuf, en breng ze op tijd bij Bep.",
+			"requires": ["story_13"],
+			"requires_flags": [],
 			"start": {"person": "st_bep"},
 			"reward": {"euros": 175},
 			"intro": [
-				{"who": "st_bep", "text": "Boone, punt 4b is heropend. De gemeenteraad wil weten of het dorp achter je staat. Op papier."},
+				{"who": "st_bep", "text": "De gemeenteraad wil weten of het dorp achter het Dorpsfeest staat. Op papier."},
 				{"who": "boone", "text": "Hoeveel handtekeningen heb je nodig?"},
-				{"who": "st_bep", "text": "Duizend. Grijpstaal zegt dat alle boeren al voor hem getekend hebben, dus wij moeten met meer komen."},
-				{"who": "st_bep", "text": "De lijsten hangen overal. Roy en Michelle doen Schothorst, Rick en Esmee doen Zielhorst."},
-				{"who": "boone", "text": "Dan doe ik Hoogland, Kattenbroek en Nieuwland. Hoe laat moet het binnen zijn?"},
+				{"who": "st_bep", "text": "Duizend. Diederik zegt dat iedereen voor Plan West is, dus wij moeten met meer komen."},
+				{"who": "st_bep", "text": "De lijsten hangen overal. Roy en Michelle doen Schothorst, Rick en Esmee doen Zielhorst. Yusuf doet Nieuwland."},
+				{"who": "boone", "text": "Dan haal ik Hoogland, Kattenbroek en Nieuwland op. Hoe laat moet het binnen zijn?"},
 				{"who": "st_bep", "text": "Vijf uur. Om een over vijf doe ik de map dicht, en die map is strenger dan ik."}
 			],
 			"steps": [
@@ -326,31 +412,25 @@
 					"lines": [{"who": "boone", "text": "Nummer 1: 'Teun, vanaf mijn bankje'. Nummer 2: 'Teun, nog steeds'. Een van de twee telt."}]
 				},
 				{
-					"type": "collect",
-					"item": "signature_list",
-					"at": [[-194.6, -1494.9]],
-					"label": "Handtekeningenlijst",
-					"text": "Haal de lijst in Nieuwland, aan de Zeldertsedreef",
-					"lines": [{"who": "boone", "text": "'Kattenbroek tekent voor de koe.' Een hele wijk met humor en een pen. Nu Nieuwland."}]
-				},
-				{
 					"type": "talk",
-					"person": "colin",
-					"text": "Vraag Colin hoe het ging in de wijk",
+					"person": "yusuf",
+					"text": "Haal de lijst van Nieuwland op bij Yusuf",
+					"give": {"signature_list": 1},
 					"lines": [
-						{"who": "colin", "text": "Boone! Ik heb overal aangebeld. Bij sommigen twee keer, want die wilden nog een keer tekenen."},
-						{"who": "boone", "text": "Dat mag niet, Colin."},
-						{"who": "colin", "text": "Weet ik. Dus heb ik ze een koe laten tekenen. Daar staan er nu eenendertig van achterop."}
+						{"who": "boone", "text": "'Kattenbroek tekent voor de koe.' Een hele wijk met humor en een pen. Hoe ging het in Nieuwland?"},
+						{"who": "yusuf", "text": "Goed. Ik ben bij de buren langs geweest, en bij hun buren. Sommigen wilden twee keer tekenen."},
+						{"who": "boone", "text": "Dat mag niet."},
+						{"who": "yusuf", "text": "Weet ik. Dus heb ik ze een koe laten tekenen. Achterop staan er nu eenendertig."}
 					]
 				},
 				{
 					"type": "talk",
 					"person": "cherly",
-					"text": "Vraag Cherly naar de eindstand",
+					"text": "Vraag Cherly aan de Waterschorpioen naar de eindstand",
 					"lines": [
 						{"who": "cherly", "text": "Ik heb alles opgeteld. Met Schothorst en Zielhorst erbij kom je op negenhonderdnegenennegentig."},
 						{"who": "boone", "text": "Nee."},
-						{"who": "cherly", "text": "Jawel. Twee keer geteld. Je komt er eentje te kort, Boone."},
+						{"who": "cherly", "text": "Jawel. Twee keer geteld. Je komt er eentje te kort."},
 						{"who": "boone", "text": "Wacht eens. Heb ik zelf eigenlijk al getekend?"},
 						{"who": "cherly", "text": "Duizend! En nu rijden, want Bep kijkt al naar de klok. Pak de N199, dat is het snelst."}
 					]
@@ -387,24 +467,108 @@
 				}
 			],
 			"outro": [
-				{"who": "st_bep", "text": "Dit gaat naar de raad. Maar Boone, ze gaan ook naar het Dorpsbriefje vragen. Het origineel."},
+				{"who": "st_bep", "text": "Dit gaat naar de raad. Maar ze gaan ook naar het Dorpsbriefje vragen. Het origineel, niet de koffievlek."},
 				{"who": "boone", "text": "We zoeken. Teun zegt nog steeds dat het ergens veilig is."},
-				{"who": "st_bep", "text": "Veilig voor ons allemaal, ja. Dat is het probleem. Goed gedaan, jongen. Vergadering gesloten."}
+				{"who": "st_bep", "text": "Veilig voor ons allemaal, ja. Dat is het probleem. Goed gedaan. Vergadering gesloten."}
+			]
+		},
+		{
+			"id": "story_wind",
+			"chain": "story",
+			"order": 21,
+			"title": "Wind uit de verkeerde hoek",
+			"summary": "Het weerstation van Mitch zegt dat het op West minder waait dan Diederik beweert. Meet het na.",
+			"requires": ["story_14"],
+			"requires_flags": [],
+			"start": {"person": "mitch"},
+			"reward": {"euros": 175},
+			"intro": [
+				{"who": "mitch", "text": "Kijk. Mijn weerstation. Het staat op het dak en het weet alles van wind. Meer dan ik, en ik weet al veel."},
+				{"who": "mitch", "text": "Diederik zegt dat het op West zo hard waait dat er molens moeten komen. Mijn station zegt: matig. Met af en toe een zuchtje."},
+				{"who": "boone", "text": "Wie heeft er gelijk?"},
+				{"who": "mitch", "text": "Dat gaan we meten. Hier zijn drie meetpalen. Een op het land van Henk, een aan het eind van de Weerhorsterweg en een bij het industrieterrein."},
+				{"who": "lusanne", "text": "En niet in de sloot zetten. Daar meet je alleen hoe nat het is."}
+			],
+			"steps": [
+				{
+					"type": "deliver",
+					"text": "Zet de eerste meetpaal op het land van Henk",
+					"item": "wind_post",
+					"count": 1,
+					"at": [-1236, 669],
+					"radius": 5,
+					"give": {"wind_post": 3}
+				},
+				{
+					"type": "deliver",
+					"text": "Zet de tweede meetpaal aan het eind van de Weerhorsterweg",
+					"item": "wind_post",
+					"count": 1,
+					"at": [-1168.7, 1442.0],
+					"radius": 8,
+					"lines": [{"who": "henk", "text": "Een paal in mijn wei? Weer een? Nou ja. Deze heeft tenminste een doel."}]
+				},
+				{
+					"type": "deliver",
+					"text": "Zet de derde meetpaal bij het industrieterrein aan de Nijverheidsweg",
+					"item": "wind_post",
+					"count": 1,
+					"at": [-1294, 1989],
+					"radius": 8,
+					"lines": [{"who": "boone", "text": "Hier waait het wel. Hier waait mijn haar een kant op waar het nog nooit geweest is."}]
+				},
+				{
+					"type": "talk",
+					"text": "Vraag Evert aan de Coelhorsterweg wat hij van de wind weet",
+					"person": "pb_evert",
+					"lines": [
+						{"who": "pb_evert", "text": "Wind op West? Ssst. Hoor je dat? Dat zijn ganzen. Elk voorjaar en elke herfst trekken ze hier laag over."},
+						{"who": "pb_evert", "text": "Molens midden in hun route, dat vinden ganzen niks. Ik heb het allemaal opgeschreven. Elf jaar lang."},
+						{"who": "boone", "text": "Mag ik dat lenen?"},
+						{"who": "pb_evert", "text": "Een kopie. Het origineel gaat nergens heen. Dat is een regel van mij."}
+					]
+				},
+				{
+					"type": "collect",
+					"text": "Lees de drie meetpalen uit",
+					"item": "wind_reading",
+					"label": "Meetstrook",
+					"at": [[-1236, 669], [-1168.7, 1442.0], [-1294, 1989]],
+					"lines": [{"who": "boone", "text": "De palen hebben lang genoeg gemeten. Uitlezen maar."}]
+				},
+				{
+					"type": "talk",
+					"text": "Breng de metingen naar Mitch op de Koop",
+					"person": "mitch",
+					"lines": [
+						{"who": "mitch", "text": "Laat zien. Land van Henk: zuchtje. Weerhorsterweg: briesje. Industrieterrein: echte wind."},
+						{"who": "boone", "text": "Dus de molens horen niet op West."},
+						{"who": "mitch", "text": "De molens horen bij het industrieterrein, langs de snelweg. Daar waait het, daar woont niemand en daar vliegen geen ganzen."},
+						{"who": "lusanne", "text": "Zet het maar in een mapje. Bep houdt van mapjes."}
+					]
+				}
+			],
+			"outro": [
+				{"who": "mitch", "text": "Zo. Wind is ook maar een mening, tot je hem meet."},
+				{"who": "boone", "text": "En de ganzen van Evert?"},
+				{"who": "mitch", "text": "Die tekenen niet. Maar ze vliegen wel mee in het verhaal. Breng het naar Bep, die maakt er vast een agendapunt van."}
 			]
 		},
 		{
 			"id": "story_15",
 			"chain": "story",
-			"order": 18,
+			"order": 22,
 			"title": "De vergeten rivier",
-			"summary": "Bewijs dat er op de kaart van Grijpstaal een hele rivier ontbreekt.",
+			"summary": "Bewijs dat er op de kaart van Plan West een hele rivier ontbreekt.",
+			"requires": ["story_wind"],
+			"requires_flags": [],
 			"start": {"person": "jurn"},
 			"reward": {"euros": 175},
 			"intro": [
-				{"who": "jurn", "text": "Boone, kijk eens. De uitnodiging voor de inloopavond van Grijpstaal. Achterop staat het plan."},
-				{"who": "boone", "text": "Elf hallen, een parkeerdek en een fontein in de vorm van een doos."},
-				{"who": "jurn", "text": "En nu goed kijken. Ik heb deze kaart drie keer omgedraaid. Er klopt iets niet bij hal 10."},
-				{"who": "boone", "text": "Die ligt nog een stuk voorbij mijn land. Daar ligt toch alleen nog..."},
+				{"who": "jurn", "text": "Kijk eens. De folder van Plan West, 'Groen en Rust in West'. Achterop staat de kaart."},
+				{"who": "boone", "text": "Een rij molens, een parkeerplaats en een fontein in de vorm van een molentje."},
+				{"who": "jurn", "text": "En nu goed kijken. Ik heb deze kaart drie keer omgedraaid. Er klopt iets niet bij molen 10."},
+				{"who": "boone", "text": "Die staat nog een stuk voorbij het land van Henk. Daar ligt toch alleen nog..."},
 				{"who": "jurn", "text": "Precies. Ga eens langs bij Alesha, die heeft een echte kaart liggen. Leg ze op elkaar."}
 			],
 			"steps": [
@@ -413,14 +577,11 @@
 					"person": "alesha",
 					"text": "Leg de kaarten op elkaar bij Alesha",
 					"lines": [
-						{
-							"who": "alesha",
-							"text": "Leg maar op tafel. Deze is van Hoogland-West, met alle sloten erop. En die van Grijpstaal eroverheen."
-						},
-						{"who": "boone", "text": "De wegen kloppen. De kerk klopt. Mijn boerderij heet hier 'restruimte'."},
-						{"who": "alesha", "text": "En waar op mijn kaart een dikke blauwe streep loopt, staat bij hem 'laadkade, droog'."},
+						{"who": "alesha", "text": "Leg maar op tafel. Deze is van Hoogland-West, met alle sloten erop. En die van de gemeente eroverheen."},
+						{"who": "boone", "text": "De wegen kloppen. De kerk klopt. De boerderij van Henk heet hier 'kavel 7'."},
+						{"who": "alesha", "text": "En waar op mijn kaart een dikke blauwe streep loopt, staat bij hem 'bouwgrond, droog'."},
 						{"who": "boone", "text": "Hij is de Eem vergeten. Een hele rivier!"},
-						{"who": "alesha", "text": "Ga meten, Boone. Anders zeggen ze straks dat het een vlekje van de printer is."}
+						{"who": "alesha", "text": "Ga meten. Anders zeggen ze straks dat het een vlekje van de printer is."}
 					]
 				},
 				{"type": "goto", "at": [-1168.7, 1442.0], "radius": 10, "text": "Rij naar het einde van de Weerhorsterweg"},
@@ -441,20 +602,20 @@
 					"text": "Vang de 3 stukken kaart die wegwaaien",
 					"lines": [
 						{"who": "boone", "text": "Breed: heel breed. Nat: ja. Varen er boten: ook ja. Conclusie: rivier."},
-						{"who": "boone", "text": "Nee! Niet weer! Eerst de brief van Teun en nu de kaart. Die wind heeft iets tegen papier."}
+						{"who": "boone", "text": "Nee! Niet weer! Eerst de brief van Teun en nu de kaart. Mitch zou deze wind graag meten."}
 					]
 				},
 				{
 					"type": "talk",
 					"person": "st_diederik",
-					"text": "Laat het aan Diederik zien, op de Wolframkade",
+					"text": "Laat het aan Diederik zien, op het stadhuis",
 					"lines": [
-						{"who": "st_diederik", "text": "Meneer Boom! Wat een genoegen. U komt tekenen?"},
+						{"who": "st_diederik", "text": "De hulp van meneer Hans! Wat een genoegen. U komt tekenen?"},
 						{"who": "boone", "text": "Ik kom vragen waar de Eem is gebleven."},
 						{"who": "st_diederik", "text": "De Eem. De Eem. Is dat een bedrijf?"},
-						{"who": "boone", "text": "Het is een rivier. Hij ligt naast uw kantoor. U heeft er uitzicht op."},
+						{"who": "boone", "text": "Het is een rivier. Hij loopt dwars door uw plan."},
 						{"who": "st_diederik", "text": "Ach, dat water. Ik dacht dat dat tijdelijk was."},
-						{"who": "st_diederik", "text": "Een kleine onnauwkeurigheid. Al geef ik toe dat een vrachtwagen daar wat moeilijk staat."}
+						{"who": "st_diederik", "text": "Een kleine onnauwkeurigheid. Al geef ik toe dat een molen daar wat natte voeten krijgt."}
 					]
 				},
 				{
@@ -462,33 +623,35 @@
 					"person": "st_bep",
 					"text": "Breng het bewijs naar Bep",
 					"lines": [
-						{"who": "boone", "text": "Bep, voor punt 4b. Hal 10 en hal 11 liggen in de Eem. De vrachtwagens moeten zwembandjes om."},
+						{"who": "boone", "text": "Bep, voor de rondvraag. Molen 10 en molen 11 staan in de Eem. Die moeten zwembandjes om."},
 						{"who": "st_bep", "text": "In de Eem. En dat heeft niemand gezien?"},
-						{"who": "boone", "text": "Alesha wel. En Jurn, na drie keer omdraaien."},
-						{"who": "st_bep", "text": "Dan wordt dit punt 4c. Dat is nog nooit gebeurd, Boone. We hebben nog nooit een c gehad."}
+						{"who": "boone", "text": "Alesha wel. En Willem, na drie keer omdraaien."},
+						{"who": "st_bep", "text": "Dan wordt dit punt 4c. Dat is nog nooit gebeurd. We hebben nog nooit een c gehad."}
 					]
 				}
 			],
 			"outro": [
-				{"who": "st_bep", "text": "De raad stelt het plan uit. Ze willen eerst een kaart waar het water op staat."},
+				{"who": "st_bep", "text": "De raad wil het plan opnieuw bekijken. Ze willen eerst een kaart waar het water op staat."},
 				{"who": "boone", "text": "Maar van uitstel komt nog geen afstel."},
-				{"who": "st_bep", "text": "Nee. Daar is het Dorpsbriefje voor nodig. Of een wonder. Ik zet ze allebei bij de rondvraag."}
+				{"who": "st_bep", "text": "Nee. Daarvoor moeten we inspreken in de raad. En het Dorpsbriefje vinden. Of een wonder. Ik zet ze allebei bij de rondvraag."}
 			]
 		},
 		{
 			"id": "story_16",
 			"chain": "story",
-			"order": 19,
+			"order": 23,
 			"title": "De verkeerde kant op",
-			"summary": "Iemand draait alle borden van de Boerendag om. Zoek uit wie, en los het vriendelijk op.",
+			"summary": "Iemand draait alle borden van het Dorpsfeest om. Zoek uit wie, en los het vriendelijk op.",
+			"requires": ["story_15"],
+			"requires_flags": [],
 			"start": {"person": "michelle"},
 			"reward": {"euros": 125},
 			"intro": [
-				{"who": "michelle", "text": "Boone, goed dat je er bent. Er staat een bord voor de deur: 'Boerendag, hier naar binnen'."},
+				{"who": "michelle", "text": "Goed dat je er bent. Er staat een bord voor de deur: 'Dorpsfeest, hier naar binnen'."},
 				{"who": "boone", "text": "Maar dat is jullie voordeur."},
-				{"who": "michelle", "text": "Er hebben al vier mensen met laarzen aan in de gang gestaan. Gezellig hoor, maar waar is het feest?"},
-				{"who": "roy", "text": "Een van hen vroeg waar hij zijn trekker kwijt kon. Ik heb gezegd: niet in de keuken."},
-				{"who": "michelle", "text": "Iemand heeft de borden omgedraaid. Als je hem vindt, Boone: niet boos worden. Eerst luisteren."},
+				{"who": "michelle", "text": "Er hebben al vier mensen in de gang gestaan. Gezellig hoor, maar het feest is in het park."},
+				{"who": "roy", "text": "Een van hen vroeg waar de bar was. Ik heb gezegd: niet in de keuken."},
+				{"who": "michelle", "text": "Iemand heeft de borden omgedraaid. Als je hem vindt: niet boos worden. Eerst luisteren."},
 				{"who": "boone", "text": "Eerst luisteren. En daarna?"},
 				{"who": "michelle", "text": "Daarna iets lekkers. De volgorde is belangrijk."}
 			],
@@ -514,7 +677,7 @@
 					"at": [[-1150.7, 200.3], [-1238.3, -101.3], [-1452.7, -316.5], [-1698.5, -243.6]],
 					"label": "Kartonnen bekertje",
 					"text": "Volg het spoor van kartonnen bekertjes",
-					"lines": [{"who": "boone", "text": "Dit bord wees naar een sloot. En wat ligt daar? Een bekertje met 'GV' erop. En verderop nog een."}]
+					"lines": [{"who": "boone", "text": "Dit bord wees naar een sloot. En wat ligt daar? Een bekertje van de gemeente. En verderop nog een."}]
 				},
 				{"type": "goto", "at": [-2000.6, -171.9], "radius": 8, "text": "Volg het spoor tot het laatste bord"},
 				{
@@ -524,15 +687,12 @@
 					"label": "Bord loswrikken",
 					"text": "Help de stagiair het bord los te wrikken",
 					"lines": [
-						{"who": "Stagiair Floris", "text": "Ik kan het uitleggen! Nou ja. Ik kan het proberen."},
+						{"who": "floris", "text": "Ik kan het uitleggen! Nou ja. Ik kan het proberen. Floris. Stagiair bij de gemeente."},
 						{"who": "boone", "text": "Rustig maar. Ik moest van Michelle eerst luisteren."},
-						{
-							"who": "Stagiair Floris",
-							"text": "Meneer Van Grijpstaal zei: zorg dat iedereen de weg naar ONS vindt. Dus ik dacht: borden."
-						},
-						{"who": "Stagiair Floris", "text": "Maar ik ken hier de weg niet. Ik volg al drie uur mijn eigen borden."},
+						{"who": "floris", "text": "Meneer Diederik zei: zorg dat iedereen de weg naar mijn inloopavond vindt. Dus ik dacht: borden."},
+						{"who": "floris", "text": "Maar ik ken hier de weg niet. Ik volg al drie uur mijn eigen borden."},
 						{"who": "boone", "text": "Heb je al iets gegeten? En heb je weleens een koe gezien? Van dichtbij?"},
-						{"who": "Stagiair Floris", "text": "Is dat een dreigement?"},
+						{"who": "floris", "text": "Is dat een dreigement?"},
 						{"who": "boone", "text": "Dat is een uitnodiging."}
 					]
 				},
@@ -542,12 +702,9 @@
 					"radius": 10,
 					"text": "Ga terug naar de boerderij, Floris komt achter je aan",
 					"lines": [
-						{
-							"who": "Stagiair Floris",
-							"text": "Ik heb ook de lijst bij me, van alle boeren die getekend hebben. Die moest ik verzamelen."
-						},
+						{"who": "floris", "text": "Ik heb ook de lijst bij me, van alle boeren die voor Plan West zijn. Die moest ik verzamelen."},
 						{"who": "boone", "text": "Laat eens zien. Bertha 1. Bertha 2. Bertha 3... Floris, waar heb je deze namen vandaan?"},
-						{"who": "Stagiair Floris", "text": "Van de gele kaartjes. Ik vond het al zo knap dat ze allemaal dezelfde oorbellen droegen."}
+						{"who": "floris", "text": "Van de gele kaartjes. Ik vond het al zo knap dat ze allemaal dezelfde oorbellen droegen."}
 					]
 				},
 				{
@@ -555,8 +712,9 @@
 					"event": "cow_milked",
 					"text": "Laat Floris zien hoe je een koe melkt",
 					"lines": [
-						{"who": "boone", "text": "Dit is Bertha 7. Volgens jouw lijst heeft zij haar land al verkocht."},
-						{"who": "Stagiair Floris", "text": "Het spijt me, mevrouw."}
+						{"who": "boone", "text": "Dit is Bertha 7. Volgens jouw lijst is zij voor Plan West."},
+						{"who": "floris", "text": "Het spijt me, mevrouw."},
+						{"who": "henk", "text": "Ze zegt niks. Dat is bij Bertha 7 een goed teken."}
 					]
 				},
 				{
@@ -566,34 +724,36 @@
 					"label": "Bord schilderen",
 					"text": "Schilder samen een nieuw bord",
 					"lines": [
-						{"who": "Stagiair Floris", "text": "Ze is warm! En ze keek me aan! Dit is de beste werkdag die ik ooit heb gehad."},
-						{"who": "boone", "text": "Pak een kwast. Dit keer schrijven we op waar het echt is."}
+						{"who": "floris", "text": "Ze is warm! En ze keek me aan! Dit is de beste werkdag die ik ooit heb gehad."},
+						{"who": "boone", "text": "Pak een kwast. Dit keer schrijven we op waar het feest echt is."}
 					]
 				}
 			],
 			"outro": [
-				{"who": "Stagiair Floris", "text": "Mag ik op de Boerendag komen helpen? Ik kan heel goed borden neerzetten. Inmiddels."},
-				{"who": "boone", "text": "Graag. En die lijst met Bertha's, mag ik die houden? Bep wordt hier heel gelukkig van."},
-				{"who": "Stagiair Floris", "text": "Weet u, meneer Van Grijpstaal is niet gemeen. Hij heeft een foto van een koe in zijn bureaula."},
-				{"who": "Stagiair Floris", "text": "Van zijn opa, zei hij. En toen moest hij ineens heel nodig bellen."},
+				{"who": "floris", "text": "Mag ik op het Dorpsfeest komen helpen? Ik kan heel goed borden neerzetten. Inmiddels."},
+				{"who": "henk", "text": "Je mag hier ook wel eens komen melken. Ik vraag het niet, hè. Ik zeg het alleen."},
+				{"who": "floris", "text": "Weet u, meneer Diederik is niet gemeen. Hij heeft een foto van een koe in zijn bureaula."},
+				{"who": "floris", "text": "Van zijn opa, zei hij. En toen moest hij ineens heel nodig bellen."},
 				{"who": "boone", "text": "Een koe. In zijn la. Dat is het eerste dat ik van die man begrijp."}
 			]
 		},
 		{
 			"id": "story_17",
 			"chain": "story",
-			"order": 20,
+			"order": 24,
 			"title": "Annie tegen de toekomst",
-			"summary": "Versla met Annie de tijd van de fluisterstille tractor van Grijpstaal.",
+			"summary": "Versla met Annie de tijd van de fluisterstille tractor van Diederik.",
+			"requires": ["story_16"],
+			"requires_flags": [],
 			"start": {"person": "kenn"},
 			"reward": {"euros": 200},
 			"intro": [
-				{"who": "kenn", "text": "Boone, er is post. Van Diederik. Met een lintje eromheen, dus het is ernstig."},
-				{"who": "boone", "text": "'Geachte meneer Boom. Uw feest valt op mijn inloopavond. Ik stel een sportieve oplossing voor.'"},
+				{"who": "kenn", "text": "Er is post. Van Diederik. Met een lintje eromheen, dus het is ernstig."},
+				{"who": "boone", "text": "'Mijn inloopavond Groen en Rust in West valt in het weekend van uw feest. Wat jammer. Ik stel een sportieve oplossing voor.'"},
 				{"who": "kenn", "text": "Hij heeft een elektrische tractor laten komen. Fluisterstil, met stoelverwarming. Die reed een rondje West."},
-				{"who": "kenn", "text": "Als jij met Annie sneller bent, verzet hij zijn inloopavond. Zo niet, dan verzet jij de Boerendag."},
+				{"who": "kenn", "text": "Als jij met Annie sneller bent, verzet hij zijn inloopavond. Zo niet, dan is het weekend van hem."},
 				{"who": "boone", "text": "Annie heeft geen stoelverwarming. Annie heeft amper een stoel."},
-				{"who": "kenn", "text": "Maar ze kent elke bocht. Ik heb de route uitgetekend. Eerst tanken, dan winnen."}
+				{"who": "kenn", "text": "Maar ze kent elke bocht. Henk zegt dat je haar mag lenen. Ik heb de route uitgetekend. Eerst tanken, dan winnen."}
 			],
 			"steps": [
 				{"type": "goto", "at": "peut_pump", "radius": 8, "vehicle": "tractor", "text": "Rij met Annie naar de pomp van Peut"},
@@ -610,7 +770,7 @@
 					"radius": 10,
 					"vehicle": "tractor",
 					"text": "Rij met Annie naar de coöperatie, vlak voor de start",
-					"lines": [{"who": "Cor van de Peut", "text": "En Boone? Laat die fluistertrekker maar eens horen hoe een echte klinkt."}]
+					"lines": [{"who": "Cor van de Peut", "text": "En laat die fluistertrekker maar eens horen hoe een echte klinkt."}]
 				},
 				{
 					"type": "race",
@@ -635,7 +795,7 @@
 					"lines": [
 						{"who": "roy", "text": "Dames en heren, welkom bij de Grote Prijs van de Coelhorsterweg! In de baan: Annie, met Boone erop!"},
 						{"who": "alesha", "text": "De tijd gaat in bij de Oudeweg. Die van Diederik was zes minuten en veertig seconden."},
-						{"who": "michelle", "text": "Rustig in de bochten, Boone. Er zitten lijsters in de heg en die houden niet van remmen."},
+						{"who": "michelle", "text": "Rustig in de bochten. Er zitten lijsters in de heg en die houden niet van remmen."},
 						{"who": "roy", "text": "De spanning is te snijden! De motor ook! Klaar voor de start?"}
 					]
 				},
@@ -653,45 +813,155 @@
 				}
 			],
 			"outro": [
-				{"who": "st_diederik", "text": "Indrukwekkend, meneer Boom. Mijn tractor heeft bij de tweede bocht om een update gevraagd."},
-				{"who": "boone", "text": "Annie vraagt nooit iets. Die doet het altijd, behalve als ze het niet doet."},
-				{"who": "st_diederik", "text": "Afspraak is afspraak. Mijn inloopavond gaat naar een andere dag. Wat plakt er aan mijn schoen?"},
+				{"who": "st_diederik", "text": "Indrukwekkend. Mijn tractor heeft bij de tweede bocht om een update gevraagd."},
+				{"who": "boone", "text": "Annie vraagt nooit iets. Net als Henk. Die doet het altijd, behalve als ze het niet doet."},
+				{"who": "st_diederik", "text": "Afspraak is afspraak. Mijn inloopavond gaat naar een andere dag. Maar de raad praat binnenkort over West, en uw vergunning ligt nog steeds in behandeling."},
+				{"who": "st_diederik", "text": "Wat plakt er aan mijn schoen?"},
 				{"who": "boone", "text": "Dat is Hoogland, Diederik. Dat gaat er niet meer af."},
 				{"who": "kenn", "text": "Paar nummer vier. Ik houd het bij op een lijstje."}
 			]
 		},
 		{
+			"id": "story_council",
+			"chain": "story",
+			"order": 25,
+			"title": "Inspreken",
+			"summary": "De gemeenteraad praat over Plan West. Breng alle bewijzen op tijd naar het stadhuis en spreek in.",
+			"requires": ["story_17"],
+			"requires_flags": [],
+			"start": {"person": "st_bep"},
+			"reward": {"euros": 225},
+			"intro": [
+				{"who": "st_bep", "text": "Vanavond praat de gemeenteraad over Plan West. Iedereen mag inspreken. Drie minuten, en geen seconde langer."},
+				{"who": "st_bep", "text": "Ik neem de handtekeningen mee. Haal jij de windmeting bij Mitch, de rivierkaart bij Alesha en het plan van Yusuf en mij in Nieuwland."},
+				{"who": "boone", "text": "Moet jij niet inspreken? Jij bent de voorzitter."},
+				{"who": "st_bep", "text": "Ik ben voorzitter. Ik zit voor. Jij spreekt. Ik heb je al op de lijst gezet, met je naam goed gespeld."}
+			],
+			"steps": [
+				{
+					"type": "talk",
+					"text": "Haal de windmeting op bij Mitch op de Koop",
+					"person": "mitch",
+					"give": {"wind_report": 1},
+					"lines": [
+						{"who": "mitch", "text": "Hier. Alles in een mapje, met een grafiek. Een zuchtje op West, echte wind bij het industrieterrein."},
+						{"who": "lusanne", "text": "Hij heeft de wind gemeten. Ik heb de grafiek leesbaar gemaakt."}
+					]
+				},
+				{
+					"type": "talk",
+					"text": "Haal de rivierkaart op bij Alesha op de Bik",
+					"person": "alesha",
+					"give": {"river_map": 1},
+					"lines": [{"who": "alesha", "text": "De kaart met de Eem erop. Ik heb de rivier extra dik gemaakt. Voor de mensen achterin."}]
+				},
+				{
+					"type": "talk",
+					"text": "Haal het plan van Yusuf en Bep op in Nieuwland",
+					"person": "yusuf",
+					"give": {"west_plan": 1},
+					"lines": [
+						{"who": "yusuf", "text": "Het plan van Bep en mij. Een plek naast de bestaande begraafplaats, rustig en waardig. Met de families besproken."},
+						{"who": "yusuf", "text": "Ik kom vanavond ook. Ik zit achterin. Als het te laat begint, ga ik voorin zitten."}
+					]
+				},
+				{
+					"type": "race",
+					"points": [
+						[-506.9, -1609.0],
+						[-600.4, -1511.7],
+						[-705, -1337],
+						[-605, -918],
+						[-544.2, -655.8],
+						[-559.9, -364.5],
+						[-555.7, -66.7],
+						[-485.4, 224.9],
+						[-444.2, 521.7],
+						[-266.2, 588.1],
+						[-159, 799.7],
+						[-53.1, 944.9],
+						[-8.6, 1161.7],
+						[5.9, 1384.4],
+						[0.7, 1593.1],
+						[-162.4, 1948.0]
+					],
+					"seconds": 420,
+					"vehicle": "car",
+					"radius": 14,
+					"text": "Rij via de N199 en de Hamseweg op tijd naar het stadhuis",
+					"lines": [{"who": "Bep (telefoon)", "text": "De raad begint om acht uur. Altijd op tijd. Net als ik. Rijden, en niet te hard."}]
+				},
+				{
+					"type": "work",
+					"text": "Spreek in bij de gemeenteraad (drie minuten)",
+					"at": "story_city_hall",
+					"seconds": 10,
+					"label": "Inspreken",
+					"radius": 6,
+					"lines": [
+						{"who": "Voorzitter van de raad", "text": "Dan geef ik het woord aan de volgende inspreker. U heeft drie minuten. De klok loopt."},
+						{"who": "boone", "text": "Goedenavond. Ik kom namens Hoogland. En namens Henk, die het zelf niet vraagt."},
+						{"who": "boone", "text": "Duizend handtekeningen. Een windmeting: op West waait het matig, bij het industrieterrein waait het echt."},
+						{"who": "boone", "text": "Een kaart met de Eem erop, die in het plan vergeten is. En een plan van Yusuf en Bep voor een goede plek voor de begraafplaats."},
+						{"who": "boone", "text": "Niemand in Hoogland is tegen een begraafplaats. We zijn ertegen dat er over ieders hoofd heen beslist wordt."},
+						{"who": "yusuf", "text": "Dat onderschrijf ik. Ook wij zijn nooit gevraagd."}
+					]
+				},
+				{
+					"type": "talk",
+					"text": "Leg de stukken op tafel bij Diederik",
+					"person": "st_diederik",
+					"take": {"wind_report": 1, "river_map": 1, "west_plan": 1},
+					"lines": [
+						{"who": "Voorzitter van de raad", "text": "Dank u. De raad stelt Plan West uit. We willen eerst met alle betrokkenen praten. Met allemaal."},
+						{"who": "st_diederik", "text": "Uitstel. Prima. Maar zonder origineel briefje is dat feest van jullie geen afspraak. Het is een gewoonte."},
+						{"who": "boone", "text": "Een gewoonte van heel Hoogland, Diederik."},
+						{"who": "st_diederik", "text": "Gewoontes kun je afschaffen. Afspraken niet. Laat me het origineel zien, dan praten we verder."}
+					]
+				}
+			],
+			"outro": [
+				{"who": "st_bep", "text": "Uitstel. Dat is geen winst, maar ook geen verlies. Het is een komma."},
+				{"who": "boone", "text": "En nu?"},
+				{"who": "st_bep", "text": "Nu bereiden we het feest voor. Alleen dat briefje nog."},
+				{"who": "yusuf", "text": "Bep, u had gelijk. Ze begonnen precies op tijd."},
+				{"who": "st_bep", "text": "Ik had ook gebeld."}
+			]
+		},
+		{
 			"id": "story_18",
 			"chain": "story",
-			"order": 21,
+			"order": 26,
 			"title": "Tegenwind",
-			"summary": "De storm heeft het feestterrein omgegooid. Ruim op en regel een nieuwe tent.",
+			"summary": "Een storm heeft de feesttent bij Park Schothorst-Noord omgeblazen. Ruim op en regel een nieuwe tent.",
+			"requires": ["story_council"],
+			"requires_flags": [],
 			"start": {"person": "st_sjaan"},
 			"reward": {"euros": 250},
 			"intro": [
-				{"who": "st_sjaan", "text": "Boone, ga zitten. Nee, echt. Dit is geen koffiegesprek. Al is er wel koffie."},
-				{"who": "boone", "text": "De storm van vannacht. Zelfs Emmer was weg, dus ik vermoedde al iets."},
-				{"who": "st_sjaan", "text": "De feesttent staat er niet meer. Die is het laatst gezien boven de Hamseweg, en hij had haast."},
-				{"who": "boone", "text": "En het podium dat we met Pagga hebben gebouwd?"},
+				{"who": "st_sjaan", "text": "Ga zitten. Nee, echt. Dit is geen koffiegesprek. Al is er wel koffie."},
+				{"who": "boone", "text": "De storm van vannacht. Zelfs Emmer was weg, zei Henk."},
+				{"who": "st_sjaan", "text": "De feesttent op het veld bij Park Schothorst-Noord ligt plat. De verhuurder had hem al neergezet. Het dak is het laatst gezien boven de Hamseweg, en het had haast."},
+				{"who": "boone", "text": "En het podium van pallets?"},
 				{"who": "st_sjaan", "text": "Dat ligt er nog. Alleen andersom. Maar Teun zat vanochtend gewoon op zijn bankje, hoor."},
-				{"who": "st_sjaan", "text": "Windkracht tien, en hij houdt dat ding vast alsof er goud onder zit. Ga maar kijken op de wei."}
+				{"who": "st_sjaan", "text": "Windkracht tien, en hij houdt dat ding vast alsof er goud onder zit. Ga maar kijken op het veld."}
 			],
 			"steps": [
-				{"type": "goto", "at": [-1262, 650], "radius": 8, "text": "Ga naar de feestwei aan de Droevendalsesteeg"},
+				{"type": "goto", "at": "fest_field", "radius": 15, "text": "Ga naar het veld bij Park Schothorst-Noord", "flags": ["fest_storm"]},
 				{
 					"type": "collect",
 					"item": "tent_pole",
-					"at": [[-1250, 655], [-1205, 655], [-1235, 630], [-1200, 670], [-1250, 690]],
+					"at": ["fest_tent", "fest_stage", "fest_tables", "fest_bar", "fest_back_fence"],
 					"label": "Tentstok",
 					"text": "Raap de 5 tentstokken op",
 					"lines": [
-						{"who": "boone", "text": "Ach nee. Twintig borden plat, het podium op zijn kop en een koe met een slinger om."},
+						{"who": "boone", "text": "Ach nee. De tent plat, het podium op zijn kop en de borden in de bosjes."},
 						{"who": "boone", "text": "Goed. Niet piepen. Eerst de stokken."}
 					]
 				},
 				{
 					"type": "work",
-					"at": [-1222, 668],
+					"at": "fest_stage",
 					"seconds": 7,
 					"label": "Podium rechtzetten",
 					"text": "Zet het podium weer rechtop",
@@ -707,10 +977,7 @@
 					"lines": [
 						{"who": "st_sjaan", "text": "Ik heb het verhuurbedrijf gebeld. Er is nog een tent. Ze willen 150 euro, en wel nu."},
 						{"who": "boone", "text": "Dat is zowat alles uit het potje voor de worst."},
-						{
-							"who": "st_sjaan",
-							"text": "Kom je tekort? De Bertha's geven melk en ik koop je oogst. De tent blijft zo lang voor je staan."
-						}
+						{"who": "st_sjaan", "text": "Kom je tekort? De Bertha's geven melk en ik koop je oogst. De tent blijft zo lang voor je staan."}
 					]
 				},
 				{
@@ -718,11 +985,11 @@
 					"person": "wouter",
 					"text": "Wouter heeft gebeld. Ga bij hem langs",
 					"lines": [
-						{"who": "wouter", "text": "Boone, ik keek vanmorgen uit mijn raam en toen keek er een tent terug."},
-						{"who": "boone", "text": "Een tent?"},
-						{"who": "wouter", "text": "Wit. Groot. Hij zwaaide. Daarna is hij om de hoek gaan liggen, aan de Molenweg."},
-						{"who": "boone", "text": "Ik heb net een nieuwe betaald, Vis."},
-						{"who": "wouter", "text": "Dan heb je er nu twee. Dat noem ik voorbereid op Nederland."}
+						{"who": "wouter", "text": "Ik keek vanmorgen uit mijn raam en toen keek er een tentdak terug."},
+						{"who": "boone", "text": "Een tentdak?"},
+						{"who": "wouter", "text": "Paars. Groot. Het zwaaide. Daarna is het om de hoek gaan liggen, aan de Molenweg."},
+						{"who": "boone", "text": "Ik heb net een nieuwe tent betaald, Vis."},
+						{"who": "wouter", "text": "Dan heb je er nu anderhalf. Dat noem ik voorbereid op Nederland."}
 					]
 				},
 				{"type": "collect", "item": "tent_cloth", "at": [[168.5, 932.5]], "label": "Tentdoek", "text": "Haal het tentdoek op bij de Molenweg"},
@@ -731,7 +998,7 @@
 					"person": "rosan",
 					"text": "Rosan vraagt of je langs de Sportlaan komt",
 					"lines": [
-						{"who": "rosan", "text": "Boone, niks zeggen. Alleen deze pot aannemen. Hij is heel Hoogland rond geweest."},
+						{"who": "rosan", "text": "Niks zeggen. Alleen deze pot aannemen. Hij is heel Hoogland rond geweest."},
 						{"who": "boone", "text": "Er staat 'voor de tent' op. Rosan, dat kan ik niet..."},
 						{"who": "rosan", "text": "Jawel, dat kun je heel goed. Je handen eromheen en dan 'dank je wel' zeggen."},
 						{"who": "hanna", "text": "Ik heb er een knoop in gedaan. Een rode. Voor Annie."},
@@ -741,7 +1008,7 @@
 			],
 			"outro": [
 				{"who": "boone", "text": "Ik dacht vanmorgen dat het klaar was. Dat Diederik niet eens meer iets hoefde te doen."},
-				{"who": "jorrit", "text": "Een tent kan omwaaien, Boone. Een dorp niet. Daar zitten te veel mensen aan vast."},
+				{"who": "jorrit", "text": "Een tent kan omwaaien. Een dorp niet. Daar zitten te veel mensen aan vast."},
 				{"who": "rosan", "text": "Tel maar na. Er zit meer in dan die tent heeft gekost."},
 				{"who": "jorrit", "text": "En iemand heeft er een bonnetje van Peut bij gedaan. Er staat: hulp gevraagd, hulp gekregen."}
 			]
@@ -749,14 +1016,16 @@
 		{
 			"id": "story_19",
 			"chain": "story",
-			"order": 22,
+			"order": 27,
 			"title": "De avond ervoor",
-			"summary": "Maak de feestwei klaar voor de Hooglandse Boerendag.",
+			"summary": "Bouw het feestterrein bij Park Schothorst-Noord op voor het Dorpsfeest Hoogland.",
+			"requires": ["story_18"],
+			"requires_flags": [],
 			"start": {"person": "alesha"},
-			"reward": {"euros": 150},
+			"reward": {"euros": 150, "flags": ["fest_built"]},
 			"intro": [
-				{"who": "alesha", "text": "Morgen, Boone. Morgen! Ik heb een lijst gemaakt. En een lijst van wat er nog op de lijst moet."},
-				{"who": "kenn", "text": "Slingers hangen, banken van stro, bloemen op het podium, lampjes testen."},
+				{"who": "alesha", "text": "Morgen begint het Dorpsfeest. Morgen! Ik heb een lijst gemaakt. En een lijst van wat er nog op de lijst moet."},
+				{"who": "kenn", "text": "De paarse tent, de poort, de picknicktafels, de dranghekken. En hooibalen van Henk, om op te zitten."},
 				{"who": "boone", "text": "En het Dorpsbriefje?"},
 				{"who": "alesha", "text": "Dat staat bovenaan, met een vraagteken. Bep heeft zelfs onder haar eigen kat gekeken."},
 				{"who": "kenn", "text": "Teun zegt alleen: 'rustig maar, ik zit er bovenop'. Daar werden we niet veel wijzer van."},
@@ -776,7 +1045,7 @@
 					"person": "rosan",
 					"text": "Haal het belangrijke iets op bij Rosan",
 					"lines": [
-						{"who": "hanna", "text": "Boone! Ik heb de poster gemaakt. Dit is Bertha 7. Dit is Annie. En dit ben jij, met een trekker."},
+						{"who": "hanna", "text": "Ik heb de poster gemaakt! Dit is Bertha 7. Dit is Annie. En dit ben jij, met Henk en een trekker."},
 						{"who": "boone", "text": "Prachtig. En wat zijn al die stippen?"},
 						{"who": "hanna", "text": "Dat zijn de lampjes. En die ene grote is de maan, maar die hoef je niet op te hangen."},
 						{"who": "rosan", "text": "Hugo heeft ook meegedaan. Die vlek rechtsonder is zijn handtekening."},
@@ -784,7 +1053,7 @@
 						{"who": "hanna", "text": "Wel welterusten zeggen tegen de koeien, hoor."}
 					]
 				},
-				{"type": "goto", "at": [-887, 552], "radius": 10, "vehicle": "tractor", "text": "Rij met Annie naar de coöperatie voor het stro"},
+				{"type": "goto", "at": [-887, 552], "radius": 10, "vehicle": "tractor", "text": "Rij met Annie naar de coöperatie voor de balen"},
 				{
 					"type": "collect",
 					"item": "straw_bale",
@@ -793,32 +1062,73 @@
 					"text": "Laad de 4 strobalen langs de weg",
 					"lines": [{"who": "st_sjaan", "text": "De balen liggen klaar langs de weg. Zodra er iemand op zit, heet het een bank. Niet voeren dus."}]
 				},
-				{"type": "deliver", "item": "straw_bale", "count": 4, "at": [-1262, 650], "radius": 8, "text": "Breng het stro naar de feestwei"},
 				{
 					"type": "deliver",
-					"item": "flowers",
-					"count": 3,
-					"at": [-1222, 668],
-					"text": "Zet de bloemen bij het podium",
+					"item": "straw_bale",
+					"count": 4,
+					"at": "fest_field",
+					"radius": 15,
+					"text": "Breng het stro met Annie naar het veld bij Park Schothorst-Noord",
+					"lines": [{"who": "boone", "text": "Rustig aan, Annie. Het is een eind, maar morgen zit heel Hoogland op deze balen."}]
+				},
+				{
+					"type": "work",
+					"at": "fest_tent",
+					"seconds": 8,
+					"label": "Tent opzetten",
+					"text": "Zet de paarse feesttent op",
 					"lines": [
-						{"who": "roy", "text": "De banken staan! Ik heb ze alle vier getest. Een half uur lang. Zeer degelijk."},
-						{"who": "michelle", "text": "Hij lag te slapen, Boone."}
+						{"who": "roy", "text": "Vier punten, vier vlaggetjes, een heleboel touw. Wie heeft de gebruiksaanwijzing?"},
+						{"who": "michelle", "text": "Jij gebruikt nooit een gebruiksaanwijzing."},
+						{"who": "roy", "text": "Daarom vraag ik het ook. Dan weet ik wat ik niet doe."}
 					]
 				},
 				{
 					"type": "work",
-					"at": [-1250, 655],
+					"at": "fest_gate",
+					"seconds": 5,
+					"label": "Poort neerzetten",
+					"text": "Zet de toegangspoort neer",
+					"lines": [{"who": "esmee", "text": "Rood-wit geblokte palen en een rood spandoek. Dorpsfeest Hoogland. Hij hangt recht. Echt waar. Bijna."}]
+				},
+				{
+					"type": "work",
+					"at": "fest_tables",
+					"seconds": 5,
+					"label": "Tafels neerzetten",
+					"text": "Zet de picknicktafels neer",
+					"lines": [
+						{"who": "ali", "text": "Catering 't Toetje staat ernaast. Morgen friet voor heel Hoogland. Overmorgen ook, als het meezit."},
+						{"who": "boone", "text": "Ali! Kom je ook helpen?"},
+						{"who": "ali", "text": "Ik help door er te staan. Wie friet ruikt, gaat vanzelf sneller sjouwen."}
+					]
+				},
+				{"type": "work", "at": "fest_back_fence", "seconds": 5, "label": "Hekken plaatsen", "text": "Zet de dranghekken neer aan de achterkant"},
+				{
+					"type": "deliver",
+					"item": "flowers",
+					"count": 3,
+					"at": "fest_stage",
+					"text": "Zet de bloemen bij het podium",
+					"lines": [
+						{"who": "roy", "text": "De balen liggen! Ik heb ze alle vier getest. Een half uur lang. Zeer degelijk."},
+						{"who": "michelle", "text": "Hij lag te slapen."}
+					]
+				},
+				{
+					"type": "work",
+					"at": "fest_bar",
 					"seconds": 6,
 					"label": "Poster ophangen",
-					"text": "Hang de poster van Hanna op",
+					"text": "Hang de poster van Hanna op bij de bar",
 					"lines": [{"who": "cherly", "text": "Iets naar links. Nog iets. Nu naar rechts. Ja, daar hing hij net ook."}]
 				},
 				{
 					"type": "work",
-					"at": [-1235, 655],
+					"at": "fest_tent",
 					"seconds": 5,
 					"label": "Lampjes aansluiten",
-					"text": "Doe de lampjes aan",
+					"text": "Doe de lampjes in de tent aan",
 					"lines": [
 						{"who": "colin", "text": "Daar gaan ze. Driehonderd lampjes uit een doos. Als het goed is, in de goede volgorde."},
 						{"who": "jurn", "text": "Wat is de goede volgorde dan?"},
@@ -827,71 +1137,35 @@
 				}
 			],
 			"outro": [
-				{"who": "esmee", "text": "Oh. Kijk nou. De hele wei."},
-				{"who": "boone", "text": "Toen ik hier aankwam, stond er een schuur met een gat in het dak. Meer niet."},
-				{"who": "jorrit", "text": "En nu staat er een schuur met een gat in het dak, en wij."},
+				{"who": "esmee", "text": "Oh. Kijk nou. Het hele veld."},
+				{"who": "boone", "text": "Toen ik Henk de sleutels bracht, had hij een schuur met een gat in het dak. Meer niet."},
+				{"who": "jorrit", "text": "En nu staat er een feesttent, en wij."},
 				{"who": "wouter", "text": "Even zegt niemand iets. Dat maken we niet vaak mee."},
-				{"who": "Bertha 7", "text": "Boe."},
-				{"who": "boone", "text": "O ja. Welterusten, Bertha. Van Hanna."}
+				{"who": "henk", "text": "Ik heb niks gevraagd. Dat wil ik wel even gezegd hebben. Maar het is mooi."},
+				{"who": "boone", "text": "Nu nog welterusten zeggen tegen de koeien. Van Hanna."}
 			]
 		},
 		{
 			"id": "story_20",
 			"chain": "story",
-			"order": 23,
-			"title": "De Hooglandse Boerendag",
-			"summary": "De grote dag. Vind het Dorpsbriefje en red Hoogland-West.",
-			"start": {"at": [-1190, 772], "who": "Bertha 7"},
-			"reward": {"euros": 750, "flags": ["west_saved"]},
+			"order": 28,
+			"title": "De koektrommel",
+			"summary": "Diederik eist het originele Dorpsbriefje. Ome Teun zit er al jaren bovenop.",
+			"requires": ["story_19"],
+			"requires_flags": [],
+			"start": {"person": "st_teun"},
+			"reward": {"euros": 300},
 			"intro": [
-				{"who": "Bertha 7", "text": "Boe."},
-				{"who": "boone", "text": "Ja, ik ben wakker. Ik ben al wakker sinds jij gisteren boe zei."},
-				{"who": "jorrit", "text": "Boone! Er staat een rij tot aan de Coelhorsterweg, en het is nog niet eens begonnen!"},
-				{"who": "rick", "text": "Het podium staat, de worst is warm en het brood van jouw graan is bijna op."},
-				{"who": "boone", "text": "Dan eerst het belangrijkste. Een Boerendag begint met melken."}
+				{"who": "st_teun", "text": "Je kijkt alsof Bertha 7 op je voet staat. Zeg het maar tegen het bankje. Ik luister toevallig mee."},
+				{"who": "Bep (telefoon)", "text": "Diederik eist het originele Dorpsbriefje. Vandaag nog, op het stadhuis. Anders geen vergunning en geen feest."},
+				{"who": "boone", "text": "En niemand weet waar het is."},
+				{"who": "st_teun", "text": "Dat heb ik toch gezegd. Ergens veilig. Ik zit er al jaren bovenop."},
+				{"who": "boone", "text": "Al die tijd? En dat zeg je nu pas?"},
+				{"who": "st_teun", "text": "Niemand vroeg of ik wilde opstaan. Ze vroegen alleen waar het lag."},
+				{"who": "boone", "text": "Ome Teun. Wil je alsjeblieft opstaan?"},
+				{"who": "st_teun", "text": "Voor Hoogland wel. Even geduld. Deze knieën hebben een aanloop nodig."}
 			],
 			"steps": [
-				{
-					"type": "event",
-					"event": "cow_milked",
-					"text": "Melk een koe voor het publiek",
-					"lines": [{"who": "roy", "text": "Dames en heren, stilte alstublieft! De eerste melk van de Hooglandse Boerendag!"}]
-				},
-				{
-					"type": "goto",
-					"at": [-1262, 650],
-					"radius": 8,
-					"text": "Ga naar de ingang van de feestwei",
-					"lines": [{"who": "michelle", "text": "Een applaus voor Bertha 7! En een klein applausje voor Boone, die hield de emmer vast."}]
-				},
-				{
-					"type": "work",
-					"at": [-1222, 668],
-					"seconds": 4,
-					"label": "Boerendag openen",
-					"text": "Open de Boerendag op het podium",
-					"lines": [
-						{"who": "boone", "text": "Beste mensen. Ik ben niet zo van de toespraken. Maar dit land wel, dus luister maar even."},
-						{"who": "boone", "text": "Hoor je dat? Precies. Geen vrachtwagens. Alleen een koe, een leeuwerik en Roy met een microfoon."},
-						{"who": "st_diederik", "text": "Een ontroerend moment. Het spijt me dat ik moet storen, meneer Boom."},
-						{"who": "st_diederik", "text": "Het Dorpsbriefje. Zonder origineel is het een verhaal. En de raad beslist vandaag nog."},
-						{"who": "alesha", "text": "Wacht. 'Rustig maar, ik zit er bovenop.' Boone... waar zit Teun altijd bovenop?"},
-						{"who": "boone", "text": "O nee. O, die eigenwijze oude... Houd ze bezig, Ed! Ik ben zo terug!"}
-					]
-				},
-				{
-					"type": "talk",
-					"person": "st_teun",
-					"text": "Rij naar ome Teun op zijn bankje",
-					"lines": [
-						{"who": "boone", "text": "Ome Teun! Het Dorpsbriefje. Waar heb je het gelaten?"},
-						{"who": "st_teun", "text": "Dat heb ik toch gezegd. Ergens veilig. Ik zit er al jaren bovenop."},
-						{"who": "boone", "text": "Al die tijd? En dat zeg je nu pas?"},
-						{"who": "st_teun", "text": "Niemand vroeg of ik wilde opstaan. Ze vroegen alleen waar het lag."},
-						{"who": "boone", "text": "Ome Teun. Wil je alsjeblieft opstaan?"},
-						{"who": "st_teun", "text": "Voor Hoogland wel. Even geduld. Deze knieën hebben een aanloop nodig."}
-					]
-				},
 				{
 					"type": "work",
 					"at": [445, -354],
@@ -904,6 +1178,14 @@
 					]
 				},
 				{
+					"type": "collect",
+					"item": "cookie_tin",
+					"at": [445, -354],
+					"label": "Koektrommel",
+					"text": "Pak de koektrommel onder de plank",
+					"lines": [{"who": "boone", "text": "Een koektrommel met een briefje. En een heel oud koekje. Dat laten we zitten."}]
+				},
+				{
 					"type": "race",
 					"points": [
 						[456.6, -221.8],
@@ -911,80 +1193,474 @@
 						[38.8, -24.0],
 						[-80.8, 198.1],
 						[-217.1, 502.0],
-						[-339.6, 620.8],
-						[-700.0, 589.8],
-						[-1029.9, 516.1],
-						[-1268.3, 650.1]
+						[-266.2, 588.1],
+						[-159, 799.7],
+						[-53.1, 944.9],
+						[-8.6, 1161.7],
+						[5.9, 1384.4],
+						[0.7, 1593.1],
+						[-162.4, 1948.0]
 					],
-					"seconds": 300,
+					"seconds": 360,
 					"vehicle": "car",
 					"radius": 12,
-					"text": "Breng de koektrommel op tijd naar de feestwei",
-					"lines": [
-						{"who": "boone", "text": "Een koektrommel met een briefje. En een heel oud koekje. Dat laten we zitten."},
-						{"who": "st_teun", "text": "Rijden, jongen! Ik kom achter je aan. Bep heeft een fiets met een bagagedrager."}
-					]
+					"text": "Race met de koektrommel naar het stadhuis",
+					"lines": [{"who": "st_teun", "text": "Rijden, jongen! Ik kom achter je aan. Bep heeft een fiets met een bagagedrager."}]
 				},
 				{
-					"type": "work",
-					"at": [-1222, 668],
-					"seconds": 6,
-					"label": "Voorlezen",
-					"text": "Lees het Dorpsbriefje voor op het podium",
+					"type": "talk",
+					"text": "Laat Diederik het Dorpsbriefje zien",
+					"person": "st_diederik",
+					"take": {"cookie_tin": 1},
 					"lines": [
-						{"who": "boone", "text": "'Zolang Hoogland een Boerendag houdt, blijft West van gras, koe en klei. Getekend, alle boeren.'"},
-						{
-							"who": "st_bep",
-							"text": "En het is vandaag Boerendag. Dat kan ik vanaf hier zien. Punt 6 is aangenomen! En 4b ook, nu we toch bezig zijn."
-						},
-						{"who": "boone", "text": "Wacht, er staan namen onder. Teun. Sjaan. En hier: Klaas Grijpstaal, melkveehouder."},
-						{
-							"who": "st_diederik",
-							"text": "Dat... dat is mijn opa. Hij had een koe die altijd voor de deur stond. Je moest eerst knikken."
-						},
+						{"who": "boone", "text": "Diederik. Het origineel. Met stempel en handtekeningen. 'Zolang Hoogland elk jaar zijn Dorpsfeest houdt, blijft West van gras, koe en klei.'"},
+						{"who": "st_diederik", "text": "Laat zien. Echt papier. Echte stempel. Wat een... wat een gedoe."},
+						{"who": "boone", "text": "Wacht, er staan namen onder. Teun. Sjaan. En hier: Klaas, melkveehouder aan de Droevendalsesteeg."},
+						{"who": "st_diederik", "text": "Klaas? Dat... dat is mijn opa. Hij had een koe die altijd voor de deur stond. Je moest eerst knikken."},
 						{"who": "boone", "text": "Dan hoor jij hier ook, Diederik. Je was alleen even vergeten waar je vandaan kwam."},
-						{"who": "st_diederik", "text": "Het plan gaat van tafel. Alle elf hallen. Dank u, Boone."},
-						{"who": "boone", "text": "Zei je nou Boone?"}
+						{"who": "st_diederik", "text": "Plan West gaat van tafel. De vergunning komt rond. En ik heb te veel over ieders hoofd heen beslist. Dat ga ik anders doen."}
 					]
 				},
 				{
 					"type": "work",
-					"at": [-1205, 655],
-					"seconds": 8,
-					"label": "Kippenhok timmeren",
-					"text": "Timmer samen met Diederik aan hal 1",
+					"at": "story_city_hall",
+					"seconds": 4,
+					"label": "Handen schudden",
+					"radius": 6,
+					"text": "Schud Yusuf en Diederik de hand",
 					"lines": [
-						{"who": "st_diederik", "text": "Maar wat doe ik nu met al die tekeningen?"},
-						{"who": "boone", "text": "Bouw er eentje. Een kleine. Van hout en gaas, met een trapje. De kippen zoeken nog iets."},
-						{"who": "st_diederik", "text": "Een distributiehal. Voor eieren. Met een laadklep!"},
-						{"who": "kenn", "text": "De oranje paaltjes passen precies. En ik heb nog een bord over: 'NIET TE KOP'."}
-					]
-				},
-				{
-					"type": "goto",
-					"at": [-1235, 655],
-					"radius": 5,
-					"vehicle": "foot",
-					"text": "Kom bij de anderen onder de lampjes staan",
-					"lines": [
-						{"who": "jorrit", "text": "Hanna heeft thuis al een naam voor het kippenhok bedacht: Kiplekker. Daar is geen discussie over."},
-						{"who": "colin", "text": "Boone! Niet bewegen! De eerste! De eerste lamp doet het!"},
-						{
-							"who": "st_sjaan",
-							"text": "Diederik, hier heb je koffie. En klompen. Dat was je vijfde paar schoenen, jongen, het is genoeg."
-						}
+						{"who": "yusuf", "text": "Ik hoorde dat er een koektrommel op het stadhuis was. Dat wilde ik zien."},
+						{"who": "st_diederik", "text": "Yusuf. Ik had u eerder moeten bellen. Voor alles, eigenlijk."},
+						{"who": "yusuf", "text": "Dat klopt. Maar u belt nu. Bep en ik hebben een plek: naast de bestaande begraafplaats. Rustig, waardig, en met de families besproken."},
+						{"who": "st_diederik", "text": "Dan regel ik dat met de gemeente. Samen met u. In de goede volgorde. En de molens komen bij het industrieterrein, waar het echt waait."},
+						{"who": "st_bep", "text": "Ik notuleer. En ik ben buiten adem. Die fiets van mij heeft geen versnellingen."}
 					]
 				}
 			],
 			"outro": [
-				{"who": "st_teun", "text": "Ik gaf je een boerderij, Boone. Je hebt er een dorp omheen gezet. En nu wil ik zitten."},
-				{"who": "cherly", "text": "Er staat een strobaal voor je klaar, Teun. Eerste rang. Roy heeft hem getest."},
-				{"who": "esmee", "text": "Volgend jaar weer?"},
-				{"who": "boone", "text": "Volgend jaar weer. Dat moet zelfs, het staat op het briefje."},
-				{"who": "Iedereen", "text": "Hooi voor elkaar!"},
-				{"who": "jorrit", "text": "En morgen, Boone? Wat ga je morgen doen?"},
-				{"who": "boone", "text": "Melken. Maaien. Een rondje met Annie. Heel Hoogland ligt open en ik hoef nergens op tijd te zijn."},
-				{"who": "Bertha 7", "text": "Boe. (Het verhaal is klaar, het boerenleven gaat door. Ga lekker je eigen gang in Hoogland!)"}
+				{"who": "st_teun", "text": "Ik ben weer gaan zitten. Het bankje is nu gewoon een bankje. Het voelt een beetje leeg."},
+				{"who": "boone", "text": "Je krijgt de koektrommel terug, ome Teun. Zonder briefje."},
+				{"who": "st_teun", "text": "Met het koekje?"},
+				{"who": "boone", "text": "Dat koekje laten we zitten."},
+				{"who": "Henk (telefoon)", "text": "Ik hoor het net van Sjaan. Is het waar? Mag West blijven?"},
+				{"who": "boone", "text": "West blijft, Henk. En morgen begint het Dorpsfeest."},
+				{"who": "Henk (telefoon)", "text": "Dank je. Zo. Dat heb ik gezegd. Schrijf het niet op."}
+			]
+		},
+		{
+			"id": "story_fest1",
+			"chain": "story",
+			"order": 29,
+			"title": "Avond 1: Hesje aan",
+			"summary": "Jij, Willem en Robert zijn de beveiliging op de eerste avond van het Dorpsfeest. Drink niets.",
+			"requires": ["story_20"],
+			"requires_flags": [],
+			"start": {"person": "robert"},
+			"reward": {"euros": 250},
+			"intro": [
+				{"who": "robert", "text": "Goedenavond. Het Dorpsfeest begint. Twee avonden. En ik heb te weinig mensen."},
+				{"who": "robert", "text": "Jij bent vanavond beveiliging. Er loopt nog iemand mee. Die heeft zich een uur te vroeg gemeld."},
+				{"who": "boone", "text": "Beveiliging? Ik? En wat drink ik dan vanavond?"},
+				{"who": "robert", "text": "Water. En als je dorst hebt: nog meer water. Eén glas bier en ik ruik het. Dan sta je buiten en ben ik heel teleurgesteld."},
+				{"who": "robert", "text": "Hier is je hesje. Geel. Daar zien ze je in het donker, en je kijkt er meteen strenger door. Kom naar de poort."}
+			],
+			"steps": [
+				{
+					"type": "talk",
+					"text": "Meld je bij Robert bij de poort",
+					"person": "robert",
+					"lines": [
+						{"who": "robert", "text": "Hesje aan. Staat je goed. Een beetje streng, precies genoeg."},
+						{"who": "jurn", "text": "Rustig blijven, vriendelijk blijven, en als het moet: tillen."},
+						{"who": "robert", "text": "Dat laatste liever niet. Maar het klopt. Willem loopt rond, jij begint bij de poort. Ik zie alles."}
+					],
+					"if_hero": {
+						"jurn": {
+							"lines": [
+								{"who": "robert", "text": "Hesje aan. Staat je goed. Een beetje streng, precies genoeg."},
+								{"who": "colin", "text": "Rustig blijven, vriendelijk blijven, en als het moet: tillen."},
+								{"who": "robert", "text": "Dat laatste liever niet. Maar het klopt. Colin loopt rond, jij begint bij de poort. Ik zie alles."}
+							]
+						}
+					}
+				},
+				{
+					"type": "event",
+					"text": "Controleer de polsbandjes bij de poort",
+					"event": "minigame_won",
+					"match": {"game": "wristbands"},
+					"minigame": "wristbands",
+					"at": "fest_gate",
+					"radius": 4,
+					"lines": [{"who": "robert", "text": "Bandje, leeftijd, en geen eigen drank mee. Twijfel je? Dan vraag je het gewoon. Vriendelijk."}]
+				},
+				{
+					"type": "event",
+					"text": "Ruzie bij de bar over een omgestoten biertje. Ga erheen",
+					"event": "minigame_won",
+					"match": {"game": "calm_down"},
+					"minigame": "calm_down",
+					"params": {"case": "beer"},
+					"at": "fest_bar",
+					"radius": 4,
+					"lines": [
+						{"who": "Bezoeker in een geruite blouse", "text": "Hij stootte mijn bier om!"},
+						{"who": "Bezoeker met een zonnebril", "text": "Hij stond in de weg van mijn elleboog!"}
+					]
+				},
+				{
+					"type": "event",
+					"text": "Iemand klimt in de paal van de tent. Praat hem naar beneden",
+					"event": "minigame_won",
+					"match": {"game": "calm_down"},
+					"minigame": "calm_down",
+					"params": {"case": "pole"},
+					"at": "fest_tent",
+					"radius": 4,
+					"lines": [{"who": "jurn", "text": "Ik hou de ladder vast. Jij praat. Ik ben meer van het tillen."}],
+					"if_hero": {
+						"jurn": {"lines": [{"who": "colin", "text": "Ik hou de ladder vast. Jij praat. Ik ben meer van het vasthouden."}]}
+					}
+				},
+				{
+					"type": "event",
+					"text": "Een groepje klimt over het hek aan de achterkant. Stuur ze naar de poort",
+					"event": "minigame_won",
+					"match": {"game": "calm_down"},
+					"minigame": "calm_down",
+					"params": {"case": "fence"},
+					"at": "fest_back_fence",
+					"radius": 4,
+					"lines": [{"who": "robert", "text": "Achterkant. Een groepje met een ladder. Stuur ze vriendelijk naar de poort. Met een bandje is de poort gratis."}]
+				},
+				{
+					"type": "event",
+					"text": "Twee buren hebben ruzie over het mooiste wijkbord",
+					"event": "minigame_won",
+					"match": {"game": "calm_down"},
+					"minigame": "calm_down",
+					"params": {"case": "signs"},
+					"at": "fest_tables",
+					"radius": 4,
+					"lines": [
+						{"who": "Buurman uit Nieuwland", "text": "Ons wijkbord is het mooiste. Er staat een waterjuffer op."},
+						{"who": "Buurman uit Hoogland", "text": "Op het onze staat een koe. Een koe wint altijd."}
+					]
+				},
+				{
+					"type": "talk",
+					"text": "Kenn danst op de tafels. Praat hem er vriendelijk af",
+					"person": "kenn",
+					"lines": [
+						{"who": "kenn", "text": "Daar is de beveiliging! Kom erbij! Deze tafel is het beste podium van Hoogland!"},
+						{"who": "boone", "text": "Mark, een tafel is om aan te zitten. Kom je eraf?"},
+						{"who": "kenn", "text": "Nog één liedje! Over Annie! Annie doet het altijd..."},
+						{"who": "Iedereen", "text": "...behalve als ze het niet doet!"},
+						{"who": "kenn", "text": "Ze zingen mee! Goed, goed. Ik kom. Maar ik zwaai wel naar iedereen."}
+					],
+					"if_hero": {
+						"kenn": {
+							"person": "mitch",
+							"text": "Mitch danst op de tafels. Praat hem er vriendelijk af",
+							"lines": [
+								{"who": "mitch", "text": "Daar is de beveiliging! Kom erbij! Vanaf deze tafel zie je precies waar de wind vandaan komt!"},
+								{"who": "boone", "text": "Miettch, een tafel is om aan te zitten. Kom je eraf?"},
+								{"who": "mitch", "text": "Nog één liedje! Over het weer! Morgen wordt het..."},
+								{"who": "Iedereen", "text": "...droog, met af en toe een buitje!"},
+								{"who": "mitch", "text": "Ze zingen mee! Goed, goed. Ik kom. Maar ik zwaai wel naar iedereen."}
+							]
+						}
+					}
+				},
+				{
+					"type": "event",
+					"text": "Breng Kenn naar de uitgang. Hij wil steeds terug naar de tafel",
+					"event": "kenn_escorted",
+					"escort": "kenn",
+					"at": "fest_exit",
+					"radius": 5,
+					"lines": [{"who": "kenn", "text": "Waar gaan we heen? Is daar ook een tafel? Hallo Hoogland!"}],
+					"if_hero": {
+						"kenn": {
+							"escort": "mitch",
+							"text": "Breng Mitch naar de uitgang. Hij wil steeds terug naar de tafel",
+							"lines": [{"who": "mitch", "text": "Waar gaan we heen? Waait het daar lekker? Hallo Hoogland!"}]
+						}
+					}
+				},
+				{
+					"type": "talk",
+					"text": "Breng verslag uit bij Robert",
+					"person": "robert",
+					"lines": [
+						{"who": "alesha", "text": "Kom maar, Kenn. De bakfiets staat klaar. Taxi Alesha rijdt alleen naar huis."},
+						{"who": "kenn", "text": "Was het een mooi feest?"},
+						{"who": "alesha", "text": "Het is nog niet eens afgelopen. Morgen nog een avond. Instappen."},
+						{"who": "robert", "text": "Een uur. De tent gaat dicht. Alles rustig, niemand boos, iedereen thuis."},
+						{"who": "robert", "text": "Rustig avondje. Dat zeg ik nooit."}
+					],
+					"if_hero": {
+						"kenn": {
+							"lines": [
+								{"who": "lusanne", "text": "Kom maar, Mitch. De bakfiets staat klaar. Taxi Lusanne rijdt alleen naar huis."},
+								{"who": "mitch", "text": "Was het een mooi feest?"},
+								{"who": "lusanne", "text": "Het is nog niet eens afgelopen. Morgen nog een avond. Instappen."},
+								{"who": "robert", "text": "Een uur. De tent gaat dicht. Alles rustig, niemand boos, iedereen thuis."},
+								{"who": "robert", "text": "Rustig avondje. Dat zeg ik nooit."}
+							]
+						}
+					}
+				}
+			],
+			"outro": [
+				{"who": "robert", "text": "Dat hesje mag je houden. Morgen ben je gast. Dan mag je alles wat ik vanavond niet mocht zien."},
+				{"who": "boone", "text": "Dus morgen mag ik op de tafel?"},
+				{"who": "robert", "text": "Dat heb ik niet gezegd. Maar ik kijk morgen wel heel vaak de andere kant op."}
+			]
+		},
+		{
+			"id": "story_fest2",
+			"chain": "story",
+			"pass_out": "finish",
+			"order": 30,
+			"title": "Avond 2: Proost op West",
+			"summary": "De laatste avond van het Dorpsfeest. Vanavond ben jij gast: feesten, proosten en dansen.",
+			"requires": ["story_fest1"],
+			"requires_flags": [],
+			"start": {"person": "henk"},
+			"reward": {"euros": 750, "flags": ["west_saved"]},
+			"intro": [
+				{"who": "henk", "text": "Vanavond geen hesje. Vanavond ben jij gast. Net als ik. Nou ja, ik moet een speech houden."},
+				{"who": "boone", "text": "Jij? Een speech?"},
+				{"who": "henk", "text": "Ik zie er meer tegen op dan tegen tien koeien die tegelijk gemolken willen worden. Maar het moet. Ik heb iets te zeggen."},
+				{"who": "henk", "text": "Trek iets feestelijks aan en kom naar het veld. Laat de auto staan. Lopen, fietsen, of die scooter van je."}
+			],
+			"steps": [
+				{"type": "goto", "at": "fest_gate", "radius": 8, "vehicle": "foot", "text": "Ga naar het Dorpsfeest en loop door de poort (laat de auto thuis)"},
+				{
+					"type": "collect",
+					"item": "beer_round",
+					"at": "fest_bar",
+					"label": "Rondje",
+					"text": "Haal een rondje bij de bar",
+					"lines": [{"who": "ali", "text": "Een rondje voor de tafel van de vrienden? Komt eraan. Het eerste is van mij. Daarna zijn zaken weer zaken."}]
+				},
+				{"type": "deliver", "item": "beer_round", "count": 1, "at": "fest_tables", "radius": 4, "text": "Breng het rondje naar de tafel van je vrienden, zonder te morsen"},
+				{
+					"type": "talk",
+					"text": "Proost met ome Teun",
+					"person": "st_teun",
+					"lines": [
+						{"who": "st_teun", "text": "Ik heb een stoel gekregen. Een echte, met een kussen. Ik ga er straks misschien zelfs af."},
+						{"who": "boone", "text": "Proost, ome Teun. Op het bankje."},
+						{"who": "st_teun", "text": "Op het bankje. En op Henk, die nu eindelijk hulp heeft. Dat heb ik geregeld, dat mag je best weten."}
+					]
+				},
+				{
+					"type": "talk",
+					"text": "Proost met Bep",
+					"person": "st_bep",
+					"lines": [
+						{"who": "st_bep", "text": "Ik heb het feest gisteren geopend om acht uur precies. Er was nog bijna niemand. Prachtig."},
+						{"who": "boone", "text": "Proost, Bep. Op de notulen."},
+						{"who": "st_bep", "text": "Op de notulen. Yusuf was er trouwens wel, om tien voor. Ik heb het genoteerd."}
+					]
+				},
+				{
+					"type": "talk",
+					"text": "Proost met Yusuf",
+					"person": "yusuf",
+					"lines": [
+						{"who": "yusuf", "text": "Proost. Op Hoogland, en op Nieuwland."},
+						{"who": "yusuf", "text": "Volgende week tekenen we met de gemeente voor de nieuwe plek. Iedereen is welkom, Diederik ook. Hij heeft beloofd dat hij op tijd komt."},
+						{"who": "boone", "text": "Begint het op tijd?"},
+						{"who": "yusuf", "text": "Natuurlijk. Bep zit voor."}
+					]
+				},
+				{
+					"type": "talk",
+					"text": "Proost met Henk en je vrienden",
+					"person": "henk",
+					"lines": [
+						{"who": "henk", "text": "Daar ben je. Pak een glas. Iedereen zit er al."},
+						{"who": "jorrit", "text": "Op de krijgsraad in de schuur. Met koekjes, gekeurd door Hanna."},
+						{"who": "wouter", "text": "Op de flyers aan de Hamseweg. Ik zag alles vanuit mijn raam."},
+						{"who": "rick", "text": "Op het podium van pallets. Een pallet met ambitie."},
+						{"who": "jurn", "text": "Op 'Henk blijft'. Twee woorden. Mijn beste werk."},
+						{"who": "colin", "text": "Op de lampjes. Ze doen het allemaal. Behalve de eerste."},
+						{"who": "roy", "text": "Op het bord. Niet te koop. Met de O er los bij."},
+						{"who": "kenn", "text": "Op Annie, die die fluistertractor heeft verslagen!"},
+						{"who": "mitch", "text": "Op de wind. Die waaide precies goed."},
+						{"who": "michelle", "text": "En op Bertha 7, die overal nee tegen zei."},
+						{"who": "henk", "text": "Op Bertha 7."},
+						{"who": "Iedereen", "text": "Hooi voor elkaar!"}
+					],
+					"if_hero": {
+						"jorrit": {
+							"lines": [
+								{"who": "henk", "text": "Daar ben je. Pak een glas. Iedereen zit er al."},
+								{"who": "wouter", "text": "Op de flyers aan de Hamseweg. Ik zag alles vanuit mijn raam."},
+								{"who": "rick", "text": "Op het podium van pallets. Een pallet met ambitie."},
+								{"who": "jurn", "text": "Op 'Henk blijft'. Twee woorden. Mijn beste werk."},
+								{"who": "colin", "text": "Op de lampjes. Ze doen het allemaal. Behalve de eerste."},
+								{"who": "roy", "text": "Op het bord. Niet te koop. Met de O er los bij."},
+								{"who": "kenn", "text": "Op Annie, die die fluistertractor heeft verslagen!"},
+								{"who": "mitch", "text": "Op de wind. Die waaide precies goed."},
+								{"who": "michelle", "text": "En op Bertha 7, die overal nee tegen zei."},
+								{"who": "henk", "text": "Op Bertha 7."},
+								{"who": "Iedereen", "text": "Hooi voor elkaar!"}
+							]
+						},
+						"wouter": {
+							"lines": [
+								{"who": "henk", "text": "Daar ben je. Pak een glas. Iedereen zit er al."},
+								{"who": "jorrit", "text": "Op de krijgsraad in de schuur. Met koekjes, gekeurd door Hanna."},
+								{"who": "rick", "text": "Op het podium van pallets. Een pallet met ambitie."},
+								{"who": "jurn", "text": "Op 'Henk blijft'. Twee woorden. Mijn beste werk."},
+								{"who": "colin", "text": "Op de lampjes. Ze doen het allemaal. Behalve de eerste."},
+								{"who": "roy", "text": "Op het bord. Niet te koop. Met de O er los bij."},
+								{"who": "kenn", "text": "Op Annie, die die fluistertractor heeft verslagen!"},
+								{"who": "mitch", "text": "Op de wind. Die waaide precies goed."},
+								{"who": "michelle", "text": "En op Bertha 7, die overal nee tegen zei."},
+								{"who": "henk", "text": "Op Bertha 7."},
+								{"who": "Iedereen", "text": "Hooi voor elkaar!"}
+							]
+						},
+						"rick": {
+							"lines": [
+								{"who": "henk", "text": "Daar ben je. Pak een glas. Iedereen zit er al."},
+								{"who": "jorrit", "text": "Op de krijgsraad in de schuur. Met koekjes, gekeurd door Hanna."},
+								{"who": "wouter", "text": "Op de flyers aan de Hamseweg. Ik zag alles vanuit mijn raam."},
+								{"who": "jurn", "text": "Op 'Henk blijft'. Twee woorden. Mijn beste werk."},
+								{"who": "colin", "text": "Op de lampjes. Ze doen het allemaal. Behalve de eerste."},
+								{"who": "roy", "text": "Op het bord. Niet te koop. Met de O er los bij."},
+								{"who": "kenn", "text": "Op Annie, die die fluistertractor heeft verslagen!"},
+								{"who": "mitch", "text": "Op de wind. Die waaide precies goed."},
+								{"who": "michelle", "text": "En op Bertha 7, die overal nee tegen zei."},
+								{"who": "henk", "text": "Op Bertha 7."},
+								{"who": "Iedereen", "text": "Hooi voor elkaar!"}
+							]
+						},
+						"jurn": {
+							"lines": [
+								{"who": "henk", "text": "Daar ben je. Pak een glas. Iedereen zit er al."},
+								{"who": "jorrit", "text": "Op de krijgsraad in de schuur. Met koekjes, gekeurd door Hanna."},
+								{"who": "wouter", "text": "Op de flyers aan de Hamseweg. Ik zag alles vanuit mijn raam."},
+								{"who": "rick", "text": "Op het podium van pallets. Een pallet met ambitie."},
+								{"who": "colin", "text": "Op de lampjes. Ze doen het allemaal. Behalve de eerste."},
+								{"who": "roy", "text": "Op het bord. Niet te koop. Met de O er los bij."},
+								{"who": "kenn", "text": "Op Annie, die die fluistertractor heeft verslagen!"},
+								{"who": "mitch", "text": "Op de wind. Die waaide precies goed."},
+								{"who": "michelle", "text": "En op Bertha 7, die overal nee tegen zei."},
+								{"who": "henk", "text": "Op Bertha 7."},
+								{"who": "Iedereen", "text": "Hooi voor elkaar!"}
+							]
+						},
+						"colin": {
+							"lines": [
+								{"who": "henk", "text": "Daar ben je. Pak een glas. Iedereen zit er al."},
+								{"who": "jorrit", "text": "Op de krijgsraad in de schuur. Met koekjes, gekeurd door Hanna."},
+								{"who": "wouter", "text": "Op de flyers aan de Hamseweg. Ik zag alles vanuit mijn raam."},
+								{"who": "rick", "text": "Op het podium van pallets. Een pallet met ambitie."},
+								{"who": "jurn", "text": "Op 'Henk blijft'. Twee woorden. Mijn beste werk."},
+								{"who": "roy", "text": "Op het bord. Niet te koop. Met de O er los bij."},
+								{"who": "kenn", "text": "Op Annie, die die fluistertractor heeft verslagen!"},
+								{"who": "mitch", "text": "Op de wind. Die waaide precies goed."},
+								{"who": "michelle", "text": "En op Bertha 7, die overal nee tegen zei."},
+								{"who": "henk", "text": "Op Bertha 7."},
+								{"who": "Iedereen", "text": "Hooi voor elkaar!"}
+							]
+						},
+						"roy": {
+							"lines": [
+								{"who": "henk", "text": "Daar ben je. Pak een glas. Iedereen zit er al."},
+								{"who": "jorrit", "text": "Op de krijgsraad in de schuur. Met koekjes, gekeurd door Hanna."},
+								{"who": "wouter", "text": "Op de flyers aan de Hamseweg. Ik zag alles vanuit mijn raam."},
+								{"who": "rick", "text": "Op het podium van pallets. Een pallet met ambitie."},
+								{"who": "jurn", "text": "Op 'Henk blijft'. Twee woorden. Mijn beste werk."},
+								{"who": "colin", "text": "Op de lampjes. Ze doen het allemaal. Behalve de eerste."},
+								{"who": "kenn", "text": "Op Annie, die die fluistertractor heeft verslagen!"},
+								{"who": "mitch", "text": "Op de wind. Die waaide precies goed."},
+								{"who": "michelle", "text": "En op Bertha 7, die overal nee tegen zei."},
+								{"who": "henk", "text": "Op Bertha 7."},
+								{"who": "Iedereen", "text": "Hooi voor elkaar!"}
+							]
+						},
+						"kenn": {
+							"lines": [
+								{"who": "henk", "text": "Daar ben je. Pak een glas. Iedereen zit er al."},
+								{"who": "jorrit", "text": "Op de krijgsraad in de schuur. Met koekjes, gekeurd door Hanna."},
+								{"who": "wouter", "text": "Op de flyers aan de Hamseweg. Ik zag alles vanuit mijn raam."},
+								{"who": "rick", "text": "Op het podium van pallets. Een pallet met ambitie."},
+								{"who": "jurn", "text": "Op 'Henk blijft'. Twee woorden. Mijn beste werk."},
+								{"who": "colin", "text": "Op de lampjes. Ze doen het allemaal. Behalve de eerste."},
+								{"who": "roy", "text": "Op het bord. Niet te koop. Met de O er los bij."},
+								{"who": "mitch", "text": "Op de wind. Die waaide precies goed."},
+								{"who": "michelle", "text": "En op Bertha 7, die overal nee tegen zei."},
+								{"who": "henk", "text": "Op Bertha 7."},
+								{"who": "Iedereen", "text": "Hooi voor elkaar!"}
+							]
+						},
+						"mitch": {
+							"lines": [
+								{"who": "henk", "text": "Daar ben je. Pak een glas. Iedereen zit er al."},
+								{"who": "jorrit", "text": "Op de krijgsraad in de schuur. Met koekjes, gekeurd door Hanna."},
+								{"who": "wouter", "text": "Op de flyers aan de Hamseweg. Ik zag alles vanuit mijn raam."},
+								{"who": "rick", "text": "Op het podium van pallets. Een pallet met ambitie."},
+								{"who": "jurn", "text": "Op 'Henk blijft'. Twee woorden. Mijn beste werk."},
+								{"who": "colin", "text": "Op de lampjes. Ze doen het allemaal. Behalve de eerste."},
+								{"who": "roy", "text": "Op het bord. Niet te koop. Met de O er los bij."},
+								{"who": "kenn", "text": "Op Annie, die die fluistertractor heeft verslagen!"},
+								{"who": "michelle", "text": "En op Bertha 7, die overal nee tegen zei."},
+								{"who": "henk", "text": "Op Bertha 7."},
+								{"who": "Iedereen", "text": "Hooi voor elkaar!"}
+							]
+						}
+					}
+				},
+				{
+					"type": "event",
+					"text": "Dans in de tent",
+					"event": "minigame_won",
+					"match": {"game": "dance"},
+					"minigame": "dance",
+					"at": "fest_tent",
+					"radius": 4,
+					"lines": [
+						{"who": "kenn", "text": "Deze keer mag het! Iedereen op de tafel! Nou ja, ik dan."},
+						{"who": "robert", "text": "Ik kijk naar de lampjes. Heel interessant, die lampjes."}
+					],
+					"if_hero": {
+						"kenn": {
+							"lines": [
+								{"who": "mitch", "text": "Deze keer mag het! Iedereen op de tafel! Nou ja, ik dan."},
+								{"who": "robert", "text": "Ik kijk naar de lampjes. Heel interessant, die lampjes."}
+							]
+						}
+					}
+				},
+				{
+					"type": "talk",
+					"text": "Luister naar de speech van Henk bij het podium",
+					"person": "henk",
+					"lines": [
+						{"who": "henk", "text": "Beste mensen. Ik ben niet zo van de toespraken. En niet van hulp vragen. Dat weet iedereen inmiddels."},
+						{"who": "henk", "text": "Maar ik heb hulp gekregen. Zonder dat ik erom vroeg. Van een vriend, en van zijn vrienden, en van heel Hoogland."},
+						{"who": "henk", "text": "Boone, kom eens hier. Dank je wel. Zo. Dat heb ik gezegd. Schrijf het niet op, Bep."},
+						{"who": "st_bep", "text": "Te laat. Het staat in de notulen."},
+						{"who": "st_teun", "text": "En nu het Dorpsbriefje, nog één keer. 'Zolang Hoogland elk jaar zijn Dorpsfeest houdt, blijft West van gras, koe en klei.'"},
+						{"who": "st_diederik", "text": "Mag ik ook iets zeggen? Ik heb een overhemd van Henk geleend. Het ruikt naar koe. Ik vind het eigenlijk wel fijn."},
+						{"who": "henk", "text": "Hou het maar, Diederik. Dan heb je er ook een."},
+						{"who": "Iedereen", "text": "Hooi voor elkaar!"}
+					]
+				}
+			],
+			"outro": [
+				{"who": "henk", "text": "En nu feesten. Morgen weer melken. Niet te laat, Bertha 7 wacht niet."},
+				{"who": "boone", "text": "Volgend jaar weer?"},
+				{"who": "st_teun", "text": "Dat moet zelfs. Het staat op het briefje."},
+				{"who": "ali", "text": "En de friet is van mij. Zaken zijn zaken. Behalve vanavond."},
+				{"who": "Bertha 7", "text": "Boe. (Het verhaal is klaar. Het Dorpsfeest gaat door en West blijft groen. Ga lekker je eigen gang in Hoogland!)"}
 			]
 		}
 	]

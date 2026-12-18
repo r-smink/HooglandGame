@@ -373,7 +373,9 @@ func _play_intro(hero: StringName, mission: Dictionary) -> Array[String]:
 
 func test_names_in_both_versions() -> void:
 	var roy: String = PeopleManager.load_people()[&"roy"].get("nickname", "")
-	assert_eq(_play_intro(&"boone", _make_own_mission()), [roy + ": Dag Boone, ik ben Roy.", "Praat met Roy"] as Array[String])
+	# The default hero is Jorrit, so the token Boone shows as his nickname.
+	var hero: String = PeopleManager.load_people()[&"jorrit"].get("nickname", "")
+	assert_eq(_play_intro(&"boone", _make_own_mission()), [roy + ": Dag " + hero + ", ik ben Roy.", "Praat met Roy"] as Array[String])
 	assert_eq(_play_intro(&"roy", _make_own_mission()),
 			[roy + ": Ik ben Roy.", roy + ": Dag Boone, ik ben Roy.", "Roy praat met Michelle"] as Array[String],
 			"Roy stays Roy in his own version")

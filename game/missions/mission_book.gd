@@ -10,7 +10,7 @@ const STEP_FIELDS: Dictionary[String, Array] = {
 }
 const EVENTS: Array[String] = [
 	"cow_milked", "grass_mown", "crop_harvested", "sold", "bought", "fuel_bought", "vehicle_entered", "home_entered",
-	"rat_shot", "fish_caught", "worms_dug",
+	"rat_shot", "fish_caught", "worms_dug", "minigame_won", "kenn_escorted",
 ]
 const SPAWN_KINDS: Array[String] = ["can", "rat"]
 ## Parts of a mission that can be different for a hero who would otherwise give it to himself.

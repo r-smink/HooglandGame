@@ -17,7 +17,7 @@ const FRIEND_CHAINS: PackedStringArray = [
 ## The first story mission of every chapter and the key of its name.
 const CHAPTERS: Array[Array] = [
 	["story_01", "PHONE_MIS_CHAPTER_1"], ["story_02", "PHONE_MIS_CHAPTER_2"], ["story_07", "PHONE_MIS_CHAPTER_3"],
-	["story_11", "PHONE_MIS_CHAPTER_4"], ["story_17", "PHONE_MIS_CHAPTER_5"],
+	["story_11", "PHONE_MIS_CHAPTER_4"], ["story_17", "PHONE_MIS_CHAPTER_5"], ["story_fest1", "PHONE_MIS_CHAPTER_6"],
 ]
 const GOAL_BLIP: StringName = &"goal"
 const STREETS_FILE: String = "res://world/generated/streets.json"

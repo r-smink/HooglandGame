@@ -30,11 +30,11 @@ func test_all_missions_are_valid() -> void:
 ## themselves are checked by find_mistakes(), on the data as it is written.
 func test_all_missions_are_valid_for_every_hero() -> void:
 	var people := PeopleManager.load_people()
-	var heroes: Array[StringName] = [Cast.BOONE]
+	var heroes: Array[StringName] = []
 	for id in people:
 		if bool(people[id].get("playable", false)):
 			heroes.append(id)
-	assert_eq(heroes.size(), 9)
+	assert_eq(heroes.size(), 8)
 	for hero in heroes:
 		var book := MissionBook.load_all()
 		book.use_own_versions(hero)
@@ -47,13 +47,17 @@ func test_all_missions_are_valid_for_every_hero() -> void:
 					assert_ne(str(step["person"]), String(hero), "%s as %s: call" % [id, hero])
 
 
-## The missions that need the phone, see docs/PHONE_MISSIONS.md.
+## The missions that need the phone, see docs/PHONE_MISSIONS.md. The scooter chain has its own calls and messages,
+## its tests check them.
 func test_phone_missions_follow_the_contract() -> void:
 	var book := MissionBook.load_all()
 	var people := PeopleManager.load_people()
-	assert_eq(book.by_id.size(), 99)
+	assert_eq(book.by_id.size(), 113)
 	assert_eq(book.chains["phone"].size(), 5)
 	assert_eq(book.chains["side"].size(), 32)
+	assert_eq(book.chains["story"].size(), 30)
+	assert_eq(book.chains.get("scooter", []).size(), 6)
+	assert_eq(book.chains.get("henk", []).size(), 1)
 	var with_call: Array[String] = []
 	var with_message: Array[String] = []
 	var called: Dictionary[String, int] = {}
@@ -80,10 +84,11 @@ func test_phone_missions_follow_the_contract() -> void:
 				assert_ne(helper, "jurn" if step.has("meet") else "", "%s: Willem has his own places" % id)
 	with_call.sort()
 	with_message.sort()
-	assert_eq(with_call, ["kenn_04", "phone_01", "phone_02", "phone_03", "phone_04", "phone_05", "side_14", "side_19",
-		"side_21", "side_26", "story_11"])
-	assert_eq(with_message, ["phone_01", "phone_02", "phone_03", "phone_04", "phone_05"])
-	assert_eq(called, {"colin": 8, "roy": 2, "wouter": 3} as Dictionary[String, int])
+	assert_eq(with_call, ["kenn_04", "phone_01", "phone_02", "phone_03", "phone_04", "phone_05", "scooter_06", "side_14",
+		"side_19", "side_21", "side_26", "story_11"])
+	assert_eq(with_message, ["phone_01", "phone_02", "phone_03", "phone_04", "phone_05", "scooter_01", "scooter_02",
+		"scooter_03", "scooter_04", "scooter_05"])
+	assert_eq(called, {"colin": 9, "roy": 2, "wouter": 3} as Dictionary[String, int])
 	# The phone matters early, in the middle and late.
 	var requires: Array = book.chains["phone"].map(func(mission: Dictionary) -> String: return mission["requires"][0])
 	assert_eq(requires, ["story_02", "story_06", "story_09", "story_12", "story_15"])
@@ -91,21 +96,108 @@ func test_phone_missions_follow_the_contract() -> void:
 		assert_between(float(mission["reward"]["euros"]), 30.0, 150.0, str(mission["id"]))
 
 
-## Teun, the stolen bike, the scooter of Ali, the rats of Roy, and only then the farm.
-func test_story_starts_in_the_order_of_the_owner() -> void:
+## The 30 story missions in the order of docs/STORY_V2_BUILD.md: Teun, the stolen bike, the scooter of Ali, the rats
+## of Roy, then the farm of Henk, Diederik and the plan for West, and the two evenings of the Dorpsfeest.
+const STORY_ORDER: Array = ["story_01", "story_bike", "story_toetje", "rats_01", "story_02", "story_03",
+	"story_04", "story_05", "story_06", "story_07", "story_08", "story_letter", "story_09", "story_yusuf", "story_10",
+	"story_11", "story_12", "story_permit", "story_13", "story_14", "story_wind", "story_15", "story_16", "story_17",
+	"story_council", "story_18", "story_19", "story_20", "story_fest1", "story_fest2"]
+## Who gives each story mission, in the same order.
+const STORY_GIVERS: Array = ["st_teun", "gerard", "ali", "roy", "st_teun", "henk", "henk", "henk", "henk",
+	"st_sjaan", "st_bep", "st_bep", "st_bep", "yusuf", "henk", "jorrit", "st_sjaan", "st_bep", "rick", "st_bep", "mitch",
+	"jurn", "michelle", "kenn", "st_bep", "st_sjaan", "alesha", "st_teun", "robert", "henk"]
+
+
+func test_story_follows_the_contract() -> void:
 	var book := MissionBook.load_all()
 	var story: Array = book.chains["story"]
 	var ids: Array = story.map(func(mission: Dictionary) -> String: return mission["id"])
-	assert_eq(ids.slice(0, 6), ["story_01", "story_bike", "story_toetje", "rats_01", "story_02", "story_03"])
-	assert_eq(story.size(), 23)
+	assert_eq(ids, STORY_ORDER)
+	assert_eq(story.map(func(mission: Dictionary) -> String: return str(mission["start"].get("person", ""))), STORY_GIVERS)
 	for index in range(1, story.size()):
-		var requires: Array = story[index].get("requires", [])
-		if not requires.is_empty():
-			assert_true(requires.has(ids[index - 1]), "%s comes after %s" % [ids[index], ids[index - 1]])
+		assert_eq(story[index].get("requires", []), [ids[index - 1]], "%s comes after %s" % [ids[index], ids[index - 1]])
+	for mission: Dictionary in story:
+		assert_between(float(mission["reward"].get("euros", 0)), 75.0, 750.0, str(mission["id"]))
+	var flags := func(id: StringName) -> Array: return book.by_id[id]["reward"].get("flags", [])
+	assert_eq(flags.call(&"story_toetje"), ["scooter_wreck"])
+	assert_eq(flags.call(&"story_19"), ["fest_built"])
+	assert_eq(flags.call(&"story_fest2"), ["west_saved"])
+	assert_eq(book.by_id[&"story_18"]["steps"][0].get("flags", []), ["fest_storm"], "The storm is there from the start")
+	var epilogue: Dictionary = book.by_id[&"henk_kiplekker"]
+	assert_eq([epilogue["chain"], epilogue["requires"]], ["henk", ["story_fest2"]])
 	# Only finished story missions make the next one available.
 	for index in 5:
 		assert_eq(book.get_available().map(func(mission: Dictionary) -> String: return mission["id"]), [ids[index]])
 		GameState.finished_missions[StringName(ids[index])] = true
+
+
+## The two festival evenings are written in the format that the festival code expects.
+func test_festival_steps_follow_the_contract() -> void:
+	var book := MissionBook.load_all()
+	var night: Array = book.by_id[&"story_fest1"]["steps"]
+	var games: Array = night.map(func(step: Dictionary) -> String: return str(step.get("minigame", "")))
+	assert_eq(games, ["", "wristbands", "calm_down", "calm_down", "calm_down", "calm_down", "", "", ""])
+	var cases: Array = night.slice(2, 6).map(func(step: Dictionary) -> Array: return [step["params"]["case"], step["at"]])
+	assert_eq(cases, [["beer", "fest_bar"], ["pole", "fest_tent"], ["fence", "fest_back_fence"], ["signs", "fest_tables"]])
+	assert_eq([night[0]["person"], night[6]["person"], night[8]["person"]], ["robert", "kenn", "robert"])
+	assert_eq([night[7]["event"], night[7]["escort"], night[7]["at"]], ["kenn_escorted", "kenn", "fest_exit"])
+	assert_eq(night[6]["if_hero"]["kenn"]["person"], "mitch")
+	assert_eq(night[7]["if_hero"]["kenn"]["escort"], "mitch")
+	for step: Dictionary in night:
+		if step.has("minigame"):
+			assert_eq([step["event"], step["match"]], ["minigame_won", {"game": step["minigame"]}])
+	var party: Array = book.by_id[&"story_fest2"]["steps"]
+	assert_eq([party[0]["type"], party[0]["at"]], ["goto", "fest_gate"])
+	assert_eq([party[1]["type"], party[1]["item"], party[1]["at"]], ["collect", "beer_round", "fest_bar"])
+	assert_eq([party[2]["type"], party[2]["item"], party[2]["at"]], ["deliver", "beer_round", "fest_tables"])
+	var dance: Dictionary = party.filter(func(step: Dictionary) -> bool: return step.has("minigame"))[0]
+	assert_eq([dance["minigame"], dance["at"]], ["dance", "fest_tent"])
+	assert_eq([party.back()["type"], party.back()["person"]], ["talk", "henk"])
+
+
+## A friend who is the hero never toasts with himself and is never the one on the table.
+func test_nobody_talks_to_himself_on_the_festival() -> void:
+	var people := PeopleManager.load_people()
+	for id in people:
+		if not bool(people[id].get("playable", false)):
+			continue
+		var book := MissionBook.load_all()
+		book.use_own_versions(id)
+		for mission_id: StringName in [&"story_fest1", &"story_fest2"]:
+			for step: Dictionary in book.by_id[mission_id]["steps"]:
+				assert_ne(str(step.get("person", "")), String(id), "%s as %s" % [mission_id, id])
+				assert_ne(str(step.get("escort", "")), String(id), "%s as %s" % [mission_id, id])
+				for line: Dictionary in step.get("lines", []):
+					assert_ne(str(line["who"]), String(id), "%s as %s: %s" % [mission_id, id, line["text"]])
+
+
+## Everybody who gives a mission or is talked to exists in the people data, also in the versions for one hero.
+func test_everybody_in_the_missions_exists() -> void:
+	var people := PeopleManager.load_people()
+	# The police officer lives in his own file.
+	var police: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://people/data/police.json"))
+	var officer: Dictionary = police["officer"]
+	people[StringName(str(officer["id"]))] = officer
+	var book := MissionBook.load_all()
+	for id in book.by_id:
+		var mission := book.by_id[id]
+		var versions: Array = [mission, mission.get("own", {}), mission.get("again", {})]
+		var names: Array[String] = []
+		for version: Dictionary in versions:
+			if version.has("start") and version["start"].has("person"):
+				names.append(str(version["start"]["person"]))
+			if version.has("start") and version["start"].has("message"):
+				names.append(str(version["start"]["message"]["from"]))
+			for step: Dictionary in version.get("steps", []):
+				var steps: Array = [step]
+				steps.append_array(step.get(MissionBook.IF_HERO, {}).values())
+				for one: Dictionary in steps:
+					if str(step["type"]) in ["talk", "call"] and one.has("person"):
+						names.append(str(one["person"]))
+					if one.has("escort"):
+						names.append(str(one["escort"]))
+		for person in names:
+			assert_true(people.has(StringName(person)), "%s: %s is in the people data" % [id, person])
 
 
 ## A mission can only wait for a mission that can be played before it.
@@ -124,6 +216,12 @@ func test_no_mission_waits_for_a_later_one() -> void:
 				continue
 			GameState.finished_missions[StringName(str(mission["id"]))] = true
 			MissionBook.note_finished(mission)
+			# A mission can also wait for a flag of an earlier one, set by a step or by its reward.
+			for flag: String in mission["reward"].get("flags", []):
+				GameState.set_flag(StringName(flag))
+			for step: Dictionary in mission["steps"]:
+				for flag: String in step.get("flags", []):
+					GameState.set_flag(StringName(flag))
 			finished[str(mission["id"])] = true
 			left -= 1
 	# Side missions and friends wait for the farm, which comes after the rats.

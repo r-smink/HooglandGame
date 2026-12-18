@@ -1,0 +1,81 @@
+{
+	"missions": [
+		{
+			"id": "henk_kiplekker",
+			"chain": "henk",
+			"order": 1,
+			"title": "Kiplekker",
+			"summary": "Diederik wil iets goedmaken. Henk heeft kippen zonder huis. Timmer samen een kippenhok.",
+			"requires": ["story_fest2"],
+			"requires_flags": [],
+			"start": {"person": "henk"},
+			"reward": {"euros": 100},
+			"intro": [
+				{"who": "henk", "text": "Er stond vanmorgen een man op mijn erf met een rol tekeningen. Ik dacht: daar gaan we weer."},
+				{"who": "st_diederik", "text": "Geen plan dit keer. Een kippenhok. Ik heb al die tekeningen van West nog, en ik wilde er eens iets nuttigs mee doen."},
+				{"who": "henk", "text": "Ik vraag niks. Maar ik heb wel kippen van Sjaan, en die hebben geen huis."},
+				{"who": "boone", "text": "Dus jullie willen hulp."},
+				{"who": "henk", "text": "Dat heb jij gezegd."}
+			],
+			"steps": [
+				{
+					"type": "collect",
+					"text": "Zoek drie goede planken op het erf",
+					"item": "wood_plank",
+					"label": "Plank",
+					"at": [[-1179, 779], [-1209, 739], [-1189, 739]]
+				},
+				{"type": "deliver", "text": "Leg de planken bij de schuur", "item": "wood_plank", "count": 3, "at": [-1203, 760], "radius": 4},
+				{
+					"type": "work",
+					"text": "Timmer samen het kippenhok",
+					"at": [-1203, 760],
+					"seconds": 8,
+					"label": "Kippenhok timmeren",
+					"lines": [
+						{"who": "st_diederik", "text": "Met een klepje. Voor de eieren. In mijn hart blijft het een groot plan, maar dan voor kippen."},
+						{"who": "henk", "text": "Het is een kippenhok, Diederik."},
+						{"who": "st_diederik", "text": "Een kippenhok met visie. Kijk, de oranje paaltjes passen precies als pootjes."}
+					]
+				},
+				{
+					"type": "work",
+					"text": "Schilder een naambord voor het kippenhok",
+					"at": [-1212, 770],
+					"seconds": 5,
+					"label": "Bord schilderen",
+					"lines": [
+						{"who": "boone", "text": "Wat zetten we erop?"},
+						{"who": "henk", "text": "Geen idee. Vraag het aan iemand die goed is in namen."}
+					]
+				},
+				{
+					"type": "collect",
+					"text": "Pak het eerste ei uit het nieuwe kippenhok",
+					"item": "first_egg",
+					"label": "Eerste ei",
+					"at": [-1203, 760],
+					"lines": [{"who": "henk", "text": "Kijk. De eerste kip is al verhuisd. En ze heeft meteen iets achtergelaten."}]
+				},
+				{"type": "deliver", "text": "Breng het eerste ei naar Hanna op de Sportlaan", "item": "first_egg", "count": 1, "at": "door_rodel", "radius": 5},
+				{
+					"type": "talk",
+					"text": "Laat Hanna het ei zien",
+					"person": "rosan",
+					"lines": [
+						{"who": "hanna", "text": "Een ei! Van een kip uit een huisje?"},
+						{"who": "boone", "text": "Uit een gloednieuw huisje. Alleen heeft het nog geen naam. Weet jij er een?"},
+						{"who": "hanna", "text": "Kiplekker!"},
+						{"who": "rosan", "text": "Dan is het besloten. Daar is geen discussie over."},
+						{"who": "hugo", "text": "Ba!"}
+					]
+				}
+			],
+			"outro": [
+				{"who": "Henk (telefoon)", "text": "Kiplekker? Goed. Diederik schildert het er vanmiddag op. Hij vraagt of hij de kippen af en toe mag komen bezoeken."},
+				{"who": "boone", "text": "En?"},
+				{"who": "Henk (telefoon)", "text": "Ik heb ja gezegd. Zonder dat hij het hoefde te vragen. Ik word er goed in."}
+			]
+		}
+	]
+}

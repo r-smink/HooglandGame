@@ -117,7 +117,7 @@ func test_new_game_offers_the_first_story_mission() -> void:
 	assert_not_null(_app.find_child("Offer_story_01", true, false))
 	var offer := _app.get_offers(MissionsApp.GROUP_STORY)[0]
 	assert_eq(offer["title"], "Een bankje en een brief")
-	assert_eq(offer["at"], WorldPoints.resolve("centrum").origin)
+	assert_eq(offer["at"], GIVER_AT, "Teun gives the first mission")
 
 
 func test_offers_are_grouped() -> void:
@@ -146,14 +146,14 @@ func test_progress_counts_per_chain_and_overall() -> void:
 		by_chain[str(chain["chain"])] = chain
 	assert_eq(by_chain.size(), _missions.book.chains.size(), "every chain is listed")
 	assert_eq(by_chain["story"]["done"], 5)
-	assert_eq(by_chain["story"]["total"], 23)
+	assert_eq(by_chain["story"]["total"], 30)
 	assert_eq(by_chain["side"]["done"], 1)
 	assert_eq(by_chain["rodel"]["done"], 0)
 	assert_eq(by_chain["rodel"]["group"], MissionsApp.GROUP_FRIENDS)
 	assert_string_contains(str(by_chain["rodel"]["name"]), "Rosan", "a household is named after who lives there")
 	assert_eq(str(by_chain["rodel"]["name"]).find("Hanna"), -1, "the children are not in the name")
 	assert_eq(_app.get_total_progress(), Vector2i(6, _missions.book.by_id.size()))
-	assert_string_contains(_get_label("Chain_story").text, "5 / 23")
+	assert_string_contains(_get_label("Chain_story").text, "5 / 30")
 	assert_not_null(_get_label("Total"))
 	assert_not_null(_get_label("Chapter"))
 
@@ -162,7 +162,7 @@ func test_chapter_follows_the_story() -> void:
 	var chapter := _app.get_chapter()
 	assert_eq(chapter["number"], 1)
 	assert_eq(chapter["mission"], 1)
-	assert_eq(chapter["missions"], 23)
+	assert_eq(chapter["missions"], 30)
 	assert_false(chapter["finished"])
 	_finish(["story_01", "story_bike", "story_toetje", "rats_01"])
 	assert_eq(_app.get_chapter()["number"], 2, "the farm starts with story_02")
@@ -272,8 +272,7 @@ func test_start_button_sets_the_waypoint() -> void:
 	var button := _app.find_child("Waypoint_story_01", true, false) as Button
 	assert_not_null(button)
 	button.pressed.emit()
-	var centrum := WorldPoints.resolve("centrum").origin
-	assert_almost_eq(PhoneState.get_waypoint().distance_to(Vector3(centrum.x, 0.0, centrum.z)), 0.0, 0.2)
+	assert_almost_eq(PhoneState.get_waypoint().distance_to(GIVER_AT), 0.0, 0.2)
 	assert_null(_missions.run, "the phone starts no mission")
 	assert_false(_app.set_start_waypoint(&"story_20"), "only missions that are offered")
 	assert_false(_app.set_goal_waypoint(), "no goal without a mission")

@@ -576,8 +576,13 @@ func _fail(reason_key: String) -> void:
 
 
 func _on_player_passed_out() -> void:
-	if run != null:
-		_fail("MISSION_PASSED_OUT")
+	if run == null:
+		return
+	# A party may end on the floor: "pass_out": "finish" ends such a mission as done.
+	if str(run.mission.get("pass_out", "")) == "finish":
+		_finish()
+		return
+	_fail("MISSION_PASSED_OUT")
 
 
 func _end_run() -> void:

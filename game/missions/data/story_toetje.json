@@ -9,7 +9,7 @@
 			"requires": ["story_bike"],
 			"requires_flags": [],
 			"start": {"person": "ali"},
-			"reward": {"euros": 120, "flags": ["scooter"]},
+			"reward": {"euros": 120, "flags": ["scooter_wreck"]},
 			"seconds": 480,
 			"intro": [
 				{"who": "ali", "text": "Daar ben je! Precies op tijd. Je weet het zelf nog niet, maar je komt mij helpen."},
@@ -17,8 +17,8 @@
 				{"who": "ali", "text": "Die komt goed. Eerst dit: mijn bezorger is op vakantie, en mijn frituur kan niet rijden."},
 				{"who": "boone", "text": "Wat moet er gebeuren?"},
 				{"who": "ali", "text": "Twee bestellingen. Eén naar de Gerstekamp, één naar de Lijsterbeslaan. De scooter staat voor de deur."},
-				{"who": "boone", "text": "Ik heb nog nooit op een scooter gezeten. Wel op een trekker."},
-				{"who": "ali", "text": "Zelfde idee, minder wielen. Gas geven is leuk, remmen is verstandig."},
+				{"who": "boone", "text": "Ik heb nog nooit bezorgd. Wel heel vaak iets besteld."},
+				{"who": "ali", "text": "Dan weet je hoe het hoort te gaan. Gas geven is leuk, remmen is verstandig."},
 				{"who": "ali", "text": "En denk erom: koude friet is geen friet, dat is een belediging. Hup, de klok loopt!"}
 			],
 			"steps": [
@@ -86,13 +86,14 @@
 						{"who": "boone", "text": "Alles bezorgd, alles warm. En de groeten van een meneer in badjas."},
 						{"who": "ali", "text": "Kijk, dat noem ik personeel! Je bent aangenomen en meteen weer vrij. Zo doe ik zaken."},
 						{"who": "boone", "text": "En mijn frikandel?"},
-						{"who": "ali", "text": "Beter. Achter staat nog een scooter van mij. 180 cc, loopt als een zonnetje en drinkt bijna niks."},
-						{"who": "ali", "text": "Die is van jou. Hij staat straks bij jou thuis voor de deur. Vraag niet hoe, ik bezorg alles."}
+						{"who": "ali", "text": "Beter. Achter staat nog een oude scooter van mij. 180 cc. Je hebt hem verdiend. Hij doet het alleen niet."},
+						{"who": "ali", "text": "Er ontbreken wat onderdelen. Ik zet hem straks bij jou in de tuin. Vraag niet hoe, ik bezorg alles."}
 					]
 				}
 			],
 			"outro": [
-				{"who": "boone", "text": "Een hele scooter? Voor twee zakken friet rondbrengen?"},
+				{"who": "boone", "text": "Een scooter die het niet doet? Voor twee zakken friet rondbrengen?"},
+				{"who": "ali", "text": "Een scooter die het nog niet doet. Jij kent vast iemand die verstand heeft van onderdelen."},
 				{"who": "ali", "text": "En 120 euro erbij. Wie goed betaalt, ziet zijn mensen terug. En wie terugkomt, krijgt vanzelf honger."},
 				{"who": "boone", "text": "Slim. En die frikandel?"},
 				{"who": "ali", "text": "Die kost twee vijfentwintig. Zaken zijn zaken."}

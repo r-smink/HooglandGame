@@ -21,7 +21,7 @@
 			"chatter": [
 				"Ik hou hier de boel in de gaten. Zittend, want staand mis je de details.",
 				"Annie doet het altijd, behalve als ze het niet doet. Net als ik.",
-				"Doe de groeten aan Bertha. En aan Bertha. Bertha 7 groet ik zelf wel.",
+				"Doe de groeten aan Henk. Hij vraagt er niet om, maar hij vindt het fijn.",
 				"Als het regent, denk dan even aan Emmer. Die staat er ook maar alleen voor."
 			]
 		},
@@ -29,8 +29,9 @@
 			"id": "st_diederik",
 			"name": "Diederik",
 			"nickname": "",
+			"family": "Grijpstaal",
 			"kind": "adult",
-			"at": [-1222, 1632, 150],
+			"at": [-162.4, 1948.0, 0],
 			"look": {
 				"skin": "#e8bd9c",
 				"hair": "#5a3b22",
@@ -44,10 +45,10 @@
 				"beard": false
 			},
 			"chatter": [
-				"Meneer Boom! Niet op de maquette leunen alstublieft, het mos is nog nat.",
-				"Wij zeggen geen 'grijze doos', meneer Boom. Wij zeggen 'een hal met karakter'.",
+				"Groen en Rust in West. Ik heb er een logo voor laten maken. Dat was het moeilijkste deel.",
+				"Meneer Hans! Of was het Henk? Ik onthoud gezichten, geen namen.",
 				"Blijft u daar maar staan. Deze schoenen zijn net nieuw.",
-				"Een koe op de maquette? Daar is een werkgroep voor. En die heeft ook weer een werkgroep."
+				"Een raadslid beslist. Daar zijn we voor. Vragen is meer iets voor later."
 			]
 		},
 		{
@@ -98,6 +99,61 @@
 				"De vergadering begint op tijd. Ook als ik er alleen ben.",
 				"Ik heb overal een map voor. Ook een map met lege mappen.",
 				"Mooi weer vandaag. Ik zal het laten notuleren."
+			]
+		},
+		{
+			"id": "yusuf",
+			"name": "Yusuf",
+			"nickname": "",
+			"kind": "adult",
+			"at": [-194.6, -1494.9, 90],
+			"look": {
+				"skin": "#c9976f",
+				"hair": "#2b2420",
+				"hair_style": "short",
+				"top": "#3d5a6c",
+				"bottom": "#2f3440",
+				"shoes": "#2a2624",
+				"height": 1.8,
+				"hat": "none",
+				"glasses": true,
+				"beard": true,
+				"build": "regular",
+				"top_style": "shirt"
+			},
+			"chatter": [
+				"Goede koffie is geen luxe. Het is een vorm van respect.",
+				"Een vergadering die te laat begint, is een vergadering die al half verloren is.",
+				"Bep en ik zijn het bijna overal over eens. Behalve over suiker.",
+				"Eerst praten, dan beslissen. Het is niet ingewikkeld, maar je moet het wel doen."
+			]
+		},
+		{
+			"id": "floris",
+			"name": "Floris",
+			"nickname": "",
+			"kind": "adult",
+			"appears_with": "story_16",
+			"at": [-1189, 779, 90],
+			"look": {
+				"skin": "#f0c7a8",
+				"hair": "#c9a46a",
+				"hair_style": "short",
+				"top": "#e8e4da",
+				"bottom": "#3a4660",
+				"shoes": "#1e1e1e",
+				"height": 1.79,
+				"hat": "none",
+				"glasses": true,
+				"beard": false,
+				"build": "regular",
+				"top_style": "shirt"
+			},
+			"chatter": [
+				"Ik zet borden neer. De goede kant op, tegenwoordig.",
+				"Ik heb een koe gemolken. Dat heb ik meteen op mijn cv gezet.",
+				"Bertha 7 keek naar me. Ik denk dat ze me mag. Of ze kauwt.",
+				"Stage lopen bij de gemeente is leerzaam. Stage lopen bij een koe ook."
 			]
 		}
 	]

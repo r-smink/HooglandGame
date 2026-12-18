@@ -10,7 +10,7 @@
    "start": {"person": "roy"},
    "reward": {"euros": 90, "items": {"air_rifle": 1, "pellets": 50}},
    "intro": [
-    {"who": "roy", "text": "Boone! Dus het is waar, je bent terug in het dorp. Je komt als geroepen."},
+    {"who": "roy", "text": "Boone! Je komt als geroepen."},
     {"who": "boone", "text": "Dat hoor ik niet vaak. Wat is er aan de hand?"},
     {"who": "roy", "text": "Ratten. Ze scharrelen rond de schuur achter het huis."},
     {"who": "boone", "text": "Bij jou? Wat komen die hier doen?"},
@@ -161,12 +161,12 @@
    "title": "Graan met pootjes",
    "summary": "Op het erf ritselt het graan. Dat hoort graan niet te doen.",
    "requires": ["rats_01", "story_06"],
-   "start": {"at": "farm_yard", "who": "boone"},
+   "start": {"person": "henk"},
    "reward": {"euros": 75},
    "intro": [
-    {"who": "boone", "text": "Ik hoor geritsel bij de schuur. Sinds wanneer heeft graan pootjes?"},
+    {"who": "henk", "text": "Ik vraag niks, hè. Ik zeg alleen dat er geritsel is bij de schuur. Sinds wanneer heeft graan pootjes?"},
     {"who": "Koe Klaartje", "text": "Boe."},
-    {"who": "boone", "text": "Dank je, Klaartje. Zo erg is het dus."},
+    {"who": "henk", "text": "Dank je, Klaartje. Zo erg is het dus. En jij hebt toevallig een luchtbuks."},
     {"who": "boone", "text": "Kogeltjes zijn te koop aan De Bik, uit de kist in de gang. Voor als het een lange middag wordt."}
    ],
    "steps": [
@@ -193,7 +193,7 @@
     }
    ],
    "outro": [
-    {"who": "boone", "text": "Schoon erf, en al het graan ligt weer waar het hoort."},
+    {"who": "henk", "text": "Schoon erf, en al het graan ligt weer waar het hoort. Ik had het zelf ook gekund. Maar zo ging het sneller."},
     {"who": "Koe Klaartje", "text": "Boe."},
     {"who": "boone", "text": "Nee, Klaartje. Jij krijgt geen luchtbuks."}
    ]
