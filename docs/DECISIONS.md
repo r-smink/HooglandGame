@@ -53,3 +53,4 @@
 | 49 | The item name of cigarettes is in `prices.json`, like the other goods, not in `nl.po` | Follows the existing goods. |
 | 50 | The navigation HUD uses canvas layer 2; a car facing the wrong way in a one-way street still gets a route | It must sit above the minimap, and no route is worse than a strange one. |
 | 51 | The action menu opens with F, not with E, and the old keys keep working | E is used by nearly every system for what is in front of the hero, also held down for work. The help list only shows the main keys now; the controller eats through the menu. |
+| 52 | The owner had screenshots of Google Street View made as reference, against decision 33 | Asked for by the owner, who knows the terms of Google forbid it. They are in `reference/streetview/`, which ignores itself: never in the repository and never in the game. Only what is seen is rebuilt by hand, no picture is traced or used as a texture. |

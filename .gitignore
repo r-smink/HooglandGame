@@ -26,3 +26,4 @@ Thumbs.db
 reference/*.png
 !reference/plattegrond.png
 reference/*.avif
+reference/streetview/
