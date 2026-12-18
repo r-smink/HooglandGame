@@ -108,12 +108,12 @@ static func finish_bike() -> void:
 	EventBus.game_event.emit(EVENT_EBIKE, {})
 
 
-## Where Willem is. The gym goes before the shop.
+## Where Willem is. The gym goes before the shop, until he has trained with a hero whose bike he wants.
 static func get_place() -> Place:
+	if wants_bike() and (not is_invited() or has_trained_today()):
+		return Place.SHOP
 	if is_invited():
 		return Place.GYM
-	if wants_bike():
-		return Place.SHOP
 	return Place.HOME
 
 

@@ -36,6 +36,9 @@ const KERB_PAUSE: float = 0.3
 const SADDLE_FIT: float = 0.85
 ## Tilt of a bent wheel on its axle, in radians.
 const WHEEL_BEND: float = 0.13
+## Loudness of the motor of an electric bike while it helps, and where it fades out. Softer than the freewheel.
+const MOTOR_DB: float = -26.0
+const MOTOR_SILENT_DB: float = -60.0
 
 @export var paint: Color = Color(0.1, 0.24, 0.2):
 	set(value):
@@ -44,6 +47,15 @@ const WHEEL_BEND: float = 0.13
 			_build()
 ## The sprint key and the bell follow the keys of the player. Off for a rider that is steered by code.
 @export var reads_input: bool = true
+## Rebuilt with a battery and a motor in the rear wheel. The motor only helps while the rider pedals: the bike is
+## faster and pedalling costs less, see the group Electric of BicycleData.
+@export var is_electric: bool = false:
+	set(value):
+		if is_electric == value:
+			return
+		is_electric = value
+		if is_node_ready():
+			_apply_electric()
 
 @export_group("Leaning")
 @export var max_lean_degrees: float = 30.0
@@ -72,6 +84,8 @@ var pull_side: float = 1.0
 var random := RandomNumberGenerator.new()
 
 var _bike: BicycleData
+## The data from the scene, shared with every other bike. An electric bike rides on its own copy with another name.
+var _shared_data: BicycleData
 var _is_tired: bool = false
 var _lean_angle: float = 0.0
 var _foot_down: float = 1.0
@@ -99,6 +113,9 @@ var _rider_bones: Dictionary[String, Node3D] = {}
 @onready var _crank: MeshInstance3D = %Crank
 @onready var _pedals: Array[MeshInstance3D] = [%PedalRight, %PedalLeft]
 @onready var _loose_chain: MeshInstance3D = %LooseChain
+@onready var _electric_parts: MeshInstance3D = %ElectricParts
+@onready var _electric_display: MeshInstance3D = %ElectricDisplay
+@onready var _motor: AudioStreamPlayer3D = %Motor
 @onready var _ticking: AudioStreamPlayer3D = %Ticking
 @onready var _bell: AudioStreamPlayer3D = %Bell
 @onready var _rattle: AudioStreamPlayer3D = %Rattle
@@ -106,10 +123,13 @@ var _rider_bones: Dictionary[String, Node3D] = {}
 
 func _ready() -> void:
 	super()
-	_bike = data as BicycleData
+	_shared_data = data as BicycleData
+	_bike = _shared_data
 	_build()
+	_apply_electric()
 	_past_compression.resize(_wheels.size())
 	_past_compression.fill(0.0)
+	_motor.stream = BikeSounds.get_motor()
 	_ticking.stream = BikeSounds.get_ticking()
 	_bell.stream = BikeSounds.get_bell()
 	_rattle.stream = BikeSounds.get_rattle()
@@ -145,6 +165,24 @@ func _build() -> void:
 	for pedal in _pedals:
 		pedal.mesh = meshes["pedal"]
 	_loose_chain.mesh = meshes["chain"]
+	_electric_parts.mesh = meshes["electric"]
+	_electric_display.mesh = meshes["display"]
+
+
+## Shows or hides the battery, the motor and the display, and gives the bike its name. The values of the shared data
+## stay as they are: an electric bike gets a copy of its own.
+func _apply_electric() -> void:
+	if is_electric:
+		var own: BicycleData = _shared_data.duplicate()
+		own.display_name = _shared_data.electric_display_name
+		own.top_speed_kmh = _shared_data.electric_sprint_speed_kmh
+		data = own
+	else:
+		data = _shared_data
+		_motor.stop()
+	_bike = data as BicycleData
+	_electric_parts.visible = is_electric
+	_electric_display.visible = is_electric
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -181,13 +219,19 @@ func is_sprinting() -> bool:
 	return sprint and not _is_tired and is_pedalling()
 
 
-## The speed the rider can keep up now, with tired legs and broken parts counted in.
+## The motor of an electric bike pushes along. It only does so while the legs turn the chain: no pedalling or a
+## broken chain means no help.
+func is_motor_helping() -> bool:
+	return is_electric and is_pedalling()
+
+
+## The speed the rider can keep up now, with the motor, tired legs and broken parts counted in.
 func get_pace_kmh() -> float:
-	var pace := _bike.calm_speed_kmh
+	var pace := _bike.electric_calm_speed_kmh if is_electric else _bike.calm_speed_kmh
 	if _is_tired:
-		pace = _bike.tired_speed_kmh
+		pace = _bike.electric_tired_speed_kmh if is_electric else _bike.tired_speed_kmh
 	elif sprint:
-		pace = _bike.sprint_speed_kmh
+		pace = _bike.electric_sprint_speed_kmh if is_electric else _bike.sprint_speed_kmh
 	if has_fault(WHEEL):
 		pace *= _bike.bent_wheel_speed
 	if has_fault(TYRE):
@@ -205,6 +249,8 @@ func get_effort_rate() -> float:
 		rate = _bike.calm_effort * lerpf(1.0, _bike.cruise_effort_share, ratio * ratio)
 	if has_fault(TYRE):
 		rate *= _bike.flat_tyre_effort
+	if is_electric:
+		rate *= _bike.electric_effort_share
 	return rate * throttle
 
 
@@ -220,6 +266,8 @@ func _on_stamina_changed(ratio: float) -> void:
 func _get_drive_force(forward_speed: float) -> float:
 	if is_pedalling():
 		var force := _bike.sprint_force if is_sprinting() else _bike.calm_force
+		if is_electric:
+			force = _bike.electric_sprint_force if is_sprinting() else _bike.electric_calm_force
 		var ratio := clampf(forward_speed * 3.6 / get_pace_kmh(), 0.0, 1.0)
 		return throttle * force * (1.0 - ratio * ratio)
 	if has_driver and brake > 0.0 and throttle <= 0.0 and forward_speed < REVERSE_SWITCH_SPEED:
@@ -597,6 +645,16 @@ func _update_sounds(delta: float) -> void:
 			loudness = -24.0 if is_pedalling() else -15.0
 		_ticking.pitch_scale = clampf(0.5 + speed / 6.0, 0.5, 2.2)
 		_ticking.volume_db = lerpf(_ticking.volume_db, loudness, blend)
+	# The motor hums softly while it helps, higher with more speed, and fades out when the legs rest.
+	var hums := is_motor_helping()
+	if hums and not _motor.playing:
+		_motor.volume_db = MOTOR_SILENT_DB
+		_motor.play()
+	if _motor.playing:
+		_motor.pitch_scale = clampf(0.6 + speed / 9.0, 0.6, 1.9)
+		_motor.volume_db = lerpf(_motor.volume_db, MOTOR_DB if hums else MOTOR_SILENT_DB, blend)
+		if not hums and _motor.volume_db < MOTOR_SILENT_DB + 3.0:
+			_motor.stop()
 	var rattles := has_fault(MUDGUARD) and speed > 0.8
 	if rattles != _rattle.playing:
 		if rattles:

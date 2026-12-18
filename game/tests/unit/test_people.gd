@@ -483,6 +483,89 @@ func test_a_short_adult_has_a_body_to_match() -> void:
 	assert_gt((body.get_node("Hips/Spine/Head/Mesh") as Node3D).scale.y * small_head, 0.85, "an adult head")
 
 
+# --- A place from outside -------------------------------------------------------------------
+
+func test_a_place_from_outside_moves_somebody_and_back() -> void:
+	_place(&"jurn")
+	var elsewhere := SPOT + Vector3(1000, 0, 0)
+	WorldPoints.register(&"test_elsewhere", Transform3D(Basis(Vector3.UP, 1.0), elsewhere))
+	_player.global_position = SPOT + Vector3(8, 0, 0)
+	_people.update_present()
+	assert_eq(_people.get_present(&"jurn").global_position, SPOT)
+	assert_null(_people.get_place(&"jurn"))
+	assert_false(_people.is_moved(&"jurn"))
+
+	_people.set_place(&"jurn", &"test_elsewhere")
+	assert_null(_people.get_present(&"jurn"), "gone at once")
+	assert_eq(_people.get_person_position(&"jurn"), elsewhere)
+	assert_eq(_people.get_place(&"jurn"), &"test_elsewhere")
+	assert_true(_people.is_moved(&"jurn"))
+	await wait_physics_frames(3)
+	assert_null(_people.get_present(&"jurn"), "not at home any more")
+	_player.global_position = elsewhere + Vector3(8, 0, 0)
+	await wait_physics_frames(20)
+	var moved := _people.get_present(&"jurn")
+	assert_eq(moved.global_position, elsewhere)
+	assert_almost_eq(moved.rotation.y, 1.0, 0.01, "turned as the point says")
+	assert_eq(_people.get_person_position(&"jurn"), elsewhere)
+	_people.set_place(&"jurn", &"test_elsewhere")
+	assert_eq(_people.get_present(&"jurn"), moved, "the same place again changes nothing")
+
+	_people.clear_place(&"jurn")
+	assert_null(_people.get_present(&"jurn"))
+	assert_eq(_people.get_person_position(&"jurn"), SPOT)
+	assert_false(_people.is_moved(&"jurn"))
+	_player.global_position = SPOT + Vector3(8, 0, 0)
+	await wait_physics_frames(3)
+	assert_eq(_people.get_present(&"jurn").global_position, SPOT, "back without a restart")
+	WorldPoints.register(&"test_elsewhere", Transform3D(Basis.IDENTITY, Vector3.INF))
+
+
+func test_a_place_from_outside_can_be_coordinates_or_unknown() -> void:
+	_place(&"jurn")
+	_people.set_place(&"jurn", [4200, 4300, 90])
+	assert_eq(_people.get_person_position(&"jurn"), Vector3(4200, 0, 4300))
+	_people.set_place(&"jurn", &"test_no_such_point")
+	assert_false(_people.is_moved(&"jurn"))
+	assert_eq(_people.get_person_position(&"jurn"), SPOT, "at the usual place until the point exists")
+	WorldPoints.register(&"test_no_such_point", Transform3D(Basis.IDENTITY, SPOT + Vector3(0, 0, 500)))
+	assert_eq(_people.get_person_position(&"jurn"), SPOT + Vector3(0, 0, 500))
+	WorldPoints.register(&"test_no_such_point", Transform3D(Basis.IDENTITY, Vector3.INF))
+	_people.clear_place(&"nobody")
+	assert_null(_people.get_place(&"nobody"))
+
+
+func test_somebody_who_was_moved_does_not_walk_home() -> void:
+	_add_floor()
+	_add_box(Vector3(5300, -0.5, 5000), Vector3(40, 1, 40))
+	_add({"path": [[5000, 4998], [5002, 4998]], "walk": [5004, 5000]})
+	_people.set_place(&"test", [5300, 5000])
+	_player.global_position = Vector3(5300, 0, 5015)
+	_people.update_present()
+	await wait_physics_frames(400)
+	assert_almost_eq(_people.get_present(&"test").global_position.distance_to(Vector3(5300, 0, 5000)), 0.0, 0.05, "stays")
+	assert_false(_people._has_walked(&"test"), "the path is still to be walked")
+
+	_people.clear_place(&"test")
+	_player.global_position = Vector3(5000, 0, 5010)
+	_people.update_present()
+	assert_eq(_people.get_present(&"test").global_position, Vector3(5000, 0, 5000))
+	await wait_physics_frames(150)
+	assert_gt(_people.get_person_position(&"test").distance_to(Vector3(5000, 0, 5000)), 0.5, "walks it now")
+	assert_true(_people._has_walked(&"test"))
+
+
+func test_a_place_from_outside_goes_before_the_visit_of_boone() -> void:
+	GameState.hero = &"jorrit"
+	_people.set_place(&"jorrit", [4200, 4300])
+	assert_eq(_people.get_person_position(&"jorrit"), Vector3(4200, 0, 4300))
+	_player.global_position = Vector3(4203, 0, 4300)
+	_people.update_present()
+	assert_eq((_people.get_present(&"jorrit").get_node("NameLabel") as Label3D).text, "Boone", "still played by Boone")
+	_people.clear_place(&"jorrit")
+	assert_eq(_people.get_person_position(&"jorrit"), HomeManager.get_visitor_place(&"rodel").origin)
+
+
 # --- The hero -------------------------------------------------------------------------------
 
 func test_boone_visits_the_home_of_the_hero() -> void:

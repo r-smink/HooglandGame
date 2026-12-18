@@ -84,9 +84,80 @@ func test_clock_text() -> void:
 	TranslationServer.set_locale("nl")
 	DayNight.set_hour(14.34)
 	GameState.extra[DayNight.DAY_KEY] = 3
-	assert_eq(DayNight.get_clock_text(), "Dag 3 - 14:20")
+	assert_eq(DayNight.get_clock_text(), "3 januari 2027 - 14:20")
 	DayNight.set_hour(0.0)
-	assert_eq(DayNight.get_clock_text(), "Dag 3 - 00:00")
+	assert_eq(DayNight.get_clock_text(), "3 januari 2027 - 00:00")
+	GameState.extra[DayNight.DAY_KEY] = 273
+	assert_eq(DayNight.get_clock_text(), "30 september 2027 - 00:00")
+
+
+func test_clock_text_without_a_translation() -> void:
+	TranslationServer.set_locale("nl")
+	var loaded := TranslationServer.find_translations("nl", false)
+	for translation in loaded:
+		TranslationServer.remove_translation(translation)
+	DayNight.set_hour(14.34)
+	GameState.extra[DayNight.DAY_KEY] = 32
+	var text := DayNight.get_clock_text()
+	for translation in loaded:
+		TranslationServer.add_translation(translation)
+	assert_gt(loaded.size(), 0)
+	assert_eq(text, "1-2-2027 - 14:20")
+	assert_eq(DayNight.get_clock_text(), "1 februari 2027 - 14:20", "the translation is back")
+
+
+func test_new_game_starts_on_the_start_date() -> void:
+	var s := DayNight.SETTINGS
+	assert_eq([s.start_day, s.start_month, s.start_year], [1, 1, 2027])
+	assert_eq(DayNight.get_date(), {"day": 1, "month": 1, "year": 2027})
+	assert_eq(DayNight.get_date(), DayNight.get_date_at(1))
+	assert_eq(DayNight.get_date_at(0), DayNight.get_date_at(1), "there is no day before the first")
+
+
+func test_date_follows_the_day_number() -> void:
+	GameState.extra[DayNight.DAY_KEY] = 31
+	assert_eq(DayNight.get_date(), {"day": 31, "month": 1, "year": 2027})
+	DayNight.set_hour(23.0)
+	DayNight.sleep_until_morning()
+	assert_eq(DayNight.get_day(), 32)
+	assert_eq(DayNight.get_date(), {"day": 1, "month": 2, "year": 2027})
+
+
+func test_months_have_their_real_length() -> void:
+	assert_eq(DayNight.get_date_at(59), {"day": 28, "month": 2, "year": 2027})
+	assert_eq(DayNight.get_date_at(60), {"day": 1, "month": 3, "year": 2027}, "2027 is not a leap year")
+	assert_eq(DayNight.get_date_at(365), {"day": 31, "month": 12, "year": 2027})
+	assert_eq(DayNight.get_date_at(366), {"day": 1, "month": 1, "year": 2028})
+	assert_eq(DayNight.get_date_at(365 + 59), {"day": 28, "month": 2, "year": 2028})
+	assert_eq(DayNight.get_date_at(365 + 60), {"day": 29, "month": 2, "year": 2028}, "2028 is a leap year")
+	assert_eq(DayNight.get_date_at(365 + 61), {"day": 1, "month": 3, "year": 2028})
+	assert_eq(DayNight.get_date_at(365 + 366 + 1), {"day": 1, "month": 1, "year": 2029})
+	# 2027 to 2099 are 73 years with 18 leap days, and 2100 is not a leap year.
+	assert_eq(DayNight.get_date_at(73 * 365 + 18 + 59), {"day": 28, "month": 2, "year": 2100})
+	assert_eq(DayNight.get_date_at(73 * 365 + 18 + 60), {"day": 1, "month": 3, "year": 2100})
+
+
+func test_weekday_starts_on_a_friday() -> void:
+	assert_eq(DayNight.get_weekday(), 5)
+	assert_eq(DayNight.get_weekday_at(3), 7, "3 January 2027 is a Sunday")
+	assert_eq(DayNight.get_weekday_at(4), 1)
+	assert_eq(DayNight.get_weekday_at(366), 6, "1 January 2028 is a Saturday")
+
+
+func test_date_text_has_the_dutch_month() -> void:
+	TranslationServer.set_locale("nl")
+	assert_eq(DayNight.get_date_text(), "1 januari 2027")
+	assert_eq(DayNight.get_date_text_at(60), "1 maart 2027")
+	assert_eq(DayNight.get_date_text_at(365 + 60), "29 februari 2028")
+	var months: Array[String] = []
+	# The first day of every month of 2027.
+	for day: int in [1, 32, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335]:
+		assert_eq(int(DayNight.get_date_at(day)["day"]), 1)
+		months.append(DayNight.get_date_text_at(day).get_slice(" ", 1))
+	assert_eq(months, [
+		"januari", "februari", "maart", "april", "mei", "juni",
+		"juli", "augustus", "september", "oktober", "november", "december",
+	] as Array[String])
 
 
 func test_lamps_follow_the_sun() -> void:

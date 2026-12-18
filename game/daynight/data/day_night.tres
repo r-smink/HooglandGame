@@ -24,6 +24,9 @@ colors = PackedColorArray(1, 0.45, 0.18, 1, 1, 0.45, 0.18, 1, 1, 0.85, 0.6, 1, 1
 
 [resource]
 script = ExtResource("1")
+start_year = 2027
+start_month = 1
+start_day = 1
 sky_top = SubResource("sky_top")
 sky_horizon = SubResource("sky_horizon")
 horizon_glow = SubResource("horizon_glow")

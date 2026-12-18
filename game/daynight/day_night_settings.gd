@@ -10,6 +10,10 @@ extends Resource
 @export var sunset_hour: float = 20.0
 ## The hour that "sleep until the morning" wakes up at.
 @export var morning_hour: float = 7.0
+## The date of day 1.
+@export var start_year: int = 2027
+@export_range(1, 12) var start_month: int = 1
+@export_range(1, 31) var start_day: int = 1
 
 @export_group("Sun and moon")
 ## Height of the sun at noon and of the moon at its top, in degrees.

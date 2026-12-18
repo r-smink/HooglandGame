@@ -13,7 +13,8 @@ var _extra: Dictionary
 
 func before_each() -> void:
 	_extra = GameState.extra.duplicate(true)
-	for key: String in [Skills.KEY, Gym.KEY, DayNight.DAY_KEY, DayNight.CLOCK_KEY, Player.STAMINA_KEY, Player.HEALTH_KEY]:
+	for key: String in [Skills.KEY, Gym.KEY, DayNight.DAY_KEY, DayNight.CLOCK_KEY, Player.STAMINA_KEY, Player.HEALTH_KEY,
+			WillemBuddy.KEY]:
 		GameState.extra.erase(key)
 	_root = Node3D.new()
 	add_child_autofree(_root)
@@ -254,6 +255,27 @@ func test_training_stops_when_the_hero_is_tired() -> void:
 	await _train_well()
 	assert_true(_player.stamina.is_exhausted)
 	assert_between(Skills.get_xp(Skills.FITNESS), 5.0, _gym.data.xp_full * 0.9)
+
+
+## A friend who trains along makes the same session worth more, and the board tells it.
+func test_training_together_gives_more_experience() -> void:
+	_gym.data.session_seconds = 1.0
+	_gym.data.stamina_cost = 1.0
+	_gym.data.xp_full = 100.0
+	var gains: Array[float] = []
+	for is_together: bool in [false, true]:
+		if is_together:
+			GameState.extra[WillemBuddy.KEY] = {"invite_day": DayNight.get_day()}
+		var before := Skills.get_xp(Skills.FITNESS)
+		assert_true(_gym.start(_find(GymGame.BENCH)))
+		assert_eq(_gym.hud.note, "Met Willem: x1,3" if is_together else "")
+		while _gym.is_training():
+			await get_tree().physics_frame
+		gains.append(Skills.get_xp(Skills.FITNESS) - before)
+		assert_eq(_gym.hud.get("_result")[3], "Met Willem: x1,3" if is_together else "")
+		assert_eq(_gym.hud.note, "")
+	assert_eq(gains[0], roundf(_gym.data.xp_full * _gym.data.xp_lowest_share))
+	assert_eq(gains[1], roundf(gains[0] * WillemBuddy.DATA.xp_factor))
 
 
 func test_the_number_of_sessions_per_day_is_limited() -> void:

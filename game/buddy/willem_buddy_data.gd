@@ -19,3 +19,7 @@ extends Resource
 ## Seconds that Willem works on the bike, behind a dark screen.
 @export var work_seconds: float = 4.0
 @export var fade_seconds: float = 0.4
+## Seconds after the hero came into the shop before Willem speaks, so the door has faded in.
+@export var greet_seconds: float = 0.8
+## Real seconds that the clock moves on while Willem rebuilds the bike.
+@export var clock_seconds: float = 150.0

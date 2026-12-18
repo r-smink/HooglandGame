@@ -141,6 +141,7 @@ func start(index: int) -> bool:
 		player.camera.yaw = wrapf(yaw + CAMERA_TURN, -PI, PI)
 		player.camera.pitch = CAMERA_PITCH
 	hud.game = _game
+	hud.note = _get_help_note(WillemBuddy.get_xp_factor())
 	EventBus.interaction_prompt_changed.emit(PROMPT_STOP)
 	session_started.emit(_game.kind)
 	return true
@@ -202,14 +203,16 @@ func _finish(reason: String) -> void:
 	var kind := _game.kind
 	var share := _game.get_share()
 	var quality := _game.get_quality()
+	# Somebody who trains along makes it go faster.
+	var factor := WillemBuddy.get_xp_factor()
 	var xp := 0.0
 	if share >= data.shortest_share:
-		xp = roundf(data.xp_full * lerpf(data.xp_lowest_share, 1.0, quality) * share)
+		xp = roundf(data.xp_full * lerpf(data.xp_lowest_share, 1.0, quality) * share * factor)
 		_count_session()
 		DayNight.advance(data.clock_seconds * share)
 	_end(true)
 	Skills.add_xp(Skills.FITNESS, xp)
-	_show_result(reason, quality, xp)
+	_show_result(reason, quality, xp, factor)
 	if xp > 0.0:
 		EventBus.game_event.emit(EVENT, {"gym": String(_machine["gym"]), "machine": String(kind), "quality": quality, "xp": xp})
 	session_finished.emit(kind, quality, xp)
@@ -220,7 +223,12 @@ func _count_session() -> void:
 	GameState.extra[KEY] = {"day": DayNight.get_day(), "sessions": data.sessions_per_day - left + 1}
 
 
-func _show_result(reason: String, quality: float, xp: float) -> void:
+## The line that tells who helps, empty without help.
+func _get_help_note(factor: float) -> String:
+	return tr("GYM_WITH_WILLEM") % DutchFormat.number(factor, 2).trim_suffix("0") if factor > 1.0 else ""
+
+
+func _show_result(reason: String, quality: float, xp: float, factor: float = 1.0) -> void:
 	var rating := "GYM_RATING_TOP" if quality >= 0.8 else ("GYM_RATING_GOOD" if quality >= 0.5 else "GYM_RATING_WEAK")
 	var title := tr(reason if not reason.is_empty() else "GYM_RESULT_DONE")
 	var gain := tr("GYM_NO_GAIN")
@@ -228,7 +236,8 @@ func _show_result(reason: String, quality: float, xp: float) -> void:
 		gain = tr("GYM_GAIN") % [roundi(xp), Skills.get_level(Skills.FITNESS)]
 		if get_sessions_left() <= 0:
 			gain += " " + tr("GYM_LAST_OF_DAY")
-	hud.show_result(title, tr(rating) if xp > 0.0 else "", gain, Skills.get_progress(Skills.FITNESS), data.result_seconds)
+	hud.show_result(title, tr(rating) if xp > 0.0 else "", gain, Skills.get_progress(Skills.FITNESS), data.result_seconds,
+			_get_help_note(factor) if xp > 0.0 else "")
 
 
 ## Puts everything back. `is_moving_back` is false when the player is already somewhere else.
@@ -244,6 +253,7 @@ func _release() -> void:
 	_pose = null
 	_game = null
 	hud.game = null
+	hud.note = ""
 	_rest_prop(_machine)
 	if is_instance_valid(player) and player.process_mode == Node.PROCESS_MODE_DISABLED \
 			and player.global_position.distance_to(_spot) < TRAVEL_DISTANCE:

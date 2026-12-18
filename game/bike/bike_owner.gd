@@ -7,6 +7,10 @@ const BIKE: PackedScene = preload("res://vehicles/bicycle.tscn")
 ## Key in GameState.extra.
 const SAVE_KEY: String = "bike"
 const BLIP: StringName = &"Bike"
+## The group of this node, so other systems find the bike without a reference.
+const GROUP: StringName = &"bike_owner"
+## Start option after "--": --ebike makes the bike electric at the start. For screenshots and testing.
+const EBIKE_OPTION: String = "--ebike"
 const CHECK_SECONDS: float = 0.5
 ## Below this height something fell out of the world.
 const FALL_LIMIT: float = -8.0
@@ -35,6 +39,8 @@ var _needs_home_spot: bool = false
 ## The game was saved on the bike.
 var _wants_rider: bool = false
 var _has_given_hint: bool = false
+## The player was told what the motor does.
+var _has_given_electric_hint: bool = false
 var _home: Transform3D = Transform3D.IDENTITY
 var _ground: BikeGround = null
 
@@ -43,12 +49,15 @@ var _ground: BikeGround = null
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	_home = get_home_place(0)
 	_ground = BikeGround.load_from()
 	_return_zone.interacted.connect(func(_user: Player) -> void: bring_home())
 	_return_zone.enabled = false
 	EventBus.player_entered_vehicle.connect(_on_player_entered)
 	_create()
+	if OS.get_cmdline_user_args().has(EBIKE_OPTION):
+		make_electric()
 	_repair.setup(self)
 
 
@@ -64,6 +73,19 @@ static func get_home_place(index: int) -> Transform3D:
 
 func get_repair() -> BikeRepair:
 	return _repair
+
+
+func is_electric() -> bool:
+	return bike != null and bike.is_electric
+
+
+## Willem rebuilt the bike: it has a motor from now on, wherever it stands and whoever sits on it. Whoever calls
+## this tells the rest of the game.
+func make_electric() -> void:
+	if bike == null or bike.is_electric:
+		return
+	bike.is_electric = true
+	_remember()
 
 
 ## Puts the bike back at home, wherever it is and however broken. The player steps off first.
@@ -105,7 +127,12 @@ func _create() -> void:
 		repairs = saved["repairs"]
 		_wants_rider = saved["riding"]
 		_has_given_hint = true
+		_has_given_electric_hint = saved["electric_hint"]
+		bike.is_electric = saved["electric"]
 		park(Transform3D(Basis(Vector3.UP, saved["yaw"]), saved["position"]))
+	# The flag of the rebuild and the bike never disagree, also with an old or a damaged save.
+	if WillemBuddy.has_electric_bike():
+		bike.is_electric = true
 
 
 func _watch() -> void:
@@ -130,9 +157,15 @@ func _watch() -> void:
 
 
 func _on_player_entered(entered: RaycastVehicle) -> void:
-	if entered == bike and not _has_given_hint:
+	if entered != bike:
+		return
+	# One hint per time: the keys first, what the motor does on a later ride.
+	if not _has_given_hint:
 		_has_given_hint = true
 		EventBus.message_requested.emit(tr("BIKE_HINT"))
+	elif bike.is_electric and not _has_given_electric_hint:
+		_has_given_electric_hint = true
+		EventBus.message_requested.emit(tr("EBIKE_HINT"))
 
 
 func _on_fault_added(fault: StringName) -> void:
@@ -177,6 +210,8 @@ func _remember() -> void:
 		"pull": bike.pull_side,
 		"repairs": repairs,
 		"riding": bike.has_driver,
+		"electric": bike.is_electric,
+		"electric_hint": _has_given_electric_hint,
 	}
 
 
@@ -202,12 +237,19 @@ static func _get_saved() -> Dictionary:
 		"condition": float(saved["condition"]), "faults": broken,
 		"pull": -1.0 if _is_number(saved.get("pull")) and float(saved["pull"]) < 0.0 else 1.0,
 		"repairs": int(saved["repairs"]) if _is_number(saved.get("repairs")) else 0,
-		"riding": saved.get("riding") == true,
+		"riding": _is_true(saved.get("riding")),
+		"electric": _is_true(saved.get("electric")),
+		"electric_hint": _is_true(saved.get("electric_hint")),
 	}
 
 
 static func _is_number(value: Variant) -> bool:
 	return value is float or value is int
+
+
+## Comparing a value of another type with true is an error, so the type is checked first.
+static func _is_true(value: Variant) -> bool:
+	return value is bool and value
 
 
 ## Puts the bike somewhere without a rider. It waits there, frozen, until the ground is loaded.

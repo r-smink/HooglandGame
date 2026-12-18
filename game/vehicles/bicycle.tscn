@@ -100,6 +100,21 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 visible = false
 
+[node name="ElectricParts" type="MeshInstance3D" parent="Lean"]
+unique_name_in_owner = true
+visible = false
+
+[node name="ElectricDisplay" type="MeshInstance3D" parent="Lean/Fork"]
+unique_name_in_owner = true
+visible = false
+
+[node name="Motor" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0.52)
+volume_db = -60.0
+unit_size = 3.0
+max_distance = 30.0
+
 [node name="Ticking" type="AudioStreamPlayer3D" parent="."]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.4)

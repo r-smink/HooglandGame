@@ -27,6 +27,9 @@ const CHROME := Color(0.75, 0.77, 0.8)
 const LAMP := Color(1.0, 0.95, 0.75)
 const TAIL := Color(0.8, 0.08, 0.06)
 const GRIP_COLOR := Color(0.2, 0.13, 0.09)
+const BATTERY := Color(0.56, 0.58, 0.6)
+const CHARGE := Color(0.35, 0.95, 0.4)
+const SCREEN := Color(0.45, 0.82, 0.95)
 
 static var _cache: Dictionary[String, Dictionary] = {}
 
@@ -35,6 +38,8 @@ var _tool: SurfaceTool
 
 ## The meshes "frame", "saddle" (with its post), "mudguard" (rear, around the rear axle), "fork" (around the front
 ## axle, along the steering axis), "wheel" and "crank" (around their axles), "pedal" and "chain" (a chain that fell off).
+## Only for an electric bike: "electric" (the battery on the carrier and the motor in the rear wheel, placed like the
+## frame) and "display" (on the handlebar, placed like the fork).
 static func build(paint: Color) -> Dictionary:
 	var key := paint.to_html(false)
 	if not _cache.has(key):
@@ -43,7 +48,8 @@ static func build(paint: Color) -> Dictionary:
 			"frame": builder._build_frame(paint), "saddle": builder._build_saddle(),
 			"mudguard": builder._build_mudguard(paint), "fork": builder._build_fork(paint),
 			"wheel": builder._build_wheel(), "crank": builder._build_crank(), "pedal": builder._build_pedal(),
-			"chain": builder._build_chain()}
+			"chain": builder._build_chain(), "electric": builder._build_electric(),
+			"display": builder._build_display()}
 	return _cache[key]
 
 
@@ -186,6 +192,35 @@ func _build_chain() -> ArrayMesh:
 	var points: Array[Vector3] = [from, Vector3(0.06, 0.05, 0.16), Vector3(0.07, 0.012, 0.3), Vector3(0.05, 0.012, 0.52)]
 	for i in points.size() - 1:
 		_tube(points[i], points[i + 1], 0.007, DARK, 4)
+	return _finish()
+
+
+## What Willem adds to make a bike electric: a battery on the carrier, a motor in the hub of the rear wheel and the
+## cable between them.
+func _build_electric() -> ArrayMesh:
+	_start()
+	var top := CARRIER_HEIGHT + 0.009
+	_box(Vector3(0, top + 0.034, 0.6), Vector3(0.15, 0.068, 0.5), BATTERY)
+	_box(Vector3(0, top + 0.034, 0.335), Vector3(0.156, 0.074, 0.03), DARK)
+	_box(Vector3(0, top + 0.034, 0.865), Vector3(0.156, 0.074, 0.03), DARK)
+	# A grip on top, and a row of lights at the back that shows the charge.
+	_box(Vector3(0, top + 0.074, 0.6), Vector3(0.03, 0.012, 0.16), DARK)
+	for i in 4:
+		_box(Vector3(-0.045 + 0.03 * i, top + 0.045, 0.882), Vector3(0.018, 0.012, 0.006), CHARGE)
+	_tube(REAR_AXLE + Vector3(-0.046, 0, 0), REAR_AXLE + Vector3(0.046, 0, 0), 0.085, DARK, 16)
+	_tube(REAR_AXLE + Vector3(-0.05, 0, 0), REAR_AXLE + Vector3(0.05, 0, 0), 0.05, CHROME, 12)
+	_tube(Vector3(-0.084, top, 0.76), REAR_AXLE + Vector3(-0.084, 0.03, 0.01), 0.005, DARK, 4)
+	_tube(REAR_AXLE + Vector3(-0.084, 0.03, 0.01), REAR_AXLE + Vector3(-0.05, 0, 0), 0.005, DARK, 4)
+	return _finish()
+
+
+## A small screen on the handlebar, right of the stem. Placed like the fork.
+func _build_display() -> ArrayMesh:
+	_start()
+	var at := Vector3(0.075, 0.805, -0.03)
+	_tube(at + Vector3(0, -0.028, 0), at, 0.008, DARK, 6)
+	_box(at, Vector3(0.08, 0.02, 0.058), DARK)
+	_box(at + Vector3(0, 0.011, 0), Vector3(0.064, 0.004, 0.042), SCREEN)
 	return _finish()
 
 

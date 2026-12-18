@@ -1,6 +1,6 @@
 class_name ClockDisplay
 extends CanvasLayer
-## The day and the time on screen, above the minimap.
+## The date and the time on screen, above the minimap.
 
 @onready var _label: Label = %Clock
 

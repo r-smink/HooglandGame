@@ -11,3 +11,5 @@ trainings_for_mate = 5
 bike_distance = 30.0
 work_seconds = 4.0
 fade_seconds = 0.4
+greet_seconds = 0.8
+clock_seconds = 150.0

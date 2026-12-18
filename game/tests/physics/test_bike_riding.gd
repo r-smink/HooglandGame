@@ -387,3 +387,131 @@ func test_the_bell_rings() -> void:
 	assert_signal_emitted(_bike, "bell_rung")
 	assert_true((_bike.get_node("%Bell") as AudioStreamPlayer3D).playing)
 	assert_true(InputMap.has_action(Bicycle.BELL_ACTION))
+
+# --- The electric bike ----------------------------------------------------------------------
+
+func test_an_electric_bike_is_faster_at_both_paces() -> void:
+	_bike.is_electric = true
+	await _ride(3.0)
+	gut.p("Electric, after 3 s of calm pedalling: %.1f km/h" % _bike.get_speed_kmh())
+	assert_gt(_bike.get_speed_kmh(), 17.0, "It gets going sooner than a normal bike")
+	await _ride(9.0)
+	gut.p("Electric calm pace: %.1f km/h" % _bike.get_speed_kmh())
+	assert_between(_bike.get_speed_kmh(), 23.0, 26.0)
+	assert_gt(_bike.get_speed_kmh(), _data.calm_speed_kmh + 4.0)
+	assert_true(_bike.is_motor_helping())
+	await _ride(12.0, true)
+	gut.p("Electric sprint: %.1f km/h" % _bike.get_speed_kmh())
+	assert_between(_bike.get_speed_kmh(), 33.0, 37.5)
+	assert_gt(_bike.get_speed_kmh(), _data.sprint_speed_kmh + 2.5)
+	assert_almost_eq(_bike.position.x, 0.0, 1.0, "Rides straight")
+	assert_lt(_get_tilt_degrees(), 2.0)
+	# Back to the calm pace: the bike slows down by itself.
+	await _ride(8.0)
+	assert_between(_bike.get_speed_kmh(), 23.0, 27.5)
+	assert_false(_bike.is_damaged())
+
+
+func test_an_electric_bike_costs_less_stamina_over_the_same_ride() -> void:
+	var costs: Array[float] = []
+	var sprints: Array[float] = []
+	for is_electric: bool in [false, true]:
+		_bike.is_electric = is_electric
+		_bike.teleport(Transform3D(Basis.IDENTITY, Vector3(0, 0.3, 900)))
+		_bike.throttle = 0.0
+		await wait_physics_frames(TICKS)
+		_effort = 0.0
+		await _ride(15.0)
+		costs.append(_effort)
+		_effort = 0.0
+		await _ride(6.0, true)
+		sprints.append(_effort / 6.0)
+	gut.p("15 s of calm pedalling from standstill costs %.1f, electric %.1f" % [costs[0], costs[1]])
+	gut.p("Sprinting costs %.1f per second, electric %.1f" % [sprints[0], sprints[1]])
+	assert_lt(costs[1], costs[0] * 0.7)
+	assert_gt(costs[1], 0.0, "The legs still work")
+	assert_lt(sprints[1], sprints[0] * 0.7)
+	assert_between(sprints[1], 2.0, 5.0)
+
+
+func test_the_motor_carries_a_tired_rider_along() -> void:
+	_bike.is_electric = true
+	await _ride(8.0)
+	EventBus.stamina_changed.emit(0.0)
+	assert_true(_bike.is_tired())
+	_effort = 0.0
+	await _ride(8.0, true)
+	gut.p("Electric tired pace: %.1f km/h" % _bike.get_speed_kmh())
+	assert_between(_bike.get_speed_kmh(), 13.5, 17.5)
+	assert_gt(_bike.get_speed_kmh(), _data.tired_speed_kmh + 3.0, "Faster than tired legs alone")
+	assert_lt(_bike.get_speed_kmh(), _data.calm_speed_kmh, "But slower than fresh legs without a motor")
+	assert_false(_bike.is_sprinting())
+	assert_eq(_effort, 0.0, "So the stamina can recover")
+	EventBus.stamina_changed.emit(1.0)
+
+
+func test_the_motor_only_helps_while_pedalling() -> void:
+	_bike.is_electric = true
+	var motor: AudioStreamPlayer3D = _bike.get_node("%Motor")
+	assert_false(_bike.is_motor_helping(), "Nothing at standstill without pedalling")
+	assert_false(motor.playing)
+	await _ride(10.0)
+	assert_true(_bike.is_motor_helping())
+	assert_true(motor.playing, "It hums")
+	assert_lt(motor.volume_db, -20.0, "Softly")
+	var low := motor.pitch_scale
+	await _ride(8.0, true)
+	assert_gt(motor.pitch_scale, low, "Higher with more speed")
+	var speed := _bike.get_speed_kmh()
+	_bike.throttle = 0.0
+	await wait_physics_frames(3 * TICKS)
+	assert_false(_bike.is_motor_helping())
+	assert_false(motor.playing, "Quiet while the legs rest")
+	assert_lt(_bike.get_speed_kmh(), speed, "No throttle: it only rolls on")
+	_bike.is_electric = false
+	await _ride(2.0)
+	assert_false(motor.playing, "A normal bike has no motor")
+
+
+func test_broken_parts_slow_an_electric_bike_too() -> void:
+	_bike.is_electric = true
+	_bike.add_fault(Bicycle.TYRE)
+	await _ride(12.0)
+	gut.p("Electric with a flat tyre: %.1f km/h" % _bike.get_speed_kmh())
+	assert_between(_bike.get_speed_kmh(), 9.5, 13.5)
+	_bike.repair()
+	await _ride(8.0)
+	_bike.add_fault(Bicycle.CHAIN)
+	assert_false(_bike.is_pedalling())
+	assert_false(_bike.is_motor_helping(), "The motor follows the chain")
+	_effort = 0.0
+	var speed := _bike.get_speed_kmh()
+	await _ride(4.0, true)
+	assert_lt(_bike.get_speed_kmh(), speed, "No push from pedals or motor")
+	assert_eq(_effort, 0.0)
+	await _ride(45.0)
+	assert_lt(_bike.get_speed_kmh(), 1.0, "And comes to a stop")
+
+
+func test_an_electric_slalom_without_falling() -> void:
+	_bike.is_electric = true
+	await _ride(10.0, true)
+	assert_gt(_bike.get_speed_kmh(), 32.0)
+	var most_tilt := 0.0
+	var widest := 0.0
+	var start_x := _bike.position.x
+	for part in 8:
+		_bike.steer = 1.0 if part % 2 == 0 else -1.0
+		for i in 40:
+			await get_tree().physics_frame
+			most_tilt = maxf(most_tilt, _get_tilt_degrees())
+			widest = maxf(widest, absf(_bike.position.x - start_x))
+	_bike.steer = 0.0
+	await wait_physics_frames(TICKS)
+	gut.p("Electric slalom: body tilts %.1f degrees, %.1f m wide, %.0f km/h at the end" % [
+		most_tilt, widest, _bike.get_speed_kmh()])
+	assert_lt(most_tilt, 6.0, "The body stays level")
+	assert_gt(widest, 1.5, "It really swerves")
+	assert_eq(_bike.get_grounded_wheel_count(), 4)
+	assert_lt(absf(rad_to_deg(_bike.get_lean())), 12.0, "Upright again after the last bend")
+	assert_false(_bike.is_damaged(), "A slalom breaks nothing")

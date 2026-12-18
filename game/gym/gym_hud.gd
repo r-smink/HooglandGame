@@ -23,6 +23,8 @@ const FEEDBACK: Dictionary[StringName, String] = {
 	GymGame.PERFECT: "GYM_PERFECT", GymGame.GOOD: "GYM_GOOD", GymGame.MISS: "GYM_MISS"}
 
 var game: GymGame = null
+## A line during the session about what makes it go faster, for example a friend who helps. Empty for none.
+var note: String = ""
 
 var _board: Control
 var _font: Font
@@ -52,9 +54,9 @@ func _process(delta: float) -> void:
 		_board.queue_redraw()
 
 
-## Title, a line about how it went, the experience and the way to the next level.
-func show_result(title: String, rating: String, gain: String, progress: float, seconds: float) -> void:
-	_result = [title, rating, gain]
+## Title, a line about how it went, the experience and the way to the next level. `help` tells who made it go faster.
+func show_result(title: String, rating: String, gain: String, progress: float, seconds: float, help: String = "") -> void:
+	_result = [title, rating, gain, help]
 	_result_progress = progress
 	_result_left = seconds
 
@@ -94,6 +96,7 @@ func _draw_board() -> void:
 		var color: Color = {GymGame.PERFECT: GREEN, GymGame.GOOD: YELLOW, GymGame.MISS: RED}[game.feedback]
 		color.a = 1.0 - game.feedback_age / FEEDBACK_SECONDS
 		_text(corner + Vector2(SIZE.x * 0.5, 154), tr(FEEDBACK[game.feedback]), 24, color, HORIZONTAL_ALIGNMENT_CENTER)
+	_text(corner + Vector2(SIZE.x - 22, 152), note, 18, GREEN, HORIZONTAL_ALIGNMENT_RIGHT)
 	# The time that is left, as a thin line at the bottom.
 	_board.draw_rect(Rect2(corner + Vector2(0, SIZE.y - 5), Vector2(SIZE.x * (1.0 - game.get_share()), 5)), YELLOW)
 
@@ -105,6 +108,7 @@ func _draw_result(corner: Vector2) -> void:
 	var track := Rect2(corner + Vector2(60, 134), Vector2(SIZE.x - 120, 14))
 	_board.draw_rect(track, TRACK)
 	_board.draw_rect(Rect2(track.position, Vector2(track.size.x * _result_progress, track.size.y)), GREEN)
+	_text(corner + Vector2(SIZE.x * 0.5, 169), _result[3], 17, GREEN, HORIZONTAL_ALIGNMENT_CENTER)
 
 
 ## Steps come in from the right, the green zone on the left is the moment to press.

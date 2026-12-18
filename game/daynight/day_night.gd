@@ -31,7 +31,7 @@ static func get_hour() -> float:
 	return fposmod(float(GameState.extra.get(CLOCK_KEY, SETTINGS.start_hour)), 24.0)
 
 
-## The first day is 1.
+## The first day is 1. get_date() gives the date that goes with it.
 static func get_day() -> int:
 	return maxi(int(GameState.extra.get(DAY_KEY, 1)), 1)
 
@@ -117,13 +117,57 @@ static func get_moon_direction_at(hour: float) -> Vector3:
 	return _get_arc(_get_sun_angle(hour) + PI, SETTINGS.moon_top)
 
 
-## "Dag 3 - 14:20"
+## The date of today: {"day": 3, "month": 1, "year": 2027}.
+static func get_date() -> Dictionary:
+	return get_date_at(get_day())
+
+
+## The date of a day number. Day 1 is the start date in the settings.
+static func get_date_at(day: int) -> Dictionary:
+	var date := _get_calendar_day(day)
+	return {"day": int(date["day"]), "month": int(date["month"]), "year": int(date["year"])}
+
+
+## Day of the week of today: 1 is Monday, 7 is Sunday.
+static func get_weekday() -> int:
+	return get_weekday_at(get_day())
+
+
+static func get_weekday_at(day: int) -> int:
+	# The engine counts from Sunday, which is 0.
+	return posmod(int(_get_calendar_day(day)["weekday"]) + 6, 7) + 1
+
+
+## "3 januari 2027"
+static func get_date_text() -> String:
+	return get_date_text_at(get_day())
+
+
+static func get_date_text_at(day: int) -> String:
+	var date := get_date_at(day)
+	var month_key := "MONTH_%d" % int(date["month"])
+	var month := String(TranslationServer.translate(month_key))
+	var text := String(TranslationServer.translate(&"DATE_TEXT"))
+	if month == month_key or not text.contains("%"):
+		# No translation is loaded.
+		return "%d-%d-%d" % [date["day"], date["month"], date["year"]]
+	return text % [date["day"], month, date["year"]]
+
+
+## "3 januari 2027 - 14:20"
 static func get_clock_text() -> String:
 	var minutes := floori(get_hour() * 60.0)
 	var text := String(TranslationServer.translate(&"CLOCK_TEXT"))
 	if not text.contains("%"):
-		text = "%d - %02d:%02d"
-	return text % [get_day(), floori(minutes / 60.0), minutes % 60]
+		text = "%s - %02d:%02d"
+	return text % [get_date_text(), floori(minutes / 60.0), minutes % 60]
+
+
+## The calendar day of a day number, as the engine gives it: year, month, day and weekday.
+static func _get_calendar_day(day: int) -> Dictionary:
+	var s := SETTINGS
+	var start := Time.get_unix_time_from_datetime_dict({"year": s.start_year, "month": s.start_month, "day": s.start_day})
+	return Time.get_date_dict_from_unix_time(start + (maxi(day, 1) - 1) * 86400)
 
 
 ## 0 at sunrise, PI at sunset, 2 PI at the next sunrise.

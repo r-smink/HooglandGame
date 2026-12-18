@@ -26,6 +26,19 @@ extends VehicleData
 ## Turns of the wheel for one turn of the pedals.
 @export var gear_ratio: float = 2.4
 
+@export_group("Electric")
+## The name of a bike that was rebuilt with a motor. The motor only helps while the rider pedals.
+@export var electric_display_name: String = "Elektrische fiets"
+## The paces with the motor, instead of the three above.
+@export var electric_calm_speed_kmh: float = 25.0
+@export var electric_sprint_speed_kmh: float = 36.0
+@export var electric_tired_speed_kmh: float = 16.0
+## Push of legs and motor together in newton at standstill.
+@export var electric_calm_force: float = 360.0
+@export var electric_sprint_force: float = 580.0
+## Share of the effort that is left for the legs.
+@export_range(0.0, 1.0) var electric_effort_share: float = 0.5
+
 @export_group("Damage")
 ## A sudden change of speed above this, in m/s, damages the bike. Condition lost per m/s above it.
 @export var impact_speed: float = 3.0

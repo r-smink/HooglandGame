@@ -1,6 +1,6 @@
 class_name BikeSounds
 extends RefCounted
-## The quiet sounds of a bicycle, made in code: the ticking chain, the bell, a rattling mudguard and the repair.
+## The quiet sounds of a bicycle, made in code: the ticking chain, the bell, a rattling mudguard, the motor of an electric bike and the repair.
 
 const RATE: int = 22050
 
@@ -40,6 +40,14 @@ static func get_rattle() -> AudioStreamWAV:
 				value += strength * exp(-age * 55.0) * (
 						0.5 * sin(TAU * (640.0 + 90.0 * (i % 3)) * age) + 0.5 * random.randf_range(-1.0, 1.0))
 		return value)
+
+
+## One second of the soft hum of a motor in the wheel, loops. Every tone fits a whole number of times.
+static func get_motor() -> AudioStreamWAV:
+	return _make("motor", true, 1.0, func(time: float, _random: RandomNumberGenerator) -> float:
+		var waver := 1.0 + 0.08 * sin(TAU * 7.0 * time)
+		return waver * (0.3 * sin(TAU * 190.0 * time) + 0.14 * sin(TAU * 380.0 * time) + 0.07 * sin(TAU * 570.0 * time)
+				+ 0.04 * sin(TAU * 1140.0 * time)))
 
 
 ## Three seconds of work on a bike: a ratchet, a few taps of a hammer and a pump.

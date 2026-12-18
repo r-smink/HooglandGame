@@ -20,6 +20,8 @@ const MAX_CREATED_PER_UPDATE: int = 4
 var _people: Dictionary[StringName, Dictionary] = load_people()
 var _farmer: Dictionary = _load_json(FARMER_FILE).get("farmer", {})
 var _present: Dictionary[StringName, Person] = {}
+## Where somebody is for now instead of the usual place, by id: what WorldPoints.resolve() accepts.
+var _places: Dictionary[StringName, Variant] = {}
 var _next_line: Dictionary[StringName, int] = {}
 var _vehicles: Array[RaycastVehicle] = []
 var _since_update: float = INF
@@ -141,9 +143,49 @@ func get_present(id: StringName) -> Person:
 	return _present.get(id)
 
 
+## Puts somebody at another place for now: the name of a world point, or coordinates as in the people files.
+## This goes before the usual place, the path and the stroll. The person moves at once, also in view of the
+## player. As long as the point is unknown the person is at the usual place.
+func set_place(id: StringName, point: Variant) -> void:
+	if _places.has(id) and typeof(_places[id]) == typeof(point) and _places[id] == point:
+		return
+	_places[id] = point
+	_move(id)
+
+
+## Brings somebody back to the usual place.
+func clear_place(id: StringName) -> void:
+	if _places.has(id):
+		_places.erase(id)
+		_move(id)
+
+
+## The place given with set_place(), or null when somebody is at the usual place.
+func get_place(id: StringName) -> Variant:
+	return _places.get(id)
+
+
+## True when a place given with set_place() is where somebody is now.
+func is_moved(id: StringName) -> bool:
+	return _places.has(id) and WorldPoints.resolve(_places[id]).origin.is_finite()
+
+
+## Somebody who stands somewhere else than where the body is, is created again in the next step.
+func _move(id: StringName) -> void:
+	var person := get_present(id)
+	if person == null:
+		return
+	remove_child(person)
+	person.queue_free()
+	_present.erase(id)
+	_since_update = INF
+
+
 ## The place of somebody, or the end of the path that was walked before. The hero lives at home,
 ## so Boone in that role is a visitor who waits next to the front door.
 func _resolve(id: StringName) -> Transform3D:
+	if is_moved(id):
+		return WorldPoints.resolve(_places[id])
 	var person := get_person(id)
 	if Cast.get_actor(id) != id:
 		var place := HomeManager.get_visitor_place(StringName(str(person.get("household", ""))))
@@ -200,7 +242,12 @@ func _create(id: StringName, at: Transform3D) -> void:
 	person.name = String(id)
 	person.player = player
 	var data := _get_cast_data(id)
-	if data.has("path"):
+	if is_moved(id):
+		# No path and no stroll from a place that is not their own.
+		data = data.duplicate()
+		data.erase("path")
+		data.erase("walk")
+	elif data.has("path"):
 		if _has_walked(id):
 			data = data.duplicate()
 			data.erase("path")
