@@ -278,19 +278,16 @@ func test_delivery_mission_with_the_real_scooter() -> void:
 		await get_tree().process_frame
 		frames += 1
 	assert_true(GameState.is_finished(ScooterOwner.MISSION))
-	assert_true(GameState.has_flag(ScooterOwner.FLAG))
+	# Ali gives the broken 180cc: a wreck in the garden, not a scooter to ride yet.
+	assert_true(GameState.has_flag(ScooterOwner.WRECK_FLAG))
+	assert_false(GameState.has_flag(ScooterOwner.FLAG))
 	assert_eq(GameState.get_euros(), 170.0)
 	await wait_physics_frames(60)
 	assert_null(scooters.delivery, "Ali takes his scooter back")
-	assert_true(scooters.has_scooter())
+	assert_false(scooters.has_scooter())
+	assert_true(scooters.has_wreck())
 	var home := HomeManager.get_home_start(&"kenn").origin
-	assert_lt(scooters.scooter.global_position.distance_to(home), 10.0, "The own scooter waits at home")
-	assert_true((_main.get("_vehicles") as Array).has(scooters.scooter))
-	# Going home: it finds a free spot and stands on its wheels.
-	assert_true(await world.streamer.load_around(home))
-	player.teleport(home + Vector3.UP * 0.3, 0.0)
-	await wait_physics_frames(120)
-	assert_true(_is_resting(scooters.scooter), "The own scooter stands at home")
+	assert_lt(scooters.wreck.global_position.distance_to(home), 10.0, "The wreck waits at home")
 
 
 func test_every_hero_has_room_for_the_scooter_at_home() -> void:
