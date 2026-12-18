@@ -1,0 +1,160 @@
+{
+ "missions": [
+  {
+   "id": "jorben_01",
+   "chain": "jorben",
+   "order": 1,
+   "title": "Houdoe en proost",
+   "summary": "Jorben komt uit Brabant naar Hoogland en wil met Boone een paar pilskes drinken in Cafe de Noot.",
+   "requires": ["rats_01"],
+   "pass_out": "finish",
+   "start": {"person": "jorben", "message": {"from": "jorben", "text": "Ik kom eraan uit Brabant, zuipen? Ik zet de auto bij Cafe de Noot aan de Hamseweg. Houdoe!"}},
+   "reward": {"euros": 50},
+   "intro": [
+    {"who": "jorben", "text": "Daar is 'ie! Ik heb de hele A2 gezongen, dus mijn stem is al opgewarmd."},
+    {"who": "boone", "text": "Je staat half op de stoep."},
+    {"who": "jorben", "text": "Half op de stoep is in Brabant gewoon netjes geparkeerd. Kom, naar binnen, gezellig!"}
+   ],
+   "outro": [
+    {"who": "boone", "text": "Daar gaat hij. Recht de straat uit, op een paar slingers na."},
+    {"who": "boone", "text": "Hij heeft het geld voor de taxi in mijn jaszak gestopt. Die taxi had hij zelf moeten nemen."}
+   ],
+   "steps": [
+    {"type": "event", "event": "home_entered", "match": {"home": "noot"}, "text": "Ga met Jorben Cafe de Noot in"},
+    {"type": "event", "event": "minigame_won", "match": {"game": "jorben_glass"}, "count": 3, "at": "home_noot_counter", "jorben_at": "home_noot_table",
+     "text": "Haal drankjes aan de bar en drink 3 glazen met Jorben",
+     "lines": [{"who": "jorben", "text": "Gij haalt, ik hou de tafel warm. Drie rondjes, dan zijn we pas begonnen!"}]},
+    {"type": "talk", "person": "jorben", "text": "Praat met Jorben over de band met Brabant", "lines": [
+     {"who": "jorben", "text": "Weet ge wat het is? Hoogland en Brabant, dat is eigenlijk één familie. Alleen weet Hoogland dat nog niet."},
+     {"who": "boone", "text": "Wij hebben geen carnaval."},
+     {"who": "jorben", "text": "Nog niet! Maar ge hebt wel een kroeg, een stamtafel en mij. Dat is de basis."},
+     {"who": "jorben", "text": "Afgesproken: ik kom vaker. Dan houden we de band met Brabant er goed in. Proost!"}
+    ]},
+    {"type": "goto", "at": "jorben_noot", "radius": 6, "jorben_at": "jorben_noot", "text": "Loop met Jorben mee naar buiten"},
+    {"type": "talk", "person": "jorben", "text": "Zeg Jorben gedag bij zijn auto", "lines": [
+     {"who": "boone", "text": "Jorben, je gaat toch niet zelf rijden?"},
+     {"who": "jorben", "text": "Ik rijd niet, de auto rijdt. Die kent de weg naar Brabant beter dan ik. Ik zit er alleen gezellig in."},
+     {"who": "jorben", "text": "Houdoe! En bedankt voor de gezelligheid, hè!"}
+    ]},
+    {"type": "event", "event": "minigame_won", "match": {"game": "jorben_drive"}, "at": "jorben_noot_car", "text": "Zwaai Jorben uit"}
+   ]
+  },
+  {
+   "id": "jorben_02",
+   "chain": "jorben",
+   "order": 2,
+   "title": "Brabant in De Faam",
+   "summary": "Jorben is er weer. Dit keer wil hij naar De Faam, want daar schijnt muziek te zijn.",
+   "requires": ["story_06"],
+   "pass_out": "finish",
+   "start": {"person": "jorben", "message": {"from": "jorben", "text": "Ik kom eraan uit Brabant, zuipen? Dit keer De Faam, daar hebben ze muziek. Ik heb mijn dansschoenen al aan. Houdoe!"}},
+   "reward": {"euros": 60},
+   "intro": [
+    {"who": "jorben", "text": "Goeiemiddag! Ik heb een worstenbroodje voor je meegenomen, maar dat is onderweg opgegaan."},
+    {"who": "boone", "text": "Het hele worstenbroodje?"},
+    {"who": "jorben", "text": "Het waren er zes. Het was een lange rit. Kom, De Faam in!"}
+   ],
+   "outro": [
+    {"who": "boone", "text": "Hij toetert twee keer bij de bocht. Volgens mij zwaait hij ook. Met allebei zijn handen."},
+    {"who": "boone", "text": "Wat geld voor de rondjes heb ik terug gekregen. 'Voor de volgende keer', staat er op het bierviltje."}
+   ],
+   "steps": [
+    {"type": "event", "event": "home_entered", "match": {"home": "faam"}, "text": "Ga met Jorben De Faam in"},
+    {"type": "event", "event": "minigame_won", "match": {"game": "jorben_glass"}, "count": 4, "at": "home_faam_counter", "jorben_at": "home_faam_table",
+     "text": "Haal drankjes aan de bar en drink 4 glazen met Jorben",
+     "lines": [{"who": "jorben", "text": "Vier glazen, dan heb ik het ritme van de muziek te pakken. Gij haalt!"}]},
+    {"type": "talk", "person": "jorben", "text": "Praat met Jorben over de band met Brabant", "lines": [
+     {"who": "jorben", "text": "Ik heb thuis gezegd: in Hoogland zijn ze bijna Brabanders. Ze zeggen alleen te weinig 'gezellig'."},
+     {"who": "boone", "text": "Gezellig."},
+     {"who": "jorben", "text": "Zie je wel! Het zit erin. Nog een paar keer zo, en ge zegt vanzelf 'houdoe'."},
+     {"who": "jorben", "text": "Zo houden we de band strak. Brabant en Hoogland, hand in hand, glas in glas."}
+    ]},
+    {"type": "goto", "at": "jorben_faam", "radius": 6, "jorben_at": "jorben_faam", "text": "Loop met Jorben mee naar buiten"},
+    {"type": "talk", "person": "jorben", "text": "Zeg Jorben gedag bij zijn auto", "lines": [
+     {"who": "boone", "text": "Zal ik je sleutels even vasthouden?"},
+     {"who": "jorben", "text": "Welke sleutels? O, deze. Nee joh, die auto heeft een automatische piloot. Die heet Jorben."},
+     {"who": "jorben", "text": "Houdoe! Tot de volgende keer, dan neem ik er zeven mee. Worstenbroodjes, hè."}
+    ]},
+    {"type": "event", "event": "minigame_won", "match": {"game": "jorben_drive"}, "at": "jorben_faam_car", "text": "Zwaai Jorben uit"}
+   ]
+  },
+  {
+   "id": "jorben_03",
+   "chain": "jorben",
+   "order": 3,
+   "title": "De stamtafel van De Kolk",
+   "summary": "Jorben heeft gehoord dat De Kolk een stamtafel heeft. Hij wil weten of Brabant daar ook mag zitten.",
+   "requires": ["story_09"],
+   "pass_out": "finish",
+   "start": {"person": "jorben", "message": {"from": "jorben", "text": "Ik kom eraan uit Brabant, zuipen? Ik heb gehoord dat De Kolk een stamtafel heeft. Daar ga ik zitten tot iemand er iets van zegt. Houdoe!"}},
+   "reward": {"euros": 75},
+   "intro": [
+    {"who": "jorben", "text": "Daar zijn we weer! Ik heb onderweg drie keer de weg gevraagd en vier keer koffie gekregen."},
+    {"who": "boone", "text": "Hoe kan dat nou?"},
+    {"who": "jorben", "text": "Ik vroeg het heel gezellig. Kom, De Kolk in, die stamtafel wacht."}
+   ],
+   "outro": [
+    {"who": "boone", "text": "Hij rijdt weg met de ruitenwissers aan. Het regent niet. Hij zegt dat het voor de sfeer is."},
+    {"who": "boone", "text": "In mijn zak zit weer een envelop: 'Voor de rondjes. Brabant betaalt altijd terug.'"}
+   ],
+   "steps": [
+    {"type": "event", "event": "home_entered", "match": {"home": "kolk"}, "text": "Ga met Jorben De Kolk in"},
+    {"type": "event", "event": "minigame_won", "match": {"game": "jorben_glass"}, "count": 4, "at": "home_kolk_counter", "jorben_at": "home_kolk_table",
+     "text": "Haal drankjes aan de bar en drink 4 glazen met Jorben",
+     "lines": [{"who": "jorben", "text": "Niemand zegt er iets van! Dan is de tafel van ons. Vier glazen, op de stamtafel!"}]},
+    {"type": "talk", "person": "jorben", "text": "Praat met Jorben over de band met Brabant", "lines": [
+     {"who": "jorben", "text": "Weet ge waar ik aan denk? Aan een vriendschapsband. Zo eentje met twee kanten en een knoop in het midden."},
+     {"who": "boone", "text": "En wie is de knoop?"},
+     {"who": "jorben", "text": "Dat zijn wij, hier aan deze tafel. Zonder knoop valt de boel uit elkaar."},
+     {"who": "jorben", "text": "Nog één keer komen, dan is het officieel. Dan heb ik iets voor je. Meer zeg ik niet. Gezellig, hè?"}
+    ]},
+    {"type": "goto", "at": "jorben_kolk", "radius": 6, "jorben_at": "jorben_kolk", "text": "Loop met Jorben mee naar buiten"},
+    {"type": "talk", "person": "jorben", "text": "Zeg Jorben gedag bij zijn auto", "lines": [
+     {"who": "boone", "text": "Weet je zeker dat je de weg weet?"},
+     {"who": "jorben", "text": "De weg naar Brabant? Gewoon de zon achterna. En als die op is, de geur van worstenbroodjes."},
+     {"who": "jorben", "text": "Houdoe! Tot de laatste ronde!"}
+    ]},
+    {"type": "event", "event": "minigame_won", "match": {"game": "jorben_drive"}, "at": "jorben_kolk_car", "text": "Zwaai Jorben uit"}
+   ]
+  },
+  {
+   "id": "jorben_04",
+   "chain": "jorben",
+   "order": 4,
+   "title": "De band met Brabant",
+   "summary": "De vierde keer. Jorben wil terug naar Cafe de Noot, waar het allemaal begon.",
+   "requires": ["story_10"],
+   "pass_out": "finish",
+   "start": {"person": "jorben", "message": {"from": "jorben", "text": "Ik kom eraan uit Brabant, zuipen? Terug naar Cafe de Noot, waar het begon. Vier keer is traditie. Houdoe!"}},
+   "reward": {"euros": 100},
+   "intro": [
+    {"who": "jorben", "text": "De vierde keer! Weet ge wat dat betekent? Dat het nu een traditie is."},
+    {"who": "boone", "text": "Een traditie van vier keer?"},
+    {"who": "jorben", "text": "In Brabant is twee keer al een traditie. Vier keer is een heilig huisje. Kom!"}
+   ],
+   "outro": [
+    {"who": "boone", "text": "Weg is hij, met de raampjes open en de radio hard. Ik hoor hem nog zingen bij de rotonde."},
+    {"who": "boone", "text": "Hij heeft het rondjesgeld weer teruggestopt, met een briefje: 'Op de band. Houdoe.'"}
+   ],
+   "steps": [
+    {"type": "event", "event": "home_entered", "match": {"home": "noot"}, "text": "Ga met Jorben Cafe de Noot in"},
+    {"type": "event", "event": "minigame_won", "match": {"game": "jorben_glass"}, "count": 5, "at": "home_noot_counter", "jorben_at": "home_noot_table",
+     "text": "Haal drankjes aan de bar en drink 5 glazen met Jorben",
+     "lines": [{"who": "jorben", "text": "Vijf glazen, voor elke keer één en één voor de volgende keer. Gij haalt!"}]},
+    {"type": "talk", "person": "jorben", "text": "Praat met Jorben over de band met Brabant", "lines": [
+     {"who": "jorben", "text": "Vier keer gekomen, vier keer gezellig. Daarmee is de band met Brabant officieel. Ik heb het thuis al rondverteld."},
+     {"who": "boone", "text": "Moet ik nu 'houdoe' zeggen?"},
+     {"who": "jorben", "text": "Alleen als ge het meent. En ik zie dat ge het meent. Proost, op Hoogland en op Brabant!"},
+     {"who": "jorben", "text": "Als ik thuis ben, stuur ik een berichtje. Dan weet ge dat de auto de weg weer heeft gevonden."}
+    ]},
+    {"type": "goto", "at": "jorben_noot", "radius": 6, "jorben_at": "jorben_noot", "text": "Loop met Jorben mee naar buiten"},
+    {"type": "talk", "person": "jorben", "text": "Zeg Jorben gedag bij zijn auto", "lines": [
+     {"who": "boone", "text": "Rijd je nou weer zelf?"},
+     {"who": "jorben", "text": "Ik rijd heel voorzichtig. Rechtdoor naar Brabant. Rechtdoor kan ik heel goed, alleen de bochten zijn wat Hollands."},
+     {"who": "jorben", "text": "Houdoe, makker! Brabant vergeet je niet!"}
+    ]},
+    {"type": "event", "event": "minigame_won", "match": {"game": "jorben_drive"}, "at": "jorben_noot_car", "text": "Zwaai Jorben uit"}
+   ]
+  }
+ ]
+}

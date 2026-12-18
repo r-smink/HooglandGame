@@ -1,0 +1,34 @@
+{
+	"people": [
+		{
+			"id": "jorben",
+			"name": "Jorben",
+			"nickname": "Norbert",
+			"kind": "adult",
+			"household": "jorben",
+			"home": "Brabant",
+			"at": "jorben_brabant",
+			"look": {
+				"skin": "#e2b08f",
+				"hair": "#5b4030",
+				"hair_style": "short",
+				"top": "#b8232f",
+				"bottom": "#30384a",
+				"shoes": "#2a2624",
+				"height": 1.84,
+				"hat": "none",
+				"glasses": false,
+				"beard": false,
+				"build": "regular",
+				"top_style": "shirt"
+			},
+			"chatter": [
+				"Houdoe! Nee wacht, ik kom net binnen. Goeiendag dan maar!",
+				"In Brabant zeggen we: eerst een pilske, dan praten we verder. Of andersom, dat mag ook.",
+				"Hoogland is net Brabant, maar dan met minder worstenbroodjes. Daar moeten we wat aan doen.",
+				"Gezellig hier, hè! Gij moet echt eens bij ons komen kijken. De koffie staat altijd klaar.",
+				"Ik ben de Brabander van dienst. Als ge me nodig hebt: ge hoort me wel."
+			]
+		}
+	]
+}

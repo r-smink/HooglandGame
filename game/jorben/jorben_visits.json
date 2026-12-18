@@ -1,0 +1,42 @@
+{
+	"person": "jorben",
+	"flag_missed": "jorben_missed",
+	"flag_trailer": "jorben_trailer",
+	"drink_game": "jorben_glass",
+	"drive_game": "jorben_drive",
+	"car_type": "res://traffic/cars/kievit.tres",
+	"car_color": "b8232f",
+	"car_distance": 160,
+	"remove_factor": 1.2,
+	"treat_euros": 20,
+	"drive": {
+		"delay": 2.5,
+		"speed": 7.5,
+		"acceleration": 2.0,
+		"wobble": 0.9,
+		"wobble_seconds": 2.4,
+		"meters": 130,
+		"arrive": 6.0,
+		"max_seconds": 35,
+		"lane_search": 24
+	},
+	"visits": [
+		{"mission": "jorben_01", "opens_after": "rats_01", "closes_with": "story_02", "bar": "noot",
+			"stand": "jorben_noot", "car": "jorben_noot_car", "away": "jorben_noot_away"},
+		{"mission": "jorben_02", "opens_after": "story_06", "closes_with": "story_07", "bar": "faam",
+			"stand": "jorben_faam", "car": "jorben_faam_car", "away": "jorben_faam_away"},
+		{"mission": "jorben_03", "opens_after": "story_09", "closes_with": "story_yusuf", "bar": "kolk",
+			"stand": "jorben_kolk", "car": "jorben_kolk_car", "away": "jorben_kolk_away"},
+		{"mission": "jorben_04", "opens_after": "story_10", "closes_with": "story_11", "bar": "noot",
+			"stand": "jorben_noot", "car": "jorben_noot_car", "away": "jorben_noot_away"}
+	],
+	"missed": [
+		"Ik heb drie uur bij Cafe de Noot gestaan. Ik heb in mijn eentje een rondje gegeven aan de kapstok. Gezellig was het niet. Volgende keer beter, hè!",
+		"Ik stond bij De Faam, de muziek speelde, en ik heb gedanst met een paraplu. Gij was er niet. Die paraplu was wel een goede danser. Houdoe!",
+		"De stamtafel van De Kolk en ik hebben lang op je gewacht. De tafel zei niks, ik zei alles. Ik rijd maar weer naar huis. Houdoe!",
+		"Vierde keer, en gij niet bij de Noot. Ik heb de band met Brabant dan maar zelf vastgehouden. Met twee handen. Volgende keer weer, hè!"
+	],
+	"trailer": "Thuis! De auto heeft de weg weer gevonden. Vier keer gezellig, dat verdient iets: mijn aanhanger staat bij jou voor de deur. Ik gebruik hem toch nooit. Er past een scooter op, of wat ge maar wilt. Houdoe, makker!",
+	"treat": "Jorben stopt je wat geld toe: 'Voor de rondjes, gij haalt.'",
+	"cut_off": "Jorben drinkt de rest van jouw rondjes wel op: 'Gij hebt genoeg gehad, makker. Ik doe de rest.'"
+}
