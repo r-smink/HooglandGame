@@ -25,8 +25,23 @@ namespace HooglandSetup
             get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Godot", "app_userdata", "Hoogland City"); }
         }
 
-        static string DesktopLink { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), LinkName); } }
-        static string StartMenuLink { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), LinkName); } }
+        // Tests put the shortcuts in this folder instead of on the desktop and in the start menu.
+        public static string TestLinkFolder { get; set; }
+
+        public static string DesktopLink { get { return Path.Combine(LinkFolder(Environment.SpecialFolder.DesktopDirectory, "desktop"), LinkName); } }
+        public static string StartMenuLink { get { return Path.Combine(LinkFolder(Environment.SpecialFolder.Programs, "programs"), LinkName); } }
+
+        static string LinkFolder(Environment.SpecialFolder folder, string test)
+        {
+            return TestLinkFolder != null ? Path.Combine(TestLinkFolder, test) : Environment.GetFolderPath(folder);
+        }
+
+        // Shortcuts start the launcher, which updates the game first. Without one (an older package) the game itself.
+        public static string LinkTargetIn(string folder)
+        {
+            string launcher = Path.Combine(folder, Installer.Launcher);
+            return File.Exists(launcher) ? launcher : Path.Combine(folder, Installer.GameExe);
+        }
 
         // Folder of the registered installation that still exists, or null.
         public static string RegisteredFolder
@@ -70,7 +85,7 @@ namespace HooglandSetup
         public static void Remove(string folder)
         {
             foreach (string link in new[] { DesktopLink, StartMenuLink })
-                if (File.Exists(link) && SamePath(LinkTarget(link), Path.Combine(folder, Installer.GameExe))) File.Delete(link);
+                if (File.Exists(link) && IsOurs(LinkTarget(link), folder)) File.Delete(link);
             if (SamePath(ReadLocation(), folder)) Registry.CurrentUser.DeleteSubKeyTree(KeyPath, false);
         }
 
@@ -103,14 +118,15 @@ namespace HooglandSetup
         {
             try
             {
-                string target = Path.Combine(folder, Installer.GameExe);
+                string target = LinkTargetIn(folder);
+                string icon = Path.Combine(folder, Installer.GameExe);
                 // Another program may use the same name: leave that shortcut alone.
-                if (File.Exists(link) && !LinkTarget(link).EndsWith("\\" + Installer.GameExe, StringComparison.OrdinalIgnoreCase)) return false;
+                if (File.Exists(link) && !IsOurs(LinkTarget(link), null)) return false;
                 Directory.CreateDirectory(Path.GetDirectoryName(link));
                 IShellLink shell = (IShellLink)new ShellLink();
                 shell.SetPath(target);
                 shell.SetWorkingDirectory(folder);
-                shell.SetIconLocation(target, 0);
+                shell.SetIconLocation(icon, 0);
                 ((IPersistFile)shell).Save(link, true);
                 return true;
             }
@@ -121,7 +137,16 @@ namespace HooglandSetup
             }
         }
 
-        static string LinkTarget(string link)
+        // A shortcut to the game or the launcher, in `folder` or, when that is null, in any folder.
+        static bool IsOurs(string target, string folder)
+        {
+            foreach (string name in new[] { Installer.GameExe, Installer.Launcher })
+                if (folder != null ? SamePath(target, Path.Combine(folder, name)) : target.EndsWith("\\" + name, StringComparison.OrdinalIgnoreCase))
+                    return true;
+            return false;
+        }
+
+        public static string LinkTarget(string link)
         {
             IShellLink shell = (IShellLink)new ShellLink();
             StringBuilder path = new StringBuilder(1024);

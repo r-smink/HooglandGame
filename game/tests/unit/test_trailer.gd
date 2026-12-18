@@ -367,3 +367,127 @@ func test_a_damaged_save_gives_a_trailer_at_home() -> void:
 	assert_not_null(trailer)
 	assert_lt(_flat_distance(trailer.global_position, HomeManager.get_home_start(HERO).origin), 16.0)
 	assert_eq(trailer.count_cargo(), 0)
+
+
+# --- What stands on the trailer is always kept -------------------------------------------------
+
+## Saves through JSON like the save file, frees the owners and makes them again from the save. `keep` are the
+## vehicles that are not made by the owners (a parked car of the world).
+func _save_and_load(keep: Array[RaycastVehicle] = []) -> void:
+	await _wait_seconds(1.0)
+	var text := JSON.stringify(GameState.extra)
+	for node: Node in [_owner, _scooters, _bikes]:
+		remove_child(node)
+		node.free()
+	_vehicles.clear()
+	_vehicles.append_array(keep)
+	GameState.extra.clear()
+	var parsed: Dictionary = JSON.parse_string(text)
+	for key: String in parsed:
+		GameState.extra[key] = parsed[key]
+	_add_owners()
+	await _wait_seconds(2.0)
+
+
+## Puts the trailer somewhere else, far from home, with what stands on it.
+func _move_trailer_away(trailer: Trailer) -> Vector3:
+	var away := trailer.global_position + Vector3(30.0, 0.0, 20.0)
+	trailer.place(Transform3D(trailer.global_basis.orthonormalized(), away))
+	await _wait_seconds(0.5)
+	return away
+
+
+func test_the_delivery_scooter_on_the_trailer_is_kept_and_saved() -> void:
+	var trailer := await _give_trailer()
+	EventBus.mission_started.emit(ScooterOwner.MISSION)
+	await _wait_seconds(1.0)
+	var delivery := _scooters.delivery
+	assert_not_null(delivery)
+	assert_true(_owner.load_thing(delivery))
+	assert_true(Trailer.is_cargo(delivery))
+	EventBus.mission_finished.emit(ScooterOwner.MISSION)
+	await _wait_seconds(1.0)
+	assert_true(is_instance_valid(delivery), "The end of the mission does not take it from the trailer")
+	assert_eq(_scooters.delivery, delivery)
+	assert_true(trailer.has_cargo(delivery))
+	# Far away from the player it is not forgotten while it stands on the trailer.
+	_player.teleport(trailer.global_position + Vector3(_scooters.forget_distance + 50.0, 0.1, 0.0), 0.0)
+	await _wait_seconds(1.0)
+	assert_true(is_instance_valid(delivery), "Not forgotten on the trailer")
+	_player.teleport(trailer.global_position + Vector3(4.0, 0.1, 0.0), 0.0)
+	var saved: Dictionary = GameState.extra[TrailerOwner.SAVE_KEY]
+	assert_eq((saved["cargo"] as Array).size(), 1)
+	await _save_and_load()
+	var again := _owner.trailer
+	var made := _scooters.delivery
+	assert_not_null(made, "Made again after loading")
+	assert_eq(String(made.name), ScooterOwner.DELIVERY_NAME)
+	assert_true(made.has_box)
+	assert_true(again.has_cargo(made), "Back on the trailer")
+	assert_true(_vehicles.has(made))
+	assert_almost_eq(made.global_position.y, again.data.bed_height, 0.05)
+	assert_lt(_flat_distance(made.global_position, again.get_bed_center()), 2.0)
+
+
+func test_an_unloaded_delivery_scooter_is_not_kept_after_the_mission() -> void:
+	var trailer := await _give_trailer()
+	EventBus.mission_started.emit(ScooterOwner.MISSION)
+	await _wait_seconds(1.0)
+	assert_true(_owner.load_thing(_scooters.delivery))
+	EventBus.mission_finished.emit(ScooterOwner.MISSION)
+	assert_true(_owner.unload_nearest(trailer.get_bed_center()))
+	await _wait_seconds(1.0)
+	assert_false(Trailer.is_cargo(_scooters.delivery))
+	await _save_and_load()
+	assert_null(_scooters.delivery, "Off the trailer it is not saved")
+	assert_eq(_owner.trailer.count_cargo(), 0)
+
+
+func test_the_broken_scooter_on_the_trailer_comes_back_on_it() -> void:
+	var trailer := await _give_trailer()
+	GameState.set_flag(ScooterParts.WRECK_FLAG)
+	await _wait_seconds(1.5)
+	var home := _scooters.wreck.global_position
+	assert_true(_owner.load_thing(_scooters.wreck))
+	var away := await _move_trailer_away(trailer)
+	assert_lt(_flat_distance(_scooters.wreck.global_position, away), 3.0)
+	await _save_and_load()
+	var again := _owner.trailer
+	var wreck := _scooters.wreck
+	assert_not_null(wreck)
+	assert_lt(_flat_distance(again.global_position, away), 0.05)
+	assert_true(again.has_cargo(wreck), "Back on the trailer, not at home")
+	assert_gt(_flat_distance(wreck.global_position, home), 20.0)
+	assert_almost_eq(wreck.global_position.y, again.data.bed_height, 0.05)
+	assert_lt(_flat_distance(WorldPoints.resolve(ScooterParts.POINT).origin, wreck.global_position), 3.5,
+			"The missions at the scooter follow it")
+
+
+func test_the_broken_scooter_unloaded_away_from_home_stays_there() -> void:
+	var trailer := await _give_trailer()
+	GameState.set_flag(ScooterParts.WRECK_FLAG)
+	await _wait_seconds(1.5)
+	var home := _scooters.wreck.global_position
+	assert_true(_owner.load_thing(_scooters.wreck))
+	await _move_trailer_away(trailer)
+	assert_true(_owner.unload_nearest(_scooters.wreck.global_position))
+	await _wait_seconds(1.0)
+	var dropped := _scooters.wreck.global_position
+	assert_gt(_flat_distance(dropped, home), 20.0)
+	await _save_and_load()
+	var wreck := _scooters.wreck
+	assert_not_null(wreck)
+	assert_false(_owner.trailer.has_cargo(wreck))
+	assert_lt(_flat_distance(wreck.global_position, dropped), 0.05, "Stays where it was unloaded")
+	assert_almost_eq(wreck.global_position.y, 0.0, 0.05, "On the ground")
+	assert_true(wreck.can_process())
+
+
+func test_a_hitched_traffic_car_is_not_kept() -> void:
+	var trailer := await _give_trailer()
+	var car := await _add_car_at_hitch(trailer)
+	_owner.hitch(car)
+	await _save_and_load()
+	assert_false(_owner.trailer.is_hitched(), "The car is not saved, so nothing hangs on the trailer")
+	await _wait_seconds(_owner.trailer.data.rehitch_seconds + 1.0)
+	assert_eq(GameState.extra[TrailerOwner.SAVE_KEY]["vehicle"], "", "It stops waiting for it")

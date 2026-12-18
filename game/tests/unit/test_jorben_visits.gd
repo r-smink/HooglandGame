@@ -309,3 +309,112 @@ func test_a_failed_visit_can_be_played_again() -> void:
 	_visits.update()
 	assert_true(_available().has("jorben_01"))
 	assert_eq(_people.get_place(JORBEN), "jorben_noot", "he waits by his car again")
+
+
+# --- Menno's tab --------------------------------------------------------------------------------
+
+func _buy(bar: StringName, item: StringName) -> bool:
+	var shop: Shop = autofree(Shop.new())
+	shop.shop_id = bar
+	return shop.buy(item)
+
+
+func _get_beer_price(bar: StringName) -> float:
+	return PriceList.get_shop_price(bar, &"beer")
+
+
+func test_the_bar_costs_double_only_during_a_visit() -> void:
+	var usual := _get_beer_price(&"noot")
+	var faam := _get_beer_price(&"faam")
+	var cola := PriceList.get_shop_price(&"noot", &"cola")
+	assert_gt(usual, 0.0)
+	_finish_story_until("rats_01")
+	_visits.update()
+	assert_eq(_get_beer_price(&"noot"), usual, "an open visit that is not played yet costs nothing extra")
+	_start_visit()
+	var factor := float(JorbenVisits.get_data()["price_factor"])
+	assert_almost_eq(_get_beer_price(&"noot"), usual * factor, 0.001, "double in the bar of the visit")
+	assert_almost_eq(PriceList.get_shop_price(&"noot", &"cola"), cola * factor, 0.011,
+			"everything, Menno also drinks cola")
+	assert_eq(_get_beer_price(&"faam"), faam, "other bars keep their prices")
+	var euros := GameState.get_euros()
+	assert_true(_buy(&"noot", &"beer"))
+	assert_almost_eq(euros - GameState.get_euros(), usual * factor, 0.001, "the hero pays double")
+	_missions.fail("MISSION_CANCELLED")
+	assert_eq(_get_beer_price(&"noot"), usual, "a failed visit ends the tab")
+	_start_visit_again()
+	assert_almost_eq(_get_beer_price(&"noot"), usual * factor, 0.001)
+	_visits.get_parent().remove_child(_visits)
+	_visits.free()
+	assert_eq(_get_beer_price(&"noot"), usual, "never left behind when the part goes")
+
+
+func _start_visit_again() -> void:
+	_missions.start_mission(_missions.book.by_id[&"jorben_01"])
+	_skip_talk()
+	_visits.update()
+
+
+func test_a_finished_visit_ends_the_tab() -> void:
+	var usual := _get_beer_price(&"noot")
+	_start_visit()
+	for _glass in 3:
+		_drink(1.0, "noot")
+	assert_gt(_get_beer_price(&"noot"), usual)
+	_missions.call("_finish")
+	_visits.update()
+	assert_eq(_get_beer_price(&"noot"), usual)
+
+
+func test_a_broke_hero_can_buy_every_glass_at_the_double_price() -> void:
+	GameState.pay(GameState.get_euros())
+	_start_visit()
+	var glass := JorbenVisits.get_glass_price(&"noot")
+	var factor := float(JorbenVisits.get_data()["price_factor"])
+	var usual := INF
+	var prices: Dictionary = PriceList.get_shop(&"noot").get("prices", {})
+	for item in PriceList.get_shop_goods(&"noot"):
+		if PriceList.is_alcohol(item):
+			usual = minf(usual, float(prices.get(item, PriceList.get_price(item))))
+	assert_almost_eq(glass, usual * factor, 0.011, "the cheapest glass at the double price")
+	assert_true(GameState.can_pay(glass * 3.0), "enough for all three doubled rounds")
+	assert_true(_buy_cheapest(&"noot"))
+	# Halfway the money goes on something else: Jorben helps again.
+	GameState.pay(GameState.get_euros())
+	_visits.update()
+	assert_true(GameState.can_pay(glass * 2.0), "enough for the two rounds that are left")
+	assert_true(_buy_cheapest(&"noot"))
+	assert_true(_buy_cheapest(&"noot"))
+	_skip_talk()
+	assert_eq(str(_missions.run.get_step()["type"]), "talk", "three glasses bought, the evening goes on")
+
+
+func test_every_visit_can_be_paid_by_a_broke_hero() -> void:
+	_finish_story_until("rats_01")
+	for visit in JorbenVisits.get_visits():
+		var id := str(visit["mission"])
+		var bar := str(visit["bar"])
+		GameState.pay(GameState.get_euros())
+		_missions.start_mission(_missions.book.by_id[StringName(id)])
+		_skip_talk()
+		EventBus.game_event.emit(&"home_entered", {"home": bar})
+		_skip_talk()
+		_visits.update()
+		assert_true(JorbenVisits.is_relay_step(_missions.run.get_step(), "drink_game"), id)
+		var glasses := float(_missions.run.get_target())
+		var glass := JorbenVisits.get_glass_price(StringName(bar))
+		assert_gt(glass, PriceList.get_price(&"beer") * 0.5, id + ": the doubled price")
+		assert_true(GameState.can_pay(glass * glasses), id + ": every round can be paid")
+		for _glass in int(glasses):
+			assert_true(_buy_cheapest(StringName(bar)), id)
+		_skip_talk()
+		assert_eq(str(_missions.run.get_step()["type"]), "talk", id + ": the evening goes on")
+		_missions.fail("MISSION_CANCELLED")
+		Drunk.set_glasses(0.0)
+
+
+func _buy_cheapest(bar: StringName) -> bool:
+	for item in PriceList.get_shop_goods(bar):
+		if PriceList.is_alcohol(item) and is_equal_approx(PriceList.get_shop_price(bar, item), JorbenVisits.get_glass_price(bar)):
+			return _buy(bar, item)
+	return false

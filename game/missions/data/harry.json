@@ -1,0 +1,41 @@
+{
+ "missions": [
+  {
+   "id": "harry_01",
+   "chain": "harry",
+   "order": 1,
+   "title": "Ruilhandel",
+   "summary": "Harry ligt te chillen bij Zwembad Hoogland. Hij heeft wel oren naar die LSD-zegel van je, en hij heeft iets om te ruilen.",
+   "requires": ["story_16"],
+   "start": {"person": "harry"},
+   "reward": {"euros": 0, "items": {"pistol": 1, "pistol_ammo": 15}},
+   "intro": [
+    {"who": "harry", "text": "Hé. Niet in mijn zon gaan staan."},
+    {"who": "boone", "text": "Sorry. Ik hoorde dat jij handelt."},
+    {"who": "harry", "text": "Handelen is een groot woord. Ik lig hier en soms komen er dingen langs."},
+    {"who": "harry", "text": "Jij hebt een zegel bij je. Dat zie ik aan je loopje."}
+   ],
+   "outro": [
+    {"who": "harry", "text": "Een Glock. Netjes behandelen, dan doet hij wat je zegt."},
+    {"who": "harry", "text": "Vijftien kogels zitten erbij. Meer nodig? Je weet waar ik lig."},
+    {"who": "boone", "text": "Wat is dit eigenlijk voor plek?"},
+    {"who": "harry", "text": "Zwembad Hoogland. Het zwembad ben ik."}
+   ],
+   "steps": [
+    {
+     "type": "talk",
+     "person": "harry",
+     "take": {"lsd_tab": 1},
+     "text": "Geef Harry de LSD-zegel",
+     "lines": [
+      {"who": "harry", "text": "Zo'n zegel is wat waard. Een Glock is meer waard. Ik doe hem voor driekwart, de rest vergeet ik."},
+      {"who": "boone", "text": "Driekwart van wat?"},
+      {"who": "harry", "text": "Van wat het waard is. Niet te veel over nadenken. Dat doe ik ook nooit."},
+      {"who": "boone", "text": "Deal. Hier is je zegel."},
+      {"who": "harry", "text": "Dank je. Die bewaar ik voor een regenachtige dag. Die komen hier niet, dus hij blijft lang goed."}
+     ]
+    }
+   ]
+  }
+ ]
+}

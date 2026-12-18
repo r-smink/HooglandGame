@@ -215,14 +215,14 @@ func test_running_mission_locks_its_goods_through_the_homes() -> void:
 func test_every_home_has_a_safe_and_only_roy_sells_pellets() -> void:
 	var homes := HomeManager.load_homes()
 	for household in homes:
-		assert_eq(homes[household].has("safe"), household in HOUSEHOLDS, household)
+		assert_eq(homes[household].has("safe"), household in HOUSEHOLDS or household == Safe.FARM, household)
 		assert_eq(homes[household].has("ammo_crate"), household == &"smink_bik", household)
 	assert_eq(str(PeopleManager.load_people()[AirGun.SELLER]["household"]), "smink_bik")
 
 
 func test_safes_and_the_crate_stand_free_near_the_notebook() -> void:
 	var homes := HomeManager.load_homes()
-	for household in HOUSEHOLDS:
+	for household: StringName in HOUSEHOLDS + [Safe.FARM]:
 		var plan := HomeManager.create_plan(household)
 		var at: Array = homes[household]["safe"]
 		var save: Array = homes[household]["save_point"]
@@ -233,11 +233,27 @@ func test_safes_and_the_crate_stand_free_near_the_notebook() -> void:
 
 
 func test_safe_at_the_farm_stands_beside_the_notebook() -> void:
-	var save := HomeManager.FARM_SAVE_POINT
-	var safe := HomeManager.FARM_SAFE
+	var farm: Dictionary = HomeManager.load_homes()[Safe.FARM]
+	var save: Array = farm["save_point"]
+	var safe: Array = farm["safe"]
 	var distance := Vector3(save[0], save[1], save[2]).distance_to(Vector3(safe[0], safe[1], safe[2]))
 	assert_between(distance, 0.52, 1.0)
 	assert_eq(safe[3], save[3], "Against the same wall")
+
+
+## The farm safe moved from the yard into the farmhouse, its key stayed: what an old save had in it is still there.
+func test_the_farm_safe_keeps_what_an_old_save_had_in_it() -> void:
+	var old := {"safe": {"farm": {"cents": 1250, "items": {"cookies": 3.0}}}}
+	var data: Dictionary = JSON.parse_string(JSON.stringify(GameState.to_dictionary()))
+	data["extra"] = old
+	GameState.from_dictionary(data)
+	assert_eq(Safe.count_item(Safe.FARM, &"cookies"), 3.0)
+	assert_almost_eq(Safe.get_euros(Safe.FARM), 12.5, 0.001)
+	assert_eq(Safe.take_item(Safe.FARM, &"cookies", 1.0), 1.0)
+	data = JSON.parse_string(JSON.stringify(GameState.to_dictionary()))
+	GameState.reset()
+	GameState.from_dictionary(data)
+	assert_eq(Safe.count_item(Safe.FARM, &"cookies"), 2.0, "And survives the next save")
 
 
 func test_zones_open_the_safe_and_sell_pellets() -> void:
@@ -248,12 +264,19 @@ func test_zones_open_the_safe_and_sell_pellets() -> void:
 	var homes: HomeManager = load("res://homes/home_manager.tscn").instantiate()
 	homes.player = player
 	root.add_child(homes)
-	var farm_zone: Interactable = homes.get_node("FarmSavePoint/SafeZone")
+	player.global_position = homes.get_spot(Safe.FARM, "entrance").origin + Vector3.UP * 0.1
+	homes.call("_update_inside")
+	assert_eq(homes.get_current_home(), Safe.FARM)
+	var farm_zone: Interactable = homes.get_node("Interior/SafeZone")
 	assert_eq(farm_zone.prompt_key, "PROMPT_SAFE")
 	farm_zone.interact(player)
 	assert_true(homes.get_safe_menu().visible)
 	assert_eq(homes.get_safe_menu().household, Safe.FARM)
 	homes.get_safe_menu().close()
+	var farm_interior := homes.get_interior()
+	homes.call("_set_outside")
+	homes.call("_remove_interior")
+	homes.remove_child(farm_interior)
 	player.global_position = homes.get_spot(&"smink_bik", "entrance").origin + Vector3.UP * 0.1
 	homes.call("_update_inside")
 	assert_eq(homes.get_current_home(), &"smink_bik")

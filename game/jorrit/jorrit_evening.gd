@@ -8,6 +8,7 @@ extends Node3D
 ## - While the mission is offered or runs, Jorrit lies at point `jorrit_garden` and the children are in their rooms.
 ## - The fire burns until the work step at `jorrit_stove` is done, then it smokes for a while.
 ## - The trip game starts by itself when its step begins; after a lost game E at the garden tries again.
+## - The kept tab can be taken later from the action menu, outside missions: see TabTrip (a child of this part).
 ## A part of GameParts.
 
 const FILE: String = "res://jorrit/jorrit_evening.json"
@@ -27,6 +28,7 @@ var _placed: Array[StringName] = []
 var _since_update: float = INF
 ## The step index of the trip that was started by itself, so a lost game is not forced again.
 var _auto_trip_step: int = -1
+var _tab_trip: TabTrip = null
 
 
 # --- Data ---------------------------------------------------------------------------------------
@@ -79,6 +81,13 @@ func setup(parts: GameParts) -> void:
 
 
 func _ready() -> void:
+	_tab_trip = TabTrip.new()
+	_tab_trip.name = "TabTrip"
+	_tab_trip.player = player
+	_tab_trip.missions = missions
+	_tab_trip.host = host
+	_tab_trip.numbers = get_section("free_trip")
+	add_child(_tab_trip)
 	EventBus.time_changed.connect(func(_hour: float) -> void: update())
 	EventBus.mission_started.connect(func(_id: StringName) -> void:
 		_auto_trip_step = -1
@@ -139,6 +148,10 @@ func is_fire_wanted() -> bool:
 
 func get_stove() -> JorritStove:
 	return _stove
+
+
+func get_tab_trip() -> TabTrip:
+	return _tab_trip
 
 
 # --- Offer --------------------------------------------------------------------------------------

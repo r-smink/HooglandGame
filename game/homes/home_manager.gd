@@ -20,11 +20,9 @@ const FADE_SECONDS: float = 0.25
 const BLOCKS: Array[StringName] = [&"degraaf", &"tolsma", &"supermarket"]
 ## Where a hero without any home would start. Never with valid data.
 const FALLBACK_POINT: StringName = &"farm_house"
-## The farm of Henk has no interior, so the notebook to save the game stands against the front of the house:
-## x, y, z, yaw. The hero may save and keep things there too.
-const FARM_SAVE_POINT: Array[float] = [-1196.08, 0.0, 753.94, -35.0]
-## His safe stands beside it.
-const FARM_SAFE: Array[float] = [-1195.56, 0.0, 754.3, -35.0]
+## The farmhouse of Henk, with the notebook and the safe in the hall. The hero may save and keep things there.
+## It is in homes.json like the homes, but belongs to no hero and never closes.
+const FARM: StringName = &"farm"
 ## Beside the front door, in meters from the door spot.
 const VISITOR_OFFSET := Vector3(2.1, 0, -0.2)
 ## The car of the hero, in meters from the start: on the other side of the door than the visitor.
@@ -159,7 +157,6 @@ func _ready() -> void:
 		for spot: String in spots:
 			WorldPoints.register(StringName("home_%s_%s" % [household, spot]), get_spot(household, spot))
 		_add_outside_door(household)
-	_add_farm_save_point()
 	_safe_menu = SafeMenu.new()
 	_safe_menu.get_locked = _get_mission_goods
 	add_child(_safe_menu)
@@ -419,17 +416,6 @@ func _add_ammo_zone(parent: Node3D, at: Array) -> void:
 	zone.translate_object_local(Vector3(0, 0, 0.55))
 	zone.interacted.connect(func(_who: Player) -> void: EventBus.game_event.emit(&"pellets_requested", {}))
 	parent.add_child(zone)
-
-
-func _add_farm_save_point() -> void:
-	var parts := HomeFurniture.new()
-	parts.save_point(FARM_SAVE_POINT[0], FARM_SAVE_POINT[1], FARM_SAVE_POINT[2], FARM_SAVE_POINT[3])
-	parts.safe(FARM_SAFE[0], FARM_SAFE[1], FARM_SAFE[2], FARM_SAFE[3])
-	var table := parts.commit()
-	table.name = "FarmSavePoint"
-	_add_save_zone(table, FARM_SAVE_POINT)
-	_add_safe_zone(table, FARM_SAFE, Safe.FARM)
-	add_child(table)
 
 
 func _remove_interior() -> void:

@@ -1,0 +1,33 @@
+{
+	"people": [
+		{
+			"id": "michel",
+			"name": "Michel",
+			"nickname": "",
+			"kind": "adult",
+			"household": "faam",
+			"at": "home_faam_cashier",
+			"look": {
+				"skin": "#e8bc9a",
+				"hair": "#3a2e26",
+				"hair_style": "short",
+				"top": "#2b2d31",
+				"bottom": "#23252a",
+				"shoes": "#1f1c1a",
+				"height": 1.81,
+				"hat": "none",
+				"glasses": true,
+				"beard": true,
+				"build": "regular",
+				"top_style": "shirt"
+			},
+			"chatter": [
+				"Welkom in De Faam! Wat mag het zijn? Behalve stil, dat zijn we hier nooit.",
+				"Vanavond live muziek. Of de band komt, of ik zing zelf. Ik hoop voor iedereen dat de band komt.",
+				"Ik tap al twintig jaar. Het geheim? De schuimkraag moet je met respect behandelen.",
+				"Menno? Die zie je nooit. Zijn bonnetjes wel.",
+				"Een goede barman hoort alles en onthoudt niks. Behalve wie er nog moet betalen."
+			]
+		}
+	]
+}

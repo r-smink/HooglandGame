@@ -80,5 +80,15 @@
 			"kitchen": [-4.5, 0, -6.8, 90], "table": [-1.85, 0, -10.4, 90], "play": [-1.2, 0, -7.6, 0],
 			"bedroom": [-2.8, 3, -2.2, 90], "hobby": [-3.0, 3, -6.8, 0]
 		}
+	},
+	"farm": {
+		"door": "door_farm", "yaw": -35.0, "wall": 1.2, "sign": "Boer Henk", "color": "6f8f6a",
+		"plan": "res://homes/farm_plan.gd",
+		"save_point": [1.13, 0, -2.95, -90], "safe": [1.13, 0, -3.6, -90],
+		"texts": {"bucket": "Emmer"},
+		"spots": {
+			"entrance": [0, 0, -1.5, 0], "hall": [0, 0, -5.6, 0], "kitchen": [-4.2, 0, -5.75, 0],
+			"table": [-1.85, 0, -3.5, 90], "living": [3.1, 0, -3.2, 180]
+		}
 	}
 }

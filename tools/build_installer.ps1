@@ -1,6 +1,7 @@
 <#
 .SYNOPSIS
-  Builds build/installer/GTA-Hoogland-Setup.exe: one file that installs the game.
+  Builds build/installer/GTA-Hoogland-Setup.exe: one file that installs the game and HooglandLauncher.exe,
+  which the shortcuts start and which installs a newer release from GitHub first.
   Only needs the C# compiler that is part of Windows.
 .PARAMETER Source
   Folder with the exported game, default build/windows.
@@ -39,32 +40,44 @@ New-Item -ItemType Directory -Force $work | Out-Null
 
 function Invoke-Compiler([string[]]$Arguments) {
     & $csc /nologo /noconfig /optimize+ /warn:4 /warnaserror+ /codepage:65001 /platform:anycpu `
-        /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll @Arguments
+        /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.Web.Extensions.dll @Arguments
     if ($LASTEXITCODE -ne 0) { throw 'C# compiler failed' }
 }
 
-try {
-    Write-Host "== Compile setup program, version $version"
-    $info = Join-Path $work 'Version.cs'
+function New-VersionInfo([string]$Title) {
+    $info = Join-Path $work (($Title -replace '\W', '') + 'Version.cs')
     @"
 using System.Reflection;
-[assembly: AssemblyTitle("GTA Hoogland Setup")]
+[assembly: AssemblyTitle("$Title")]
 [assembly: AssemblyProduct("GTA Hoogland")]
 [assembly: AssemblyCompany("Hoogland City")]
 [assembly: AssemblyVersion("$version.0")]
 [assembly: AssemblyFileVersion("$version.0")]
 [assembly: AssemblyInformationalVersion("$version")]
 "@ | Out-File $info -Encoding utf8
+    $info
+}
+
+try {
+    Write-Host "== Compile setup program, version $version"
     $stub = Join-Path $work 'Setup.exe'
     $packer = Join-Path $work 'Pack.exe'
     $sources = 'Program', 'SetupForm', 'Installer', 'Package', 'Windows', 'Texts' | ForEach-Object { Join-Path $code "$_.cs" }
     Invoke-Compiler (@('/target:winexe', "/out:$stub", "/win32manifest:$code\app.manifest", "/win32icon:$branding\icon.ico",
-        "/resource:$branding\icon.ico,icon.ico", "/resource:$branding\coat_of_arms.png,coat_of_arms.png", $info) + $sources)
+        "/resource:$branding\icon.ico,icon.ico", "/resource:$branding\coat_of_arms.png,coat_of_arms.png", (New-VersionInfo 'GTA Hoogland Setup')) + $sources)
     Invoke-Compiler @('/target:exe', "/out:$packer", "$code\Pack.cs", "$code\Package.cs")
+
+    Write-Host '== Compile launcher'
+    # Packed like a game file, so it is installed, updated and removed together with the game.
+    $launcher = Join-Path $work 'HooglandLauncher.exe'
+    $sources = 'Launcher', 'Updater', 'Installer', 'Package', 'Windows', 'Texts' | ForEach-Object { Join-Path $code "$_.cs" }
+    # Without the setup window nothing sets Installer.Cancel, which is warning 649.
+    Invoke-Compiler (@('/target:winexe', '/nowarn:649', "/out:$launcher", "/win32manifest:$code\app.manifest", "/win32icon:$branding\icon.ico",
+        "/resource:$branding\icon.ico,icon.ico", (New-VersionInfo 'GTA Hoogland Launcher')) + $sources)
 
     Write-Host '== Compress game'
     if (Test-Path $setup) { Remove-Item $setup -Force }
-    & $packer $stub $setup $version @files
+    & $packer $stub $setup $version @files $launcher
     if ($LASTEXITCODE -ne 0) { throw 'Packing failed' }
 } finally {
     Remove-Item $work -Recurse -Force

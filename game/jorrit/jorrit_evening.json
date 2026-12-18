@@ -9,5 +9,6 @@
 	"props_distance": 120.0,
 	"update_seconds": 0.5,
 	"lying": {"lift": 0.13, "feet_back": 0.9, "turn_degrees": -36.0},
-	"fire": {"light_energy": 1.6, "light_range": 7.0, "flicker": 0.12, "flicker_speed": 1.3, "smoke_seconds": 8.0}
+	"fire": {"light_energy": 1.6, "light_range": 7.0, "flicker": 0.12, "flicker_speed": 1.3, "smoke_seconds": 8.0},
+	"free_trip": {"params": {"hits": 10, "misses": 5, "seconds": 2.2, "fastest": 1.3, "speed_up": 0.07}, "dizzy_seconds": 6.0, "dizzy_opacity": 0.35}
 }

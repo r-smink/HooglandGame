@@ -13,6 +13,8 @@ static var _data: Dictionary = {}
 static var _shops: Dictionary[StringName, Dictionary] = {}
 ## Item to {"name", "price", "health", "stamina", "alcohol", "sober"}.
 static var _goods: Dictionary[StringName, Dictionary] = {}
+## Shop id to a factor on all its prices, only while somebody set one.
+static var _factors: Dictionary[StringName, float] = {}
 
 
 static func get_fuel_price(fuel: StringName) -> float:
@@ -52,10 +54,25 @@ static func get_shop_group(shop: StringName, item: StringName) -> String:
 	return str(groups.get(item, ""))
 
 
-## A shop may ask its own price.
+## A shop may ask its own price. While a factor is set for the shop (see set_shop_factor) everything costs that many
+## times as much.
 static func get_shop_price(shop: StringName, item: StringName) -> float:
 	var prices: Dictionary = get_shop(shop).get("prices", {})
-	return float(prices.get(item, get_price(item)))
+	var price := float(prices.get(item, get_price(item)))
+	return price if not _factors.has(shop) else snappedf(price * _factors[shop], 0.01)
+
+
+## Makes everything in a shop cost `factor` times the usual price, until it is set back to 1. Not saved: who sets
+## it (an evening with Jorben, for example) sets it back when it ends.
+static func set_shop_factor(shop: StringName, factor: float) -> void:
+	if is_equal_approx(factor, 1.0):
+		_factors.erase(shop)
+	else:
+		_factors[shop] = factor
+
+
+static func get_shop_factor(shop: StringName) -> float:
+	return _factors.get(shop, 1.0)
 
 
 static func get_shop(shop: StringName) -> Dictionary:

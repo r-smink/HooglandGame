@@ -30,7 +30,15 @@
      {"who": "jorben", "text": "Nog niet! Maar ge hebt wel een kroeg, een stamtafel en mij. Dat is de basis."},
      {"who": "jorben", "text": "Afgesproken: ik kom vaker. Dan houden we de band met Brabant er goed in. Proost!"}
     ]},
-    {"type": "goto", "at": "jorben_noot", "radius": 6, "jorben_at": "jorben_noot", "text": "Loop met Jorben mee naar buiten"},
+    {"type": "goto", "at": "jorben_noot", "radius": 6, "jorben_at": "jorben_noot", "text": "Loop met Jorben mee naar buiten",
+    "lines": [
+     {"who": "De barman", "text": "Hé, voor je gaat. Je weet toch dat je vanavond ook de rekening van Menno hebt betaald?"},
+     {"who": "boone", "text": "Wie is Menno?"},
+     {"who": "De barman", "text": "Vaste klant. Menno schrijft alles op de rekening van de vrienden van Jorben. Elk rondje van jou was er dus twee."},
+     {"who": "boone", "text": "Ik heb hier vanavond geen Menno gezien."},
+     {"who": "De barman", "text": "Niemand ziet Menno. Maar zijn bitterballen zijn altijd op."},
+     {"who": "jorben", "text": "Hahaha! Menno! Die jongen is een legende. Nooit gezien, altijd gezellig. Proost op Menno!"}
+    ]},
     {"type": "talk", "person": "jorben", "text": "Zeg Jorben gedag bij zijn auto", "lines": [
      {"who": "boone", "text": "Jorben, je gaat toch niet zelf rijden?"},
      {"who": "jorben", "text": "Ik rijd niet, de auto rijdt. Die kent de weg naar Brabant beter dan ik. Ik zit er alleen gezellig in."},
@@ -69,7 +77,15 @@
      {"who": "jorben", "text": "Zie je wel! Het zit erin. Nog een paar keer zo, en ge zegt vanzelf 'houdoe'."},
      {"who": "jorben", "text": "Zo houden we de band strak. Brabant en Hoogland, hand in hand, glas in glas."}
     ]},
-    {"type": "goto", "at": "jorben_faam", "radius": 6, "jorben_at": "jorben_faam", "text": "Loop met Jorben mee naar buiten"},
+    {"type": "goto", "at": "jorben_faam", "radius": 6, "jorben_at": "jorben_faam", "text": "Loop met Jorben mee naar buiten",
+    "lines": [
+     {"who": "michel", "text": "Momentje, voor jullie gaan. Ik ben Michel, van de bar. Ik moet je iets opbiechten."},
+     {"who": "michel", "text": "Alles was vanavond dubbel. Menno schrijft alles op de rekening van de vrienden van Jorben, en jij bent een vriend van Jorben."},
+     {"who": "boone", "text": "Menno? Waar zit die Menno dan?"},
+     {"who": "michel", "text": "Net weg. Al een jaar of tien, eigenlijk. Maar zijn bonnetjes komen trouw binnen."},
+     {"who": "jorben", "text": "Hahaha! Menno weer! Michel, zet er nog eentje bij voor Menno. Op de rekening van mijn vrienden!"},
+     {"who": "michel", "text": "Staat er al op."}
+    ]},
     {"type": "talk", "person": "jorben", "text": "Zeg Jorben gedag bij zijn auto", "lines": [
      {"who": "boone", "text": "Zal ik je sleutels even vasthouden?"},
      {"who": "jorben", "text": "Welke sleutels? O, deze. Nee joh, die auto heeft een automatische piloot. Die heet Jorben."},
@@ -108,7 +124,15 @@
      {"who": "jorben", "text": "Dat zijn wij, hier aan deze tafel. Zonder knoop valt de boel uit elkaar."},
      {"who": "jorben", "text": "Nog één keer komen, dan is het officieel. Dan heb ik iets voor je. Meer zeg ik niet. Gezellig, hè?"}
     ]},
-    {"type": "goto", "at": "jorben_kolk", "radius": 6, "jorben_at": "jorben_kolk", "text": "Loop met Jorben mee naar buiten"},
+    {"type": "goto", "at": "jorben_kolk", "radius": 6, "jorben_at": "jorben_kolk", "text": "Loop met Jorben mee naar buiten",
+    "lines": [
+     {"who": "De barman", "text": "Wacht even, jij bent toch een vriend van Jorben?"},
+     {"who": "boone", "text": "Ja?"},
+     {"who": "De barman", "text": "Dan heb je Menno vanavond ook getrakteerd. Die schrijft alles op de rekening van de vrienden van Jorben. Daarom was alles dubbel."},
+     {"who": "boone", "text": "Ik ken helemaal geen Menno."},
+     {"who": "De barman", "text": "Dat zegt Menno ook altijd over jou."},
+     {"who": "jorben", "text": "Hahaha! Menno heeft weer toegeslagen! Die jongen heeft meer vrienden dan ik. En het zijn allemaal de mijne."}
+    ]},
     {"type": "talk", "person": "jorben", "text": "Zeg Jorben gedag bij zijn auto", "lines": [
      {"who": "boone", "text": "Weet je zeker dat je de weg weet?"},
      {"who": "jorben", "text": "De weg naar Brabant? Gewoon de zon achterna. En als die op is, de geur van worstenbroodjes."},
@@ -147,7 +171,13 @@
      {"who": "jorben", "text": "Alleen als ge het meent. En ik zie dat ge het meent. Proost, op Hoogland en op Brabant!"},
      {"who": "jorben", "text": "Als ik thuis ben, stuur ik een berichtje. Dan weet ge dat de auto de weg weer heeft gevonden."}
     ]},
-    {"type": "goto", "at": "jorben_noot", "radius": 6, "jorben_at": "jorben_noot", "text": "Loop met Jorben mee naar buiten"},
+    {"type": "goto", "at": "jorben_noot", "radius": 6, "jorben_at": "jorben_noot", "text": "Loop met Jorben mee naar buiten",
+    "lines": [
+     {"who": "De barman", "text": "Laatste ronde, laatste nieuws: je hebt vanavond weer voor twee betaald."},
+     {"who": "boone", "text": "Laat me raden. Menno."},
+     {"who": "De barman", "text": "Menno. Hij schrijft alles op de rekening van de vrienden van Jorben. Hij laat je bedanken, op een bierviltje."},
+     {"who": "jorben", "text": "Hahaha! Gij hebt Menno de hele avond getrakteerd. Nu bent ge echt een vriend van Jorben, officieel!"}
+    ]},
     {"type": "talk", "person": "jorben", "text": "Zeg Jorben gedag bij zijn auto", "lines": [
      {"who": "boone", "text": "Rijd je nou weer zelf?"},
      {"who": "jorben", "text": "Ik rijd heel voorzichtig. Rechtdoor naar Brabant. Rechtdoor kan ik heel goed, alleen de bochten zijn wat Hollands."},

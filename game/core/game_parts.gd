@@ -23,6 +23,7 @@ const PARTS: PackedStringArray = [
 	"res://jorrit/jorrit_evening.gd",
 	"res://jorben/jorben_visits.gd",
 	"res://trailer/trailer_owner.gd",
+	"res://harry/harry_pool.gd",
 ]
 
 var player: Player = null

@@ -1,0 +1,34 @@
+{
+	"people": [
+		{
+			"id": "harry",
+			"name": "Harry",
+			"nickname": "",
+			"kind": "adult",
+			"household": "harry",
+			"at": "harry_pool",
+			"appears_with": "story_16",
+			"look": {
+				"skin": "#d9a57c",
+				"hair": "#3b2b20",
+				"hair_style": "short",
+				"top": "#e8b23a",
+				"bottom": "#2f6f8f",
+				"shoes": "#c9c2b4",
+				"height": 1.86,
+				"hat": "none",
+				"glasses": true,
+				"beard": true,
+				"build": "slim",
+				"top_style": "tee"
+			},
+			"chatter": [
+				"Rustig aan. Het water loopt niet weg.",
+				"Ik lig hier. Dat is mijn hele plan voor vandaag.",
+				"Mooi weer. Of niet. Ik zie het niet, ik heb een zonnebril op.",
+				"Zwembad Hoogland. Geen kaartjes, geen badmeester, geen haast.",
+				"Als je iets wilt, zeg het. Als je niks wilt, ook goed."
+			]
+		}
+	]
+}

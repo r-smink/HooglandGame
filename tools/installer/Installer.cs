@@ -23,6 +23,7 @@ namespace HooglandSetup
     class Installer
     {
         public const string GameExe = "HooglandCity.exe";
+        public const string Launcher = "HooglandLauncher.exe";
         public const string Uninstaller = "Uninstall.exe";
         public const string ListFile = "installed-files.txt";
         const string NewSuffix = ".hcnew";
@@ -43,6 +44,26 @@ namespace HooglandSetup
         public string InstalledVersion
         {
             get { return IsInstalled ? File.ReadAllLines(InFolder(ListFile))[0] : null; }
+        }
+
+        // True when the game exe cannot be opened for writing, which mostly means that it runs.
+        public bool GameRunning
+        {
+            get
+            {
+                string exe = InFolder(GameExe);
+                if (!File.Exists(exe)) return false;
+                try { using (new FileStream(exe, FileMode.Open, FileAccess.ReadWrite, FileShare.None)) return false; }
+                catch (IOException error) { if (IsSharing(error)) return true; throw; }
+            }
+        }
+
+        // An update renames a running launcher to *.hcold: Windows allows renaming a running program, but not
+        // removing it. The next start of the new launcher removes that copy. A backup of the list means an
+        // unfinished swap whose backups are still needed, so then nothing is touched.
+        public void RemoveOldLauncher()
+        {
+            if (!File.Exists(InFolder(ListFile + OldSuffix))) TryDelete(InFolder(Launcher + OldSuffix));
         }
 
         public static bool IsFreeFolder(string folder)

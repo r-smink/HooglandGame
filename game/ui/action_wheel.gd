@@ -5,6 +5,8 @@ extends CanvasLayer
 ##
 ## Open with the action "action_menu". Hold the key, point and let go to choose at once; or tap it and choose
 ## with a click, the accept key or the key itself again. Esc closes it.
+## An entry with "needs_item" is only shown while the hero carries that item. An action that only this menu sends
+## needs no key: the menu adds it to the input map when it is missing.
 
 signal opened
 signal closed
@@ -69,6 +71,10 @@ func setup(parts: GameParts) -> void:
 
 func _init() -> void:
 	_data = load_data()
+	for entry: Variant in _data.get("entries", []):
+		var action := StringName(str((entry as Dictionary).get("action", ""))) if entry is Dictionary else &""
+		if not action.is_empty() and not InputMap.has_action(action):
+			InputMap.add_action(action)
 
 
 func _ready() -> void:
@@ -101,7 +107,7 @@ func get_number(key: String) -> float:
 func get_entries() -> Array[Dictionary]:
 	var entries: Array[Dictionary] = []
 	for entry: Variant in _data.get("entries", []):
-		if entry is Dictionary and _fits(str((entry as Dictionary).get("when", WHEN_ANY))):
+		if entry is Dictionary and _fits(str((entry as Dictionary).get("when", WHEN_ANY))) and _has_item(entry):
 			entries.append(entry)
 	return entries
 
@@ -269,6 +275,12 @@ func _fits(when: String) -> bool:
 		WHEN_BIKE:
 			return is_bike
 	return true
+
+
+## True when the entry needs no item, or the hero carries at least one of it.
+static func _has_item(entry: Dictionary) -> bool:
+	var item := str(entry.get("needs_item", ""))
+	return item.is_empty() or GameState.count_item(StringName(item)) >= 1.0
 
 
 ## Sends the action as if its own key was pressed and let go.

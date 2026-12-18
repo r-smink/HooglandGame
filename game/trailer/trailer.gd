@@ -21,6 +21,8 @@ const UNLOAD_PROMPT: String = "PROMPT_TRAILER_UNLOAD"
 const UNLOAD_SIZE := Vector3(0.8, 1.0, 2.0)
 ## Below this speed in m/s a reversing car counts as standing still.
 const REVERSE_SPEED: float = 0.1
+## Everything on the bed of any trailer is in this group, so its owner can leave it alone and keep it.
+const CARGO_GROUP: StringName = &"trailer_cargo"
 
 var data: TrailerData = DATA
 ## The car or tractor that pulls the trailer, or null.
@@ -270,6 +272,7 @@ func load_thing(thing: Node3D, slot: int = -1) -> bool:
 		vehicle.angular_velocity = Vector3.ZERO
 	thing.process_mode = Node.PROCESS_MODE_DISABLED
 	cargo[slot] = thing
+	thing.add_to_group(CARGO_GROUP)
 	_put_on_slot(slot)
 	thing.reset_physics_interpolation()
 	return true
@@ -285,6 +288,7 @@ func unload(slot: int) -> bool:
 		return false
 	cargo[slot] = null
 	thing.process_mode = Node.PROCESS_MODE_INHERIT
+	thing.remove_from_group(CARGO_GROUP)
 	var vehicle := thing as RaycastVehicle
 	if vehicle != null:
 		vehicle.teleport(spot.translated(Vector3.UP * 0.25))
@@ -340,6 +344,7 @@ func _hold_cargo() -> void:
 		if not thing.is_inside_tree() or moved > data.release_distance or (vehicle != null and vehicle.has_driver):
 			cargo[index] = null
 			thing.process_mode = Node.PROCESS_MODE_INHERIT
+			thing.remove_from_group(CARGO_GROUP)
 			cargo_released.emit(thing)
 			continue
 		if thing.process_mode != Node.PROCESS_MODE_DISABLED:
@@ -347,6 +352,11 @@ func _hold_cargo() -> void:
 		if vehicle != null and vehicle.freeze:
 			vehicle.freeze = false
 		_put_on_slot(index)
+
+
+## True when the thing stands on the bed of a trailer.
+static func is_cargo(thing: Node) -> bool:
+	return is_instance_valid(thing) and thing.is_in_group(CARGO_GROUP)
 
 
 func _put_on_slot(slot: int) -> void:

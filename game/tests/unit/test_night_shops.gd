@@ -159,7 +159,7 @@ func test_hours_come_from_the_place_or_from_its_kind() -> void:
 func test_every_shop_closes_and_no_home_does() -> void:
 	var homes := HomeManager.load_homes()
 	for household in homes:
-		var is_home := household in HOUSEHOLDS
+		var is_home := household in HOUSEHOLDS or household == &"farm"
 		assert_eq(OpeningHours.can_close(household, homes[household]), not is_home, household)
 		assert_eq(_shops.can_close(household), not is_home, household)
 	for hour: float in [0.0, 3.0, 4.5, 12.0, 23.0]:
@@ -168,7 +168,7 @@ func test_every_shop_closes_and_no_home_does() -> void:
 			assert_true(_shops.is_open_now(household), household)
 	DayNight.set_hour(4.5)
 	for household in homes:
-		if household not in HOUSEHOLDS:
+		if household not in HOUSEHOLDS and household != &"farm":
 			assert_false(_shops.is_open_now(household), "%s is closed in the dead of night" % household)
 
 

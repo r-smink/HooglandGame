@@ -709,3 +709,109 @@ func test_only_the_chosen_friends_can_be_the_hero() -> void:
 	for id in PLAYABLE:
 		assert_has(playable, id)
 		assert_eq(people[id]["kind"], "adult")
+
+
+# Henk on the yard by day and in the kitchen of the farmhouse in the evening.
+
+## The farmhouse registers the spots, among them the table in the kitchen.
+func _add_farmhouse() -> HomeManager:
+	var homes: HomeManager = load("res://homes/home_manager.tscn").instantiate()
+	homes.player = _player
+	add_child_autofree(homes)
+	return homes
+
+
+func _is_on_the_yard(at: Vector3) -> bool:
+	var yard := WorldPoints.resolve("farm_yard").origin
+	return at.y < 1.0 and Vector2(at.x - yard.x, at.z - yard.z).length() < 10.0
+
+
+func test_henk_is_on_the_yard_by_day_and_in_the_kitchen_in_the_evening() -> void:
+	_add_farmhouse()
+	var table := WorldPoints.resolve("home_farm_table")
+	assert_true(table.origin.is_finite())
+	assert_gt(table.origin.y, HomeManager.INSIDE_HEIGHT, "Inside the farmhouse")
+	for hour: float in [6.0, 9.0, 12.0, 18.9]:
+		DayNight.set_hour(hour)
+		_people.update_present()
+		assert_false(_people.is_at_evening_place(Cast.HENK), "%.1f" % hour)
+		assert_true(_is_on_the_yard(_people.get_person_position(Cast.HENK)), "%.1f on the yard" % hour)
+	for hour: float in [19.0, 22.0, 2.0, 5.9]:
+		DayNight.set_hour(hour)
+		_people.update_present()
+		assert_eq(_people.get_person_position(Cast.HENK), table.origin, "%.1f at the table" % hour)
+	_player.global_position = table * Vector3(0, 0, 2.0)
+	_people.update_present()
+	var henk := _people.get_present(Cast.HENK)
+	assert_not_null(henk, "Met in the kitchen")
+	assert_eq(henk.global_position, table.origin)
+	assert_eq(_people.get_chatter(Cast.HENK), _people.get_person(Cast.HENK)["chatter"][0], "His own lines")
+
+
+func test_henk_does_not_vanish_while_the_player_sees_him() -> void:
+	_add_farmhouse()
+	DayNight.set_hour(18.5)
+	var yard := _people.get_person_position(Cast.HENK)
+	_player.global_position = yard + Vector3(4, 0, 0)
+	_people.update_present()
+	var henk := _people.get_present(Cast.HENK)
+	assert_not_null(henk)
+	DayNight.set_hour(19.5)
+	_people.update_present()
+	assert_eq(_people.get_present(Cast.HENK), henk, "Stays on the yard while the player looks")
+	assert_false(_people.is_at_evening_place(Cast.HENK))
+	_player.global_position = yard + Vector3(400, 0, 0)
+	_people.update_present()
+	assert_true(_people.is_at_evening_place(Cast.HENK), "Goes in when the player has gone")
+	assert_eq(_people.get_person_position(Cast.HENK), WorldPoints.resolve("home_farm_table").origin)
+
+
+func test_a_mission_of_henk_starts_on_the_yard_and_in_the_kitchen() -> void:
+	var homes := _add_farmhouse()
+	var missions: Missions = load("res://missions/missions.tscn").instantiate()
+	missions.player = _player
+	missions.homes = homes
+	missions.people = _people
+	add_child_autofree(missions)
+	missions.book = MissionBook.new()
+	missions.book.add([_mission("m_henk", "henk")])
+	for hour: float in [12.0, 21.0]:
+		DayNight.set_hour(hour)
+		_player.global_position = Vector3.ZERO
+		_people.update_present()
+		var at := _people.get_person_position(Cast.HENK)
+		var blip: Vector3 = missions.call("_get_reachable", at)
+		if hour > 19.0:
+			assert_eq(at, WorldPoints.resolve("home_farm_table").origin)
+			assert_eq(blip, homes.get_entrance(HomeManager.FARM), "The map shows the door of the farmhouse")
+		else:
+			assert_true(_is_on_the_yard(at))
+			assert_eq(blip, at, "The map shows him on the yard")
+		_player.global_position = at + Vector3(2, 0, 0)
+		_people.update_present()
+		var henk := _people.get_present(Cast.HENK)
+		assert_not_null(henk, "%.1f" % hour)
+		if henk == null:
+			continue
+		(henk.get_node("%Talk") as Interactable).interact(_player)
+		assert_not_null(missions.run, "%.1f: talking to Henk starts his mission" % hour)
+		if missions.run != null:
+			assert_eq(str(missions.run.mission["id"]), "m_henk")
+		missions.run = null
+
+
+func test_henk_in_the_kitchen_is_still_only_once_in_the_world() -> void:
+	GameState.hero = &"jorrit"
+	_add_farmhouse()
+	DayNight.set_hour(21.0)
+	var door := HomeManager.get_visitor_place(&"rodel").origin
+	# The kitchen next to the house, for this test.
+	WorldPoints.register(&"home_farm_table", Transform3D(Basis.IDENTITY, door + Vector3(6, 0, 0)))
+	_player.global_position = door + Vector3(3, 0, 0)
+	_people.update_present()
+	_people.update_present()
+	assert_true(_people.is_at_evening_place(Cast.HENK))
+	var at_door := _people.get_present(&"jorrit") != null
+	var at_farm := _people.get_present(Cast.HENK) != null
+	assert_true(at_door != at_farm, "one of the two")
+	WorldPoints.register(&"home_farm_table", Transform3D(Basis.IDENTITY, Vector3.INF))

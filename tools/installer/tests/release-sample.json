@@ -1,0 +1,46 @@
+{
+  "url": "https://api.github.com/repos/r-smink/HooglandGame/releases/1000",
+  "html_url": "https://github.com/r-smink/HooglandGame/releases/tag/v0.10.0",
+  "id": 1000,
+  "author": { "login": "example", "id": 1, "type": "User", "site_admin": false },
+  "tag_name": "v0.10.0",
+  "target_commitish": "main",
+  "name": "Versie 0.10.0",
+  "draft": false,
+  "immutable": false,
+  "prerelease": false,
+  "created_at": "2026-12-18T11:02:53Z",
+  "published_at": "2026-12-18T11:24:10Z",
+  "assets": [
+    {
+      "url": "https://api.github.com/repos/r-smink/HooglandGame/releases/assets/2000",
+      "id": 2000,
+      "name": "release-notes.txt",
+      "label": "",
+      "content_type": "text/plain",
+      "state": "uploaded",
+      "size": 812,
+      "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "download_count": 3,
+      "browser_download_url": "https://github.com/r-smink/HooglandGame/releases/download/v0.10.0/release-notes.txt"
+    },
+    {
+      "url": "https://api.github.com/repos/r-smink/HooglandGame/releases/assets/2001",
+      "id": 2001,
+      "name": "GTA-Hoogland-Setup.exe",
+      "label": "",
+      "uploader": { "login": "example", "id": 1, "type": "User", "site_admin": false },
+      "content_type": "application/x-msdownload",
+      "state": "uploaded",
+      "size": 3098096232,
+      "digest": "sha256:817C9AD3EC8EFCC1DBA3EDDC59F016BBC5FCE9A49D4B9FBBC5B99A47EB968C4C",
+      "download_count": 0,
+      "created_at": "2026-12-18T11:59:10Z",
+      "updated_at": "2026-12-18T11:59:21Z",
+      "browser_download_url": "https://github.com/r-smink/HooglandGame/releases/download/v0.10.0/GTA-Hoogland-Setup.exe"
+    }
+  ],
+  "tarball_url": "https://api.github.com/repos/r-smink/HooglandGame/tarball/v0.10.0",
+  "zipball_url": "https://api.github.com/repos/r-smink/HooglandGame/zipball/v0.10.0",
+  "body": "Nieuw: \"de launcher\" met één klik.\r\n- Sneller laden"
+}

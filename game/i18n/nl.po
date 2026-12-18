@@ -2261,3 +2261,66 @@ msgstr "De aanhanger is vol."
 
 msgid "TRAILER_NO_ROOM"
 msgstr "Geen plek om af te laden."
+
+msgid "ROBBERY_LINE_MICHEL"
+msgstr "Michel: \"Rustig maar. Hier is de kassa. Menno's rekening mag je er gratis bij.\""
+
+msgid "ROBBERY_EMPTY_MICHEL"
+msgstr "Michel: \"Weer? De la is leeg. Zelfs Menno heeft vandaag nog niks opgeschreven.\""
+
+msgid "SHOP_REFUSED_MICHEL"
+msgstr "Michel: \"Voor jou tap ik vandaag niks meer. Morgen weer, dan is de vloer ook droog.\""
+
+msgid "ITEM_PISTOL"
+msgstr "Glock"
+
+msgid "ITEM_PISTOL_AMMO"
+msgstr "Kogels"
+
+msgid "WHEEL_TAB"
+msgstr "Zegel nemen"
+
+msgid "TAB_NONE"
+msgstr "Je hebt geen LSD-zegel bij je."
+
+msgid "TAB_NOT_IN_MISSION"
+msgstr "Niet nu. Maak eerst af waar je mee bezig bent."
+
+msgid "TAB_NOT_NOW"
+msgstr "Niet nu. Eerst even rustig staan."
+
+msgid "TAB_TAKEN"
+msgstr "Je neemt de zegel. Het gras begint al te praten."
+
+msgid "TAB_TRIP_WON"
+msgstr "Je bent eruit. Wat een reis. Het gras zwaait je na."
+
+msgid "TAB_TRIP_LOST"
+msgstr "Je komt weer bij. Alles draait nog een beetje, maar de stoep ligt gelukkig stil."
+
+msgid "PISTOL_HELP"
+msgstr "Glock: richt met rechts, schiet met links. Q wisselt tussen luchtbuks, Glock en lege handen."
+
+msgid "PISTOL_ROUNDS"
+msgstr "Kogels: %d"
+
+msgid "PISTOL_BLOCKED"
+msgstr "Daar schiet je niet op. Vrienden, kinderen en Robert zijn taboe."
+
+msgid "PISTOL_NO_ROUNDS"
+msgstr "Klik. Geen kogels meer. Harry heeft er nog in zijn tas, bij Zwembad Hoogland."
+
+msgid "PISTOL_ROUNDS_TOO_EXPENSIVE"
+msgstr "Een doos kogels kost %s. Zoveel heb je niet bij je."
+
+msgid "PISTOL_ROUNDS_BOUGHT"
+msgstr "%d kogels gekocht voor %s. Je hebt er nu %d."
+
+msgid "HARRY_SHOP_TITLE"
+msgstr "De tas van Harry"
+
+msgid "HARRY_SHOP_HELP"
+msgstr "Kogels voor de Glock. Contant, en niet zeuren."
+
+msgid "HARRY_SHOP_ROUNDS"
+msgstr "Doos met %d kogels   %s   (je hebt er %d)"

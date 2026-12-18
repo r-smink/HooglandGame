@@ -204,6 +204,7 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	clear_prices()
 	if people != null and _placed != null:
 		people.clear_place(get_person())
 	_placed = null
@@ -220,6 +221,8 @@ func update() -> void:
 	_since_update = 0.0
 	refresh()
 	_check_step()
+	_update_prices()
+	_check_money()
 	_check_cut_off()
 	_update_place()
 	_update_car()
@@ -287,6 +290,7 @@ func _check_step() -> void:
 	var step := missions.run.get_step()
 	if step.has("jorben_at"):
 		_run_place = step["jorben_at"]
+	_update_prices()
 	if is_relay_step(step, "drink_game"):
 		_treat()
 	elif is_relay_step(step, "drive_game"):
@@ -294,12 +298,62 @@ func _check_step() -> void:
 	_update_place()
 
 
-## Who has too little money for the rounds gets some from Jorben, so the evening never gets stuck.
+## Who has too little money for the rounds gets some from Jorben, so the evening never gets stuck. The rounds that
+## are left are counted at the price of the evening, so with Menno's tab on top.
 func _treat() -> void:
-	var euros := float(get_data().get("treat_euros", 0.0))
-	if GameState.get_euros() < euros:
+	var euros := get_rounds_euros()
+	if not GameState.can_pay(euros):
 		GameState.earn(euros - GameState.get_euros(), str(get_data().get("treat", "")))
 		EventBus.message_requested.emit(str(get_data().get("treat", "")))
+
+
+## What the glasses that are left in the drinking step cost at the cheapest drink of the bar, at least
+## "treat_euros". Zero when no drinking step runs.
+func get_rounds_euros() -> float:
+	var visit := get_running_visit()
+	if visit.is_empty() or not is_relay_step(missions.run.get_step(), "drink_game"):
+		return 0.0
+	var left := maxf(missions.run.get_target() - missions.run.progress, 0.0)
+	return maxf(float(get_data().get("treat_euros", 0.0)), get_glass_price(StringName(str(visit["bar"]))) * left)
+
+
+## The cheapest drink with alcohol of a bar, at the price of now.
+static func get_glass_price(bar: StringName) -> float:
+	var cheapest := INF
+	for item in PriceList.get_shop_goods(bar):
+		if PriceList.is_alcohol(item):
+			cheapest = minf(cheapest, PriceList.get_shop_price(bar, item))
+	return cheapest if is_finite(cheapest) else 0.0
+
+
+## Spent the money for the rounds on something else halfway: Jorben helps again as soon as a glass is too dear.
+func _check_money() -> void:
+	var visit := get_running_visit()
+	if visit.is_empty() or not is_relay_step(missions.run.get_step(), "drink_game"):
+		return
+	if not GameState.can_pay(get_glass_price(StringName(str(visit["bar"])))):
+		_treat()
+
+
+# --- Menno's tab --------------------------------------------------------------------------------
+
+## While a visit runs, everything in its bar costs "price_factor" times as much: Menno, a regular nobody ever sees,
+## puts everything on the tab of the friends of Jorben. The barman tells the hero at the end of the evening.
+func _update_prices() -> void:
+	var running := get_running_visit()
+	var factor := float(get_data().get("price_factor", 1.0))
+	for visit in get_visits():
+		var bar := StringName(str(visit["bar"]))
+		if running.is_empty() or str(running["bar"]) != String(bar):
+			PriceList.set_shop_factor(bar, 1.0)
+	if not running.is_empty():
+		PriceList.set_shop_factor(StringName(str(running["bar"])), factor)
+
+
+## Every bar of the visits back to its usual prices.
+static func clear_prices() -> void:
+	for visit in get_visits():
+		PriceList.set_shop_factor(StringName(str(visit["bar"])), 1.0)
 
 
 ## The bar serves the hero no more: Jorben drinks the rest of the rounds, the step is done.
@@ -339,6 +393,7 @@ func _on_mission_started(id: StringName) -> void:
 	_run_place = visit["stand"]
 	_driven = ""
 	_step_key = ""
+	PriceList.set_shop_factor(StringName(str(visit["bar"])), float(get_data().get("price_factor", 1.0)))
 
 
 func _on_mission_finished(id: StringName) -> void:
@@ -356,6 +411,7 @@ func _on_mission_failed(id: StringName, _reason: String) -> void:
 
 
 func _end_run() -> void:
+	clear_prices()
 	_run_place = null
 	_driven = ""
 	_step_key = ""

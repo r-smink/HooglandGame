@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PistolData" format=3]
+
+[ext_resource type="Script" path="res://airgun/pistol_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+reload_seconds = 0.45
+shot_range = 40.0
+aim_walk_speed = 2.0
+dry_seconds = 0.35
+sway_degrees = 0.6
+hit_strength = 1.0
+crime = &"shooting"
+startle_distance = 22.0
+flash_seconds = 0.05
+flash_energy = 2.5
+flash_range = 3.0
+flash_size = 0.07
+box_size = 15
+box_price = 30.0

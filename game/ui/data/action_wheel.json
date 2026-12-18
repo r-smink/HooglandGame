@@ -12,6 +12,7 @@
 		{"id": "bell", "action": "bike_bell", "label": "WHEEL_BELL", "when": "bike"},
 		{"id": "phone", "action": "phone", "label": "WHEEL_PHONE", "when": "any"},
 		{"id": "smoke", "action": "smoke", "label": "WHEEL_SMOKE", "when": "foot"},
+		{"id": "tab", "action": "take_tab", "label": "WHEEL_TAB", "when": "foot", "needs_item": "lsd_tab"},
 		{"id": "upright", "action": "vehicle_reset", "label": "WHEEL_UPRIGHT", "when": "vehicle"},
 		{"id": "missions", "action": "mission_log", "label": "WHEEL_MISSIONS", "when": "any"},
 		{"id": "skills", "action": "skills", "label": "WHEEL_SKILLS", "when": "any"},

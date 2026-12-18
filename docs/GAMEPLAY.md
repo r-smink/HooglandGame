@@ -13,6 +13,9 @@ The friends of the owner are in the game at the owner's request. They are real p
 - Hanna (preschooler) and Hugo (baby) are always at home near their parents and only have sweet, harmless scenes: a lost
   cuddly toy, cookies, looking at cows. Never in a vehicle, in danger, hurt, scared or alone. Never mention their age.
 - Friends, story people and children cannot be hit, shot or run over. They step aside.
+- Exception at the owner's request: the pistol ("Glock") that the fictional Harry trades for the kept LSD-zegel (see
+  "Harry en de Glock"). It may hit residents (fictional people without names) only, cartoonish like a punch: they fall
+  over, get up and run off. No blood, no dying, nobody stays down. Everybody else still blocks the shot.
 - No house numbers and no family names in texts on screen. First name or nickname, and the street, are fine.
 - No family names on screen. Personal data lives only in `game/people/data/` and `game/homes/homes.json`.
 - All other characters, shops and companies are fictional. The fuel station is called "Peut", as text, without a logo.
@@ -41,12 +44,13 @@ The farmer is Boer Henk (`henk`, fictional, `people/data/boone.json`), never pla
 - **Health and stamina** (`player/`): 0 to 100. Health drops by `EventBus.player_hurt` (crashes, falls, being hit by a car),
   stamina by sprinting, punching and `EventBus.effort_spent` (hard work). Without health the player wakes up at home.
 - **Air rifle** (`airgun/`): an item (`air_rifle`) for rats and tin cans only. It cannot be fired at people or animals other than rats.
+  The pistol (`pistol`, "Glock") is the one exception: it also hits residents, see "Harry en de Glock".
 - **Saving**: in every home at the point "Opslaan", and after every mission.
 
 ## Shops, police and time (version 0.4)
 - **Real names at the owner's request**, as plain text without logos or house styles: cafetaria 't Toetje (`toetje`, Kraailandhof,
   point `door_toetje`), AH (`ah`, Kraailandhof, `door_ah`), Aldi (the existing `supermarket`, below Wouter, `supermarket_door`),
-  Nettorama (`nettorama`, Hamseweg, `door_nettorama`). No house numbers on screen. Staff are fictional and have no names, except Ali.
+  Nettorama (`nettorama`, Hamseweg, `door_nettorama`). No house numbers on screen. Staff are fictional and have no names, except Ali and Michel, the barman of De Faam.
 - **Ali** runs 't Toetje. He is a real person: always friendly, funny and capable, never described by origin. Id `ali`.
 - **Robert** is the only police officer, always him. He is a real person: fair, calm, dry humor, a bit too fond of his job, never a fool
   or a brute. Id `robert`. He cannot be hit, shot or run over. Arresting is gentle: a talk, a fine and a lift to the front of the home.
@@ -94,7 +98,7 @@ The farmer is Boer Henk (`henk`, fictional, `people/data/boone.json`), never pla
   car garages at `garage_lunsen` and `garage_smink` (outside, no interior). The door points may be moved by the agent
   that builds the place: it reports the new coordinates.
 - **Interiors** are files in `homes/shops/` as in version 0.4. Everybody who works there is fictional and has no name,
-  except Ali. Nobody is described by origin, and nobody talks with an accent.
+  except Ali and Michel (De Faam). Nobody is described by origin, and nobody talks with an accent.
 - **Skills**: `Skills` in `core/skills.gd`: `fitness`, `shooting`, `fishing`, level 1 to 10, `Skills.add_xp(skill, amount)`,
   `Skills.get_level(skill)`, `EventBus.skill_changed(skill, level)`. Steps per level are in `core/data/skills.json`.
 - **Fitness**: training in a gym gives fitness experience. Each level makes stamina drain slower.
@@ -199,7 +203,7 @@ The owner's overviews in Dutch are `docs/STORYLINE.md` (every mission and side q
 At a new game the player chooses one of the eight friends with `"playable": true` in the people data: `jorrit`, `rick`,
 `wouter`, `jurn`, `kenn`, `colin`, `roy` and `mitch`. Boone is not a choice any more. The hero lives at their own address:
 start, saving and waking up happen there. The farm at the Droevendalsesteeg belongs to Boer Henk (`henk`), the nephew of
-ome Teun; it keeps its safe (`farm`) and its save point, which the hero may use.
+ome Teun; it keeps its safe (`farm`) and its save point, both now inside the farmhouse, which the hero may use.
 - When nobody chose (tests, automated runs, no `--hero`), the hero is `Cast.DEFAULT_HERO` = `jorrit`. A saved game whose
   hero is `boone` (or that has no hero) goes on as `jorrit` with its progress: `GameState` migrates it on load.
 - Mission data does not change. `boone` is the role of the player, `jorrit` is the role of the giver at the Sportlaan.
@@ -467,7 +471,16 @@ runs. He is never playable, so nobody stands in for him; in his missions only he
 - **Drinking**: the step is `{"type": "event", "event": "minigame_won", "match": {"game": "jorben_glass"}, "count": n}`.
   Every `drank` with alcohol in the bar of the visit (`shop` is the bar id) makes the part send that event, so other
   bars and drinks without alcohol do not count. A hero who is cut off (`Drunk.is_cut_off()`) gets the rest drunk by
-  Jorben, the step is then done. A hero with less than `treat_euros` gets topped up by Jorben at the start of the step.
+  Jorben, the step is then done. A hero who cannot pay the glasses that are left (at the cheapest drink with alcohol
+  of the bar, at the price of the evening, at least `treat_euros`) gets topped up by Jorben at the start of the step,
+  and again when a glass gets too dear halfway, so the evening never gets stuck.
+- **Menno's tab**: while a visit runs, everything in its bar costs `price_factor` (2) times as much
+  (`PriceList.set_shop_factor`, set when the visit starts, back to 1 when it ends, fails or the part leaves the tree;
+  not saved). Nobody says why while drinking. On the way out (lines of the `goto` step) the barman tells the hero he
+  paid for Menno all evening: Menno is a regular nobody ever sees who "schrijft alles op de rekening van de vrienden
+  van Jorben". Jorben laughs about it. In De Faam the barman is **Michel** (`michel`, fictional, `people/data/faam.json`,
+  `staff` of the shop `faam`, with his own robbery and refusal lines); in De Noot and De Kolk an unnamed "De barman"
+  tells the same joke in his own words.
 - **Where Jorben is**: `"jorben_at"` on a step moves him (`PeopleManager.set_place`) to the table in the bar or back to
   his spot outside, but only when the hero is on the same side of the door, so he never vanishes in view.
 - **The drive**: at the drive step he gets in (the driver shows), and the car drives from its spot onto the nearest
@@ -509,4 +522,57 @@ The open trailer of Jorben (`trailer/`, part `trailer/trailer_owner.gd`, numbers
   it away (the bring-home zone, falling out of the world, the end of the delivery), it is no longer on the trailer.
 - **Saving**: `GameState.extra["trailer"]` = `{position, yaw, hitched, vehicle (node name), cargo: [{kind, name,
   slot}]}`. After loading, the car is hitched again and the things are put back on the bed as soon as their owners
-  have put them down.
+  have put them down. **What stands on the trailer is always kept**, also when its owner does not save it: the delivery
+  scooter of 't Toetje stays after its mission while it is on the bed (not lost, not forgotten, not taken at the end of
+  the mission) and is made again after loading (`ScooterOwner.restore_delivery`); once unloaded after the mission it is
+  forgotten as before. The broken scooter saves its place (`GameState.extra["scooter_wreck_place"]`), so it comes back
+  on the trailer, or where it was unloaded. A hitched traffic car is not saved: the trailer stops waiting for it after
+  `rehitch_seconds`. Things on a bed are in the group `Trailer.CARGO_GROUP` (`Trailer.is_cargo`).
+
+## Boerderij van Henk (`homes/farm_plan.gd`)
+- The farmhouse is the entry `farm` in `homes.json`: a home like the others (interior 300 m above the real place, the
+  door is an Interactable zone, door point `door_farm`, yaw -35, facing the yard), but it belongs to no hero, is not a
+  shop and never closes (no `hours`, `OpeningHours` treats it as a home).
+- Layout, meters from the front door (-Z into the house): a hall in the middle (boot rack, the notebook to save and the
+  safe on the right wall, Emmer the bucket with its name plate under the leak, the back door to the stable), the farm
+  kitchen on the left (big table, enamel stove, worktop, window to the yard) and a small living room on the right (the
+  worn armchair, a cupboard with the radio). The name plate text is `texts.bucket` in `homes.json`.
+- Spots: `home_farm_entrance`, `_hall`, `_kitchen`, `_table` (Henk in the evening), `_living`.
+- The safe keeps the key `farm` (`Safe.FARM` = `HomeManager.FARM`), so old saves keep what lies in it. The old notebook
+  and safe outside on the yard are gone.
+- Henk: the field `evening` in his people data (`{"at": "home_farm_table", "hours": [19, 6]}`) puts him at the kitchen
+  table from 19:00 to 06:00, by day he stands on the yard. The people manager switches him only when the player does
+  not see him (60 m), so he never vanishes in view. A place from `set_place()` (a mission step) still goes first. He
+  stays one body: at the yard, in the kitchen or (as stand-in) at the door of the hero. Talking to him starts his
+  missions wherever he is; the map shows the door of the farmhouse while he is inside.
+
+## Harry en de Glock
+The owner asked for two ways to use the kept LSD-zegel of "Blauw hartje": take it yourself, or trade it with Harry for
+a pistol. The player chooses. Harry, the pistol and the residents are fictional.
+- **Taking the tab** (`jorrit/tab_trip.gd`, `TabTrip`, a child of the part `JorritEvening`, numbers in
+  `jorrit/jorrit_evening.json` section `free_trip`): the action menu has "Zegel nemen" on foot (entry `tab`, action
+  `take_tab`, `"needs_item": "lsd_tab"`: only shown while the hero carries one). It takes one tab and opens `trip_hole`
+  with `MinigameHost.play`: the same slow spiral, nothing flashes. A win just ends the trip; a loss ends it softer, the
+  hero comes to with a faint, fading spiral for `dizzy_seconds`. Refused during any mission, while driving or lying down.
+- **Action menu**: an entry may have `needs_item` (shown only while the hero carries at least one). An action that only
+  the menu sends needs no key; the menu adds it to the input map.
+- **Harry** (`harry`, `people/data/harry.json`): relaxed, sunglasses, says little, dry humour. He lies on his back on a
+  striped towel with a cool box at `harry_pool` (1304, 431), "Zwembad Hoogland": the map has no swimming pool in
+  Hoogland, so this is the swimming beach (`natural=beach`, `sport=swimming`) on the south shore of the Vijver van
+  Emiclaer (52.1834 N, 5.3952 E). `"appears_with": "story_16"`: he is there from story order 23 of 30 on. Part
+  `harry/harry_pool.gd` (`HarryPool`), data and lines in `harry/harry.json`.
+- **Mission** `harry_01` "Ruilhandel", chain `harry`, `missions/data/harry.json`: requires `story_16`, and `HarryPool`
+  keeps it on its chain only while the hero carries an `lsd_tab` (like the hours of Jorrit's evening). One talk step
+  with `"take": {"lsd_tab": 1}`; reward items `pistol` 1 and `pistol_ammo` 15, no euros. Without a tab (taken, or in a
+  safe) Harry only says something dry. After the trade, talking to him opens his bag (`HarryShop`): a box of
+  `box_size` rounds for `box_price` euros (`airgun/data/pistol.tres`).
+- **Pistol** (`AirGun`, numbers in `airgun/data/pistol.tres`, a `PistolData`): items `pistol` ("Glock") and
+  `pistol_ammo` ("Kogels"). `switch_weapon` goes rifle, pistol, empty hands, skipping what is not carried; a new pistol
+  is in the hands at once. Aim, camera and sway as the rifle, both hands on the grip (`AirGunPose.apply_pistol`), its
+  own reload, range and walking speed. It hits cans and rats (`rat_shot`, as with the rifle). A resident in the line
+  gets `Resident.take_shot(from, strength)`: knocked over like by a hard punch, then he always runs off. Any other body
+  on the layers CHARACTERS or VEHICLES, and farm animals, block the shot as for the rifle (the crosshair shows the stop
+  sign, nothing is fired). Every fired shot sends `crime_committed(&"shooting", ...)` at the shooter (and at the
+  resident that is hit); heat 1.5 in `PoliceData.heat`, it counts only when Robert or a resident sees it. Residents
+  within `startle_distance` walk or run away. Without rounds it clicks and can still be aimed. A bang made in code and
+  a short muzzle flash (one light without shadows and a small glowing ball).

@@ -11,7 +11,9 @@ namespace HooglandSetup
     // InstallerTests.exe <empty work folder>          runs all cases with small made-up game files
     // InstallerTests.exe /window <folder> <setup>     presses the buttons of the real window, makes real entries
     // InstallerTests.exe /pictures <folder> <setup>   draws every page of the window to a png
-    static class InstallerTests
+    // InstallerTests.exe /launcher <folder> <setup>   runs the installed launcher against a local server, see LauncherTests.cs
+    // InstallerTests.exe /sleep                       waits until killed, stands in for a running launcher
+    static partial class InstallerTests
     {
         static string work, self, setup1, setup2;
         static int failures;
@@ -23,6 +25,8 @@ namespace HooglandSetup
             self = Application.ExecutablePath;
             if (args[0] == "/pictures") { Pictures(args[1], args[2]); return 0; }
             if (args[0] == "/window") { Window(args[1], args[2]); return failures; }
+            if (args[0] == "/launcher") { RealLauncher(args[1], args[2]); return failures; }
+            if (args[0] == "/sleep") { System.Threading.Thread.Sleep(System.Threading.Timeout.Infinite); return 0; }
             work = Path.GetFullPath(args[0]);
             setup1 = MakeSetup("1.0.0", 1, "HooglandCity.exe", "HooglandCity.pck", "old.dll");
             setup2 = MakeSetup("2.0.0", 2, "HooglandCity.exe", "HooglandCity.pck", "new.dll");
@@ -174,6 +178,7 @@ namespace HooglandSetup
                 }
                 Check(Hashes(dir) == before, "old version changed");
             });
+            LauncherCases();
             Console.WriteLine(failures == 0 ? "ALL PASSED" : failures + " FAILED");
             return failures;
         }
@@ -223,6 +228,8 @@ namespace HooglandSetup
             {
                 byte[] data = new byte[name.EndsWith(".pck") ? 40000000 : 5000];
                 new Random(seed).NextBytes(data);
+                // A launcher that can run: this program with the seed behind it, so each version differs.
+                if (name == Installer.Launcher) { data = File.ReadAllBytes(self); Array.Resize(ref data, data.Length + 1); data[data.Length - 1] = (byte)seed; }
                 files.Add(Path.Combine(folder, name));
                 File.WriteAllBytes(files[files.Count - 1], data);
             }

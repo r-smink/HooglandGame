@@ -4,7 +4,8 @@ extends RefCounted
 ## {"cents": whole number, "items": {item: count}}, old saves start with empty safes.
 
 const KEY: String = "safe"
-## The safe of the farm of Henk stands outside, beside the notebook. The hero may use it.
+## The safe of the farm of Henk stands in the hall of the farmhouse, the home "farm" in homes.json. The hero may use it.
+## The key never changed, so old saves keep what lies in it.
 const FARM: StringName = &"farm"
 ## Money moves in notes of this many euros, or all at once.
 const MONEY_STEP: float = 10.0

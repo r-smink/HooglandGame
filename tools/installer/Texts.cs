@@ -18,6 +18,23 @@ namespace HooglandSetup
         public const string ElsewhereInstalled = "Het spel is al in een andere map geïnstalleerd. Verwijder het daar eerst.";
         public const string ShortcutFailed = "Een snelkoppeling kon niet worden gemaakt. Je vindt het spel in de map hieronder.";
 
+        // Launcher.
+        public const string Starting = "Hoogland City wordt gestart...";
+        public const string Checking = "Zoeken naar een nieuwe versie...";
+        public const string Installing = "De nieuwe versie wordt geïnstalleerd. Even geduld.";
+        public const string NoGame = "Het spel is niet gevonden. Installeer het opnieuw met GTA-Hoogland-Setup.exe.";
+
+        public static string Downloading(string version) { return "Versie " + version + " wordt gedownload..."; }
+
+        public static string UpdateFailed(string installed, string latest, int code)
+        {
+            string reason = code == (int)Failure.DiskFull ? " Er is te weinig ruimte op de schijf."
+                : code == (int)Failure.Damaged ? " De download was niet compleet."
+                : "";
+            return "Versie " + latest + " kon niet worden geïnstalleerd." + reason + " Je speelt nu versie " + installed
+                + ". De volgende keer dat je het spel start, wordt het opnieuw geprobeerd.";
+        }
+
         public static string DiskFull(long needed)
         {
             string text = "Er is te weinig ruimte op deze schijf.";

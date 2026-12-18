@@ -1,5 +1,6 @@
 {"people": [
   {"id": "henk", "name": "Henk", "nickname": "", "kind": "adult", "model": "boone", "at": [-1195, 765, 135],
+    "evening": {"at": "home_farm_table", "hours": [19, 6]},
     "look": {"height": 1.85},
     "chatter": [
       "Goeiedag! Ome Teun heeft me de boerderij gegeven. En alle klusjes die hij twintig jaar heeft laten liggen.",

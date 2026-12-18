@@ -91,6 +91,8 @@ var _is_fleeing: bool = false
 var _recent_hits: int = 0
 var _hit_rest: float = 0.0
 var _was_hit_by_player: bool = false
+## Hit by the pistol: runs off after getting up.
+var _was_shot: bool = false
 var _has_pushed: bool = false
 var _has_landed_push: bool = false
 ## Seconds until a threat is noticed, negative without a threat.
@@ -522,6 +524,15 @@ func take_hit(from: Vector3, strength: float) -> void:
 	was_hit.emit(self)
 
 
+## Hit by the pistol of the player: falls over like after a hard punch, cartoonish and without blood, gets up and
+## runs off. Nobody is hurt for longer than the fall.
+func take_shot(from: Vector3, strength: float) -> void:
+	if not is_active or is_down():
+		return
+	_was_shot = true
+	take_hit(from, maxf(strength, data.knock_strength))
+
+
 ## Touched by a vehicle: rolls out of its way.
 func tumble(vehicle: StreetVehicle) -> void:
 	var local := vehicle.get_local(_at)
@@ -652,6 +663,10 @@ func _stagger(delta: float) -> void:
 ## Chooses between pushing back, running away and being angry.
 func _react() -> void:
 	var choice := random.randf()
+	if _was_shot:
+		# After a shot nobody stays to argue.
+		_was_shot = false
+		choice = data.push_chance
 	if choice < data.push_chance and _was_hit_by_player and not _has_pushed and _is_player_in_reach(PUSH_REACH + 0.6):
 		_has_pushed = true
 		_has_landed_push = false

@@ -86,27 +86,16 @@ func test_every_home_has_a_notebook_that_saves() -> void:
 		assert_lt(float(at[1]), SaveGame.OUTDOOR_HEIGHT, "goes on at the front door")
 		saved += 1
 		await _homes.leave()
-	assert_eq(saved, 8)
+	assert_eq(saved, 9)
 
 
 func test_the_farm_has_a_notebook_too() -> void:
-	var ground := StaticBody3D.new()
-	var shape := CollisionShape3D.new()
-	shape.shape = WorldBoundaryShape3D.new()
-	ground.add_child(shape)
-	ground.position.y = -0.02
-	add_child_autofree(ground)
-	_player.teleport(WorldPoints.resolve("farm_house").origin, 0.0)
+	# The notebook stands inside the farmhouse, in the hall.
+	_player.teleport(_homes.get_entrance(&"farm"), 0.0)
 	_save_game.save_start()
-	await wait_physics_frames(3)
-	var zone: Interactable = _homes.get_node("FarmSavePoint/SaveZone")
-	assert_lt(zone.global_position.distance_to(WorldPoints.resolve("farm_house").origin), 12.0)
-	SaveGame.delete(FILE)
-	_player.teleport(zone.global_transform * Vector3(0, 0.05, 0.35), 0.0)
-	await wait_physics_frames(10)
-	assert_eq(_player._current_prompt, "PROMPT_SAVE")
-	_press_interact()
-	assert_true(SaveGame.has_save(FILE))
+	await _homes.enter(&"farm")
+	await _use_notebook(_homes._interior.get_node("SaveZone") as Interactable, "farm")
+	await _homes.leave()
 
 
 func test_a_finished_mission_is_saved_with_its_reward() -> void:

@@ -6,7 +6,8 @@ using System.Windows.Forms;
 namespace HooglandSetup
 {
     // One program with two jobs. With the game inside it installs. The copy without the game is put
-    // next to the installed game as Uninstall.exe.
+    // next to the installed game as Uninstall.exe. The shortcuts start HooglandLauncher.exe (see Launcher.cs),
+    // which is packed like a game file, so an update over an older installation switches them to it.
     //   /silent          no window, the result is the exit code (see Failure)
     //   /dir=<folder>    install folder
     //   /noshortcuts     no shortcuts
@@ -56,7 +57,9 @@ namespace HooglandSetup
                 if (package == null || uninstall) return Stop(silent, Failure.Damaged, Texts.Damaged);
 
                 if (folder == null) folder = WindowsEntries.RegisteredFolder ?? WindowsEntries.DefaultFolder;
-                if (silent) return (int)Jobs.Install(new Installer(folder), package, shortcuts, shortcuts, register).Kind;
+                // Like the window: an update keeps the choice for a desktop shortcut that the player made before.
+                bool desktop = shortcuts && (!new Installer(folder).IsInstalled || WindowsEntries.HasDesktopLink);
+                if (silent) return (int)Jobs.Install(new Installer(folder), package, shortcuts, desktop, register).Kind;
                 Application.Run(new SetupForm(package, folder, 0));
                 return 0;
             }

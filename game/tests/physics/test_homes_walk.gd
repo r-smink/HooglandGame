@@ -93,7 +93,7 @@ func test_every_spot_is_free_and_on_a_floor() -> void:
 
 
 func test_door_round_trip() -> void:
-	for household: StringName in [&"rodel", &"supermarket"]:
+	for household: StringName in [&"rodel", &"supermarket", HomeManager.FARM]:
 		await _enter(household)
 		assert_true(_homes.is_inside())
 		assert_true(_player.is_on_floor())
@@ -193,6 +193,7 @@ func test_every_spot_on_the_ground_floor_can_be_reached() -> void:
 		&"kenn": [Vector3(0, 0, -1.3), Vector3(-2.4, 0, -1.3), Vector3(-2.1, 0, -2.6), Vector3(-2.1, 0, -5.9), Vector3(-1.2, 0, -7.6), Vector3(0, 0, -7.8), Vector3(1.4, 0, -7.6)],
 		&"vastenburg": [Vector3(-0.35, 0, -1.6), Vector3(-0.35, 0, -3.4), Vector3(-2.3, 0, -3.4), Vector3(-4.5, 0, -4.1), Vector3(-4.5, 0, -6.8), Vector3(-4.5, 0, -8.4), Vector3(-2.2, 0, -8.5), Vector3(-2.2, 0, -9.3), Vector3(-1.85, 0, -10.4), Vector3(-2.2, 0, -9.0), Vector3(-1.2, 0, -7.6), Vector3(-0.35, 0, -5.0)],
 		&"supermarket": [Vector3(0.6, 0, -4.6), Vector3(4.6, 0, -4.2), Vector3(4.6, 0, -3.3), Vector3(0.6, 0, -4.6), Vector3(-1.25, 0, -8.6), Vector3(-1.25, 0, -13.2)],
+		&"farm": [Vector3(0, 0, -2.0), Vector3(-1.9, 0, -2.0), Vector3(-1.9, 0, -4.8), Vector3(-4.2, 0, -5.0), Vector3(-4.2, 0, -5.75), Vector3(-1.9, 0, -4.8), Vector3(-1.9, 0, -2.0), Vector3(0, 0, -2.0), Vector3(0, 0, -5.3), Vector3(2.0, 0, -5.3), Vector3(3.1, 0, -3.2)],
 	}
 	for household in paths:
 		await _enter(household)

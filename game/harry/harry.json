@@ -1,0 +1,29 @@
+{
+	"person": "harry",
+	"mission": "harry_01",
+	"tab": "lsd_tab",
+	"point": "harry_pool",
+	"pistol_data": "res://airgun/data/pistol.tres",
+	"props_distance": 120.0,
+	"update_seconds": 0.5,
+	"lying": {"lift": 0.13, "feet_ahead": 0.85},
+	"towel": {"size": [0.95, 1.95], "colors": ["#e04f3c", "#f4efe2"], "stripes": 5},
+	"cool_box": {"offset": [0.85, -0.6], "size": [0.45, 0.32, 0.3], "color": "#2f7fbf", "lid": "#f2f2f2"},
+	"lens_color": "#141416",
+	"lines": {
+		"no_tab": [
+			"Je hebt niks bij je. Ik ook niet. Dan zijn we het eens.",
+			"Kom terug als je iets bij je hebt. Of niet. Ik lig hier toch.",
+			"Ik ruil niet met lege handen. Dat is mijn enige regel. Nou ja, mijn enige regel vandaag.",
+			"Zonder zegel geen handel. Met zegel ook pas na mijn dutje."
+		],
+		"tab_in_safe": [
+			"Die zegel van je ligt thuis in de kluis, hè? Daar ruil ik niet mee. Kluizen zijn slechte onderhandelaars."
+		],
+		"shop": [
+			"Kogels? Ik heb er nog wat in mijn tas. Niet aan de badmeester vertellen. Er is geen badmeester.",
+			"Je bent er weer. Kogels, neem ik aan. Niemand komt hier voor de sfeer.",
+			"Tas staat open. Pak wat je nodig hebt en betaal wat ik zeg."
+		]
+	}
+}

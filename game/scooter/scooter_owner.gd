@@ -15,6 +15,10 @@ const MISSION: StringName = &"story_toetje"
 const HELPER_OFFSET := Vector3(1.4, 0, 0)
 ## Key in GameState.extra.
 const SAVE_KEY: String = "scooter"
+## Key in GameState.extra for the place of the broken scooter, which can be moved with the trailer.
+const WRECK_SAVE_KEY: String = "scooter_wreck_place"
+## Node name of the delivery scooter. The trailer asks for it again after loading a game.
+const DELIVERY_NAME: String = "DeliveryScooter"
 const OWN_BLIP: StringName = &"Scooter"
 const DELIVERY_BLIP: StringName = &"DeliveryScooter"
 const CHECK_SECONDS: float = 0.5
@@ -252,15 +256,45 @@ func _create_wreck() -> void:
 	wreck.paint = own_paint.lerp(Color(0.5, 0.5, 0.5), wreck_fade)
 	add_child(wreck)
 	wreck.inspected.connect(show_checklist)
-	wreck.global_transform = _home
-	_needs_home_spot = true
+	var saved := _get_saved_wreck()
+	if saved.is_empty():
+		wreck.global_transform = _home
+		_needs_home_spot = true
+	else:
+		# Moved with the trailer before the game was saved: it stays there (or goes back on the trailer).
+		var place := Transform3D(Basis(Vector3.UP, saved["yaw"]), saved["position"])
+		wreck.global_transform = place
+		_set_home(place)
 
 
 func _remove_wreck() -> void:
+	GameState.extra.erase(WRECK_SAVE_KEY)
 	if wreck == null:
 		return
 	wreck.queue_free()
 	wreck = null
+
+
+func _remember_wreck() -> void:
+	var at := wreck.global_position
+	GameState.extra[WRECK_SAVE_KEY] = {
+		"position": [snappedf(at.x, 0.01), snappedf(at.y, 0.01), snappedf(at.z, 0.01)],
+		"yaw": snappedf(wreck.global_rotation.y, 0.001),
+	}
+
+
+## The saved place of the broken scooter with checked types, or nothing.
+static func _get_saved_wreck() -> Dictionary:
+	var value: Variant = GameState.extra.get(WRECK_SAVE_KEY)
+	if not value is Dictionary:
+		return {}
+	var saved: Dictionary = value
+	var at: Variant = saved.get("position")
+	if not at is Array or (at as Array).size() != 3 or not (at as Array).all(_is_number) \
+			or not _is_number(saved.get("yaw")):
+		return {}
+	var values: Array = at
+	return {"position": Vector3(float(values[0]), float(values[1]), float(values[2])), "yaw": float(saved["yaw"])}
 
 
 ## Stands at home as soon as the ground is there, on the first free spot. No E while a mission plays a game at it.
@@ -272,11 +306,14 @@ func _watch_wreck() -> void:
 		_set_home(_find_free_home(collision.get_rid()))
 		ground = _find_ground(_home.origin)
 		wreck.global_transform = _home
-	if ground.is_finite():
+	var is_on_trailer := Trailer.is_cargo(wreck)
+	if ground.is_finite() and not is_on_trailer:
 		wreck.global_position.y = ground.y
 	# Moved away, for example on the trailer: the missions at the scooter follow it.
 	if not _needs_home_spot and wreck.global_position.distance_to(_home.origin) > WRECK_MOVED_DISTANCE:
 		_set_home(wreck.global_transform)
+	if not _needs_home_spot:
+		_remember_wreck()
 	wreck.set_inspectable(not _is_game_at_scooter())
 	EventBus.blip_changed.emit(OWN_BLIP, wreck.global_position, own_blip_color.darkened(0.4))
 
@@ -316,9 +353,9 @@ func _on_mission_started(mission: StringName) -> void:
 		return
 	_is_delivering = true
 	if delivery == null:
-		delivery = _create("DeliveryScooter", delivery_paint, true)
+		delivery = _create(DELIVERY_NAME, delivery_paint, true)
 		_park(delivery, _get_delivery_place())
-	elif not delivery.has_driver:
+	elif not delivery.has_driver and not Trailer.is_cargo(delivery):
 		_park(delivery, _get_delivery_place())
 	delivery.fuel_liters = delivery.data.fuel_capacity
 
@@ -326,7 +363,19 @@ func _on_mission_started(mission: StringName) -> void:
 func _on_mission_finished(mission: StringName) -> void:
 	if mission == MISSION:
 		_is_delivering = false
-		_remove_delivery()
+		# On the trailer it is kept, like everything on the trailer.
+		if not Trailer.is_cargo(delivery):
+			_remove_delivery()
+
+
+## Makes the delivery scooter again for the trailer after loading a game: it stood on the bed when the game was saved.
+## It waits in front of the cafetaria until the trailer takes it. Returns the scooter.
+func restore_delivery() -> Scooter:
+	if delivery == null:
+		delivery = _create(DELIVERY_NAME, delivery_paint, true)
+		_park(delivery, _get_delivery_place())
+		delivery.fuel_liters = delivery.data.fuel_capacity
+	return delivery
 
 
 func _on_mission_failed(mission: StringName, _reason: String) -> void:
@@ -335,7 +384,8 @@ func _on_mission_failed(mission: StringName, _reason: String) -> void:
 
 
 func _watch_delivery() -> void:
-	if player == null:
+	# On the trailer it is neither lost nor forgotten.
+	if player == null or Trailer.is_cargo(delivery):
 		return
 	_settle(delivery)
 	var place := _get_delivery_place()

@@ -9,6 +9,7 @@
 	"car_distance": 160,
 	"remove_factor": 1.2,
 	"treat_euros": 20,
+	"price_factor": 2,
 	"drive": {
 		"delay": 2.5,
 		"speed": 7.5,

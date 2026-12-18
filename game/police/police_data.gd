@@ -6,7 +6,7 @@ extends Resource
 ## Heat per crime. Every full point is a star.
 @export var heat: Dictionary[StringName, float] = {
 	&"reckless": 0.5, &"car_theft": 1.0, &"assault": 1.0, &"hit_and_run": 1.5, &"robbery": 2.0, &"burglary": 2.0,
-	&"officer": 1.0}
+	&"officer": 1.0, &"shooting": 1.5}
 ## Crimes that somebody always sees: the cashier, the alarm of a shop, the other driver, Robert himself.
 @export var always_seen: Array[StringName] = [&"robbery", &"burglary", &"reckless", &"officer"]
 ## The same kind of crime within this time is the same crime.

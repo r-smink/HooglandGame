@@ -15,6 +15,13 @@ const STOCK_DROP: float = 0.035
 const TWIST: float = -0.42
 const LEFT_ELBOW := Vector3(-0.35, -1.0, 0.1)
 const RIGHT_ELBOW := Vector3(0.75, -0.8, 0.25)
+## The pistol: the grip in front of the belly when carried, pointing down, and at arm's length below the eyes.
+const PISTOL_CARRY := Vector3(0.0, 1.02, -0.3)
+const PISTOL_CARRY_DIRECTION := Vector3(0.0, -0.75, -1.0)
+const PISTOL_EYE := Vector3(0.0, 1.5, 0.0)
+const PISTOL_REACH: float = 0.5
+const PISTOL_LEFT_ELBOW := Vector3(-0.7, -1.0, 0.15)
+const PISTOL_RIGHT_ELBOW := Vector3(0.7, -1.0, 0.15)
 
 
 ## aim runs from 0, carried, to 1, at the shoulder. target is the point to aim at. Returns the place of the rifle.
@@ -40,6 +47,26 @@ static func apply(visual: Node3D, target: Vector3, aim: float) -> Transform3D:
 	_reach(body, "Right", rifle * AirgunBuilder.RIGHT_HAND, facing * RIGHT_ELBOW)
 	_reach(body, "Left", rifle * AirgunBuilder.LEFT_HAND, facing * LEFT_ELBOW)
 	return rifle
+
+
+## The pistol in both hands: low in front of the body when carried, at arm's length in front of the eyes when
+## aimed. aim runs from 0 to 1, target is the point to aim at. Returns the place of the pistol.
+static func apply_pistol(visual: Node3D, target: Vector3, aim: float) -> Transform3D:
+	var body := visual.get_child(0) as Node3D
+	var size := body.global_basis.get_scale().y
+	var head := body.get_node("Hips/Spine/Head") as Node3D
+	var facing := visual.global_basis.orthonormalized()
+	var pivot := visual.global_position + facing * PISTOL_EYE * size
+	var direction := (target - pivot).normalized()
+	head.rotation.x = lerpf(head.rotation.x, asin(clampf(direction.y, -1.0, 1.0)) * 0.7, aim)
+	var carried_basis := facing * Basis.looking_at(PISTOL_CARRY_DIRECTION)
+	var carried := Transform3D(carried_basis, visual.global_position + facing * PISTOL_CARRY * size)
+	var aimed_basis := Basis.looking_at(direction)
+	var aimed := Transform3D(aimed_basis, pivot + direction * PISTOL_REACH * size + Vector3.DOWN * 0.06 * size)
+	var pistol := carried.interpolate_with(aimed, aim)
+	_reach(body, "Right", pistol * PistolBuilder.RIGHT_HAND, facing * PISTOL_RIGHT_ELBOW)
+	_reach(body, "Left", pistol * PistolBuilder.LEFT_HAND, facing * PISTOL_LEFT_ELBOW)
+	return pistol
 
 
 ## Bends the shoulder and the elbow so the palm reaches a point.

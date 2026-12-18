@@ -5,8 +5,18 @@ extends Node3D
 ## The player owns it after the rats mission, before that it is only lent by a mission. Every shot takes a pellet.
 ## Hits give shooting experience: a higher level sways less and reloads faster. From the level in skills.json
 ## the crate of the seller also has a scope, used with the mouse wheel or the "scope" action while aiming.
+## The same hands also hold the pistol ("Glock", traded with Harry): "switch_weapon" goes from the rifle to the pistol
+## to empty hands. The pistol aims the same way and also hits cans and rats, and it is the one weapon that hits
+## residents (fictional people on the street): they fall over like after a punch, get up and run off. Everybody
+## else (friends, children, story people, Robert, every named person) still blocks the shot. Every shot is the crime
+## "shooting" when somebody sees it, and takes a round.
+
+enum Weapon { NONE, RIFLE, PISTOL }
 
 const ITEM: StringName = &"air_rifle"
+const PISTOL: StringName = &"pistol"
+const PISTOL_AMMO: StringName = &"pistol_ammo"
+const PISTOL_DATA: String = "res://airgun/data/pistol.tres"
 const PELLETS: StringName = &"pellets"
 const SCOPE: StringName = &"scope"
 ## Set when the scope was bought, it is sold once. The scope itself is an item and may lie in a safe.
@@ -26,6 +36,8 @@ const SOLID: int = BLOCKING | PhysicsLayers.WORLD | PhysicsLayers.PROPS
 const AIM_POSE_SPEED: float = 14.0
 const TURN_SPEED: float = 22.0
 const TRACER_SECONDS: float = 0.07
+## Residents that a pistol shot may pass, at most, before the line counts as blocked.
+const MAX_SWEEPS: int = 6
 const EMPTY_COLOR := Color(1.0, 0.4, 0.3)
 
 enum ScopeOffer { LOCKED, FOR_SALE, SOLD }
@@ -38,6 +50,8 @@ class Shot:
 	var has_hit: bool = false
 	var target: AirgunTarget = null
 	var collider: Object = null
+	## A resident in the line of fire of the pistol.
+	var victim: Resident = null
 
 
 @export var player: Player
@@ -46,11 +60,18 @@ class Shot:
 ## Lets the rifle be aimed inside shops. Without it the rifle stays away in every interior.
 @export var homes: HomeManager
 @export var settings: AirGunData
+@export var pistol_settings: PistolData
 
 ## Without a captured mouse a menu is open. Automated runs never capture it.
 var needs_mouse: bool = DisplayServer.get_name() != "headless"
 
-var _is_selected: bool = false
+var _weapon: Weapon = Weapon.NONE
+var _has_explained_pistol: bool = false
+var _has_warned_pistol: bool = false
+var _pistol: MeshInstance3D = null
+var _flash: OmniLight3D = null
+var _flash_ball: MeshInstance3D = null
+var _bang: AudioStreamPlayer = null
 var _is_aiming: bool = false
 var _wants_shot: bool = false
 var _reload: float = 0.0
@@ -96,6 +117,7 @@ func _ready() -> void:
 	_targets.player = player
 	_crate.gun = self
 	_add_scope_action()
+	_add_pistol_parts()
 	_rifle.hide()
 	_tracer.hide()
 	_crosshair.hide()
@@ -109,10 +131,38 @@ func _exit_tree() -> void:
 	_stop_aiming()
 
 
-## True when the player has the rifle in the hands. The fists must not punch then.
+## True when the player has the rifle or the pistol in the hands. The fists must not punch then.
 func is_active() -> bool:
-	return (_is_selected and has_rifle() and is_instance_valid(player) and player.can_process()
+	return (_weapon != Weapon.NONE and has_weapon(_weapon) and is_instance_valid(player) and player.can_process()
 			and not player.is_driving() and _is_allowed_here())
+
+
+## The weapon in the hands, also while it is not usable here (in a car, indoors).
+func get_weapon() -> Weapon:
+	return _weapon if has_weapon(_weapon) else Weapon.NONE
+
+
+func has_weapon(weapon: Weapon) -> bool:
+	match weapon:
+		Weapon.RIFLE:
+			return has_rifle()
+		Weapon.PISTOL:
+			return has_pistol()
+	return false
+
+
+## The pistol is the own one as soon as it is carried. One in a safe does nothing.
+func has_pistol() -> bool:
+	return GameState.count_item(PISTOL) > 0.0
+
+
+func get_rounds() -> int:
+	return floori(GameState.count_item(PISTOL_AMMO) + 0.0001)
+
+
+## Takes a weapon in the hands, or puts it away with NONE. A weapon that is not carried is not taken.
+func select_weapon(weapon: Weapon) -> void:
+	_weapon = weapon if has_weapon(weapon) else Weapon.NONE
 
 
 func is_aiming() -> bool:
@@ -151,15 +201,27 @@ func has_scope() -> bool:
 
 ## True while the player looks through the scope.
 func is_scoped() -> bool:
-	return _is_aiming and _wants_scope and has_scope()
+	return _is_aiming and _wants_scope and has_scope() and _weapon == Weapon.RIFLE
 
 
 func get_crate() -> CrateMenu:
 	return _crate
 
 
+## The rifle in the hands, or nothing at all (also no pistol) with false.
 func select(is_on: bool) -> void:
-	_is_selected = is_on and has_rifle()
+	select_weapon(Weapon.RIFLE if is_on else Weapon.NONE)
+
+
+## "switch_weapon": the rifle, then the pistol, then empty hands. Weapons that are not carried are skipped.
+func switch_weapon() -> void:
+	var order: Array[Weapon] = [Weapon.NONE, Weapon.RIFLE, Weapon.PISTOL]
+	var at := order.find(get_weapon())
+	for step in range(1, order.size() + 1):
+		var next := order[(at + step) % order.size()]
+		if next == Weapon.NONE or has_weapon(next):
+			select_weapon(next)
+			return
 
 
 ## A tin from the crate at the home of the seller. Somebody who lives there pays less.
@@ -230,24 +292,34 @@ func _on_game_event(event: StringName, _data: Dictionary) -> void:
 
 
 func _on_inventory_changed(item: StringName, count: float) -> void:
+	if item == PISTOL:
+		if count > 0.0 and _weapon != Weapon.PISTOL:
+			select_weapon(Weapon.PISTOL)
+			if not _has_explained_pistol:
+				_has_explained_pistol = true
+				EventBus.message_requested.emit(tr("PISTOL_HELP"))
+		elif count <= 0.0 and _weapon == Weapon.PISTOL:
+			select_weapon(Weapon.NONE)
+		return
 	if item != ITEM:
 		return
-	select(count > 0.0)
-	if _is_selected and not _has_explained:
+	if count > 0.0 or _weapon == Weapon.RIFLE:
+		select(count > 0.0)
+	if _weapon == Weapon.RIFLE and not _has_explained:
 		_has_explained = true
 		EventBus.message_requested.emit(tr("AIRGUN_HELP"))
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("switch_weapon"):
-		select(not _is_selected)
+		switch_weapon()
 	elif event.is_action_pressed("attack") and is_active() and _may_use():
 		if _is_aiming:
 			_wants_shot = true
 		elif not _has_hinted:
 			_has_hinted = true
 			EventBus.message_requested.emit(tr("AIRGUN_AIM_FIRST"))
-	elif _is_aiming and has_scope():
+	elif _is_aiming and has_scope() and _weapon == Weapon.RIFLE:
 		var button := event as InputEventMouseButton
 		if event.is_action_pressed(SCOPE_ACTION):
 			_wants_scope = not _wants_scope
@@ -290,13 +362,18 @@ func _physics_process(delta: float) -> void:
 		_stop_aiming()
 	_pellets.visible = active and not _is_aiming
 	_pellets_aim.visible = _is_aiming
+	var is_pistol := _weapon == Weapon.PISTOL
 	if active:
-		_pellets.text = tr("AIRGUN_PELLETS") % get_pellets()
-		_pellets_aim.text = str(get_pellets())
-		_pellets_aim.modulate = EMPTY_COLOR if get_pellets() == 0 else Color.WHITE
+		var ammo := get_rounds() if is_pistol else get_pellets()
+		_pellets.text = tr("PISTOL_ROUNDS" if is_pistol else "AIRGUN_PELLETS") % ammo
+		_pellets_aim.text = str(ammo)
+		_pellets_aim.modulate = EMPTY_COLOR if ammo == 0 else Color.WHITE
+	var held := _pistol if is_pistol else _rifle
+	var other := _rifle if is_pistol else _pistol
+	other.hide()
 	if not active:
 		_pose = 0.0
-		_rifle.hide()
+		held.hide()
 		return
 	var visual := player.get_node("%Visual") as Node3D
 	var shot: Shot = null
@@ -309,13 +386,17 @@ func _physics_process(delta: float) -> void:
 		_aim_point = shot.point
 	_pose = lerpf(_pose, 1.0 if _is_aiming else 0.0, 1.0 - exp(-AIM_POSE_SPEED * delta))
 	var ahead := player.global_position + Vector3.UP * EYE_HEIGHT - visual.global_basis.z * 10.0
-	_rifle.global_transform = AirGunPose.apply(visual, shot.point if shot != null else ahead, _pose)
-	if not _rifle.visible:
-		_rifle.show()
-		_rifle.reset_physics_interpolation()
+	var aim_at := shot.point if shot != null else ahead
+	if is_pistol:
+		held.global_transform = AirGunPose.apply_pistol(visual, aim_at, _pose)
+	else:
+		held.global_transform = AirGunPose.apply(visual, aim_at, _pose)
+	if not held.visible:
+		held.show()
+		held.reset_physics_interpolation()
 	if shot == null:
 		return
-	_crosshair.show_state(shot.is_blocked, shot.target != null, 1.0 - _reload / settings.get_reload_seconds(get_level()))
+	_crosshair.show_state(shot.is_blocked, shot.target != null or shot.victim != null, 1.0 - _reload / _get_reload())
 	_crosshair.show_view(_get_sway_on_screen(), is_scoped())
 	if _wants_shot:
 		_wants_shot = false
@@ -325,7 +406,10 @@ func _physics_process(delta: float) -> void:
 ## The hands are never quite still. A better shot and a scope make the drift smaller.
 func _update_sway(delta: float) -> void:
 	_sway_time += delta * settings.sway_speed * TAU
-	var reach := deg_to_rad(settings.get_sway_degrees(get_level(), is_scoped()))
+	var degrees := settings.get_sway_degrees(get_level(), is_scoped())
+	if _weapon == Weapon.PISTOL:
+		degrees *= pistol_settings.sway_degrees / maxf(settings.sway_degrees, 0.001)
+	var reach := deg_to_rad(degrees)
 	_sway = Vector2(sin(_sway_time), 0.6 * sin(_sway_time * 1.7 + 1.3)) * reach if player.camera != null else Vector2.ZERO
 
 
@@ -344,7 +428,7 @@ func _update_targets(delta: float) -> void:
 		wanted = _get_practice()
 	_targets.update(wanted, delta)
 	var has_targets := not _targets.get_targets().is_empty() and not _is_practice
-	if has_targets and not _had_targets:
+	if has_targets and not _had_targets and has_rifle():
 		select(true)
 	if has_targets:
 		_help_with_targets()
@@ -367,7 +451,7 @@ func _get_practice() -> Dictionary:
 ## safe is pointed out.
 func _help_with_targets() -> void:
 	if not has_rifle():
-		if not _has_missed_rifle:
+		if not _has_missed_rifle and not (has_pistol() and get_rounds() > 0):
 			_has_missed_rifle = true
 			EventBus.message_requested.emit(tr("AIRGUN_NOT_WITH_YOU"))
 	elif get_pellets() == 0:
@@ -382,8 +466,9 @@ func _start_aiming() -> void:
 	_wants_shot = false
 	_normal_data = player.data
 	_slow_data = player.data.duplicate()
-	_slow_data.walk_speed = settings.aim_walk_speed
-	_slow_data.sprint_speed = settings.aim_walk_speed
+	var walk_speed := pistol_settings.aim_walk_speed if _weapon == Weapon.PISTOL else settings.aim_walk_speed
+	_slow_data.walk_speed = walk_speed
+	_slow_data.sprint_speed = walk_speed
 	player.data = _slow_data
 	_crosshair.show()
 	if has_scope() and not _has_shown_scope:
@@ -449,9 +534,11 @@ func _look_along() -> Shot:
 		direction = (-view.basis.z + view.basis.x * tan(_sway.x) + view.basis.y * tan(_sway.y)).normalized()
 		# Whatever is behind the player does not count.
 		from = view.origin + direction * maxf((eye - view.origin).dot(direction), 0.0)
-	var length := _check_line(shot, from, from + direction * settings.shot_range)
+	var shot_range := pistol_settings.shot_range if _weapon == Weapon.PISTOL else settings.shot_range
+	var length := _check_line(shot, from, from + direction * shot_range)
 	var seen := shot.collider
 	shot.target = _targets.find_target(from, direction, length)
+	var victim := seen as Resident if _weapon == Weapon.PISTOL and shot.target == null else null
 	var aim := shot.target.get_center() if shot.target != null else shot.point
 	var has_hit := shot.has_hit
 	var way := aim - eye
@@ -459,12 +546,15 @@ func _look_along() -> Shot:
 		# The last bit is left out, the line would touch the surface there.
 		if _check_line(shot, eye, aim - way.normalized() * 0.1) < way.length() - 0.3:
 			shot.target = null
+			victim = null
 		else:
 			shot.point = aim
 			shot.has_hit = has_hit
 	if shot.is_blocked:
 		shot.target = null
+		victim = null
 	shot.collider = seen
+	shot.victim = victim if victim != null and not victim.is_down() else null
 	return shot
 
 
@@ -478,25 +568,50 @@ func _check_line(shot: Shot, from: Vector3, to: Vector3) -> float:
 	shot.collider = found["collider"] if shot.has_hit else null
 	if shot.has_hit and _is_protected(found["collider"] as Node):
 		shot.is_blocked = true
-	var ball := SphereShape3D.new()
-	ball.radius = settings.safety_radius
-	var wide := PhysicsShapeQueryParameters3D.new()
-	wide.shape = ball
-	wide.transform.origin = from
-	wide.motion = shot.point - from
-	wide.collision_mask = BLOCKING
-	wide.exclude = [player.get_rid()]
-	if space.cast_motion(wide)[0] < 1.0:
+	if not _is_way_free(space, from, shot.point):
 		shot.is_blocked = true
 	return from.distance_to(shot.point)
 
 
+## Nobody who must not be hit is on or beside the line. For the pistol a resident on the way does not count:
+## a ball is swept along the line, and every resident it touches is left out and the sweep is done again.
+func _is_way_free(space: PhysicsDirectSpaceState3D, from: Vector3, to: Vector3) -> bool:
+	var ball := SphereShape3D.new()
+	ball.radius = settings.safety_radius
+	var wide := PhysicsShapeQueryParameters3D.new()
+	wide.shape = ball
+	wide.collision_mask = BLOCKING
+	var exclude: Array[RID] = [player.get_rid()]
+	for attempt in MAX_SWEEPS:
+		wide.transform.origin = from
+		wide.motion = to - from
+		wide.exclude = exclude
+		var share := space.cast_motion(wide)
+		if share[0] >= 1.0:
+			return true
+		if _weapon != Weapon.PISTOL:
+			return false
+		wide.transform.origin = from + (to - from) * share[1]
+		wide.motion = Vector3.ZERO
+		var touched := space.get_rest_info(wide)
+		var body := instance_from_id(int(touched.get("collider_id", 0))) as Resident if not touched.is_empty() else null
+		if body == null:
+			return false
+		exclude.append(body.get_rid())
+	return false
+
+
 func _is_protected(collider: Node) -> bool:
 	var body := collider as CollisionObject3D
+	if _weapon == Weapon.PISTOL and body is Resident:
+		return false
 	return body == null or body.collision_layer & BLOCKING != 0 or body.get_parent() is Herd
 
 
 func _fire(shot: Shot) -> void:
+	if _weapon == Weapon.PISTOL:
+		_fire_pistol(shot)
+		return
 	if shot.is_blocked:
 		if not _has_warned:
 			_has_warned = true
@@ -509,7 +624,7 @@ func _fire(shot: Shot) -> void:
 		_play(_click)
 		EventBus.message_requested.emit(tr("AIRGUN_NO_PELLETS_AT_HOME" if Cast.get_hero() == SELLER else "AIRGUN_NO_PELLETS"))
 		return
-	_reload = settings.get_reload_seconds(get_level())
+	_reload = _get_reload()
 	_play(_pop)
 	var muzzle := _rifle.global_transform * AirgunBuilder.MUZZLE
 	_show_tracer(muzzle, shot.point)
@@ -519,11 +634,119 @@ func _fire(shot: Shot) -> void:
 			AirgunTarget.add_puff(self, shot.point, 0.35, 6)
 		_targets.report_miss(shot.point)
 		return
+	_hit_target(shot, muzzle)
+
+
+func _hit_target(shot: Shot, muzzle: Vector3) -> void:
 	shot.target.hit(shot.point - muzzle)
 	_play(_clink if shot.target is TinCan else _poof)
 	EventBus.game_event.emit(EVENT, {"target": shot.target.get_kind()})
 	var distance := shot.point.distance_to(player.global_position + Vector3.UP * EYE_HEIGHT)
 	Skills.add_xp(Skills.SHOOTING, settings.get_hit_xp(shot.target.get_kind(), distance))
+
+
+# --- The pistol -----------------------------------------------------------------------------
+
+func _get_reload() -> float:
+	if _weapon == Weapon.PISTOL:
+		return pistol_settings.reload_seconds * maxf(1.0 - settings.reload_less_per_level * (get_level() - 1), 0.1)
+	return settings.get_reload_seconds(get_level())
+
+
+## Loud: a bang and a flash. Residents nearby get a fright, a resident in the line falls over, and whoever sees it
+## tells the police. Friends, children, story people and Robert are never hit: they block the shot.
+func _fire_pistol(shot: Shot) -> void:
+	if shot.is_blocked:
+		if not _has_warned_pistol:
+			_has_warned_pistol = true
+			EventBus.message_requested.emit(tr("PISTOL_BLOCKED"))
+		return
+	if _reload > 0.0:
+		return
+	if not GameState.take_item(PISTOL_AMMO):
+		_reload = pistol_settings.dry_seconds
+		_play(_click)
+		EventBus.message_requested.emit(tr("PISTOL_NO_ROUNDS"))
+		return
+	_reload = _get_reload()
+	_play(_bang)
+	var muzzle := _pistol.global_transform * PistolBuilder.MUZZLE
+	_show_tracer(muzzle, shot.point)
+	_show_flash(muzzle)
+	AirgunTarget.add_puff(self, muzzle, 0.2, 4)
+	var from := player.global_position
+	if shot.victim != null:
+		shot.victim.take_shot(muzzle, pistol_settings.hit_strength)
+		EventBus.crime_committed.emit(pistol_settings.crime, shot.victim.global_position)
+	EventBus.crime_committed.emit(pistol_settings.crime, from)
+	_startle_residents(from, shot.victim)
+	if shot.target != null:
+		_hit_target(shot, muzzle)
+	elif shot.victim == null:
+		if shot.has_hit:
+			AirgunTarget.add_puff(self, shot.point, 0.3, 5)
+		_targets.report_miss(shot.point)
+
+
+## Everybody on the street near the shot walks or runs away from it.
+func _startle_residents(at: Vector3, victim: Resident) -> void:
+	for node in get_tree().get_nodes_in_group(Residents.WITNESS_GROUP):
+		var street := node as Residents
+		if street == null:
+			continue
+		for resident in street.get_active():
+			if resident != victim and resident.global_position.distance_to(at) < pistol_settings.startle_distance:
+				resident.startle(at)
+
+
+func _show_flash(at: Vector3) -> void:
+	_flash.global_position = at
+	_flash_ball.global_position = at
+	_flash.show()
+	_flash_ball.show()
+	get_tree().create_timer(pistol_settings.flash_seconds, false).timeout.connect(func() -> void:
+		if is_instance_valid(_flash):
+			_flash.hide()
+			_flash_ball.hide())
+
+
+## The pistol, its flash and its bang are made in code: a few boxes and one light without shadows.
+func _add_pistol_parts() -> void:
+	if pistol_settings == null:
+		pistol_settings = load(PISTOL_DATA) as PistolData
+	_pistol = MeshInstance3D.new()
+	_pistol.name = "Pistol"
+	_pistol.mesh = PistolBuilder.get_mesh()
+	_pistol.hide()
+	add_child(_pistol)
+	_flash = OmniLight3D.new()
+	_flash.name = "Flash"
+	_flash.light_color = Color(1.0, 0.8, 0.45)
+	_flash.light_energy = pistol_settings.flash_energy
+	_flash.omni_range = pistol_settings.flash_range
+	_flash.shadow_enabled = false
+	_flash.hide()
+	add_child(_flash)
+	var ball := SphereMesh.new()
+	ball.radius = pistol_settings.flash_size
+	ball.height = pistol_settings.flash_size * 2.0
+	ball.radial_segments = 8
+	ball.rings = 4
+	var glow := StandardMaterial3D.new()
+	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	glow.albedo_color = Color(1.0, 0.85, 0.5)
+	ball.material = glow
+	_flash_ball = MeshInstance3D.new()
+	_flash_ball.name = "FlashBall"
+	_flash_ball.mesh = ball
+	_flash_ball.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_flash_ball.hide()
+	add_child(_flash_ball)
+	_bang = AudioStreamPlayer.new()
+	_bang.name = "Bang"
+	_bang.stream = PistolBuilder.get_bang()
+	_bang.volume_db = -6.0
+	add_child(_bang)
 
 
 func _play(sound: AudioStreamPlayer) -> void:

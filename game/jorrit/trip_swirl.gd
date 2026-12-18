@@ -71,3 +71,8 @@ func advance(delta: float) -> void:
 	_material.set_shader_parameter("depth", shown_depth)
 	_material.set_shader_parameter("turn", _turn)
 	_material.set_shader_parameter("aspect", size.x / maxf(size.y, 1.0))
+
+
+## How much of the world shines through: 0 is not there, 0.9 is the full trip.
+func set_opacity(value: float) -> void:
+	_material.set_shader_parameter("opacity", clampf(value, 0.0, 1.0))

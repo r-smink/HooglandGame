@@ -238,6 +238,8 @@ func _restore() -> void:
 				break
 	for entry: Dictionary in _pending_cargo.duplicate():
 		var thing := _find_loadable(str(entry["kind"]), str(entry["name"]))
+		if thing == null:
+			thing = _make_again(str(entry["kind"]), str(entry["name"]))
 		# Its owner puts it at home first after a load; it goes on the bed after that.
 		if thing != null and not _is_waiting_for_home(thing):
 			trailer.load_thing(thing, int(entry["slot"]))
@@ -356,12 +358,26 @@ func _find_loadable(kind: String, thing_name: String) -> Node3D:
 	return null
 
 
-func _get_wreck() -> ScooterWreck:
+## What stands on the trailer is kept, also things their owner does not save: the delivery scooter of the cafetaria
+## is made again for the bed. Null for anything else.
+func _make_again(kind: String, thing_name: String) -> Node3D:
+	if kind != KIND_SCOOTER or thing_name != ScooterOwner.DELIVERY_NAME:
+		return null
+	var scooters := _get_scooter_owner()
+	return scooters.restore_delivery() if scooters != null else null
+
+
+func _get_scooter_owner() -> ScooterOwner:
 	if scooter_owner == null or not is_instance_valid(scooter_owner):
 		scooter_owner = _find_scooter_owner()
-	if scooter_owner == null or scooter_owner.wreck == null or not is_instance_valid(scooter_owner.wreck):
+	return scooter_owner
+
+
+func _get_wreck() -> ScooterWreck:
+	var scooters := _get_scooter_owner()
+	if scooters == null or scooters.wreck == null or not is_instance_valid(scooters.wreck):
 		return null
-	return scooter_owner.wreck
+	return scooters.wreck
 
 
 ## The ScooterOwner is a brother of GameParts in the main scene.

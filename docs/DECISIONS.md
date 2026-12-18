@@ -53,3 +53,7 @@
 | 49 | The item name of cigarettes is in `prices.json`, like the other goods, not in `nl.po` | Follows the existing goods. |
 | 50 | The navigation HUD uses canvas layer 2; a car facing the wrong way in a one-way street still gets a route | It must sit above the minimap, and no route is worse than a strange one. |
 | 51 | The action menu opens with F, not with E, and the old keys keep working | E is used by nearly every system for what is in front of the hero, also held down for work. The help list only shows the main keys now; the controller eats through the menu. |
+| 52 | Players start `HooglandLauncher.exe`; it installs a newer GitHub release first and otherwise starts the installed game within seconds | The game must always start the latest released version. Releases, not `main`, are what players get; offline or a failed update still starts the game. |
+| 53 | Only what stands on Jorben's trailer is saved; a hitched traffic car is not | Asked for by the user. |
+| 54 | Harry lies on the swim beach of the Vijver van Emiclaer as "Zwembad Hoogland" | The map data has no swimming pool in Hoogland. |
+| 55 | The Glock never hurts anyone: street residents fall over and get up, everyone else blocks the shot; every shot is a crime | Keeps the cartoon tone of the air rifle. |

@@ -7,7 +7,8 @@
 		"assault": "een vechtpartij",
 		"hit_and_run": "een aanrijding waarbij de bestuurder doorreed",
 		"reckless": "roekeloos rijgedrag",
-		"officer": "een klap tegen een agent, namelijk tegen mij"
+		"officer": "een klap tegen een agent, namelijk tegen mij",
+		"shooting": "schoten in de straat"
 	},
 	"crime": [
 		"M: Meldkamer voor Robert. Melding van {crime}. Locatie: {place}.",

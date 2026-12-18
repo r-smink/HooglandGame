@@ -52,7 +52,7 @@ func test_all_missions_are_valid_for_every_hero() -> void:
 func test_phone_missions_follow_the_contract() -> void:
 	var book := MissionBook.load_all()
 	var people := PeopleManager.load_people()
-	assert_eq(book.by_id.size(), 118)
+	assert_eq(book.by_id.size(), 119)
 	assert_eq(book.chains["phone"].size(), 5)
 	assert_eq(book.chains["side"].size(), 32)
 	assert_eq(book.chains["story"].size(), 30)

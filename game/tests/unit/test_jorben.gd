@@ -4,6 +4,8 @@ extends GutTest
 const OPENS_AFTER: Array[String] = ["rats_01", "story_06", "story_09", "story_10"]
 const BARS: Array[String] = ["noot", "faam", "kolk", "noot"]
 const MESSAGE_START: String = "Ik kom eraan uit Brabant, zuipen?"
+## Who may speak in a visit: Jorben, the hero, Michel of De Faam and the barman of the other bars.
+const SPEAKERS: Array[String] = ["jorben", "boone", "michel", "De barman"]
 
 
 func before_each() -> void:
@@ -62,7 +64,7 @@ func test_nobody_talks_to_himself() -> void:
 			if step.has("person"):
 				assert_eq(str(step["person"]), "jorben")
 		for line: Dictionary in lines:
-			assert_has(["jorben", "boone"], str(line["who"]), "%s: only Jorben and the hero speak" % mission["id"])
+			assert_has(SPEAKERS, str(line["who"]), "%s: only Jorben, the hero and the barman speak" % mission["id"])
 			assert_false(str(line["text"]).contains("–") or str(line["text"]).contains("—"))
 
 
@@ -172,3 +174,51 @@ func test_a_visit_opens_after_its_story_mission() -> void:
 	assert_false((ids.call() as Array).has("jorben_02"), "the second waits for story_06")
 	GameState.finished_missions[&"story_06"] = true
 	assert_true((ids.call() as Array).has("jorben_02"))
+
+
+# --- Menno's tab --------------------------------------------------------------------------------
+
+func test_the_evening_costs_double() -> void:
+	assert_eq(float(JorbenVisits.get_data()["price_factor"]), 2.0)
+
+
+## On the way out the barman tells the hero about Menno, then Jorben laughs. Before the goodbye at the car.
+func test_the_barman_reveals_the_tab_of_menno_before_jorben_drives_off() -> void:
+	for mission: Dictionary in _get_chain():
+		var id := str(mission["id"])
+		var steps: Array = mission["steps"]
+		var out := -1
+		for index in steps.size():
+			if str((steps[index] as Dictionary)["type"]) == "goto":
+				out = index
+		assert_gt(out, 1, id)
+		var drive: Dictionary = steps[-1]
+		assert_true(JorbenVisits.is_relay_step(drive, "drive_game"), id + ": the drive is the last step")
+		var lines: Array = (steps[out] as Dictionary).get("lines", [])
+		var barman := "michel" if id == "jorben_02" else "De barman"
+		var told := lines.filter(func(line: Dictionary) -> bool:
+			return str(line["who"]) == barman and str(line["text"]).contains("rekening van de vrienden van Jorben"))
+		assert_eq(told.size(), 1, id + ": the barman tells about Menno")
+		assert_true(str(told[0]["text"]).contains("Menno") if not told.is_empty() else false, id)
+		var last: Dictionary = lines[-1] if not lines.is_empty() else {}
+		var laughs := lines.any(func(line: Dictionary) -> bool:
+			return str(line["who"]) == "jorben" and str(line["text"]).begins_with("Hahaha"))
+		assert_true(laughs, id + ": Jorben laughs about it")
+		assert_ne(str(last.get("who", "")), "boone", id + ": the hero does not get the last word")
+		# While drinking nobody tells why it is so dear.
+		for step: Dictionary in steps.slice(0, out):
+			for line: Dictionary in step.get("lines", []):
+				assert_false(str(line["text"]).contains("Menno"), id + ": Menno only at the end")
+
+
+func test_michel_is_the_barman_of_de_faam() -> void:
+	var people := PeopleManager.load_people()
+	assert_true(people.has(&"michel"))
+	var michel: Dictionary = people[&"michel"]
+	assert_eq(str(michel["name"]), "Michel")
+	assert_eq(str(michel["at"]), "home_faam_cashier")
+	assert_false(bool(michel.get("playable", false)))
+	PriceList.reload()
+	assert_eq(PriceList.get_shop(&"faam")["staff"], &"michel")
+	for key: String in ["SHOP_REFUSED_MICHEL", "ROBBERY_LINE_MICHEL", "ROBBERY_EMPTY_MICHEL"]:
+		assert_ne(tr(key), key, key)

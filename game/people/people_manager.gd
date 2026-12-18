@@ -16,6 +16,11 @@ const REMOVE_DISTANCE: float = 150.0
 const UPDATE_INTERVAL: float = 0.25
 ## Spreads the work when a whole street comes into view.
 const MAX_CREATED_PER_UPDATE: int = 4
+## Where somebody is in the evening instead of the usual place: {"at": a world point, "hours": [from, until]}.
+## Henk stands on the yard by day and at the table in the kitchen of the farmhouse in the evening.
+const EVENING_KEY: String = "evening"
+## Closer than this the player sees somebody, who then stays where he is until the player has gone.
+const VIEW_DISTANCE: float = 60.0
 
 @export var player: Player
 ## The mission system, to know when Henk is wanted at the door of the hero. Found through its group when not set.
@@ -26,6 +31,8 @@ var _present: Dictionary[StringName, Person] = {}
 ## Where somebody is for now instead of the usual place, by id: what WorldPoints.resolve() accepts.
 var _places: Dictionary[StringName, Variant] = {}
 var _next_line: Dictionary[StringName, int] = {}
+## Who is at the evening place now (true) or at the usual place (false). Missing: as the clock says.
+var _at_evening: Dictionary[StringName, bool] = {}
 var _vehicles: Array[RaycastVehicle] = []
 var _since_update: float = INF
 
@@ -249,6 +256,8 @@ func _resolve(id: StringName) -> Transform3D:
 		var place := HomeManager.get_visitor_place(StringName(str(person.get("household", ""))))
 		if place.origin.is_finite():
 			return place
+	if is_at_evening_place(id):
+		return WorldPoints.resolve((person[EVENING_KEY] as Dictionary)["at"])
 	var at := WorldPoints.resolve(person.get("at"))
 	if not _has_walked(id) or not at.origin.is_finite():
 		return at
@@ -259,6 +268,38 @@ func _resolve(id: StringName) -> Transform3D:
 			var step := next - at.origin
 			at = Transform3D(Basis(Vector3.UP, atan2(-step.x, -step.z)), next)
 	return at
+
+
+## True when somebody stands at the evening place now. A place given with set_place() goes before it.
+func is_at_evening_place(id: StringName) -> bool:
+	return bool(_at_evening[id]) if _at_evening.has(id) else _wants_evening_place(id)
+
+
+## True when the clock says the evening place, and that place is known.
+func _wants_evening_place(id: StringName) -> bool:
+	var evening: Variant = get_person(id).get(EVENING_KEY)
+	if not evening is Dictionary:
+		return false
+	return (PhoneCalls.is_in_hours(DayNight.get_hour(), (evening as Dictionary).get("hours"))
+			and WorldPoints.resolve((evening as Dictionary).get("at")).origin.is_finite())
+
+
+## Follows the clock between the usual place and the evening place. Somebody the player sees stays until the
+## player has gone, so nobody vanishes in view.
+func _update_evening(id: StringName, center: Vector3) -> void:
+	if not get_person(id).has(EVENING_KEY):
+		return
+	var wanted := _wants_evening_place(id)
+	if not _at_evening.has(id):
+		_at_evening[id] = wanted
+		return
+	if _at_evening[id] == wanted:
+		return
+	var body := get_present(id)
+	if body != null and body.global_position.distance_to(center) < VIEW_DISTANCE:
+		return
+	_at_evening[id] = wanted
+	_move(id)
 
 
 func _has_walked(id: StringName) -> bool:
@@ -284,6 +325,7 @@ func update_present() -> void:
 	var center := player.global_position
 	var created := 0
 	for id in _people:
+		_update_evening(id, center)
 		if _present.has(id):
 			# Henk at the door only leaves when the player is gone, not in the middle of a goodbye.
 			if _present[id].global_position.distance_to(center) > REMOVE_DISTANCE or not _is_in_story(id):
@@ -309,7 +351,7 @@ func _create(id: StringName, at: Transform3D) -> void:
 	person.name = String(id)
 	person.player = player
 	var data := _get_cast_data(id)
-	if is_moved(id):
+	if is_moved(id) or is_at_evening_place(id):
 		# No path and no stroll from a place that is not their own.
 		data = data.duplicate()
 		data.erase("path")
