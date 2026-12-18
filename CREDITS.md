@@ -7,6 +7,7 @@
 | [3D BAG](https://3dbag.nl) by the 3D geoinformation group and 3DGI | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Building shapes. Changed: converted to game coordinates, simplified, walls and roofs textured |
 | BAG address register (Kadaster) via PDOK | Public domain | Front doors of the homes, the pump and the supermarket |
 
+The file `game/fishing/data/water.json` is derived from OpenStreetMap as well (ODbL).
 The file `tools/mapgen/data/osm_hoogland.json.gz` and the generated world are derived from OpenStreetMap and fall under the ODbL.
 
 ## Software

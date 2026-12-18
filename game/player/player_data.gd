@@ -30,6 +30,10 @@ extends Resource
 @export var tired_work_factor: float = 0.5
 ## Stamina for every second of hard work in a mission.
 @export var work_effort_rate: float = 6.0
+## Every fitness level above the first makes sprinting and work cost this share less.
+@export var stamina_fitness_saving: float = 0.06
+## Stamina never drains slower than this share of the normal rate.
+@export var stamina_lowest_drain: float = 0.4
 
 @export_group("Health")
 @export var health_capacity: float = 100.0

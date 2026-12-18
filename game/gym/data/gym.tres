@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="GymData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://gym/gym_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+session_seconds = 30.0
+sessions_per_day = 6
+stamina_cost = 60.0
+start_ratio = 0.5
+xp_full = 50.0
+xp_lowest_share = 0.3
+shortest_share = 0.15
+clock_seconds = 45.0
+stop_grace = 0.6
+result_seconds = 4.0
+beat_seconds = 0.62
+beat_fastest = 0.44
+perfect_window = 0.07
+good_window = 0.16
+good_points = 0.6
+stray_cost = 0.5
+pedal_push = 0.1
+pedal_drag = 0.8
+band_low = 0.42
+band_high = 0.7
+band_width = 0.26
+band_period = 10.0
+band_grace = 2.0
+lift_rise = 0.8
+lift_fatigue = 0.035
+lift_slowest = 0.5
+lift_fall = 2.4
+lift_zone = 0.8
+lift_hold_limit = 0.45
+lift_target = 11
+cue_pause = 0.7
+cue_pause_fastest = 0.3
+cue_window = 0.7

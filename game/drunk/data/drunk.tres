@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="DrunkData" format=3]
+
+[ext_resource type="Script" path="res://drunk/drunk_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+glass_seconds = 720.0
+tipsy_from = 0.5
+effects_from = 3.0
+very_from = 6.0
+refuse_from = 8.0
+pass_out_from = 9.0
+wake_glasses = 1.0
+headache_seconds = 4.0
+drive_limit = 2.0
+drive_speed_kmh = 5.0
+sober_food = 0.25
+sober_items = Dictionary[StringName, float]({
+&"coffee": 0.5,
+&"water": 0.6,
+&"tap_water": 0.6,
+&"sparkling_water": 0.6,
+&"soda_can": 0.3,
+&"cola": 0.3
+})
+sober_weight = 40.0
+sleep_hours = 3.0
+blur_share = 0.003
+sway_share = 0.012
+turn_degrees = 1.4
+double_share = 0.007
+sway_speed = 1.0
+reduced_blur = 1.4
+drift_radians = 0.55
+swing_seconds = 3.4
+sprint_factor = 0.6
+stumble_every = 5.0
+stumble_seconds = 0.45
+stumble_radians = 1.2
+stumble_speed = 0.4
+steer_drift = 0.3
+steer_seconds = 6.0

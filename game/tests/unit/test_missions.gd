@@ -54,7 +54,11 @@ func test_no_mission_waits_for_a_later_one() -> void:
 		if available.is_empty():
 			return
 		for mission in available:
+			# A repeatable mission is offered again, it only counts the first time.
+			if finished.has(str(mission["id"])):
+				continue
 			GameState.finished_missions[StringName(str(mission["id"]))] = true
+			MissionBook.note_finished(mission)
 			finished[str(mission["id"])] = true
 			left -= 1
 	# Side missions and friends wait for the farm, which comes after the rats.
@@ -69,6 +73,55 @@ func test_chain_is_played_one_by_one() -> void:
 	assert_eq(book.get_available().map(func(m: Dictionary) -> String: return m["id"]), ["a"])
 	GameState.finished_missions[&"a"] = true
 	assert_eq(book.get_available().map(func(m: Dictionary) -> String: return m["id"]), ["b"])
+
+
+func test_repeatable_mission_comes_back_the_next_day() -> void:
+	var book := MissionBook.new()
+	var first := {"id": "a", "chain": "x", "order": 1, "repeat": true, "summary": "Eerst", "reward": {"euros": 5},
+		"first_reward": {"euros": 60}, "again": {"summary": "Weer"}}
+	book.add([first, {"id": "b", "chain": "x", "order": 2}, {"id": "c", "chain": "y", "order": 1}])
+	var ids := func() -> Array: return book.get_available().map(func(m: Dictionary) -> String: return m["id"])
+	assert_eq(ids.call(), ["a", "c"])
+	assert_eq(MissionBook.get_reward(first), {"euros": 60})
+	assert_eq(MissionBook.get_version(first)["summary"], "Eerst")
+	GameState.finished_missions[&"a"] = true
+	MissionBook.note_finished(first)
+	assert_eq(ids.call(), ["b", "c"], "Not twice on one day")
+	assert_eq(MissionBook.get_reward(first), {"euros": 5})
+	GameState.extra[DayNight.DAY_KEY] = DayNight.get_day() + 1
+	assert_eq(ids.call(), ["a", "b", "c"], "Again the next day, and the chain goes on")
+	var again := book.get_available()[0]
+	assert_eq(again["summary"], "Weer")
+	assert_false(again.has("again") or again.has("first_reward"))
+	assert_eq(MissionBook.get_version(again), again)
+	assert_true(GameState.is_finished(&"a"), "The first time stays recorded")
+	# The day survives saving.
+	var data: Dictionary = JSON.parse_string(JSON.stringify(GameState.to_dictionary()))
+	GameState.from_dictionary(data)
+	MissionBook.note_finished(first)
+	assert_eq(ids.call(), ["b", "c"])
+	# A mission that is not repeatable never comes back.
+	GameState.finished_missions[&"c"] = true
+	GameState.extra[DayNight.DAY_KEY] = DayNight.get_day() + 1
+	assert_eq(ids.call(), ["a", "b"])
+
+
+func test_mistakes_in_a_repeatable_mission_are_found() -> void:
+	var mission := {"id": "t", "chain": "x", "order": 1, "title": "T", "summary": "S", "reward": {}, "repeat": true,
+		"start": {"at": "centrum"}, "intro": [], "outro": [], "first_reward": {"euros": 10},
+		"steps": [{"type": "goto", "at": "centrum", "text": "Ga"}],
+		"again": {"steps": [{"type": "event", "event": "fish_caught", "tally": "kilos", "count": 3, "text": "Vang"},
+			{"type": "talk", "person": "kevin", "text": "Geef", "take": {"carp": 3}}]}}
+	assert_eq(MissionBook.find_mistakes(mission), PackedStringArray())
+	var changes: Array[Dictionary] = [{"repeat": false}, {"again": {"title": "Nee"}}, {"again": {"steps": []}},
+		{"again": {"steps": [{"type": "goto", "at": "centrum", "text": "Ga", "take": {"carp": 1}}]}},
+		{"again": {"steps": [{"type": "goto", "at": "centrum", "text": "Ga", "tally": "kilos"}]}},
+		{"again": {"steps": [{"type": "talk", "person": "kevin", "text": "Geef", "take": {"carp": 0}}]}},
+		{"steps": [{"type": "goto", "at": "centrum", "text": "Ga", "gift": {}}]}]
+	for change in changes:
+		var broken := mission.duplicate(true)
+		broken.merge(change, true)
+		assert_gt(MissionBook.find_mistakes(broken).size(), 0, str(change))
 
 
 func test_requirements_hold_back_a_mission() -> void:

@@ -9,11 +9,15 @@ const STEP_FIELDS: Dictionary[String, Array] = {
 }
 const EVENTS: Array[String] = [
 	"cow_milked", "grass_mown", "crop_harvested", "sold", "bought", "fuel_bought", "vehicle_entered", "home_entered",
-	"rat_shot",
+	"rat_shot", "fish_caught", "worms_dug",
 ]
 const SPAWN_KINDS: Array[String] = ["can", "rat"]
 ## Parts of a mission that can be different for a hero who would otherwise give it to himself.
 const OWN_FIELDS: Array[String] = ["start", "summary", "intro", "outro", "steps"]
+## Parts of a repeatable mission that can be different from the second time on.
+const AGAIN_FIELDS: Array[String] = ["summary", "intro", "outro", "steps", "reward", "seconds"]
+## The game day on which a repeatable mission was last finished, in GameState.extra.
+const DAYS_KEY: String = "mission_days"
 const VEHICLES: Array[String] = ["", "any", "foot", "car", "tractor", "scooter"]
 
 ## Missions per chain, in playing order.
@@ -58,12 +62,48 @@ static func is_own(mission: Dictionary) -> bool:
 	return mission.get("is_own", false)
 
 
+static func is_repeatable(mission: Dictionary) -> bool:
+	return mission.get("repeat", false)
+
+
+## The mission as it is played now: a repeatable mission can have another version from the second time on.
+static func get_version(mission: Dictionary) -> Dictionary:
+	if not mission.has("again") or not GameState.is_finished(StringName(str(mission["id"]))):
+		return mission
+	var version := mission.merged(mission["again"], true)
+	version.erase("again")
+	version.erase("first_reward")
+	return version
+
+
+## What finishing pays now: "first_reward" the first time, when the mission has one.
+static func get_reward(mission: Dictionary) -> Dictionary:
+	if mission.has("first_reward") and not GameState.is_finished(StringName(str(mission["id"]))):
+		return mission["first_reward"]
+	return mission["reward"]
+
+
+## A repeatable mission can be played once per game day.
+static func can_repeat_today(mission: Dictionary) -> bool:
+	var days: Dictionary = GameState.extra.get(DAYS_KEY, {})
+	return is_repeatable(mission) and int(days.get(str(mission["id"]), 0)) != DayNight.get_day()
+
+
+static func note_finished(mission: Dictionary) -> void:
+	if is_repeatable(mission):
+		var days: Dictionary = GameState.extra.get_or_add(DAYS_KEY, {})
+		days[str(mission["id"])] = DayNight.get_day()
+
+
 ## The next mission of every chain whose requirements are met. Chains are played one by one.
+## A finished repeatable mission is offered again the next day, in its version for that time.
 func get_available() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	for chain in chains:
 		for mission: Dictionary in chains[chain]:
 			if GameState.is_finished(StringName(str(mission["id"]))):
+				if can_repeat_today(mission) and _meets_requirements(mission):
+					result.append(get_version(mission))
 				continue
 			if _meets_requirements(mission):
 				result.append(mission)
@@ -105,7 +145,28 @@ static func find_mistakes(mission: Dictionary) -> PackedStringArray:
 		_check_step(step, "%s step %d" % [id, index + 1], mistakes)
 	if mission.has("own"):
 		_check_own(mission, mistakes)
+	for reward: Variant in [mission["reward"], mission.get("first_reward", {})]:
+		if not reward is Dictionary:
+			mistakes.append(id + ": a reward is a dictionary")
+	if (mission.has("again") or mission.has("first_reward")) and not is_repeatable(mission):
+		mistakes.append(id + ": only a repeatable mission has again or first_reward")
+	if mission.has("again"):
+		_check_again(mission, mistakes)
 	return mistakes
+
+
+static func _check_again(mission: Dictionary, mistakes: PackedStringArray) -> void:
+	var again: Dictionary = mission["again"]
+	var label := str(mission["id"]) + " again"
+	for field: String in again:
+		if not AGAIN_FIELDS.has(field):
+			mistakes.append("%s: cannot replace %s" % [label, field])
+	var version := mission.merged(again, true)
+	version.erase("again")
+	version.erase("first_reward")
+	version.erase("own")
+	version["id"] = label
+	mistakes.append_array(find_mistakes(version))
 
 
 static func _check_own(mission: Dictionary, mistakes: PackedStringArray) -> void:
@@ -158,11 +219,17 @@ static func _check_step(step: Dictionary, label: String, mistakes: PackedStringA
 		_check_point(point, label, mistakes)
 	if step.has("spawn"):
 		_check_spawn(step["spawn"], label, mistakes)
-	if step.has("give"):
-		var goods: Variant = step["give"]
+	for field: String in ["give", "gift", "take"]:
+		if not step.has(field):
+			continue
+		var goods: Variant = step[field]
 		if not goods is Dictionary or goods.is_empty() or goods.values().any(func(count: Variant) -> bool:
 				return not (count is float or count is int) or count <= 0):
-			mistakes.append(label + ": give needs items with a count")
+			mistakes.append("%s: %s needs items with a count" % [label, field])
+	if step.has("take") and type != "talk":
+		mistakes.append(label + ": only a talk step can take items")
+	if step.has("tally") and type != "event":
+		mistakes.append(label + ": only an event step has a tally")
 	for line: Dictionary in step.get("lines", []):
 		_check_line(line, label, mistakes)
 

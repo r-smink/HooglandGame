@@ -322,3 +322,33 @@ func test_shop_with_staff_from_the_people_has_no_cashier_of_ours() -> void:
 	assert_eq(GameState.get_euros(), 170.0, "The counter can still be robbed")
 	assert_string_contains(_messages[-1], "Ali")
 	assert_string_contains(counter.get_refusal(), "Ali")
+
+
+func test_eating_is_an_event() -> void:
+	await _add_world()
+	GameState.add_item(&"test_cola")
+	_player.stamina.current = 20.0
+	assert_true(_economy.eat())
+	assert_eq(_events[-1], {"event": &"ate", "data": {"item": &"test_cola"}})
+
+
+func test_a_good_can_hold_alcohol_or_help_to_sober_up() -> void:
+	var bar := SNACKS.duplicate(true)
+	bar["goods"] = [
+		{"item": "test_pint", "name": "Pint", "price": 3.0, "alcohol": 1.0},
+		{"item": "test_tea", "name": "Thee", "price": 2.0, "sober": 0.4},
+	]
+	PriceList.add_shop(&"testpub", bar)
+	assert_eq(PriceList.get_alcohol(&"test_pint"), 1.0)
+	assert_true(PriceList.is_alcohol(&"test_pint"))
+	assert_false(PriceList.is_alcohol(&"test_tea"))
+	assert_eq(float(PriceList.get_good(&"test_tea")["sober"]), 0.4)
+	assert_true(&"test_tea" in PriceList.get_edible(), "Tea can be drunk from the pockets")
+	assert_false(&"test_pint" in PriceList.get_edible())
+	assert_eq(Shop.get_effect_text(&"test_pint"), "drink je hier op")
+	var shop: Shop = autofree(Shop.new())
+	shop.shop_id = &"testpub"
+	assert_true(shop.buy(&"test_pint"))
+	assert_eq(GameState.count_item(&"test_pint"), 0.0)
+	assert_eq(_events[0], {"event": &"drank", "data": {"item": &"test_pint", "alcohol": 1.0, "shop": "testpub"}})
+	assert_eq(_events[1], {"event": &"bought", "data": {"item": &"test_pint", "count": 1, "euros": 3.0}})

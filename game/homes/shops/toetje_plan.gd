@@ -1,12 +1,17 @@
 extends HomeFurniture
 ## Cafetaria 't Toetje: a snack bar with a counter, a kitchen behind it, a wall of snacks and a few tables.
-## The menu boards are filled from the goods in toetje.json.
+## The menu boards are filled from the goods in toetje.json. The kebab spit turns: it is a node of its own.
 
 const HALF: float = 5.0
 const DEPTH: float = 9.0
 ## The staff side of the counter. The customer side is 0.7 m closer to the door.
 const COUNTER_BACK: float = -5.7
 const COUNTER_MIDDLE: float = -1.65
+## The boards hang from the left wall to the storage.
+const MENU_MIDDLE: float = -1.2
+const MENU_SPAN: float = 7.44
+const SPIT_X: float = 1.0
+const SPIT_SECONDS_PER_TURN: float = 9.0
 const BACK: float = -DEPTH + 0.07
 const TOMATO := Color("c8452f")
 const PAINT := Color("f9edd3")
@@ -18,7 +23,25 @@ const GOLD := Color("e9b84a")
 const MEAT := Color("7a4528")
 const OIL := Color("c98f2a")
 const LAMP := Color("fff1c4")
+const ROAST := Color("9a5a30")
+const EMBER := Color("ff7a2a")
 const FLAT := Basis(Vector3.RIGHT, PI * 0.5)
+
+
+## Turns the meat around the spit.
+class Turner:
+	extends Node3D
+
+	var seconds_per_turn: float = 9.0
+
+	func _process(delta: float) -> void:
+		if is_visible_in_tree():
+			rotate_y(TAU * delta / seconds_per_turn)
+
+
+## The meat on the spit, kept apart from the rest so it can turn.
+var _meat := HomeMesh.new()
+var _meat_at := Transform3D.IDENTITY
 
 
 func build(household: StringName) -> void:
@@ -31,6 +54,17 @@ func build(household: StringName) -> void:
 	_kitchen()
 	_snack_wall(str(texts.get("snack_wall", "")))
 	_seats(str(texts.get("drinks", "")))
+
+
+func commit() -> Node3D:
+	var root := super()
+	var turner := Turner.new()
+	turner.name = "KebabSpit"
+	turner.seconds_per_turn = SPIT_SECONDS_PER_TURN
+	turner.transform = _meat_at
+	turner.add_child(_meat.commit())
+	root.add_child(turner)
+	return root
 
 
 func _room() -> void:
@@ -138,19 +172,21 @@ func _menu(goods: Array) -> void:
 			prices[group] = ""
 		names[group] += str(good["name"]) + "\n"
 		prices[group] += DutchFormat.euros(float(good["price"])) + "\n"
+	var pitch := minf(2.15, MENU_SPAN / groups.size())
+	var width := pitch - 0.1
 	for i in groups.size():
 		var group := groups[i]
-		_place(COUNTER_MIDDLE + (i - (groups.size() - 1) * 0.5) * 2.15, 1.95, COUNTER_BACK + 0.1, 0)
-		_block(0, 0, 0, 2.0, 0.78, 0.05, TOMATO, 0.01)
-		_block(0, 0.03, 0.02, 1.94, 0.72, 0.02, BOARD, 0.0)
+		_place(MENU_MIDDLE + (i - (groups.size() - 1) * 0.5) * pitch, 1.95, COUNTER_BACK + 0.1, 0)
+		_block(0, 0, 0, width, 0.78, 0.05, TOMATO, 0.01)
+		_block(0, 0.03, 0.02, width - 0.06, 0.72, 0.02, BOARD, 0.0)
 		# Keeps the camera on one side of the board.
-		collider(Vector3(0, 0.39, 0), Vector3(2.0, 0.78, 0.05), PhysicsLayers.WORLD)
+		collider(Vector3(0, 0.39, 0), Vector3(width, 0.78, 0.05), PhysicsLayers.WORLD)
 		for side: float in [-1.0, 1.0]:
-			_rod(Vector3(side * 0.9, 0.78, 0), Vector3(side * 0.9, CEILING - 1.95, 0), 0.008, DARK)
+			_rod(Vector3(side * (width * 0.5 - 0.1), 0.78, 0), Vector3(side * (width * 0.5 - 0.1), CEILING - 1.95, 0), 0.008, DARK)
 		label(group, Vector3(0, 0.655, 0.035), 0.12, YELLOW)
-		_block(0, 0.565, 0.03, 1.7, 0.008, 0.004, YELLOW, 0.0)
-		label(names[group].strip_edges(), Vector3(-0.32, 0.29, 0.035), 0.085, WHITE)
-		label(prices[group].strip_edges(), Vector3(0.66, 0.29, 0.035), 0.085, WHITE)
+		_block(0, 0.565, 0.03, width - 0.3, 0.008, 0.004, YELLOW, 0.0)
+		label(names[group].strip_edges(), Vector3(-0.28, 0.29, 0.035), 0.085, WHITE)
+		label(prices[group].strip_edges(), Vector3(width * 0.5 - 0.3, 0.29, 0.035), 0.085, WHITE)
 
 
 # --- Kitchen ----------------------------------------------------------------------------------
@@ -167,21 +203,22 @@ func _kitchen() -> void:
 	_block(0.3, 0.19, 0.36, 0.4, 0.3, 0.4, PINE.darkened(0.1), 0.01)
 	_fryers(-2.5)
 	_grill(-0.75)
-	_work_table(1.0, 1.6)
+	_kebab(SPIT_X)
+	_work_table(2.17, 1.3)
 	# Milkshake machine.
-	_block(-0.4, 0.9, 0.3, 0.4, 0.55, 0.4, WHITE, 0.03)
-	_block(-0.4, 1.3, 0.54, 0.36, 0.14, 0.14, STEEL, 0.02)
+	_block(-0.33, 0.9, 0.3, 0.4, 0.55, 0.4, WHITE, 0.03)
+	_block(-0.33, 1.3, 0.54, 0.36, 0.14, 0.14, STEEL, 0.02)
 	var shakes: PackedColorArray = [PINK, Color("f3e7a8"), Color("9a6a48")]
 	for i in 3:
-		cylinder(Vector3(-0.5 + i * 0.1, 1.12, 0.56), 0.008, 0.18, STEEL, -1.0, 6)
-		cylinder(Vector3(-0.62 + i * 0.22, 0.9, 0.6), 0.035, 0.13, shakes[i], 0.045, 10)
+		cylinder(Vector3(-0.43 + i * 0.1, 1.12, 0.56), 0.008, 0.18, STEEL, -1.0, 6)
+		cylinder(Vector3(-0.53 + i * 0.2, 0.9, 0.6), 0.035, 0.13, shakes[i], 0.045, 10)
 	# Coffee machine.
-	_block(0.4, 0.9, 0.28, 0.45, 0.42, 0.36, DARK, 0.03)
-	_block(0.4, 1.02, 0.5, 0.3, 0.02, 0.12, STEEL, 0.0)
-	box(Vector3(0.52, 1.24, 0.462), Vector3(0.03, 0.03, 0.01), Color("ff5a3a"), 0.0, GLOW)
+	_block(0.35, 0.9, 0.28, 0.45, 0.42, 0.36, DARK, 0.03)
+	_block(0.35, 1.02, 0.5, 0.3, 0.02, 0.12, STEEL, 0.0)
+	box(Vector3(0.47, 1.24, 0.462), Vector3(0.03, 0.03, 0.01), Color("ff5a3a"), 0.0, GLOW)
 	for i in 3:
-		mug(Vector3(0.28 + i * 0.12, 1.32, 0.26), WHITE)
-	mug(Vector3(0.4, 1.04, 0.5), WHITE)
+		mug(Vector3(0.23 + i * 0.12, 1.32, 0.26), WHITE)
+	mug(Vector3(0.35, 1.04, 0.5), WHITE)
 	# Storage: freezer and boxes.
 	fridge(4.4, 0, BACK, 0, STEEL)
 	_place(3.3, 0, BACK, 0)
@@ -245,6 +282,59 @@ func _grill(x: float) -> void:
 		ball(Vector3(0.24 + cos(turn) * 0.07, 1.0, 0.42 + sin(turn) * 0.07), Vector3(0.05, 0.045, 0.05), MEAT, 8, 6)
 	_rod(Vector3(0.4, 0.97, 0.45), Vector3(0.62, 0.99, 0.52), 0.012, DARK)
 	_solid(0, 0.36, 1.0, 0.72, 0.95)
+
+
+## Kebab grill: glowing elements against the wall, a spit in front of them and a tray below. The meat is in `_meat`.
+func _kebab(x: float) -> void:
+	_place(x, 0, BACK, 0)
+	_block(0, 0, 0.36, 0.96, 0.86, 0.68, STEEL, 0.01)
+	_block(0, 0.86, 0.36, 1.0, 0.04, 0.72, STEEL.lightened(0.1), 0.01)
+	_block(0, 0.14, 0.702, 0.86, 0.62, 0.01, STEEL.lightened(0.12), 0.006)
+	_solid(0, 0.36, 0.96, 0.72, 0.95)
+	# The grill is a steel case with three glowing elements.
+	_block(0, 0.9, 0.1, 0.74, 1.0, 0.2, STEEL.darkened(0.35), 0.015)
+	for i in 3:
+		box(Vector3(0, 1.09 + i * 0.27, 0.203), Vector3(0.62, 0.21, 0.01), EMBER, 0.0, GLOW)
+		for j in 6:
+			_block(-0.25 + j * 0.1, 0.99 + i * 0.27, 0.21, 0.012, 0.2, 0.008, DARK, 0.0)
+	_block(0, 1.9, 0.26, 0.8, 0.05, 0.52, STEEL, 0.012)
+	for side: float in [-1.0, 1.0]:
+		_block(side * 0.385, 0.9, 0.16, 0.03, 1.0, 0.3, STEEL, 0.006)
+	# Tray with cut meat, the spit and its motor.
+	cylinder(Vector3(0, 0.9, 0.44), 0.26, 0.035, STEEL.darkened(0.12), 0.28, 16)
+	cylinder(Vector3(0, 0.93, 0.44), 0.012, 0.97, STEEL.lightened(0.15), -1.0, 6)
+	_block(0, 1.95, 0.44, 0.14, 0.09, 0.14, DARK, 0.02)
+	for i in 7:
+		var turn := i * 2.4
+		box(Vector3(cos(turn) * 0.19, 0.945, 0.44 + sin(turn) * 0.19), Vector3(0.09, 0.012, 0.035),
+				ROAST.darkened(0.1 * (i % 3)), 0.0, PLAIN, [], Basis(Vector3.UP, turn))
+	light(Vector3(0, 1.4, 0.75), Color("ff9a4a"), 0.7, 2.6)
+	# Long knife, and a stack of flat breads under a cloth.
+	_block(-0.42, 0.9, 0.62, 0.035, 0.012, 0.3, STEEL.lightened(0.2), 0.0)
+	_block(-0.42, 0.9, 0.82, 0.04, 0.025, 0.12, DARK, 0.008)
+	for i in 4:
+		cylinder(Vector3(0.4, 0.9 + i * 0.012, 0.68), 0.1, 0.012, Color("e8cf9c").darkened(0.04 * (i % 2)), -1.0, 12)
+	_meat_at = pen * Transform3D(Basis.IDENTITY, Vector3(0, 0.98, 0.44))
+	_build_meat()
+
+
+## A cone of stacked slices, wide at the top, with darker roasted patches so the turning shows.
+func _build_meat() -> void:
+	var layers := 10
+	for i in layers:
+		var part := float(i) / (layers - 1)
+		var radius := lerpf(0.1, 0.205, part) + 0.008 * sin(i * 2.3)
+		var offset := Vector3(cos(i * 1.9), 0.0, sin(i * 1.9)) * 0.008
+		_meat.cylinder(offset + Vector3.UP * i * 0.078, radius, 0.082, MEAT.lerp(ROAST, 0.35 + 0.3 * sin(i * 1.7)),
+				radius + 0.012, 12)
+		for j in 3:
+			var turn := i * 1.1 + j * TAU / 3.0 + 0.4 * sin(i * 3.1 + j)
+			var out := Vector3(cos(turn), 0.0, sin(turn))
+			_meat.box(out * (radius + 0.004) + Vector3.UP * (i * 0.078 + 0.04), Vector3(0.012, 0.07, 0.09 + 0.03 * (j % 2)),
+					MEAT.darkened(0.3) if (i + j) % 2 == 0 else ROAST.lightened(0.18), 0.004, PLAIN, [], Basis(Vector3.UP, -turn))
+	# A tomato on top, and the disc that holds the meat.
+	_meat.cylinder(Vector3(0, -0.02, 0), 0.1, 0.02, STEEL, -1.0, 12)
+	_meat.ball(Vector3(0.02, layers * 0.078 + 0.05, 0), Vector3(0.062, 0.052, 0.062), TOMATO, 10, 6)
 
 
 # --- Customers --------------------------------------------------------------------------------

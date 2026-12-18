@@ -1,0 +1,144 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://fishing/fishing.gd" id="1"]
+[ext_resource type="Resource" path="res://fishing/data/fishing_default.tres" id="2"]
+[ext_resource type="Script" path="res://fishing/fishing_rod.gd" id="3"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="4"]
+[ext_resource type="Script" path="res://fishing/fishing_bars.gd" id="5"]
+
+[sub_resource type="SphereShape3D" id="reach"]
+radius = 3.6
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+content_margin_left = 28.0
+content_margin_top = 18.0
+content_margin_right = 28.0
+content_margin_bottom = 20.0
+bg_color = Color(0.05, 0.07, 0.08, 0.82)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Fishing" type="Node3D"]
+script = ExtResource("1")
+settings = ExtResource("2")
+
+[node name="Rod" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3")
+
+[node name="Zone" type="Area3D" parent="."]
+unique_name_in_owner = true
+top_level = true
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("4")
+prompt_key = "FISHING_PROMPT"
+enabled = false
+
+[node name="ZoneShape" type="CollisionShape3D" parent="Zone"]
+unique_name_in_owner = true
+shape = SubResource("reach")
+
+[node name="Splash" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+volume_db = -8.0
+
+[node name="Bite" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+volume_db = -10.0
+
+[node name="Click" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+volume_db = -22.0
+
+[node name="Snap" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+volume_db = -8.0
+
+[node name="Hud" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+
+[node name="Info" type="Label" parent="Hud"]
+unique_name_in_owner = true
+auto_translate_mode = 2
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -300.0
+offset_bottom = -266.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Hud"]
+unique_name_in_owner = true
+auto_translate_mode = 2
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -262.0
+offset_bottom = -222.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="Bars" type="Control" parent="Hud"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -210.0
+offset_top = -368.0
+offset_right = 210.0
+offset_bottom = -322.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("5")
+
+[node name="Menu" type="PanelContainer" parent="Hud"]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -200.0
+offset_right = 20.0
+offset_bottom = -160.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Box" type="VBoxContainer" parent="Hud/Menu"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Hud/Menu/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "FISHING_MENU_TITLE"
+
+[node name="Lines" type="VBoxContainer" parent="Hud/Menu/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2

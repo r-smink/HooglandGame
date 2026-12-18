@@ -16,6 +16,8 @@ var mission_seconds: float = INF
 var race_seconds: float = INF
 ## Pickups of the current step that are already taken.
 var taken: Dictionary[int, bool] = {}
+## Sums of a data field over the counted events of steps with "tally", for a reward per kilo.
+var tallies: Dictionary[String, float] = {}
 
 
 func _init(source: Dictionary) -> void:
@@ -87,6 +89,9 @@ func report_event(event: StringName, data: Dictionary) -> void:
 	for key: String in wanted:
 		if str(data.get(key, "")) != str(wanted[key]):
 			return
+	if step.has("tally"):
+		var field := str(step["tally"])
+		tallies[field] = tallies.get(field, 0.0) + float(data.get(field, 0.0))
 	advance(float(data.get(step["sum"], 0.0)) if step.has("sum") else 1.0)
 
 

@@ -83,8 +83,12 @@ func _input(event: InputEvent) -> void:
 
 
 func _on_item_pressed(item: StringName) -> void:
-	if _shop.buy(item):
-		_status.text = tr("SHOP_BOUGHT") % Shop.get_item_name(item)
+	var glasses := Drunk.get_glasses()
+	if _shop.is_cut_off(item):
+		_status.text = tr("BAR_REFUSED")
+	elif _shop.buy(item):
+		_status.text = Shop.get_served_text(item, glasses) if PriceList.is_alcohol(item) \
+				else tr("SHOP_BOUGHT") % Shop.get_item_name(item)
 	else:
 		_status.text = tr("SHOP_TOO_EXPENSIVE")
 	_update_texts()

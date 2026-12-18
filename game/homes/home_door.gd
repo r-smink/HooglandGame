@@ -17,7 +17,8 @@ func build(text: String, color: Color, wall_distance: float, is_shop: bool) -> v
 			box(Vector3(-2.25 + i * 0.5, 2.85, 0.55), Vector3(0.5, 0.04, 1.1), color if i % 2 == 0 else WHITE, 0.0, PLAIN, [],
 					Basis(Vector3.RIGHT, 0.35))
 		_block(0, 3.15, 0.12, 4.6, 0.75, 0.12, color, 0.03)
-		label(text, Vector3(0, 3.52, 0.19), 0.55, WHITE)
+		# A long name gets smaller letters, so it stays on the board.
+		label(text, Vector3(0, 3.52, 0.19), minf(0.55, 4.2 / (maxi(text.length(), 1) * 0.3)), WHITE)
 	else:
 		_block(0, 2.48, 0.4, width + 0.7, 0.07, 0.8, DARK, 0.02)
 		var board := maxf(1.2, text.length() * 0.085)

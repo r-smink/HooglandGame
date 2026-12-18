@@ -13,6 +13,8 @@ extends RefCounted
 ## --walk               run forward first, for use with the other options
 ## --benchmark          measure the frame rate without vsync and quit
 ## --hour=<0 to 24>     set the clock, for example 22 or 6.5
+## --give=<items>      put items in the pockets: fishing_rod,corn:5,worms:3
+## --skill=<levels>    set levels of activities: fishing:5
 ## --place=<number>     start at this place of world.json
 ## --drive              drive the car first, for use with the other options
 
@@ -30,6 +32,10 @@ var hero: StringName = &""
 var select: bool = false
 ## Negative keeps the clock as it is.
 var hour: float = -1.0
+## Item to count.
+var give: Dictionary[StringName, float] = {}
+## Skill to level.
+var skills: Dictionary[StringName, int] = {}
 var screenshot_path: String = ""
 
 
@@ -46,6 +52,12 @@ static func from_args(args: PackedStringArray) -> LaunchOptions:
 			options.walk = true
 		elif arg.begins_with("--hour="):
 			options.hour = arg.trim_prefix("--hour=").to_float()
+		elif arg.begins_with("--give="):
+			for part in arg.trim_prefix("--give=").split(",", false):
+				options.give[StringName(part.get_slice(":", 0))] = part.get_slice(":", 1).to_float() if ":" in part else 1.0
+		elif arg.begins_with("--skill="):
+			for part in arg.trim_prefix("--skill=").split(",", false):
+				options.skills[StringName(part.get_slice(":", 0))] = part.get_slice(":", 1).to_int()
 		elif arg.begins_with("--at="):
 			options.point = arg.trim_prefix("--at=")
 		elif arg.begins_with("--home="):

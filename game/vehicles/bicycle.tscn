@@ -1,0 +1,134 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://vehicles/bicycle.gd" id="1"]
+[ext_resource type="Script" path="res://vehicles/raycast_wheel.gd" id="2"]
+[ext_resource type="Script" path="res://interaction/interactable.gd" id="3"]
+[ext_resource type="Resource" path="res://vehicles/data/bicycle.tres" id="4"]
+
+[sub_resource type="BoxShape3D" id="hull_shape"]
+size = Vector3(0.4, 0.7, 1.6)
+
+[sub_resource type="BoxShape3D" id="door_shape"]
+size = Vector3(2.2, 1.6, 2.6)
+
+[node name="Bicycle" type="RigidBody3D"]
+collision_layer = 4
+collision_mask = 29
+script = ExtResource("1")
+data = ExtResource("4")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0)
+shape = SubResource("hull_shape")
+
+[node name="Wheels" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="FrontLeft" type="Node3D" parent="Wheels" node_paths=PackedStringArray("opposite")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.432, -0.58)
+script = ExtResource("2")
+radius = 0.34
+is_front = true
+opposite = NodePath("../FrontRight")
+
+[node name="Visual" type="Node3D" parent="Wheels/FrontLeft"]
+
+[node name="FrontRight" type="Node3D" parent="Wheels" node_paths=PackedStringArray("opposite")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.432, -0.58)
+script = ExtResource("2")
+radius = 0.34
+is_front = true
+opposite = NodePath("../FrontLeft")
+
+[node name="Visual" type="Node3D" parent="Wheels/FrontRight"]
+
+[node name="RearLeft" type="Node3D" parent="Wheels" node_paths=PackedStringArray("opposite")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.432, 0.52)
+script = ExtResource("2")
+radius = 0.34
+opposite = NodePath("../RearRight")
+
+[node name="Visual" type="Node3D" parent="Wheels/RearLeft"]
+
+[node name="RearRight" type="Node3D" parent="Wheels" node_paths=PackedStringArray("opposite")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.432, 0.52)
+script = ExtResource("2")
+radius = 0.34
+opposite = NodePath("../RearLeft")
+
+[node name="Visual" type="Node3D" parent="Wheels/RearRight"]
+
+[node name="Lean" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Frame" type="MeshInstance3D" parent="Lean"]
+unique_name_in_owner = true
+
+[node name="Saddle" type="MeshInstance3D" parent="Lean"]
+unique_name_in_owner = true
+
+[node name="Mudguard" type="Node3D" parent="Lean"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0.52)
+
+[node name="Mesh" type="MeshInstance3D" parent="Lean/Mudguard"]
+
+[node name="Fork" type="Node3D" parent="Lean"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.9397, -0.342, 0, 0.342, 0.9397, 0, 0.34, -0.58)
+
+[node name="Mesh" type="MeshInstance3D" parent="Lean/Fork"]
+
+[node name="FrontWheel" type="MeshInstance3D" parent="Lean/Fork"]
+unique_name_in_owner = true
+
+[node name="RearWheel" type="MeshInstance3D" parent="Lean"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0.52)
+
+[node name="Crank" type="MeshInstance3D" parent="Lean"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29, 0.06)
+
+[node name="PedalRight" type="MeshInstance3D" parent="Lean"]
+unique_name_in_owner = true
+
+[node name="PedalLeft" type="MeshInstance3D" parent="Lean"]
+unique_name_in_owner = true
+
+[node name="LooseChain" type="MeshInstance3D" parent="Lean"]
+unique_name_in_owner = true
+visible = false
+
+[node name="Ticking" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.4)
+volume_db = -30.0
+unit_size = 3.0
+max_distance = 30.0
+
+[node name="Bell" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.3)
+volume_db = -4.0
+unit_size = 8.0
+max_distance = 80.0
+
+[node name="Rattle" type="AudioStreamPlayer3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.6)
+volume_db = -14.0
+unit_size = 4.0
+max_distance = 40.0
+
+[node name="Door" type="Area3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("3")
+prompt_key = "PROMPT_ENTER_BIKE"
+
+[node name="Shape" type="CollisionShape3D" parent="Door"]
+shape = SubResource("door_shape")

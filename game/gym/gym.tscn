@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://gym/gym.gd" id="1"]
+[ext_resource type="Resource" path="res://gym/data/gym.tres" id="2"]
+[ext_resource type="Script" path="res://gym/gym_hud.gd" id="3"]
+
+[node name="Gym" type="Node3D"]
+script = ExtResource("1")
+data = ExtResource("2")
+
+[node name="Hud" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3")

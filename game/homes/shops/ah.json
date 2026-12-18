@@ -10,6 +10,7 @@
 		},
 		"goods": [
 			{"item": "bread", "name": "Brood", "price": 2.8, "health": 15, "stamina": 20},
+			{"item": "corn", "name": "Blik mais", "price": 1.2, "health": 0, "stamina": 0},
 			{"item": "cheese", "name": "Kaas", "price": 6.0, "health": 20, "stamina": 15},
 			{"item": "coffee", "name": "Koffie", "price": 2.5, "health": 5, "stamina": 30},
 			{"item": "sausage_roll", "name": "Saucijzenbroodje", "price": 3.5, "health": 20, "stamina": 20},

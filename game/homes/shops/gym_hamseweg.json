@@ -1,0 +1,19 @@
+{
+	"gym_hamseweg": {
+		"door": "door_gym_hamseweg", "yaw": 131.0, "wall": 1.2, "sign": "Gym", "color": "2b2d31", "accent": "e0a021",
+		"plan": "res://homes/shops/gym_hamseweg_plan.gd",
+		"texts": {"up": "Gym boven", "market": "Bouwmarkt", "market_door": "Ingang om de hoek", "desk": "Gym",
+				"wall": "Eerst zweten, dan eten", "view": "Bouwmarkt"},
+		"spots": {
+			"entrance": [0, 0, -1.0, 0], "top": [0, 3, -7.6, 0], "desk": [-3.6, 3, -8.3, 0], "floor": [-0.5, 3, -12.0, 0],
+			"window": [3.9, 3, -14.0, -90]
+		},
+		"machines": [
+			{"kind": "treadmill", "at": [3.3, 3, -9.4, -90]},
+			{"kind": "bike", "at": [3.5, 3, -11.6, -90]},
+			{"kind": "bench", "at": [-3.9, 3, -11.0, 90]},
+			{"kind": "bag", "at": [-2.6, 3, -15.7, 0]},
+			{"kind": "bag", "at": [1.2, 3, -15.7, 0]}
+		]
+	}
+}

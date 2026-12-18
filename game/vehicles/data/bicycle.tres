@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="BicycleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://bike/bicycle_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Stadsfiets"
+type_id = &"bike"
+mass = 95.0
+body_size = Vector3(0.6, 1.1, 1.8)
+center_of_mass = Vector3(0, 0.3, 0)
+seats = 1
+has_radio = false
+crash_speed = 4.5
+crash_damage = 4.0
+camera_distance = 3.8
+engine_force = 240.0
+top_speed_kmh = 30.5
+reverse_speed_kmh = 4.0
+rear_drive_share = 1.0
+brake_force = 900.0
+air_drag = 0.03
+engine_brake_force = 10.0
+fuel_type = &"none"
+fuel_capacity = 0.0
+fuel_per_km = 0.0
+start_fuel = 0.0
+empty_speed_kmh = 8.0
+front_grip = 1.6
+rear_grip = 1.65
+handbrake_grip = 0.75
+handbrake_force = 300.0
+drift_recovery_time = 0.4
+lateral_response = 0.6
+max_steer_degrees = 40.0
+steer_acceleration = 7.0
+steer_speed = 4.5
+steer_return_speed = 8.0
+suspension_length = 0.12
+suspension_frequency = 3.0
+suspension_damping = 0.6
+anti_roll = 900.0
+roll_reduction = 1.0
+air_control = 0.4

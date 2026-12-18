@@ -29,6 +29,8 @@ const HIDE_DISTANCE: float = 420.0
 const GROUND_DISTANCE: float = 280.0
 const QUIET_KIND: int = 4
 const ROAM_SECONDS: float = 20.0
+## Robert still knows a vehicle that he saw this many seconds ago, whatever its colour.
+const RESPRAY_MEMORY: float = 5.0
 
 @export var player: Player
 ## The list of main.gd, with the cars that the player took from the traffic.
@@ -56,6 +58,8 @@ var _since_think: float = 0.0
 ## Robert sees the player now.
 var _sees: bool = false
 var _unseen: float = 0.0
+## Seconds since Robert last saw the player.
+var _since_seen: float = INF
 ## He has been where the crime was reported, or has seen the player since.
 var _has_arrived: bool = false
 var _respond_left: float = 0.0
@@ -135,11 +139,30 @@ func add_loot(euros: float) -> void:
 	_loot += maxf(euros, 0.0)
 
 
+## Whether Robert sees the player now, or did a moment ago.
+func is_watching() -> bool:
+	if player == null or _is_arresting:
+		return _is_arresting
+	return _sees or _since_seen < RESPRAY_MEMORY or _has_view(player.global_position)
+
+
+## The vehicle of the player got another colour. When Robert did not watch he no longer knows who to look for:
+## the wanted level ends. Returns whether it did.
+func respray(vehicle: RaycastVehicle) -> bool:
+	if wanted.level == 0 or is_watching():
+		if wanted.level > 0:
+			_known_vehicle = vehicle
+		return false
+	clear_wanted()
+	return true
+
+
 ## Takes all stars away, without an arrest.
 func clear_wanted() -> void:
 	wanted.clear()
 	_loot = 0.0
 	_unseen = 0.0
+	_since_seen = INF
 	_catch = 0.0
 	_sees = false
 	_knows_hideout = false
@@ -318,6 +341,7 @@ func _sees_player() -> bool:
 
 func _update_sight(delta: float) -> void:
 	_sees = _sees_player()
+	_since_seen = 0.0 if _sees else _since_seen + delta
 	if _sees:
 		_unseen = 0.0
 		_has_arrived = true

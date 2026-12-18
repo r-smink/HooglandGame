@@ -38,6 +38,9 @@ func register_defaults() -> void:
 	_bind("toggle_debug_overlay", [_key(KEY_F3)])
 	_bind("toggle_teleport_menu", [_key(KEY_F1)])
 	_bind("release_mouse", [_key(KEY_ESCAPE), _button(JOY_BUTTON_START)])
+	_bind("skills", [_key(KEY_L), _button(JOY_BUTTON_RIGHT_STICK)])
+	_bind("bike_bell", [_key(KEY_B), _button(JOY_BUTTON_X)])
+	_bind("scope", [_key(KEY_Z), _button(JOY_BUTTON_DPAD_UP)])
 
 
 func _bind(action: StringName, events: Array[InputEvent]) -> void:

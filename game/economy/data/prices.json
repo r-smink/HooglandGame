@@ -16,7 +16,8 @@
     "supermarket": {"till": 140, "apron": "2f4f9a"},
     "ah": {"till": 220, "apron": "2f8fd0"},
     "nettorama": {"till": 180, "apron": "d9a520"},
-    "toetje": {"till": 90, "staff": "ali"}
+    "toetje": {"till": 90, "staff": "ali"},
+    "hamse": {"till": 80, "apron": "2a63ad"}
   },
   "default_till": 100,
   "default_apron": "4d6b48",

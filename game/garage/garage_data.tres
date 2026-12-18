@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="GarageData" format=3]
+
+[ext_resource type="Script" path="res://garage/garage_data.gd" id="1"]
+[ext_resource type="Script" path="res://garage/garage_place.gd" id="2"]
+
+[sub_resource type="Resource" id="lunsen"]
+script = ExtResource("2")
+id = &"garage_lunsen"
+title = "Autobedrijf Van Lunsen"
+position = Vector2(247.5, -241.9)
+yaw_degrees = -104.7
+door_distance = 4.5
+
+[sub_resource type="Resource" id="smink"]
+script = ExtResource("2")
+id = &"garage_smink"
+title = "Autobedrijf Piet Smink"
+position = Vector2(98.5, -100.7)
+yaw_degrees = 48.7
+door_distance = 4.5
+
+[resource]
+script = ExtResource("1")
+prices = Dictionary[StringName, float]({
+&"bike": 25.0,
+&"car": 150.0,
+&"scooter": 60.0,
+&"tractor": 220.0
+})
+default_price = 150.0
+color_ids = Array[StringName]([&"red", &"orange", &"yellow", &"green", &"turquoise", &"blue", &"purple", &"pink", &"brown", &"white", &"grey", &"black"])
+colors = Array[Color]([Color(0.72, 0.1, 0.08, 1), Color(0.9, 0.45, 0.08, 1), Color(0.93, 0.78, 0.12, 1), Color(0.16, 0.5, 0.22, 1), Color(0.45, 0.68, 0.62, 1), Color(0.12, 0.36, 0.62, 1), Color(0.42, 0.2, 0.55, 1), Color(0.9, 0.5, 0.65, 1), Color(0.38, 0.24, 0.14, 1), Color(0.92, 0.92, 0.9, 1), Color(0.55, 0.57, 0.6, 1), Color(0.06, 0.06, 0.07, 1)])
+places = Array[ExtResource("2")]([SubResource("lunsen"), SubResource("smink")])

@@ -1,0 +1,81 @@
+
+msgid "PROMPT_ENTER_BIKE"
+msgstr "E - Opstappen"
+
+msgid "PROMPT_BIKE_RETURN"
+msgstr "E - Fiets terugzetten"
+
+msgid "BIKE_RETURNED"
+msgstr "Je fiets staat weer thuis voor de deur."
+
+msgid "BIKE_HINT"
+msgstr "Fiets: Shift om te sprinten, B om te bellen. Trappen kost energie."
+
+msgid "BIKE_BROKE_MUDGUARD"
+msgstr "Rammel rammel. Je spatbord zit los."
+
+msgid "BIKE_BROKE_WHEEL"
+msgstr "Slag in je voorwiel. De fiets trekt scheef en is trager."
+
+msgid "BIKE_BROKE_TYRE"
+msgstr "Pssss... Lekke band. Dat wordt zwaar trappen."
+
+msgid "BIKE_BROKE_CHAIN"
+msgstr "Krak! Je ketting ligt eraf. Trappen helpt niet meer."
+
+msgid "BIKE_REPAIR_HINT"
+msgstr "Willem op het Zuivelhof maakt hem."
+
+msgid "BIKE_REPAIR_HINT_OWN"
+msgstr "Thuis maak je hem zelf."
+
+msgid "PROMPT_BIKE_REPAIR"
+msgstr "E - Fiets laten maken (%d euro)"
+
+msgid "PROMPT_BIKE_REPAIR_FETCH"
+msgstr "E - Fiets laten ophalen en maken (%d euro)"
+
+msgid "PROMPT_BIKE_REPAIR_OWN"
+msgstr "E - Fiets zelf maken"
+
+msgid "BIKE_REPAIR_NO_MONEY"
+msgstr "Willem: \"Dat wordt %d euro. Kom maar terug als je het hebt, ik loop niet weg.\""
+
+msgid "BIKE_REPAIR_START"
+msgstr "Willem zet je fiets op de standaard en gaat aan de slag."
+
+msgid "BIKE_REPAIR_FETCHING"
+msgstr "Willem haalt je fiets op en gaat aan de slag."
+
+msgid "BIKE_REPAIR_OWN_START"
+msgstr "Je pakt je gereedschap erbij."
+
+msgid "BIKE_REPAIR_OWN_DONE"
+msgstr "Je draait hem zelf weer recht. Kost niks, behalve vieze handen."
+
+msgid "BIKE_REPAIR_SIGN"
+msgstr "Fietsenhoek Willem"
+
+msgid "BIKE_WILLEM_1"
+msgstr "Willem: \"Zo, hij rijdt weer. Stoepranden zijn om naar te kijken, niet om tegenaan te rijden.\""
+
+msgid "BIKE_WILLEM_2"
+msgstr "Willem: \"Klaar! De bel doet het ook nog. Gebruik hem eens, dan hoef ik minder te repareren.\""
+
+msgid "BIKE_WILLEM_3"
+msgstr "Willem: \"Hij is weer als nieuw. Nou ja, als tweedehands nieuw.\""
+
+msgid "BIKE_WILLEM_4"
+msgstr "Willem: \"Gemaakt. Wat doe jij toch met die fiets, crossen door het weiland?\""
+
+msgid "BIKE_WILLEM_5"
+msgstr "Willem: \"Zo goed als nieuw. Volgende keer gewoon remmen voor de bocht.\""
+
+msgid "BIKE_WILLEM_6"
+msgstr "Willem: \"Klaar. Als jij zo doorgaat kan ik er een tweede fietsenhoek bij nemen.\""
+
+msgid "BIKE_WILLEM_7"
+msgstr "Willem: \"Hij loopt weer als een zonnetje. De ketting heb ik gesmeerd, van het huis.\""
+
+msgid "BIKE_WILLEM_8"
+msgstr "Willem: \"Zo. En nu rechtuit fietsen, dat scheelt mij een hoop werk.\""

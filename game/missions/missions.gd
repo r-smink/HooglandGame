@@ -59,6 +59,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_update_offer_blips()
 	if run == null:
+		_update_fish_buyer()
 		return
 	if not _is_talking:
 		run.tick(delta)
@@ -67,6 +68,7 @@ func _process(delta: float) -> void:
 	if run != null:
 		_update_goal_blip()
 		hud.show_goal(run, _get_goal_text(), _get_goal_distance())
+	_update_fish_buyer()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -190,6 +192,7 @@ func _get_log_lines() -> PackedStringArray:
 func start_mission(mission: Dictionary) -> void:
 	if run != null:
 		return
+	mission = MissionBook.get_version(mission)
 	run = MissionRun.new(mission)
 	run.step_started.connect(_on_step_started)
 	run.finished.connect(_on_steps_done)
@@ -219,6 +222,7 @@ func _say(lines: Array, then: Callable) -> void:
 func _on_step_started(step: Dictionary) -> void:
 	_clear_goal()
 	_lend(step.get("give", {}))
+	_give(step.get("gift", {}))
 	var type := run.get_type()
 	if type == "talk":
 		_talk_position = player.global_position
@@ -235,6 +239,26 @@ func _lend(goods: Dictionary) -> void:
 	for item: String in goods:
 		GameState.add_item(StringName(item), float(goods[item]))
 		_carried[StringName(item)] = _carried.get(StringName(item), 0.0) + float(goods[item])
+
+
+## Things somebody gives for keeps. The player never gets more than this count, also not by starting again.
+func _give(goods: Dictionary) -> void:
+	for item: String in goods:
+		var missing := float(goods[item]) - GameState.count_item(StringName(item))
+		if missing > 0.0:
+			GameState.add_item(StringName(item), missing)
+
+
+## Hands over what a talk step asks for. Returns false and takes nothing when something is missing.
+func _take(goods: Dictionary) -> bool:
+	for item: String in goods:
+		if GameState.count_item(StringName(item)) + 0.0001 < float(goods[item]):
+			EventBus.message_requested.emit(tr("NOT_ENOUGH_ITEMS") % [GameState.count_item(StringName(item)), goods[item]])
+			return false
+	for item: String in goods:
+		GameState.take_item(StringName(item), float(goods[item]))
+		_carried[StringName(item)] = maxf(_carried.get(StringName(item), 0.0) - float(goods[item]), 0.0)
+	return true
 
 
 func _begin_step() -> void:
@@ -383,6 +407,8 @@ func _try_to_pay() -> void:
 
 
 func _on_game_event(event: StringName, data: Dictionary) -> void:
+	if event == &"fish_caught":
+		FishTrade.note_catch(StringName(str(data.get("fish", ""))), float(data.get("kilos", 0.0)))
 	if run != null:
 		run.report_event(event, data)
 
@@ -391,7 +417,11 @@ func _on_person_talked(id: StringName) -> void:
 	if _is_talking:
 		return
 	if run != null and run.get_type() == "talk" and StringName(str(run.get_step()["person"])) == id:
-		_say(run.get_step().get("lines", []), run.advance)
+		if _take(run.get_step().get("take", {})):
+			_say(run.get_step().get("lines", []), run.advance)
+		return
+	if id == FishTrade.get_buyer() and _can_sell_fish():
+		_sell_fish()
 		return
 	if run == null:
 		for mission in book.get_available():
@@ -408,16 +438,21 @@ func _on_steps_done() -> void:
 
 func _finish() -> void:
 	var mission := run.mission
-	var reward: Dictionary = mission["reward"]
+	var reward := MissionBook.get_reward(mission)
+	var euros := float(reward.get("euros", 0.0))
+	var rates: Dictionary = reward.get("euros_per", {})
+	for field: String in rates:
+		euros += float(rates[field]) * run.tallies.get(field, 0.0)
 	_end_run()
 	# Finished first: the reward may be something that only the finished mission unlocks.
 	GameState.finished_missions[StringName(str(mission["id"]))] = true
+	MissionBook.note_finished(mission)
 	var items: Dictionary = reward.get("items", {})
 	for item: String in items:
 		GameState.add_item(StringName(item), float(items[item]))
 	for flag: String in reward.get("flags", []):
 		GameState.set_flag(StringName(flag))
-	GameState.earn(float(reward.get("euros", 0.0)), _get_title(mission))
+	GameState.earn(euros, _get_title(mission))
 	hud.show_result(tr("MISSION_DONE"), _get_title(mission))
 	EventBus.mission_finished.emit(StringName(str(mission["id"])))
 	_update_offers()
@@ -454,6 +489,28 @@ func _end_run() -> void:
 	EventBus.blip_changed.emit(&"goal", Vector3.INF, GOAL_COLOR)
 
 
+# Selling fish
+
+## The buyer takes fish at any time, except while the player works for him: then the catch is for the mission.
+func _can_sell_fish() -> bool:
+	if _is_talking or FishTrade.get_worth() <= 0.0:
+		return false
+	return run == null or StringName(str(run.mission["start"].get("person", ""))) != FishTrade.get_buyer()
+
+
+func _sell_fish() -> void:
+	var sale := FishTrade.sell_all()
+	EventBus.message_requested.emit(tr("FISH_SOLD") % [
+			DutchFormat.number(sale["kilos"], 1), DutchFormat.euros(sale["euros"])])
+
+
+## The prompt at the buyer tells what E does.
+func _update_fish_buyer() -> void:
+	var buyer := people.get_present(FishTrade.get_buyer()) if people != null else null
+	if buyer != null:
+		(buyer.get_node("%Talk") as Interactable).prompt_key = "PROMPT_SELL_FISH" if _can_sell_fish() else "PROMPT_TALK"
+
+
 # Goal on screen
 
 func _get_goal_at() -> Vector3:
@@ -480,6 +537,8 @@ func _get_event_place(step: Dictionary) -> Vector3:
 	var wanted: Dictionary = step.get("match", {})
 	if step.has("spawn"):
 		return WorldPoints.resolve(step["spawn"]["at"]).origin
+	if step.has("at"):
+		return WorldPoints.resolve(step["at"]).origin
 	match event:
 		"home_entered":
 			return homes.get_entrance(StringName(str(wanted.get("home", ""))))

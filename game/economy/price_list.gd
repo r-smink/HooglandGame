@@ -11,7 +11,7 @@ static var _data: Dictionary = {}
 ## Shop id to {"goods": Array[StringName], "prices": {item: price}, "groups": {item: heading}, "till", "apron", "staff", "title", "door",
 ## "is_home"}.
 static var _shops: Dictionary[StringName, Dictionary] = {}
-## Item to {"name", "price", "health", "stamina"}.
+## Item to {"name", "price", "health", "stamina", "alcohol", "sober"}.
 static var _goods: Dictionary[StringName, Dictionary] = {}
 
 
@@ -33,7 +33,8 @@ static func get_price(item: StringName) -> float:
 	return float(get_good(item).get("price", 0.0))
 
 
-## What an item is: "name" (empty for a name from the translations), "price", "health" and "stamina".
+## What an item is: "name" (empty for a name from the translations), "price", "health", "stamina",
+## "alcohol" (glasses, drunk at the counter) and "sober" (glasses that it takes away).
 static func get_good(item: StringName) -> Dictionary:
 	_load()
 	return _goods.get(item, {})
@@ -88,7 +89,17 @@ static func is_old_food(item: StringName) -> bool:
 
 static func is_new_food(item: StringName) -> bool:
 	var good := get_good(item)
-	return not is_old_food(item) and (float(good.get("health", 0.0)) > 0.0 or float(good.get("stamina", 0.0)) > 0.0)
+	return not is_old_food(item) and not is_alcohol(item) \
+			and (float(good.get("health", 0.0)) > 0.0 or float(good.get("stamina", 0.0)) > 0.0)
+
+
+## Glasses of alcohol in one serving, 0.0 for everything else. Alcohol is drunk at the counter and never carried.
+static func get_alcohol(item: StringName) -> float:
+	return float(get_good(item).get("alcohol", 0.0))
+
+
+static func is_alcohol(item: StringName) -> bool:
+	return get_alcohol(item) > 0.0
 
 
 ## Everything that can be eaten with the eat button.
@@ -96,7 +107,7 @@ static func get_edible() -> Array[StringName]:
 	_load()
 	var edible: Array[StringName] = []
 	for item in _goods:
-		if is_new_food(item) or is_old_food(item):
+		if is_new_food(item) or is_old_food(item) or Drunk.is_sobering_drink(item):
 			edible.append(item)
 	return edible
 
@@ -205,6 +216,9 @@ static func _learn(item: StringName, good: Dictionary) -> void:
 	if is_zero_approx(float(known["health"])) and is_zero_approx(float(known["stamina"])):
 		known["health"] = good["health"]
 		known["stamina"] = good["stamina"]
+	for key: String in ["alcohol", "sober"]:
+		if is_zero_approx(float(known.get(key, 0.0))):
+			known[key] = good[key]
 
 
 ## A goods file is a list of goods, {"goods": [...]} with an optional "shop", "till", "apron" and "staff",
@@ -237,6 +251,7 @@ static func _to_good(entry: Dictionary) -> Dictionary:
 	return {
 		"name": str(entry.get("name", "")), "price": float(entry.get("price", 0.0)),
 		"health": float(entry.get("health", 0.0)), "stamina": float(entry.get("stamina", 0.0)),
+		"alcohol": float(entry.get("alcohol", 0.0)), "sober": float(entry.get("sober", 0.0)),
 	}
 
 

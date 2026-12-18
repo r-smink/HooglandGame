@@ -42,6 +42,9 @@ func test_all_missions_can_be_finished() -> void:
 			fail_test("No mission available after %d" % finished)
 			return
 		for mission in available:
+			# A repeatable mission comes back when the night passes during the test: once is enough here.
+			if GameState.is_finished(StringName(str(mission["id"]))):
+				continue
 			order.append(str(mission["id"]))
 			if str(mission["id"]) != "rats_01":
 				assert_eq(GameState.count_item(&"air_rifle") > 0.0, GameState.is_finished(&"rats_01"),
@@ -55,7 +58,30 @@ func test_all_missions_can_be_finished() -> void:
 			"Teun, the bike, the scooter, the rats, and then the farm")
 	assert_eq(GameState.count_item(&"air_rifle"), 1.0)
 	assert_gt(GameState.count_item(&"pellets"), 0.0)
+	if not await _play_again():
+		return
 	gut.p("Finished %d missions, %.2f euros left" % [finished, GameState.get_euros()])
+
+
+## The owner of Happy Garden wants carp again the next day, and pays per kilo.
+func _play_again() -> bool:
+	assert_eq(GameState.count_item(&"fishing_rod"), 1.0, "The rod is a gift of the first time")
+	assert_eq(GameState.count_item(&"spade"), 1.0)
+	assert_true(GameState.has_flag(&"fishing"))
+	assert_eq(GameState.count_item(&"carp"), 0.0, "The carp went to the restaurant")
+	GameState.extra[DayNight.DAY_KEY] = DayNight.get_day() + 1
+	var again := _missions.book.get_available().filter(func(mission: Dictionary) -> bool:
+		return MissionBook.is_repeatable(mission))
+	assert_eq(again.map(func(mission: Dictionary) -> String: return mission["id"]), ["fishing_01"])
+	if again.is_empty():
+		return false
+	var euros := GameState.get_euros()
+	if not await _play(again[0]):
+		return false
+	# Three carp of two kilos, see _do_event().
+	assert_almost_eq(GameState.get_euros(), euros + 15.0 + 6.0 * 5.0, 0.001)
+	assert_false(_missions.book.get_available().any(MissionBook.is_repeatable), "Once per day")
+	return true
 
 
 func _start_main() -> void:
@@ -284,7 +310,7 @@ func _do_step(run: MissionRun, id: String) -> void:
 
 func _do_event(step: Dictionary) -> void:
 	var event := str(step["event"])
-	var data: Dictionary = {"liters": 25.0, "m2": 50.0, "kg": 50.0, "count": 1.0, "euros": 1.0}
+	var data: Dictionary = {"liters": 25.0, "m2": 50.0, "kg": 50.0, "count": 1.0, "euros": 1.0, "kilos": 2.0}
 	var wanted: Dictionary = step.get("match", {})
 	data.merge(wanted, true)
 	match event:
@@ -300,6 +326,8 @@ func _do_event(step: Dictionary) -> void:
 		"fuel_bought":
 			if wanted.get("vehicle", "") == "jerrycan":
 				GameState.add_item(&"diesel_can")
+		"fish_caught":
+			GameState.add_item(StringName(str(wanted.get("fish", "carp"))))
 	EventBus.game_event.emit(StringName(event), data)
 
 

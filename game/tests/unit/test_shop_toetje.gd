@@ -3,8 +3,9 @@ extends GutTest
 
 const SHOP: StringName = &"toetje"
 const SPOTS: Array[String] = ["entrance", "counter", "cashier", "table", "fridge", "kitchen"]
-const ITEMS: Array[String] = ["fries", "fries_mayo", "frikandel", "croquette", "cheese_souffle", "meatball_roll", "milkshake",
-		"soda_can", "coffee"]
+const ITEMS: Array[String] = ["fries", "fries_mayo", "frikandel", "croquette", "cheese_souffle", "meatball_roll", "kebab_roll",
+		"durum", "kapsalon", "turkish_pizza", "milkshake", "soda_can", "coffee"]
+const KEBAB: Array[String] = ["Broodje kebab", "Dürüm", "Kapsalon", "Turkse pizza"]
 ## The room in meters from the entrance door: x0, z0, x1, z1 and the ceiling.
 const ROOM: Array[float] = [-5.0, -9.0, 5.0, 0.0, 2.75]
 
@@ -104,11 +105,31 @@ func test_goods_have_dutch_names_fair_prices_and_effects() -> void:
 		ids.append(item)
 		assert_not_null(snake.search(item), item)
 		assert_gt(str(good["name"]).length(), 3, item)
-		assert_between(float(good["price"]), 1.5, 5.0, item)
-		assert_between(float(good["health"]), 1.0, 40.0, item)
+		assert_between(float(good["price"]), 1.5, 8.0, item)
+		assert_between(float(good["health"]), 1.0, 60.0, item)
 		assert_between(float(good["stamina"]), 1.0, 40.0, item)
 		assert_false(str(good["group"]).is_empty(), item)
 	assert_eq(ids, ITEMS)
+
+
+func test_kebab_is_a_group_of_its_own_and_the_groups_stay_together() -> void:
+	var goods: Array = HomeManager.load_homes()[SHOP]["goods"]
+	var kebab: Array[String] = []
+	var groups: Array[String] = []
+	for good: Dictionary in goods:
+		if good["group"] == "Kebab":
+			kebab.append(str(good["name"]))
+		if groups.is_empty() or groups[-1] != good["group"]:
+			groups.append(str(good["group"]))
+	assert_eq(kebab, KEBAB)
+	assert_eq(groups, ["Patat", "Snacks", "Kebab", "Drinken"] as Array[String])
+	# The shop sells them, and they can be eaten.
+	PriceList.reload()
+	for item: StringName in [&"kebab_roll", &"durum", &"kapsalon", &"turkish_pizza"]:
+		assert_has(PriceList.get_shop_goods(SHOP), item)
+		assert_true(PriceList.is_new_food(item), item)
+		assert_eq(PriceList.get_shop_group(SHOP, item), "Kebab")
+	assert_eq(PriceList.get_shop(SHOP)["staff"], &"ali")
 
 
 func test_the_plan_is_small_and_shows_the_menu() -> void:
@@ -126,6 +147,38 @@ func test_the_plan_is_small_and_shows_the_menu() -> void:
 	for good: Dictionary in HomeManager.load_homes()[SHOP]["goods"]:
 		assert_string_contains(text, str(good["name"]))
 		assert_string_contains(text, DutchFormat.euros(float(good["price"])))
+	# The boards hang between the left wall and the storage, side by side.
+	var boards: Array[float] = []
+	for data in plan._labels:
+		if str(data["text"]) in ["Patat", "Snacks", "Kebab", "Drinken"]:
+			boards.append((data["at"] as Transform3D).origin.x)
+	assert_eq(boards.size(), 4)
+	assert_gt(boards[0] - 0.88, ROOM[0] + 0.07)
+	assert_lt(boards[3] + 0.88, 2.6)
+	for i in 3:
+		assert_gt(boards[i + 1] - boards[i], 1.8)
+
+
+func test_the_kebab_spit_turns_behind_the_counter() -> void:
+	var plan := HomeManager.create_plan(SHOP)
+	var room := plan.commit()
+	add_child_autofree(room)
+	var spit := room.get_node_or_null("KebabSpit") as Node3D
+	assert_not_null(spit)
+	if spit == null:
+		return
+	# Against the back wall, beside the cashier and below the menu boards.
+	assert_between(spit.position.z, ROOM[1] + 0.3, ROOM[1] + 0.7)
+	assert_between(absf(spit.position.x - _get_spot("cashier").x), 0.6, 1.5)
+	assert_between(spit.position.y, 0.9, 1.1)
+	var mesh := (spit.get_child(0).get_node("Mesh") as MeshInstance3D).get_aabb()
+	assert_gt(mesh.size.y, 0.7, "A tall cone of meat")
+	assert_lt(spit.position.y + mesh.end.y, 1.95, "Below the menu boards")
+	assert_lt(maxf(mesh.size.x, mesh.size.z), 0.55)
+	var before := spit.rotation.y
+	await wait_process_frames(10)
+	assert_ne(spit.rotation.y, before)
+	assert_almost_eq(spit.position, (plan.get("_meat_at") as Transform3D).origin, Vector3.ONE * 0.001, "It turns on the spot")
 
 
 func test_every_spot_is_free_and_on_the_floor() -> void:

@@ -13,6 +13,13 @@
 [ext_resource type="ArrayMesh" path="res://farm/meshes/trailer_load.res" id="11"]
 [ext_resource type="ArrayMesh" path="res://farm/meshes/wheel_trailer.res" id="12"]
 
+[ext_resource type="Shader" path="res://garage/tractor_paint.gdshader" id="13"]
+
+[sub_resource type="ShaderMaterial" id="paint"]
+resource_name = "paint"
+shader = ExtResource("13")
+shader_parameter/paint = Color(0.66, 0.12, 0.09, 1)
+
 [sub_resource type="BoxShape3D" id="hull_shape"]
 size = Vector3(1, 0.9, 3.9)
 
@@ -54,6 +61,7 @@ shape = SubResource("rear_shape")
 
 [node name="Body" type="MeshInstance3D" parent="."]
 mesh = ExtResource("5")
+surface_material_override/1 = SubResource("paint")
 
 [node name="Wheels" type="Node3D" parent="."]
 unique_name_in_owner = true

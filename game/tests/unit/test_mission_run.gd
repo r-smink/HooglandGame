@@ -189,6 +189,80 @@ func test_lent_items_go_back_when_the_mission_is_cancelled() -> void:
 	assert_eq(GameState.count_item(&"air_rifle"), 0.0)
 
 
+func test_event_step_can_keep_a_tally() -> void:
+	var run := _make([{"type": "event", "event": "fish_caught", "match": {"fish": "carp"}, "count": 2, "tally": "kilos"}])
+	run.report_event(&"fish_caught", {"fish": "pike", "kilos": 9.0})
+	run.report_event(&"fish_caught", {"fish": "carp", "kilos": 2.5})
+	run.report_event(&"fish_caught", {"fish": "carp", "kilos": 4.0})
+	assert_signal_emitted(run, "finished")
+	assert_almost_eq(run.tallies["kilos"], 6.5, 0.001)
+
+
+func test_gift_is_kept_and_never_doubles() -> void:
+	var missions := _make_missions(Vector3(50, 0, 50))
+	GameState.add_item(&"corn", 4.0)
+	var mission := {"id": "t", "title": "T", "intro": [], "outro": [], "reward": {}, "steps": [
+		{"type": "talk", "person": "kevin", "text": "Praat", "gift": {"fishing_rod": 1, "corn": 10}}]}
+	for time in 2:
+		missions.start_mission(mission)
+		assert_eq(GameState.count_item(&"fishing_rod"), 1.0)
+		assert_eq(GameState.count_item(&"corn"), 10.0)
+		missions.call("_fail", "MISSION_CANCELLED")
+	assert_eq(GameState.count_item(&"fishing_rod"), 1.0, "A gift stays after the mission")
+	assert_eq(GameState.count_item(&"corn"), 10.0)
+
+
+func test_talk_step_takes_what_it_asks_for() -> void:
+	var missions := _make_missions(Vector3(50, 0, 50))
+	missions.start_mission({"id": "t", "title": "T", "intro": [], "outro": [], "reward": {}, "steps": [
+		{"type": "talk", "person": "kevin", "text": "Geef", "take": {"carp": 2}}]})
+	GameState.add_item(&"carp", 1.0)
+	watch_signals(EventBus)
+	EventBus.person_talked.emit(&"kevin")
+	assert_not_null(missions.run, "One carp is not enough")
+	assert_eq(GameState.count_item(&"carp"), 1.0)
+	assert_signal_emitted(EventBus, "message_requested")
+	GameState.add_item(&"carp", 2.0)
+	EventBus.person_talked.emit(&"kevin")
+	assert_null(missions.run)
+	assert_eq(GameState.count_item(&"carp"), 1.0)
+
+
+func test_repeatable_mission_pays_per_kilo_the_second_time() -> void:
+	var missions := _make_missions(Vector3(50, 0, 50))
+	var mission := {"id": "t", "chain": "x", "order": 1, "title": "T", "intro": [], "outro": [], "repeat": true,
+		"start": {"person": "kevin"}, "first_reward": {"euros": 60, "flags": ["fishing"]},
+		"reward": {"euros": 15, "euros_per": {"kilos": 6.0}},
+		"steps": [{"type": "event", "event": "fish_caught", "text": "Vang"}],
+		"again": {"steps": [{"type": "event", "event": "fish_caught", "count": 2, "tally": "kilos", "text": "Vang"}]}}
+	missions.book = MissionBook.new()
+	missions.book.add([mission])
+	EventBus.person_talked.emit(&"kevin")
+	EventBus.game_event.emit(&"fish_caught", {"fish": "carp", "kilos": 3.0})
+	assert_null(missions.run)
+	assert_almost_eq(GameState.get_euros(), GameState.START_EUROS + 60.0, 0.001)
+	assert_true(GameState.has_flag(&"fishing") and GameState.is_finished(&"t"))
+	EventBus.person_talked.emit(&"kevin")
+	assert_null(missions.run, "Not twice on one day")
+	GameState.extra[DayNight.DAY_KEY] = DayNight.get_day() + 1
+	EventBus.person_talked.emit(&"kevin")
+	assert_not_null(missions.run)
+	assert_eq(missions.run.get_target(), 2.0, "The version for the second time")
+	EventBus.game_event.emit(&"fish_caught", {"fish": "carp", "kilos": 3.0})
+	EventBus.game_event.emit(&"fish_caught", {"fish": "carp", "kilos": 2.5})
+	assert_null(missions.run)
+	assert_almost_eq(GameState.get_euros(), GameState.START_EUROS + 60.0 + 15.0 + 33.0, 0.001)
+	EventBus.person_talked.emit(&"kevin")
+	assert_null(missions.run)
+
+
+func test_event_step_can_point_at_a_place() -> void:
+	var missions := _make_missions(Vector3(0, 0, 0))
+	missions.start_mission({"id": "t", "title": "T", "intro": [], "outro": [], "reward": {}, "steps": [
+		{"type": "event", "event": "fish_caught", "at": [50.0, 60.0], "text": "Vang"}]})
+	assert_eq(missions.call("_get_goal_at"), Vector3(50, 0, 60))
+
+
 func test_any_kind_of_vehicle_can_be_asked_for() -> void:
 	var missions := _make_missions(Vector3(50, 0, 50))
 	var scooter: RaycastVehicle = autofree(RaycastVehicle.new())

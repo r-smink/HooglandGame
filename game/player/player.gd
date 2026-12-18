@@ -35,6 +35,13 @@ var health: Health
 var is_down: bool = false
 ## Optional, returns false while something else uses the attack button or a dialogue is open.
 var can_punch: Callable = Callable()
+## Set by other systems. An angle in radians that is added to the direction of walking.
+var steer_offset: float = 0.0
+## Shares of the normal speed on foot, and of the sprint alone.
+var speed_factor: float = 1.0
+var sprint_factor: float = 1.0
+## Added to the steering wheel while driving, -1.0 to 1.0.
+var drive_steer_offset: float = 0.0
 
 var _time_since_floor: float = 0.0
 var _time_since_jump_press: float = INF
@@ -163,18 +170,18 @@ func _drive() -> void:
 		return
 	vehicle.throttle = Input.get_action_strength("vehicle_accelerate")
 	vehicle.brake = Input.get_action_strength("vehicle_brake")
-	vehicle.steer = Input.get_axis("vehicle_left", "vehicle_right")
+	vehicle.steer = clampf(Input.get_axis("vehicle_left", "vehicle_right") + drive_steer_offset, -1.0, 1.0)
 	vehicle.handbrake = Input.is_action_pressed("vehicle_handbrake")
 
 
 func _move(delta: float) -> void:
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back") if can_act() else Vector2.ZERO
 	var camera_yaw := camera.yaw if camera != null else 0.0
-	var direction := Vector3(input.x, 0.0, input.y).rotated(Vector3.UP, camera_yaw)
+	var direction := Vector3(input.x, 0.0, input.y).rotated(Vector3.UP, camera_yaw + steer_offset)
 
 	var wants_sprint := Input.is_action_pressed("sprint") and not direction.is_zero_approx()
 	var sprinting := _update_stamina(delta, wants_sprint)
-	var speed := data.sprint_speed if sprinting else data.walk_speed
+	var speed := (data.sprint_speed * sprint_factor if sprinting else data.walk_speed) * speed_factor
 	if stamina.is_exhausted and not sprinting:
 		speed *= data.tired_walk_factor
 

@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://drunk/drunk.gd" id="1"]
+[ext_resource type="Shader" path="res://drunk/drunk_screen.gdshader" id="2"]
+[ext_resource type="Script" path="res://drunk/drunk_glass.gd" id="3"]
+
+[sub_resource type="ShaderMaterial" id="blur"]
+shader = ExtResource("2")
+
+[node name="Drunk" type="Node"]
+script = ExtResource("1")
+
+[node name="Screen" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="Blur" type="ColorRect" parent="Screen"]
+unique_name_in_owner = true
+material = SubResource("blur")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Level" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="Gauge" type="Control" parent="Level"]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -90.0
+offset_top = 14.0
+offset_right = 90.0
+offset_bottom = 54.0
+mouse_filter = 2
+
+[node name="Glass" type="Control" parent="Level/Gauge"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 28.0
+offset_bottom = 40.0
+mouse_filter = 2
+script = ExtResource("3")
+
+[node name="Text" type="Label" parent="Level/Gauge"]
+unique_name_in_owner = true
+auto_translate_mode = 2
+anchors_preset = 0
+offset_left = 36.0
+offset_right = 180.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(1, 0.9, 0.6, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1

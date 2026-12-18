@@ -98,8 +98,23 @@ The player is Boone (`who`: `boone`), a farmer. Fictional people use other ids, 
 - **Shooting**: hits with the air rifle give shooting experience. From level 5 Roy sells a scope (item `scope`).
 - **Respray**: a garage gives the vehicle you drive another colour for money. Unseen, it also ends the wanted level.
   After half of all missions the player can do it for free at Roy's garage.
-- **Bike**: vehicle type `bike`, the player owns one at home from the start. It can break; Willem (the nickname of `jurn`)
-  repairs it at his home. When the hero is Jurn he repairs it himself.
+- **Bike**: vehicle type `bike`, scene `bike/bike_owner.tscn`, saved in `GameState.extra["bike"]`. The player owns one at
+  home from the start. No fuel: pedalling costs stamina, the sprint key is fast. Parts break in steps (`mudguard`, `wheel`,
+  `tyre`, `chain`). Willem (the nickname of `jurn`) repairs it at the bike corner beside `door_tolsma` for a price per part,
+  and fetches it for a fee. When the hero is Jurn he repairs it himself for free.
+- **Goods fields**: `alcohol` (glasses), `sober` (glasses taken away). Events `drank {item, alcohol, shop}`, `ate {item}`,
+  `slept {}`, `fish_caught {fish, kilos, water, bait}`, `worms_dug {count, wet, ground}`, `gym_trained {gym, machine, quality, xp}`,
+  `resprayed {vehicle, place, euros}`, `bike_repaired {euros}`. `vehicle_entered` also gives `bike`.
+- **Mission format additions**: `repeat` (again once per game day), `first_reward`, `again` (other texts and steps from the
+  second time), reward `euros_per` with step field `tally`, step fields `gift`, `take` and event `at`. Chain `fishing`:
+  `fishing_01` (giver `happy_garden_owner`, repeatable) and `fishing_02` (gives the `spade`). 94 missions in total.
+- **Skills data**: `core/data/skills.json` has `hint`, `perk`, `perks` and `unlocks` per skill. Actions `skills` (L), `scope` (Z or
+  mouse wheel while aiming), `bike_bell` (B). The crate at Roy's opens a menu (pellets, scope: 75 euros, 40 for Roy, flag
+  `scope_bought`). After `rats_01` the cans stay at Roy's as a practice range.
+- **Paint**: colours are saved in `GameState.extra["paint"]`. A vehicle takes paint through `set_paint_color` and
+  `get_paint_color`, or a material named `paint`. Roy's corner is point `garage_roy`.
+- **Water**: `game/fishing/data/water.json` is written by `game/fishing/tools/export_water.py`. Run it again when the map changes.
+- **Start options**: `--give=fishing_rod,corn:5`, `--skill=fishing:5`, `--train=<treadmill|bike|bench|bag>`.
 
 ## Choosing a hero (`core/cast.gd`)
 At a new game the player chooses who to be: Boone, or a person with `"playable": true` in the people data: `jorrit`, `rick`, `wouter`, `jurn`, `kenn`, `colin`, `roy` and `mitch`.

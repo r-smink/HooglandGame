@@ -62,6 +62,10 @@ func _ready() -> void:
 		if options.hour >= 0.0:
 			DayNight.set_hour(options.hour)
 		_add_gameplay()
+		for item in options.give:
+			GameState.add_item(item, options.give[item])
+		for skill in options.skills:
+			Skills.add_xp(skill, Skills.get_xp_for(skill, options.skills[skill]) - Skills.get_xp(skill))
 		await _enter_world(options)
 		if not options.home.is_empty():
 			await _homes.enter(options.home)
@@ -141,6 +145,10 @@ func _add_gameplay() -> void:
 	scooters.player = _player
 	scooters.vehicles = _vehicles
 	add_child(scooters)
+	var bikes: BikeOwner = preload("res://bike/bike_owner.tscn").instantiate()
+	bikes.player = _player
+	bikes.vehicles = _vehicles
+	add_child(bikes)
 	var traffic: Traffic = preload("res://traffic/traffic.tscn").instantiate()
 	traffic.player = _player
 	traffic.vehicles = _vehicles
@@ -152,6 +160,8 @@ func _add_gameplay() -> void:
 	air_gun.homes = _homes
 	add_child(air_gun)
 	_player.can_punch = func() -> bool: return not _missions.hud.dialogue.visible and not air_gun.is_active()
+	var skills: SkillsPanel = preload("res://skills/skills_panel.tscn").instantiate()
+	add_child(skills)
 	var police: Police = preload("res://police/police.tscn").instantiate()
 	police.name = "Police"
 	police.player = _player
@@ -161,11 +171,30 @@ func _add_gameplay() -> void:
 	police.is_busy = _missions.is_talking
 	police.arrested.connect(func(_level: int, _fine: float) -> void: _missions.fail("MISSION_ARRESTED"))
 	add_child(police)
+	var garages: Garages = preload("res://garage/garages.tscn").instantiate()
+	garages.player = _player
+	garages.vehicles = _vehicles
+	garages.police = police
+	add_child(garages)
 	traffic.ran_red_light.connect(func(at: Vector3) -> void: EventBus.crime_committed.emit(&"reckless", at))
+	var gym: Gym = preload("res://gym/gym.tscn").instantiate()
+	gym.player = _player
+	add_child(gym)
+	var fishing: Fishing = preload("res://fishing/fishing.tscn").instantiate()
+	fishing.name = "Fishing"
+	fishing.player = _player
+	fishing.is_busy = _missions.is_talking
+	add_child(fishing)
+	var digging: Digging = preload("res://digging/digging.tscn").instantiate()
+	digging.player = _player
+	add_child(digging)
 	var pass_out: PassOut = preload("res://player/pass_out.tscn").instantiate()
 	pass_out.player = _player
 	pass_out.travel = _bring_home
 	add_child(pass_out)
+	var drunk: Drunk = preload("res://drunk/drunk.tscn").instantiate()
+	drunk.player = _player
+	add_child(drunk)
 
 
 func _on_new_game_requested() -> void:

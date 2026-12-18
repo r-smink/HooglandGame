@@ -1,0 +1,28 @@
+{
+	"kolk": {
+		"door": "door_kolk", "yaw": 36.6, "wall": 1.2, "sign": "De Kolk", "color": "2a5ea8", "shop": true,
+		"plan": "res://homes/shops/kolk_plan.gd", "till": 80, "apron": "2a5ea8",
+		"texts": {"toilet": "Toiletten", "score": "THUIS 2 - 1 UIT", "board": "Mededelingen", "champions": "Kampioen!"},
+		"spots": {
+			"entrance": [0, 0, -1.5, 0], "counter": [-1.0, 0, -10.2, 0], "cashier": [-1.0, 0, -12.55, 180],
+			"table": [1.9, 0, -4.0, -90], "tv": [-5.6, 0, -6.1, 90], "trophies": [-5.5, 0, -2.0, 90],
+			"foosball": [4.1, 0, -1.3, -90], "toilet": [5.2, 0, -12.9, 0]
+		},
+		"goods": [
+			{"item": "beer", "name": "Biertje", "group": "Bier en wijn", "price": 2.5, "health": 0, "stamina": 0, "alcohol": 1.0},
+			{"item": "wine", "name": "Wijntje", "group": "Bier en wijn", "price": 3.5, "health": 0, "stamina": 0, "alcohol": 1.2},
+			{"item": "jenever", "name": "Jonge jenever", "group": "Bier en wijn", "price": 2.5, "health": 0, "stamina": 0, "alcohol": 1.5},
+			{"item": "cola", "name": "Cola", "group": "Fris en snoep", "price": 2.2, "health": 5, "stamina": 25},
+			{"item": "sparkling_water", "name": "Bronwater", "group": "Fris en snoep", "price": 2.0, "health": 5, "stamina": 15},
+			{"item": "sports_drink", "name": "Sportdrank", "group": "Fris en snoep", "price": 2.5, "health": 5, "stamina": 40},
+			{"item": "candy_bag", "name": "Zakje snoep", "group": "Fris en snoep", "price": 1.0, "health": 3, "stamina": 10},
+			{"item": "coffee", "name": "Koffie", "group": "Warm", "price": 1.8, "health": 5, "stamina": 30},
+			{"item": "tea", "name": "Thee", "group": "Warm", "price": 1.5, "health": 4, "stamina": 15},
+			{"item": "soup", "name": "Kop soep", "group": "Warm", "price": 3.0, "health": 20, "stamina": 15},
+			{"item": "bitterballen", "name": "Bitterballen", "group": "Snacks", "price": 5.5, "health": 25, "stamina": 20},
+			{"item": "toastie", "name": "Tosti", "group": "Snacks", "price": 3.0, "health": 20, "stamina": 18},
+			{"item": "fries", "name": "Patat", "group": "Snacks", "price": 2.5, "health": 15, "stamina": 20},
+			{"item": "croquette_roll", "name": "Broodje kroket", "group": "Snacks", "price": 3.2, "health": 20, "stamina": 20}
+		]
+	}
+}

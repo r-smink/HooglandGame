@@ -28,14 +28,32 @@ func is_refusing() -> bool:
 	return ShopDays.is_robbed_today(shop_id)
 
 
-## Returns false when there is not enough money.
+## Who has had enough gets no more alcohol. Everything else is still sold.
+func is_cut_off(item: StringName) -> bool:
+	return PriceList.is_alcohol(item) and Drunk.is_cut_off()
+
+
+## Returns false when there is not enough money. Alcohol is drunk at the counter and never goes into the pockets.
 func buy(item: StringName) -> bool:
 	var price := get_price(item)
-	if is_refusing() or not GameState.pay(price, get_item_name(item)):
+	if is_refusing() or is_cut_off(item) or not GameState.pay(price, get_item_name(item)):
 		return false
-	GameState.add_item(item)
+	var alcohol := PriceList.get_alcohol(item)
+	if alcohol > 0.0:
+		EventBus.game_event.emit(&"drank", {"item": item, "alcohol": alcohol, "shop": String(shop_id)})
+	else:
+		GameState.add_item(item)
 	EventBus.game_event.emit(&"bought", {"item": item, "count": 1, "euros": price})
 	return true
+
+
+## What the menu says after a glass at the counter. Now and then the bartender has something to add.
+static func get_served_text(item: StringName, glasses_before: float) -> String:
+	var text := String(TranslationServer.translate("BAR_SERVED")) % get_item_name(item)
+	var glasses := floori(Drunk.get_glasses())
+	var key := "BAR_LINE_%d" % glasses
+	var line := String(TranslationServer.translate(key))
+	return "%s %s" % [text, line] if glasses > floori(glasses_before) and line != key else text
 
 
 static func get_item_name(item: StringName) -> String:
@@ -53,6 +71,8 @@ static func get_effect_text(item: StringName) -> String:
 		parts.append(String(TranslationServer.translate("SHOP_EFFECT_HEALTH")) % roundi(float(good["health"])))
 	if float(good.get("stamina", 0.0)) > 0.0:
 		parts.append(String(TranslationServer.translate("SHOP_EFFECT_STAMINA")) % roundi(float(good["stamina"])))
+	if float(good.get("alcohol", 0.0)) > 0.0:
+		parts.append(String(TranslationServer.translate("SHOP_EFFECT_HERE")))
 	return ", ".join(parts)
 
 

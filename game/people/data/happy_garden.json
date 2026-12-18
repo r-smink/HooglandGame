@@ -1,0 +1,33 @@
+{
+	"people": [
+		{
+			"id": "happy_garden_owner",
+			"name": "Eigenaar",
+			"nickname": "",
+			"kind": "adult",
+			"household": "happy_garden",
+			"at": "home_happy_garden_host",
+			"look": {
+				"skin": "#e0b48c",
+				"hair": "#2a2422",
+				"hair_style": "short",
+				"top": "#f4f1ea",
+				"bottom": "#26262b",
+				"shoes": "#1c1a1a",
+				"height": 1.74,
+				"hat": "none",
+				"glasses": true,
+				"beard": false,
+				"build": "regular",
+				"top_style": "shirt"
+			},
+			"chatter": [
+				"Welkom bij Happy Garden. Zoek gerust een tafel uit, ze zijn allemaal even rond.",
+				"De babi pangang is vandaag net zo goed als gisteren. En gisteren was hij erg goed.",
+				"Afhalen duurt tien minuten. Dat zeg ik al jaren, en het klopt bijna altijd.",
+				"Kijk gerust even bij het aquarium. De vissen houden van publiek. Ik ook, trouwens.",
+				"Honger duurt hier nooit lang. Daar is de kaart te lang voor."
+			]
+		}
+	]
+}

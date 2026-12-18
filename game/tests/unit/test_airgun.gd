@@ -49,6 +49,7 @@ func before_each() -> void:
 
 func after_each() -> void:
 	Input.action_release("aim")
+	_gun.get_crate().close()
 	GameState.reset()
 
 
@@ -105,6 +106,24 @@ func _get_targets() -> Array[AirgunTarget]:
 
 func _get_crosshair() -> AirgunCrosshair:
 	return _gun.get_node("%Crosshair")
+
+
+func _set_level(level: int) -> void:
+	GameState.extra.erase(Skills.KEY)
+	Skills.add_xp(Skills.SHOOTING, Skills.get_xp_for(Skills.SHOOTING, level))
+
+
+func _get_lens() -> Camera3D:
+	return _camera.get_node("%Camera")
+
+
+## The widest drift of the crosshair in pixels while aiming for some time.
+func _measure_sway() -> float:
+	var widest := 0.0
+	for i in 150:
+		await wait_physics_frames(1)
+		widest = maxf(widest, _get_crosshair().drift.length())
+	return widest
 
 
 func _count_hits() -> int:
@@ -311,15 +330,20 @@ func test_a_rifle_in_the_safe_is_pointed_out() -> void:
 	assert_eq(_gun.get_pellets(), 0, "No pellets without a rifle")
 
 
-func test_pellets_are_sold_at_the_crate_after_the_rats_mission() -> void:
+func test_the_crate_opens_after_the_rats_mission_and_sells_pellets() -> void:
 	EventBus.game_event.emit(&"pellets_requested", {})
-	assert_eq(_gun.get_pellets(), 0, "Not before the mission")
+	assert_false(_gun.get_crate().visible, "Not before the mission")
 	assert_eq(_count_messages("PELLETS_NOT_YET"), 1)
 	GameState.finished_missions[AirGun.UNLOCK_MISSION] = true
 	var euros := GameState.get_euros()
 	EventBus.game_event.emit(&"pellets_requested", {})
+	assert_true(_gun.get_crate().visible)
+	assert_true(get_tree().paused, "The game waits while the crate is open")
+	assert_eq(_gun.get_pellets(), 0, "Opening it buys nothing")
+	_gun.get_crate().get_pellets_button().pressed.emit()
 	assert_eq(_gun.get_pellets(), _gun.settings.tin_size)
 	assert_almost_eq(GameState.get_euros(), euros - _gun.settings.tin_price, 0.001)
+	assert_eq(_gun.get_crate().get_status(), tr("PELLETS_BOUGHT") % [50, DutchFormat.euros(12.0), 50], "The crate says what happened")
 	var sales: Array[Dictionary] = []
 	for i: int in get_signal_emit_count(EventBus, "game_event"):
 		if get_signal_parameters(EventBus, "game_event", i)[0] == &"bought":
@@ -332,6 +356,243 @@ func test_pellets_are_sold_at_the_crate_after_the_rats_mission() -> void:
 	GameState.hero = AirGun.SELLER
 	assert_true(_gun.buy_pellets())
 	assert_almost_eq(GameState.get_euros(), 21.0 - _gun.settings.tin_price_at_home, 0.001, "The own stock is cheaper")
+	var cancel := InputEventAction.new()
+	cancel.action = "ui_cancel"
+	cancel.pressed = true
+	Input.parse_input_event(cancel)
+	await wait_process_frames(2)
+	assert_false(_gun.get_crate().visible or get_tree().paused, "Closed with the cancel button")
+
+
+# Levels
+
+func test_level_1_shoots_as_before_and_a_higher_level_is_steadier_and_faster() -> void:
+	var data := _gun.settings
+	assert_eq(data.get_reload_seconds(1), data.reload_seconds)
+	assert_eq(data.get_sway_degrees(1), data.sway_degrees)
+	for level in range(2, Skills.get_max_level() + 1):
+		assert_lt(data.get_reload_seconds(level), data.get_reload_seconds(level - 1), "reload at %d" % level)
+		assert_lt(data.get_sway_degrees(level), data.get_sway_degrees(level - 1), "sway at %d" % level)
+	assert_gt(data.get_reload_seconds(Skills.get_max_level()), data.reload_seconds * 0.5, "Only a bit faster")
+	assert_gt(data.get_sway_degrees(Skills.get_max_level()), 0.0)
+	assert_lt(data.get_sway_degrees(1, true), data.get_sway_degrees(1), "Less sway through the scope")
+	# A can at the far end of the range stays inside the drift of a beginner.
+	assert_lt(tan(deg_to_rad(data.sway_degrees)) * 12.0, data.can_radius)
+
+
+func test_rats_and_far_shots_give_more_experience() -> void:
+	var data := _gun.settings
+	assert_gt(data.get_hit_xp("rat", 5.0), data.get_hit_xp("can", 5.0))
+	assert_eq(data.get_hit_xp("can", 2.0), data.xp_can)
+	assert_gt(data.get_hit_xp("can", 20.0), data.get_hit_xp("can", 10.0))
+	assert_almost_eq(data.get_hit_xp("rat", data.shot_range), data.xp_rat * (1.0 + data.xp_far_bonus), 0.001)
+	assert_eq(data.get_hit_xp("rat", 500.0), data.get_hit_xp("rat", data.shot_range))
+
+
+func test_a_hit_gives_experience_and_a_miss_nothing() -> void:
+	_own_rifle()
+	_missions.spawn = CANS
+	await wait_physics_frames(3)
+	await _aim_at(_get_targets()[0].get_center() + Vector3(0, 1.5, 0))
+	await _press("attack")
+	assert_eq(_count_hits(), 0)
+	assert_eq(_gun.get_pellets(), 19, "The pellet is gone")
+	assert_eq(Skills.get_xp(Skills.SHOOTING), 0.0, "A miss teaches nothing")
+	await wait_seconds(_gun.settings.reload_seconds)
+	await _aim_at(_get_targets()[0].get_center())
+	await _press("attack")
+	assert_eq(_count_hits(), 1)
+	assert_between(Skills.get_xp(Skills.SHOOTING), _gun.settings.xp_can, _gun.settings.xp_can * 1.2)
+
+
+func test_enough_hits_raise_the_level() -> void:
+	_own_rifle()
+	_missions.spawn = CANS
+	Skills.add_xp(Skills.SHOOTING, Skills.get_xp_for(Skills.SHOOTING, 2) - 1.0)
+	await wait_physics_frames(3)
+	await _aim_at(_get_targets()[0].get_center())
+	await _press("attack")
+	assert_eq(_gun.get_level(), 2)
+	assert_signal_emitted_with_parameters(EventBus, "skill_changed", [Skills.SHOOTING, 2])
+
+
+func test_a_good_shot_reloads_faster() -> void:
+	_own_rifle()
+	_set_level(Skills.get_max_level())
+	_missions.spawn = CANS
+	await wait_physics_frames(3)
+	await _aim_at(_get_targets()[0].get_center())
+	await _press("attack")
+	(_get_targets()[0] as TinCan).put_back()
+	var fast := _gun.settings.get_reload_seconds(_gun.get_level())
+	# Pressing takes four steps itself.
+	await wait_seconds(fast - 2.0 / 60.0)
+	await _press("attack")
+	assert_eq(_count_hits(), 2, "Loaded again after %.2f s instead of %.2f s" % [fast, _gun.settings.reload_seconds])
+
+
+func test_the_crosshair_drifts_less_for_a_good_shot() -> void:
+	_own_rifle()
+	await _aim_at(Vector3(0, 1.5, -10))
+	var beginner := await _measure_sway()
+	var lens := _get_lens()
+	var limit := tan(deg_to_rad(_gun.settings.sway_degrees * 1.2)) / tan(deg_to_rad(lens.fov) * 0.5) * _get_crosshair().size.y * 0.5
+	assert_between(beginner, limit * 0.5, limit, "It moves, but stays near the middle")
+	_set_level(Skills.get_max_level())
+	var expert := await _measure_sway()
+	assert_lt(expert, beginner * 0.5)
+	assert_gt(expert, 0.0)
+
+
+func test_the_pellet_goes_where_the_crosshair_is() -> void:
+	_own_rifle()
+	_add_box(Vector3(0, 2, -10), Vector3(20, 6, 0.2), PhysicsLayers.WORLD)
+	await _aim_at(Vector3(0, 1.5, -10))
+	var lens := _get_lens()
+	for i in 20:
+		await wait_physics_frames(7)
+		var on_screen := lens.unproject_position(_gun.get_aim_point())
+		var crosshair := _get_crosshair()
+		# The crosshair is drawn on a canvas that may be scaled to the window.
+		var scale := crosshair.get_viewport_rect().size.y / crosshair.size.y
+		var drawn := (crosshair.size * 0.5 + crosshair.drift) * scale
+		assert_lt(on_screen.distance_to(drawn), 6.0, "step %d" % i)
+
+
+# The scope
+
+func test_the_scope_is_sold_once_from_the_level_in_the_data() -> void:
+	GameState.finished_missions[AirGun.UNLOCK_MISSION] = true
+	GameState.earn(500.0)
+	var needed := Skills.get_unlock_level(Skills.SHOOTING, AirGun.SCOPE)
+	assert_eq(needed, 5)
+	_set_level(needed - 1)
+	assert_true(_gun.open_crate())
+	var button := _gun.get_crate().get_scope_button()
+	assert_true(button.disabled, "Greyed out below the level")
+	assert_string_contains(button.text, tr("SCOPE_LOCKED") % needed)
+	assert_eq(tr("SCOPE_LOCKED") % needed, "Vanaf schieten niveau 5")
+	assert_false(_gun.buy_scope())
+	assert_false(_gun.has_scope())
+	_gun.get_crate().close()
+	_set_level(needed)
+	_gun.open_crate()
+	assert_false(button.disabled)
+	assert_string_contains(button.text, DutchFormat.euros(_gun.settings.scope_price))
+	var euros := GameState.get_euros()
+	button.pressed.emit()
+	assert_true(_gun.has_scope())
+	assert_almost_eq(GameState.get_euros(), euros - _gun.settings.scope_price, 0.001)
+	assert_signal_emitted_with_parameters(EventBus, "game_event", [&"bought", {"item": AirGun.SCOPE, "count": 1, "euros": _gun.settings.scope_price}])
+	assert_true(button.disabled, "Sold once")
+	assert_eq(button.text, tr("CRATE_SCOPE_SOLD"))
+	assert_false(_gun.buy_scope())
+	assert_eq(GameState.count_item(AirGun.SCOPE), 1.0)
+	# Also not when it lies in a safe.
+	Safe.put_item(&"rodel", AirGun.SCOPE, 1.0)
+	assert_false(_gun.has_scope())
+	assert_false(_gun.buy_scope())
+	assert_almost_eq(GameState.get_euros(), euros - _gun.settings.scope_price, 0.001)
+
+
+func test_the_scope_costs_less_at_home_and_needs_money() -> void:
+	GameState.finished_missions[AirGun.UNLOCK_MISSION] = true
+	_set_level(5)
+	assert_false(_gun.buy_scope(), "50 euros is not enough")
+	assert_signal_emitted_with_parameters(EventBus, "message_requested", [tr("SCOPE_TOO_EXPENSIVE") % DutchFormat.euros(75.0)])
+	assert_false(GameState.has_flag(AirGun.SCOPE_FLAG))
+	GameState.hero = AirGun.SELLER
+	assert_lt(_gun.settings.scope_price_at_home, _gun.settings.scope_price)
+	assert_true(_gun.buy_scope())
+	assert_almost_eq(GameState.get_euros(), GameState.START_EUROS - _gun.settings.scope_price_at_home, 0.001)
+
+
+func test_looking_through_the_scope() -> void:
+	_own_rifle()
+	var plain_fov := _get_lens().fov
+	await _aim_at(Vector3(0, 1.5, -10))
+	await _press(String(AirGun.SCOPE_ACTION))
+	assert_false(_gun.is_scoped(), "Nothing without a scope")
+	GameState.add_item(AirGun.SCOPE)
+	await _press(String(AirGun.SCOPE_ACTION))
+	assert_true(_gun.is_scoped())
+	await wait_seconds(0.8)
+	assert_true(_get_crosshair().is_scoped, "The round view is drawn")
+	assert_almost_eq(_get_lens().fov, _gun.settings.scope_fov, 0.5)
+	assert_lt(_get_lens().fov, _gun.settings.camera_fov * 0.5, "Much closer than plain aiming")
+	var steady := await _measure_sway()
+	await _press(String(AirGun.SCOPE_ACTION))
+	assert_false(_gun.is_scoped())
+	await wait_seconds(0.8)
+	assert_false(_get_crosshair().is_scoped)
+	assert_almost_eq(_get_lens().fov, _gun.settings.camera_fov, 0.5)
+	for step: Array in [[MOUSE_BUTTON_WHEEL_UP, true], [MOUSE_BUTTON_WHEEL_UP, true], [MOUSE_BUTTON_WHEEL_DOWN, false]]:
+		var wheel := InputEventMouseButton.new()
+		wheel.button_index = step[0]
+		wheel.pressed = true
+		Input.parse_input_event(wheel)
+		await wait_physics_frames(2)
+		assert_eq(_gun.is_scoped(), step[1], "wheel %d" % step[0])
+	# The drift is the same share of the view or less, although the view is much closer.
+	var lens_ratio := tan(deg_to_rad(_gun.settings.camera_fov) * 0.5) / tan(deg_to_rad(_gun.settings.scope_fov) * 0.5)
+	assert_almost_eq(steady, tan(deg_to_rad(_gun.settings.get_sway_degrees(1, true)))
+			/ tan(deg_to_rad(_gun.settings.scope_fov) * 0.5) * _get_crosshair().size.y * 0.5, 4.0)
+	assert_gt(lens_ratio, 3.0)
+	await _press(String(AirGun.SCOPE_ACTION))
+	assert_true(_gun.is_scoped())
+	Safe.put_item(&"rodel", AirGun.SCOPE, 1.0)
+	assert_false(_gun.is_scoped(), "A scope in the safe does nothing")
+	Safe.take_item(&"rodel", AirGun.SCOPE, 1.0)
+	Input.action_release("aim")
+	await wait_physics_frames(3)
+	assert_false(_gun.is_scoped(), "Only while aiming")
+	assert_false(_get_crosshair().visible)
+	await wait_seconds(1.0)
+	assert_almost_eq(_get_lens().fov, plain_fov, 0.5, "The camera finds its way back")
+
+
+func test_a_can_is_hit_through_the_scope() -> void:
+	_own_rifle()
+	GameState.add_item(AirGun.SCOPE)
+	_missions.spawn = CANS
+	await wait_physics_frames(3)
+	await _aim_at(_get_targets()[0].get_center())
+	await _press(String(AirGun.SCOPE_ACTION))
+	await wait_seconds(0.6)
+	await _aim_at(_get_targets()[0].get_center())
+	assert_true(_gun.is_scoped() and _get_crosshair().is_on_target)
+	await _press("attack")
+	assert_eq(_count_hits(), 1)
+
+
+# Practice
+
+func test_the_cans_of_the_first_lesson_stay_for_practice() -> void:
+	_missions.book = MissionBook.load_all()
+	var range_at := Vector3(-397, 0, 880)
+	_add_box(range_at + Vector3(0, -0.5, 0), Vector3(60, 1, 60), PhysicsLayers.WORLD)
+	_player.global_position = range_at + Vector3.UP * 0.1
+	GameState.add_item(AirGun.ITEM)
+	await wait_physics_frames(5)
+	assert_eq(_get_targets().size(), 0, "Not before the rats mission")
+	GameState.finished_missions[AirGun.UNLOCK_MISSION] = true
+	_gun.select(false)
+	await wait_physics_frames(5)
+	assert_eq(_get_targets().size(), 5)
+	assert_true(_get_targets()[0] is TinCan)
+	assert_false(_gun.is_active(), "The rifle is not pulled out near the range")
+	assert_eq(_gun.get_pellets(), 0, "No free pellets for practice")
+	assert_eq(_count_messages("AIRGUN_NOT_WITH_YOU"), 0)
+	GameState.add_item(AirGun.PELLETS, 5.0)
+	_gun.select(true)
+	await _aim_at(_get_targets()[2].get_center())
+	await _press("attack")
+	assert_eq(_count_hits(), 1)
+	assert_gt(Skills.get_xp(Skills.SHOOTING), 0.0)
+	_missions.spawn = CANS
+	_player.global_position = Vector3(0, 0.1, 0)
+	await wait_physics_frames(5)
+	assert_eq(_get_targets().size(), 2, "A mission comes first")
 
 
 func test_the_rifle_can_be_aimed_in_a_shop_only() -> void:

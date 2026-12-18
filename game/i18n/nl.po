@@ -30,6 +30,7 @@ msgstr ""
 "T - Tanken vanuit het voertuig\n"
 "G - Iets eten\n"
 "Tab - Lijst met missies\n"
+"L - Niveaus\n"
 "Backspace - Missie stoppen\n"
 "V - Camera-afstand\n"
 "F1 - Ga naar een plek\n"
@@ -555,7 +556,7 @@ msgid "PROMPT_SAFE"
 msgstr "E - Kluis"
 
 msgid "PROMPT_BUY_PELLETS"
-msgstr "E - Kogeltjes kopen"
+msgstr "E - Kist openen"
 
 msgid "ITEM_PELLETS"
 msgstr "Kogeltjes"
@@ -661,3 +662,609 @@ msgstr "Schieten"
 
 msgid "SKILL_FISHING"
 msgstr "Vissen"
+
+msgid "SKILLS_TITLE"
+msgstr "Niveaus"
+
+msgid "SKILLS_CLOSE"
+msgstr "Sluiten"
+
+msgid "SKILLS_LEVEL"
+msgstr "Niveau %d"
+
+msgid "SKILLS_LEVEL_UP"
+msgstr "%s niveau %d"
+
+msgid "SKILLS_XP"
+msgstr "%d van %d ervaring naar niveau %d"
+
+msgid "SKILLS_MAX"
+msgstr "Hoogste niveau bereikt"
+
+msgid "SKILLS_NEXT"
+msgstr "Niveau %d geeft: %s"
+
+msgid "SKILLS_SPECIAL"
+msgstr "Niveau %d: %s"
+
+msgid "SKILLS_REACHED"
+msgstr "(behaald)"
+
+msgid "SKILL_FITNESS_HINT"
+msgstr "Train in een sportschool."
+
+msgid "SKILL_FITNESS_PERK"
+msgstr "Je energie gaat minder snel op."
+
+msgid "SKILL_SHOOTING_HINT"
+msgstr "Raak blikjes en ratten met de luchtbuks. Een ver schot telt zwaarder. Oefenen kan op de blikjes bij Roy."
+
+msgid "SKILL_SHOOTING_PERK"
+msgstr "Je richt rustiger en herlaadt sneller."
+
+msgid "SKILL_SHOOTING_PERK_5"
+msgstr "Roy verkoopt je een richtkijker voor de luchtbuks."
+
+msgid "SKILL_FISHING_HINT"
+msgstr "Vang vis met de hengel."
+
+msgid "SKILL_FISHING_PERK"
+msgstr "Je krijgt sneller beet en vangt grotere vissen."
+
+msgid "SKILL_FISHING_PERK_5"
+msgstr "Met een voorn als aas vang je snoek."
+
+msgid "ITEM_SCOPE"
+msgstr "Richtkijker"
+
+msgid "CRATE_TITLE"
+msgstr "Kist van Roy"
+
+msgid "CRATE_HELP"
+msgstr "Kies wat je wilt kopen."
+
+msgid "CRATE_CLOSE"
+msgstr "Sluiten"
+
+msgid "CRATE_PELLETS"
+msgstr "Blikje met %d kogeltjes   %s   (je hebt er %d)"
+
+msgid "CRATE_SCOPE"
+msgstr "Richtkijker voor de luchtbuks   %s"
+
+msgid "CRATE_SCOPE_SOLD"
+msgstr "Richtkijker   Al gekocht"
+
+msgid "CRATE_SCOPE_LOCKED"
+msgstr "Richtkijker   %s"
+
+msgid "SCOPE_LOCKED"
+msgstr "Vanaf schieten niveau %d"
+
+msgid "SCOPE_SOLD"
+msgstr "Je hebt de richtkijker al gekocht."
+
+msgid "SCOPE_TOO_EXPENSIVE"
+msgstr "De richtkijker kost %s. Zoveel heb je niet bij je."
+
+msgid "SCOPE_BOUGHT"
+msgstr "Richtkijker gekocht voor %s. Richt en draai aan het muiswiel om erdoor te kijken."
+
+msgid "SCOPE_HELP"
+msgstr "Muiswiel of Z tijdens het richten: door de richtkijker kijken."
+
+msgid "PROMPT_DIG_WORMS"
+msgstr "E - Wormen steken"
+
+msgid "PROMPT_SELL_FISH"
+msgstr "E - Vis verkopen"
+
+msgid "DIG_FOUND"
+msgstr "%d wormen gevonden."
+
+msgid "DIG_FOUND_ONE"
+msgstr "1 worm gevonden. Het is een begin."
+
+msgid "DIG_EMPTY"
+msgstr "Hier is net gegraven. De wormen zijn even verhuisd."
+
+msgid "DIG_GARDEN_1"
+msgstr "Bewoner: Zeg, dat is mijn gazon! De mol vraagt tenminste niks."
+
+msgid "DIG_GARDEN_2"
+msgstr "Bewoner: Als je toch bezig bent: de heg moet ook nog."
+
+msgid "DIG_GARDEN_3"
+msgstr "Bewoner: Wormen? Uit mijn tuin? Die wonen hier al jaren!"
+
+msgid "DIG_GARDEN_4"
+msgstr "Bewoner: Ik bel niemand. Maar ik kijk wel heel streng."
+
+msgid "FISH_SOLD"
+msgstr "Verkocht: %s kilo vis voor %s."
+
+msgid "FISH_SALE_REASON"
+msgstr "Vis verkocht"
+
+msgid "FISHING_PROMPT"
+msgstr "E - Vissen"
+
+msgid "FISHING_NO_BAIT"
+msgstr "Geen aas bij je. Mais en brood koop je in de supermarkt, wormen steek je met een schep uit het gras."
+
+msgid "FISHING_BAIT_GONE"
+msgstr "Je aas is op. Mais en brood koop je in de supermarkt, wormen steek je uit het gras."
+
+msgid "FISHING_PIKE_LEVEL"
+msgstr "Een voorn als aas is voor snoek, en snoek bijt pas vanaf visniveau %d. Vang eerst wat meer."
+
+msgid "FISHING_MENU_TITLE"
+msgstr "Welk aas?"
+
+msgid "FISHING_MENU_LINE"
+msgstr "%s (%d) - %s"
+
+msgid "FISHING_FOR_WORMS"
+msgstr "voor brasem"
+
+msgid "FISHING_FOR_CORN"
+msgstr "voor karper en voorn"
+
+msgid "FISHING_FOR_BREAD"
+msgstr "voor voorn en karper"
+
+msgid "FISHING_FOR_ROACH"
+msgstr "voor snoek"
+
+msgid "FISHING_BAIT"
+msgstr "Aas: %s (%d)"
+
+msgid "FISHING_HINT_MENU"
+msgstr "W / S - Kiezen     E - Nemen     Rechtermuisknop - Stoppen"
+
+msgid "FISHING_HINT_READY"
+msgstr "Houd E of links ingedrukt om uit te gooien     Rechtermuisknop - Stoppen"
+
+msgid "FISHING_HINT_READY_MORE"
+msgstr "Houd E of links ingedrukt om uit te gooien     Q - Ander aas     Rechtermuisknop - Stoppen"
+
+msgid "FISHING_HINT_CHARGING"
+msgstr "Laat los om uit te gooien"
+
+msgid "FISHING_HINT_WAITING"
+msgstr "Wachten op beet...     E - Binnenhalen"
+
+msgid "FISHING_HINT_BITE"
+msgstr "BEET! Druk op E!"
+
+msgid "FISHING_HINT_REELING"
+msgstr "Houd E ingedrukt om in te halen, laat los als de lijn te strak staat"
+
+msgid "FISHING_CATCH"
+msgstr "%s van %s kilo!"
+
+msgid "FISHING_RECORD"
+msgstr "Nieuw record!"
+
+msgid "FISHING_MISSED"
+msgstr "Te laat! De vis is ervandoor, met je aas."
+
+msgid "FISHING_SNAPPED"
+msgstr "Knap! De lijn stond te strak. Vis weg, aas weg."
+
+msgid "FISHING_ESCAPED"
+msgstr "De lijn hing te slap. De vis heeft zich losgeschud."
+
+msgid "FISHING_JUNK_BOOT"
+msgstr "Een oude schoen. Maat 46, links. De rechter ligt er vast ook nog."
+
+msgid "FISHING_JUNK_BIKE_FRAME"
+msgstr "Een fietsframe vol kroos. Typisch Hoogland: zelfs de sloot heeft een fiets."
+
+msgid "ITEM_FISHING_ROD"
+msgstr "Hengel"
+
+msgid "ITEM_WORMS"
+msgstr "Wormen"
+
+msgid "ITEM_CORN"
+msgstr "Blik mais"
+
+msgid "ITEM_ROACH"
+msgstr "Voorn"
+
+msgid "ITEM_BREAM"
+msgstr "Brasem"
+
+msgid "ITEM_CARP"
+msgstr "Karper"
+
+msgid "ITEM_PIKE"
+msgstr "Snoek"
+
+msgid "ITEM_SPADE"
+msgstr "Schep"
+
+msgid "SHOP_EFFECT_HERE"
+msgstr "drink je hier op"
+
+msgid "BAR_SERVED"
+msgstr "%s: proost!"
+
+msgid "BAR_LINE_2"
+msgstr "'De tweede smaakt altijd beter dan de eerste.'"
+
+msgid "BAR_LINE_4"
+msgstr "'Zal ik er een portie bitterballen bij doen?'"
+
+msgid "BAR_LINE_5"
+msgstr "'Dat verhaal vertel je nu voor de derde keer. Het wordt wel steeds beter.'"
+
+msgid "BAR_LINE_6"
+msgstr "'De kruk staat stil, hoor. Jij bent het.'"
+
+msgid "BAR_LINE_7"
+msgstr "'Nog eentje dan, en dan is het mooi geweest.'"
+
+msgid "BAR_LINE_8"
+msgstr "'Zo. En nu schenk ik voor jou alleen nog water.'"
+
+msgid "BAR_REFUSED"
+msgstr "'Jij hebt genoeg gehad. Een glas water kun je krijgen.'"
+
+msgid "DRUNK_TIPSY"
+msgstr "Je voelt je gezellig. Alles is leuk, zelfs de bierviltjes."
+
+msgid "DRUNK_WOBBLY"
+msgstr "De vloer deint een beetje. Dat ligt vast aan de vloer."
+
+msgid "DRUNK_VERY"
+msgstr "Je ziet alles dubbel. Twee keer zo veel dorp voor hetzelfde geld."
+
+msgid "DRUNK_SOBER"
+msgstr "Je bent weer nuchter. De wereld staat keurig recht."
+
+msgid "DRUNK_DRIVING"
+msgstr "Met een slok op achter het stuur. Als Robert dit maar niet ziet."
+
+msgid "DRUNK_LIGHTS_OUT"
+msgstr "Het wordt donker en heel erg gezellig. Welterusten."
+
+msgid "DRUNK_HEADACHE"
+msgstr "Thuis wakker geworden met een houten kop. Nooit meer. Nou ja, tot vrijdag."
+
+msgid "DRUNK_GLASSES"
+msgstr "%s glazen"
+
+msgid "FOOD_SOBERING"
+msgstr "%s: daar knap je van op."
+
+msgid "FOOD_EATEN_PLAIN"
+msgstr "%s: lekker!"
+
+msgid "GARAGE_PROMPT"
+msgstr "E - Overspuiten (%s)"
+
+msgid "GARAGE_PROMPT_FREE"
+msgstr "E - Zelf overspuiten"
+
+msgid "GARAGE_PRICE"
+msgstr "Overspuiten: %s"
+
+msgid "GARAGE_FREE"
+msgstr "Zelf spuiten: gratis, op eigen risico"
+
+msgid "GARAGE_CLOSE"
+msgstr "Toch maar niet"
+
+msgid "GARAGE_CURRENT"
+msgstr "nu"
+
+msgid "GARAGE_REASON"
+msgstr "Overspuiten"
+
+msgid "GARAGE_DONE"
+msgstr "Strak in de lak. %s staat je goed."
+
+msgid "GARAGE_SAME_COLOR"
+msgstr "Die kleur zit er al op. Dat is zonde van de verf."
+
+msgid "GARAGE_TOO_EXPENSIVE"
+msgstr "Overspuiten kost %s. Zoveel heb je niet bij je."
+
+msgid "GARAGE_WANTED_LOST"
+msgstr "Robert zoekt een %s %s. Jij rijdt in een %s."
+
+msgid "GARAGE_WANTED_LOST_PLAIN"
+msgstr "Robert zoekt nog steeds de oude kleur. Die rijdt hier niet meer rond."
+
+msgid "GARAGE_WANTED_SEEN"
+msgstr "Robert stond erbij te kijken. Mooie kleur, vindt hij ook."
+
+msgid "GARAGE_ROY_SIGN"
+msgstr "Spuithoek van Roy"
+
+msgid "GARAGE_ROY_LOCKED"
+msgstr "De spuithoek van Roy gaat open na nog %d missies"
+
+msgid "GARAGE_ROY_OPEN"
+msgstr "Zelf spuiten, gratis. Afplakken mag, hoeft niet."
+
+msgid "GARAGE_ROY_UNLOCKED"
+msgstr "Roy heeft een spuithoek naast zijn huis. Je mag er zelf je voertuig spuiten, gratis."
+
+msgid "GARAGE_ROY_SHADE"
+msgstr "Net een tintje anders dan op het blik. Dat heet nu een unieke kleur."
+
+msgid "GARAGE_ROY_SELF"
+msgstr "Zelf gedaan, en dat zie je. Van een afstandje is het prachtig."
+
+msgid "GARAGE_ROY_LINE_1"
+msgstr "Roy: Strak hoor. Vooral van een afstand. In de schemer."
+
+msgid "GARAGE_ROY_LINE_2"
+msgstr "Roy: Die druiper hoort erbij. Dat noemen wij in het vak karakter."
+
+msgid "GARAGE_ROY_LINE_3"
+msgstr "Roy: Ik zei nog: eerst afplakken. Nou ja, door de ruiten kijk je nog prima."
+
+msgid "GARAGE_ROY_LINE_4"
+msgstr "Roy: Laat hem een uurtje drogen. Of rij hard, dan gaat het vanzelf."
+
+msgid "GARAGE_KIND_CAR"
+msgstr "auto"
+
+msgid "GARAGE_KIND_TRACTOR"
+msgstr "trekker"
+
+msgid "GARAGE_KIND_SCOOTER"
+msgstr "scooter"
+
+msgid "GARAGE_KIND_BIKE"
+msgstr "fiets"
+
+msgid "GARAGE_COLOR_RED"
+msgstr "Rood"
+
+msgid "GARAGE_COLOR_RED_E"
+msgstr "rode"
+
+msgid "GARAGE_COLOR_ORANGE"
+msgstr "Oranje"
+
+msgid "GARAGE_COLOR_ORANGE_E"
+msgstr "oranje"
+
+msgid "GARAGE_COLOR_YELLOW"
+msgstr "Geel"
+
+msgid "GARAGE_COLOR_YELLOW_E"
+msgstr "gele"
+
+msgid "GARAGE_COLOR_GREEN"
+msgstr "Groen"
+
+msgid "GARAGE_COLOR_GREEN_E"
+msgstr "groene"
+
+msgid "GARAGE_COLOR_TURQUOISE"
+msgstr "Turquoise"
+
+msgid "GARAGE_COLOR_TURQUOISE_E"
+msgstr "turquoise"
+
+msgid "GARAGE_COLOR_BLUE"
+msgstr "Blauw"
+
+msgid "GARAGE_COLOR_BLUE_E"
+msgstr "blauwe"
+
+msgid "GARAGE_COLOR_PURPLE"
+msgstr "Paars"
+
+msgid "GARAGE_COLOR_PURPLE_E"
+msgstr "paarse"
+
+msgid "GARAGE_COLOR_PINK"
+msgstr "Roze"
+
+msgid "GARAGE_COLOR_PINK_E"
+msgstr "roze"
+
+msgid "GARAGE_COLOR_BROWN"
+msgstr "Bruin"
+
+msgid "GARAGE_COLOR_BROWN_E"
+msgstr "bruine"
+
+msgid "GARAGE_COLOR_WHITE"
+msgstr "Wit"
+
+msgid "GARAGE_COLOR_WHITE_E"
+msgstr "witte"
+
+msgid "GARAGE_COLOR_GREY"
+msgstr "Grijs"
+
+msgid "GARAGE_COLOR_GREY_E"
+msgstr "grijze"
+
+msgid "GARAGE_COLOR_BLACK"
+msgstr "Zwart"
+
+msgid "GARAGE_COLOR_BLACK_E"
+msgstr "zwarte"
+
+msgid "PROMPT_TRAIN"
+msgstr "E - Trainen"
+
+msgid "PROMPT_STOP_TRAINING"
+msgstr "E - Stoppen"
+
+msgid "GYM_TREADMILL"
+msgstr "Loopband"
+
+msgid "GYM_BIKE"
+msgstr "Hometrainer"
+
+msgid "GYM_BENCH"
+msgstr "Bankdrukken"
+
+msgid "GYM_BAG"
+msgstr "Bokszak"
+
+msgid "GYM_HELP_TREADMILL"
+msgstr "Tik spatie zodra een stap het groene vak raakt"
+
+msgid "GYM_HELP_BIKE"
+msgstr "Trap om en om met A en D en blijf in het groene vak"
+
+msgid "GYM_HELP_BENCH"
+msgstr "Houd spatie vast en laat los in het groene vak"
+
+msgid "GYM_HELP_BAG"
+msgstr "Sla met A of D naar de kant die oplicht"
+
+msgid "GYM_COUNT_STEPS"
+msgstr "Stappen: %d"
+
+msgid "GYM_COUNT_TURNS"
+msgstr "Trappen: %d"
+
+msgid "GYM_COUNT_REPS"
+msgstr "Herhalingen: %d"
+
+msgid "GYM_COUNT_HITS"
+msgstr "Rake klappen: %d"
+
+msgid "GYM_PERFECT"
+msgstr "Perfect!"
+
+msgid "GYM_GOOD"
+msgstr "Goed"
+
+msgid "GYM_MISS"
+msgstr "Mis"
+
+msgid "GYM_LEFT"
+msgstr "Links (A)"
+
+msgid "GYM_RIGHT"
+msgstr "Rechts (D)"
+
+msgid "GYM_RESULT_DONE"
+msgstr "Training klaar"
+
+msgid "GYM_RESULT_STOPPED"
+msgstr "Gestopt"
+
+msgid "GYM_RESULT_TIRED"
+msgstr "Je bent kapot"
+
+msgid "GYM_RATING_TOP"
+msgstr "Topvorm!"
+
+msgid "GYM_RATING_GOOD"
+msgstr "Lekker gewerkt"
+
+msgid "GYM_RATING_WEAK"
+msgstr "Dat kan beter"
+
+msgid "GYM_GAIN"
+msgstr "+%d conditie - niveau %d"
+
+msgid "GYM_NO_GAIN"
+msgstr "Te kort om er iets aan te hebben"
+
+msgid "GYM_LAST_OF_DAY"
+msgstr "Genoeg voor vandaag."
+
+msgid "GYM_DAY_DONE"
+msgstr "Je spieren zijn op voor vandaag. Kom morgen terug."
+
+msgid "GYM_TOO_TIRED"
+msgstr "Je bent te moe om te trainen. Rust eerst even uit."
+
+msgid "GYM_LEVEL_UP"
+msgstr "Conditie niveau %d"
+
+msgid "PROMPT_ENTER_BIKE"
+msgstr "E - Opstappen"
+
+msgid "PROMPT_BIKE_RETURN"
+msgstr "E - Fiets terugzetten"
+
+msgid "BIKE_RETURNED"
+msgstr "Je fiets staat weer thuis voor de deur."
+
+msgid "BIKE_HINT"
+msgstr "Fiets: Shift om te sprinten, B om te bellen. Trappen kost energie."
+
+msgid "BIKE_BROKE_MUDGUARD"
+msgstr "Rammel rammel. Je spatbord zit los."
+
+msgid "BIKE_BROKE_WHEEL"
+msgstr "Slag in je voorwiel. De fiets trekt scheef en is trager."
+
+msgid "BIKE_BROKE_TYRE"
+msgstr "Pssss... Lekke band. Dat wordt zwaar trappen."
+
+msgid "BIKE_BROKE_CHAIN"
+msgstr "Krak! Je ketting ligt eraf. Trappen helpt niet meer."
+
+msgid "BIKE_REPAIR_HINT"
+msgstr "Willem op het Zuivelhof maakt hem."
+
+msgid "BIKE_REPAIR_HINT_OWN"
+msgstr "Thuis maak je hem zelf."
+
+msgid "PROMPT_BIKE_REPAIR"
+msgstr "E - Fiets laten maken (%d euro)"
+
+msgid "PROMPT_BIKE_REPAIR_FETCH"
+msgstr "E - Fiets laten ophalen en maken (%d euro)"
+
+msgid "PROMPT_BIKE_REPAIR_OWN"
+msgstr "E - Fiets zelf maken"
+
+msgid "BIKE_REPAIR_NO_MONEY"
+msgstr "Willem: \"Dat wordt %d euro. Kom maar terug als je het hebt, ik loop niet weg.\""
+
+msgid "BIKE_REPAIR_START"
+msgstr "Willem zet je fiets op de standaard en gaat aan de slag."
+
+msgid "BIKE_REPAIR_FETCHING"
+msgstr "Willem haalt je fiets op en gaat aan de slag."
+
+msgid "BIKE_REPAIR_OWN_START"
+msgstr "Je pakt je gereedschap erbij."
+
+msgid "BIKE_REPAIR_OWN_DONE"
+msgstr "Je draait hem zelf weer recht. Kost niks, behalve vieze handen."
+
+msgid "BIKE_REPAIR_SIGN"
+msgstr "Fietsenhoek Willem"
+
+msgid "BIKE_WILLEM_1"
+msgstr "Willem: \"Zo, hij rijdt weer. Stoepranden zijn om naar te kijken, niet om tegenaan te rijden.\""
+
+msgid "BIKE_WILLEM_2"
+msgstr "Willem: \"Klaar! De bel doet het ook nog. Gebruik hem eens, dan hoef ik minder te repareren.\""
+
+msgid "BIKE_WILLEM_3"
+msgstr "Willem: \"Hij is weer als nieuw. Nou ja, als tweedehands nieuw.\""
+
+msgid "BIKE_WILLEM_4"
+msgstr "Willem: \"Gemaakt. Wat doe jij toch met die fiets, crossen door het weiland?\""
+
+msgid "BIKE_WILLEM_5"
+msgstr "Willem: \"Zo goed als nieuw. Volgende keer gewoon remmen voor de bocht.\""
+
+msgid "BIKE_WILLEM_6"
+msgstr "Willem: \"Klaar. Als jij zo doorgaat kan ik er een tweede fietsenhoek bij nemen.\""
+
+msgid "BIKE_WILLEM_7"
+msgstr "Willem: \"Hij loopt weer als een zonnetje. De ketting heb ik gesmeerd, van het huis.\""
+
+msgid "BIKE_WILLEM_8"
+msgstr "Willem: \"Zo. En nu rechtuit fietsen, dat scheelt mij een hoop werk.\""

@@ -22,6 +22,7 @@ Ground, shaded from world position, no uv: `asphalt, klinker, concrete, gravel, 
 meadow, farmland, forest_floor, garden, shrub_floor, sand, turf, ballast, dirt, curb`.
 Flat colors: `marking_white, marking_red, rail, metal, wood, hedge, brick_wall`.
 - `water`: surface at y -0.45, no collision.
+- Buildings with their own look add 1024 * style to uv2.x of `facade`: material 0 brick, 1 plaster, 2 wood, 3 panels, plus 4 for dark frames, plus 8 or 16 for a shop front with a dark or light sign band. `roof_tile`: uv2.x = 1 is thatch.
 - `facade`: uv = (meters along the wall, height), uv2 = (wall width, eave height), color rgb = brick color,
   alpha = kind: 0.0 no windows, 0.5 industrial, 1.0 house or flat. Windows and doors are drawn by the shader.
 - `roof_tile`: uv = (meters along the ridge, meters up the slope), color = tile color. `roof_flat`: color only.

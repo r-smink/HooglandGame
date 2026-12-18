@@ -2,6 +2,7 @@
 	"supermarket": {
 		"goods": [
 			{"item": "bread", "name": "Brood", "price": 2.8, "health": 15, "stamina": 15},
+			{"item": "corn", "name": "Blik mais", "price": 0.8, "health": 0, "stamina": 0},
 			{"item": "cheese", "name": "Kaas", "price": 6.0, "health": 20, "stamina": 10},
 			{"item": "coffee", "name": "Koffie", "price": 2.5, "health": 5, "stamina": 35},
 			{"item": "sausage_roll", "name": "Worstenbroodje", "price": 3.5, "health": 20, "stamina": 20},

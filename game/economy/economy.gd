@@ -35,6 +35,7 @@ func _ready() -> void:
 	save_game.load_state()
 	_kiosk.interacted.connect(_on_shop_used.bind(_kiosk))
 	counters.used.connect(_on_counter_used)
+	EventBus.game_event.connect(_on_game_event)
 	EventBus.player_entered_vehicle.connect(_on_player_entered)
 	for vehicle in vehicles:
 		vehicle.fuel_changed.connect(_warn_about_fuel.bind(vehicle))
@@ -80,21 +81,41 @@ func eat() -> bool:
 	if player != null and _get_gain(food) <= 0.0:
 		EventBus.message_requested.emit(tr("FOOD_FULL"))
 		return false
+	var is_sobering := Drunk.get_glasses() > 0.0 and Drunk.get_sobering(food) > 0.0
 	GameState.take_item(food)
 	if PriceList.is_old_food(food):
 		_food_seconds = PriceList.get_food_seconds()
 		if player != null:
 			player.feed()
 		EventBus.message_requested.emit(tr("FOOD_EATEN") % Shop.get_item_name(food))
-		return true
-	var good := PriceList.get_good(food)
-	if player != null:
-		player.health.heal(float(good["health"]))
-		var stamina := player.stamina
-		stamina.current = minf(stamina.current + float(good["stamina"]), stamina.capacity)
-		stamina.is_exhausted = stamina.is_exhausted and stamina.get_ratio() < stamina.restart_ratio
-	EventBus.message_requested.emit(tr("FOOD_EATEN_EFFECT") % [Shop.get_item_name(food), Shop.get_effect_text(food)])
+	else:
+		_apply_good(food)
+		var effect := Shop.get_effect_text(food)
+		if is_sobering:
+			EventBus.message_requested.emit(tr("FOOD_SOBERING") % Shop.get_item_name(food))
+		elif effect.is_empty():
+			EventBus.message_requested.emit(tr("FOOD_EATEN_PLAIN") % Shop.get_item_name(food))
+		else:
+			EventBus.message_requested.emit(tr("FOOD_EATEN_EFFECT") % [Shop.get_item_name(food), effect])
+	EventBus.game_event.emit(&"ate", {"item": food})
 	return true
+
+
+## Gives the player the health and stamina of a good.
+func _apply_good(item: StringName) -> void:
+	if player == null:
+		return
+	var good := PriceList.get_good(item)
+	player.health.heal(float(good.get("health", 0.0)))
+	var stamina := player.stamina
+	stamina.current = minf(stamina.current + float(good.get("stamina", 0.0)), stamina.capacity)
+	stamina.is_exhausted = stamina.is_exhausted and stamina.get_ratio() < stamina.restart_ratio
+
+
+## A glass at the counter still does what the menu says.
+func _on_game_event(event: StringName, data: Dictionary) -> void:
+	if event == &"drank":
+		_apply_good(StringName(str(data.get("item", ""))))
 
 
 ## The food in the pockets that gives most of what is missing, empty without food. The cheapest wins a draw.
@@ -110,10 +131,14 @@ func choose_food() -> StringName:
 	return best
 
 
-## How much health and stamina a food would really add now.
+## How much health and stamina a food would really add now. Sobering up counts when there is something to sober.
 func _get_gain(food: StringName) -> float:
 	if player == null or food.is_empty():
 		return 0.0
+	return _get_body_gain(food) + minf(Drunk.get_sobering(food), Drunk.get_glasses()) * Drunk.DATA.sober_weight
+
+
+func _get_body_gain(food: StringName) -> float:
 	var health_room := player.health.capacity - player.health.current
 	var stamina_room := player.stamina.capacity - player.stamina.current
 	if health_room < player.health.capacity * (1.0 - FULL_RATIO):

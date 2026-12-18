@@ -1,0 +1,25 @@
+{
+	"noot": {
+		"door": "door_noot", "yaw": -61.6, "wall": 1.2, "sign": "Cafe de Noot", "color": "2f4a36", "shop": true,
+		"plan": "res://homes/shops/noot_plan.gd", "till": 110, "apron": "7a2e2e",
+		"texts": {"toilet": "WC", "regulars": "Stamtafel", "darts": "501"},
+		"spots": {
+			"entrance": [0, 0, -1.3, 0], "counter": [-2.0, 0, -5.9, 0], "cashier": [-2.0, 0, -8.25, 180],
+			"table": [-2.9, 0, -1.5, 90], "pool": [2.0, 0, -4.4, -90], "darts": [3.4, 0, -7.7, -90],
+			"toilet": [4.6, 0, -9.0, 0]
+		},
+		"goods": [
+			{"item": "beer", "name": "Biertje", "group": "Tap", "price": 2.9, "health": 0, "stamina": 0, "alcohol": 1.0},
+			{"item": "special_beer", "name": "Speciaalbier", "group": "Tap", "price": 4.5, "health": 0, "stamina": 0, "alcohol": 1.6},
+			{"item": "jenever", "name": "Jonge jenever", "group": "Borrel", "price": 2.8, "health": 0, "stamina": 0, "alcohol": 1.5},
+			{"item": "wine", "name": "Wijntje", "group": "Borrel", "price": 4.2, "health": 0, "stamina": 0, "alcohol": 1.2},
+			{"item": "cola", "name": "Cola", "group": "Fris en koffie", "price": 2.6, "health": 5, "stamina": 25},
+			{"item": "sparkling_water", "name": "Bronwater", "group": "Fris en koffie", "price": 2.4, "health": 5, "stamina": 15},
+			{"item": "coffee", "name": "Koffie", "group": "Fris en koffie", "price": 2.4, "health": 5, "stamina": 30},
+			{"item": "bitterballen", "name": "Bitterballen", "group": "Hapjes", "price": 6.5, "health": 25, "stamina": 20},
+			{"item": "cheese_cubes", "name": "Portie kaas", "group": "Hapjes", "price": 5.5, "health": 18, "stamina": 12},
+			{"item": "boiled_egg", "name": "Gekookt eitje", "group": "Hapjes", "price": 1.0, "health": 8, "stamina": 6},
+			{"item": "peanuts", "name": "Bakje nootjes", "group": "Hapjes", "price": 2.0, "health": 6, "stamina": 8}
+		]
+	}
+}

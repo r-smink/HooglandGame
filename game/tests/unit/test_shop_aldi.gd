@@ -72,7 +72,7 @@ func test_goods_keep_the_old_prices_and_add_cheap_food() -> void:
 			assert_true(good.has(field), "%s has %s" % [good.get("item", "?"), field])
 		assert_false(prices.has(good["item"]), "%s is listed once" % good["item"])
 		prices[good["item"]] = float(good["price"])
-		if good["item"] not in OLD_GOODS:
+		if good["item"] not in OLD_GOODS and good["item"] != "corn":
 			assert_lt(float(good["price"]), 2.5, good["item"])
 			assert_gt(float(good["health"]) + float(good["stamina"]), 0.0, good["item"])
 			cheap_food += 1

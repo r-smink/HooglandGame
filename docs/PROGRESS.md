@@ -65,6 +65,18 @@ Not measured on a free machine.
 
 Not tested by a person: the siren and all other sounds, an arrest on the scooter, a robbery followed by a chase, races.
 
+## Going out, sport and fishing, version 0.5.0: built, waits for the user's test (2026-12-18)
+- Two gyms with four training games and a fitness level that makes stamina last longer.
+- Three bars with alcohol: blurred and swaying screen, wobbly walking, drifting steering, lights out at 9 glasses.
+- Kebab and a turning spit at 't Toetje, cafetaria De Hamse, restaurant Happy Garden up a stair.
+- Fishing at every water with bait rules and a fishing level; a repeatable carp mission; a spade mission; digging worms; fish sale.
+- Levels screen (L), shooting level, scope at Roy's from level 5.
+- Respray at two car garages and, after half of all missions, free at Roy's. Unseen it ends the wanted level.
+- A bike at home that breaks in steps; Willem repairs it.
+- 118 buildings have a look taken from street photos (Zevenhuizerstraat 74, Hamseweg 26, Sportlaan 5, Kerklaan 5, De Bik 8).
+- The hero choice shows the nickname first with the name small below.
+- Not played by hand: all of the above. No sound in the gyms and for drinking. Boone's arms hang while digging.
+
 ## Next
 Feedback from the user on the map, then finish M3.
 

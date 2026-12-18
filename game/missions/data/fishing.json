@@ -1,0 +1,155 @@
+{
+	"missions": [
+		{
+			"id": "fishing_01",
+			"chain": "fishing",
+			"order": 1,
+			"title": "Vers van de plas",
+			"summary": "De eigenaar van Happy Garden wil verse karper op de kaart. Hij heeft een hengel over en jij hebt tijd.",
+			"requires": ["story_02"],
+			"requires_flags": [],
+			"repeat": true,
+			"start": {"person": "happy_garden_owner"},
+			"first_reward": {"euros": 60, "flags": ["fishing"]},
+			"reward": {"euros": 15, "euros_per": {"kilos": 5.0}},
+			"intro": [
+				{"who": "happy_garden_owner", "text": "Goedendag. Jij ziet eruit als iemand die een uur naar water kan kijken zonder zich te vervelen."},
+				{"who": "boone", "text": "Ik kijk elke dag naar koeien. Dat is ongeveer hetzelfde, maar dan droger."},
+				{"who": "happy_garden_owner", "text": "Dan heb ik werk voor je. Ik wil karper op de kaart. Vers, van hier. Mijn leverancier komt alleen op donderdag, en dat proef je op woensdag."},
+				{"who": "boone", "text": "Je hebt daar een heel aquarium vol vis staan."},
+				{"who": "happy_garden_owner", "text": "Dat is personeel. Die blijven."},
+				{"who": "boone", "text": "Goed. Maar ik heb geen hengel."},
+				{"who": "happy_garden_owner", "text": "Nu wel. Deze stond in de weg. Een blik mais krijg je erbij: karper is dol op mais. Daarin verschillen wij niet veel."},
+				{"who": "happy_garden_owner", "text": "De plas bij De Koop, aan de rand van het gras. Twee karpers. Is de mais op, dan heeft de supermarkt meer."}
+			],
+			"steps": [
+				{
+					"type": "goto",
+					"text": "Ga met de hengel naar de plas bij De Koop",
+					"at": [-268.6, 1060.4],
+					"radius": 8,
+					"vehicle": "any",
+					"gift": {"fishing_rod": 1, "corn": 12}
+				},
+				{
+					"type": "event",
+					"text": "Vang karpers met mais als aas",
+					"event": "fish_caught",
+					"match": {"fish": "carp"},
+					"count": 2,
+					"at": [-268.6, 1060.4],
+					"radius": 8,
+					"lines": [
+						{"who": "boone", "text": "Stil water, een hengel en niemand die iets van me wil. Als dit werk is, heb ik me jaren vergist."}
+					]
+				},
+				{
+					"type": "talk",
+					"text": "Breng de twee karpers naar de eigenaar van Happy Garden",
+					"person": "happy_garden_owner",
+					"take": {"carp": 2},
+					"lines": [
+						{"who": "boone", "text": "Twee karpers. Ze keken niet blij, maar ze zijn vers."},
+						{"who": "happy_garden_owner", "text": "Blij hoeft niet. Vers wel. Mooi formaat, nette vis."},
+						{"who": "boone", "text": "De hengel zet ik wel weer terug."},
+						{"who": "happy_garden_owner", "text": "Die houd je. Een hengel in de kast vangt niets, en de kast heb ik nodig."}
+					]
+				}
+			],
+			"outro": [
+				{"who": "happy_garden_owner", "text": "Zestig euro, zoals afgesproken. We hadden niets afgesproken, maar dit is wat ik afgesproken zou hebben."},
+				{"who": "boone", "text": "Daar valt mee te leven."},
+				{"who": "happy_garden_owner", "text": "Kom gerust vaker. Karper bestel ik elke dag opnieuw, en andere vis koop ik per kilo. Snoek het liefst: daar betalen gasten voor, en niemand weet waarom."}
+			],
+			"again": {
+				"summary": "De eigenaar van Happy Garden wil weer karper: drie stuks, betaald per kilo.",
+				"intro": [
+					{"who": "happy_garden_owner", "text": "Daar is mijn visser. De karper is op. Goed nieuws voor mij, slecht nieuws voor de karper."},
+					{"who": "boone", "text": "Hoeveel deze keer?"},
+					{"who": "happy_garden_owner", "text": "Drie. Ik betaal per kilo, dus neem gerust de dikke. Aas regel je zelf: de supermarkt heeft mais en brood."}
+				],
+				"steps": [
+					{
+						"type": "event",
+						"text": "Vang karpers met mais of brood als aas",
+						"event": "fish_caught",
+						"match": {"fish": "carp"},
+						"count": 3,
+						"tally": "kilos",
+						"at": [-268.6, 1060.4],
+						"radius": 8
+					},
+					{
+						"type": "talk",
+						"text": "Breng de drie karpers naar de eigenaar van Happy Garden",
+						"person": "happy_garden_owner",
+						"take": {"carp": 3},
+						"lines": [
+							{"who": "boone", "text": "Drie karpers. Samen een flinke tas vol."},
+							{"who": "happy_garden_owner", "text": "Ik weeg, jij kijkt mee. Zo blijven we vrienden."}
+						]
+					}
+				],
+				"outro": [
+					{"who": "happy_garden_owner", "text": "Klopt tot op de gram. Tot morgen, als de karper meewerkt."},
+					{"who": "boone", "text": "De karper werkt nooit mee. Daarom heet het vissen en geen ophalen."}
+				]
+			}
+		},
+		{
+			"id": "fishing_02",
+			"chain": "fishing",
+			"order": 2,
+			"title": "Schop erin",
+			"summary": "Op de volkstuin aan de Schothorsterlaan zit tuinder Bertus met een composthoop die om moet en een rug die nee zegt.",
+			"requires": ["fishing_01"],
+			"requires_flags": [],
+			"start": {"at": [559, 866], "who": "Tuinder Bertus"},
+			"reward": {"euros": 40, "items": {"spade": 1}},
+			"intro": [
+				{"who": "Tuinder Bertus", "text": "Hé, jij daar! Heb jij een rug? Een werkende, bedoel ik."},
+				{"who": "boone", "text": "Tot nu toe wel. Hoezo?"},
+				{"who": "Tuinder Bertus", "text": "De mijne is ermee gestopt, midden in de composthoop. Die moet om voor het gaat regenen. En het gaat hier altijd regenen."},
+				{"who": "boone", "text": "Geef die schop maar, dan doe ik het even."},
+				{"who": "Tuinder Bertus", "text": "Dat is het tweede probleem. De schop staat bij de sloot. Ik wilde er een kikker mee opzij zetten. De kikker wilde niet, en toen wilde mijn rug ook niet meer."},
+				{"who": "Tuinder Bertus", "text": "Loop door naar het water, daar staat hij. Rechtop, in tegenstelling tot zijn eigenaar."}
+			],
+			"steps": [
+				{
+					"type": "collect",
+					"text": "Haal de schop van Bertus bij de sloot",
+					"item": "spade",
+					"at": [503.5, 834],
+					"label": "Schop"
+				},
+				{
+					"type": "work",
+					"text": "Zet de composthoop om (hou E ingedrukt)",
+					"at": [563, 852],
+					"seconds": 10,
+					"label": "Compost omzetten",
+					"radius": 3,
+					"lines": [
+						{"who": "boone", "text": "Gevonden. De kikker zat ernaast en keek alsof de schop van hem was."}
+					]
+				},
+				{
+					"type": "goto",
+					"text": "Ga terug naar Bertus",
+					"at": [559, 866],
+					"radius": 4,
+					"lines": [
+						{"who": "boone", "text": "Zo. Wat onder lag, ligt nu boven. En ik ruik naar iets waar ik de naam niet van wil weten."}
+					]
+				}
+			],
+			"outro": [
+				{"who": "Tuinder Bertus", "text": "Prachtig omgezet. Daar groeien straks courgettes op waar de buren bang van worden."},
+				{"who": "boone", "text": "Hier is je schop terug."},
+				{"who": "Tuinder Bertus", "text": "Hou hem maar, ik heb er thuis nog drie. En hier, veertig euro voor de moeite."},
+				{"who": "Tuinder Bertus", "text": "Tip van een oude tuinder: steek hem eens in een nat grasveld. De wormen komen vanzelf kijken, en brasem is er gek op."},
+				{"who": "boone", "text": "Wormen steken. Mijn dag wordt steeds mooier."}
+			]
+		}
+	]
+}

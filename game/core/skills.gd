@@ -2,6 +2,8 @@ class_name Skills
 extends RefCounted
 ## Levels of the activities: fitness, shooting and fishing. Experience is kept in GameState.extra["skills"].
 ## Level 1 is the start. Level n needs step * n * (n - 1) / 2 experience, see core/data/skills.json.
+## That file also says what a level gives: "perk" is a line for every level, "perks" a line for one level,
+## "unlocks" the level from which something is allowed, and "hint" how the experience is earned.
 
 const FILE: String = "res://core/data/skills.json"
 const KEY: String = "skills"
@@ -72,6 +74,54 @@ static func add_xp(skill: StringName, amount: float) -> bool:
 	if level != before:
 		EventBus.skill_changed.emit(skill, level)
 	return level != before
+
+
+## Translation key of how the experience is earned, or "".
+static func get_hint_key(skill: StringName) -> String:
+	return str(_get_skill(skill).get("hint", ""))
+
+
+## Translation key of what every new level gives, or "".
+static func get_perk_key(skill: StringName) -> String:
+	return str(_get_skill(skill).get("perk", ""))
+
+
+## Translation key of what only this level gives, or "".
+static func get_level_perk_key(skill: StringName, level: int) -> String:
+	return str((_get_skill(skill).get("perks", {}) as Dictionary).get(str(level), ""))
+
+
+## The levels that give something of their own, lowest first.
+static func get_perk_levels(skill: StringName) -> Array[int]:
+	var result: Array[int] = []
+	for level: String in _get_skill(skill).get("perks", {}):
+		result.append(int(level))
+	result.sort()
+	return result
+
+
+## Translation keys of everything that reaching a level gives. Empty for level 1 and above the highest.
+static func get_perk_keys(skill: StringName, level: int) -> PackedStringArray:
+	var result := PackedStringArray()
+	if level < 2 or level > get_max_level():
+		return result
+	for key: String in [get_perk_key(skill), get_level_perk_key(skill, level)]:
+		if not key.is_empty():
+			result.append(key)
+	return result
+
+
+## The level from which something is allowed, for example &"scope" of shooting. 1 when nothing is said about it.
+static func get_unlock_level(skill: StringName, unlock: StringName) -> int:
+	return int((_get_skill(skill).get("unlocks", {}) as Dictionary).get(String(unlock), 1))
+
+
+static func is_unlocked(skill: StringName, unlock: StringName) -> bool:
+	return get_level(skill) >= get_unlock_level(skill, unlock)
+
+
+static func _get_skill(skill: StringName) -> Dictionary:
+	return _get_skills().get(String(skill), {})
 
 
 static func _get_skills() -> Dictionary:

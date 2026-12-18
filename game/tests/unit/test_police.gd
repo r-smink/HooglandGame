@@ -270,3 +270,38 @@ class Witnesses extends Node:
 	func has_witness(_at: Vector3, distance: float) -> bool:
 		asked_distance = distance
 		return sees
+
+
+func test_respray_shakes_robert_off_when_he_does_not_watch() -> void:
+	var car: RaycastVehicle = preload("res://vehicles/hatchback.tscn").instantiate()
+	car.position = Vector3(4, 0.5, 0)
+	car.freeze = true
+	add_child_autofree(car)
+	assert_false(_police.respray(car), "Nobody is looking for anything")
+	EventBus.crime_committed.emit(&"robbery", Vector3.ZERO)
+	assert_eq(_police.get_level(), 2)
+	assert_false(_police.is_watching(), "Robert is not on the road in this test")
+	assert_true(_police.respray(car))
+	assert_eq(_police.get_level(), 0)
+	assert_eq(_levels, [2, 0] as Array[int])
+
+
+func test_respray_in_front_of_robert_changes_nothing() -> void:
+	var car: RaycastVehicle = preload("res://vehicles/hatchback.tscn").instantiate()
+	car.position = Vector3(4, 0.5, 0)
+	car.freeze = true
+	add_child_autofree(car)
+	EventBus.crime_committed.emit(&"robbery", Vector3.ZERO)
+	_police._sees = true
+	assert_true(_police.is_watching())
+	assert_false(_police.respray(car))
+	assert_eq(_police.get_level(), 2)
+	assert_eq(_police._known_vehicle, car, "He follows the car in its new colour")
+	# He looked away, but only just.
+	_police._sees = false
+	_police._since_seen = Police.RESPRAY_MEMORY - 1.0
+	assert_false(_police.respray(car))
+	_police._since_seen = Police.RESPRAY_MEMORY + 0.1
+	assert_true(_police.respray(car))
+	assert_eq(_police.get_level(), 0)
+	assert_false(_police.is_watching(), "Nothing left to watch")

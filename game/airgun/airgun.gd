@@ -3,9 +3,15 @@ extends Node3D
 ## The air rifle of the player, for rats and tin cans only. Hold "aim", press "attack", and "switch_weapon" puts it
 ## away. Shots near people, vehicles or farm animals are blocked. Also shows the targets of the missions.
 ## The player owns it after the rats mission, before that it is only lent by a mission. Every shot takes a pellet.
+## Hits give shooting experience: a higher level sways less and reloads faster. From the level in skills.json
+## the crate of the seller also has a scope, used with the mouse wheel or the "scope" action while aiming.
 
 const ITEM: StringName = &"air_rifle"
 const PELLETS: StringName = &"pellets"
+const SCOPE: StringName = &"scope"
+## Set when the scope was bought, it is sold once. The scope itself is an item and may lie in a safe.
+const SCOPE_FLAG: StringName = &"scope_bought"
+const SCOPE_ACTION: StringName = &"scope"
 ## Finishing this mission makes the rifle the player's own.
 const UNLOCK_MISSION: StringName = &"rats_01"
 ## The crate at the home of this person sells the pellets.
@@ -21,6 +27,8 @@ const AIM_POSE_SPEED: float = 14.0
 const TURN_SPEED: float = 22.0
 const TRACER_SECONDS: float = 0.07
 const EMPTY_COLOR := Color(1.0, 0.4, 0.3)
+
+enum ScopeOffer { LOCKED, FOR_SALE, SOLD }
 
 
 ## Result of looking along the line of fire.
@@ -58,6 +66,13 @@ var _has_hinted: bool = false
 var _has_missed_rifle: bool = false
 var _aimed_at: Object = null
 var _aim_point: Vector3 = Vector3.INF
+var _wants_scope: bool = false
+var _has_shown_scope: bool = false
+var _sway_time: float = 0.0
+## How far the line of fire is off the middle of the view, to the right and up, in radians.
+var _sway: Vector2 = Vector2.ZERO
+var _is_practice: bool = false
+var _practice: Dictionary = {}
 
 @onready var _rifle: MeshInstance3D = %Rifle
 @onready var _targets: AirgunTargets = %Targets
@@ -69,6 +84,7 @@ var _aim_point: Vector3 = Vector3.INF
 @onready var _click: AudioStreamPlayer = %Click
 @onready var _pellets: Label = %Pellets
 @onready var _pellets_aim: Label = %PelletsAim
+@onready var _crate: CrateMenu = %CrateMenu
 
 
 func _ready() -> void:
@@ -78,6 +94,8 @@ func _ready() -> void:
 	process_physics_priority = 10
 	_targets.settings = settings
 	_targets.player = player
+	_crate.gun = self
+	_add_scope_action()
 	_rifle.hide()
 	_tracer.hide()
 	_crosshair.hide()
@@ -122,6 +140,24 @@ func get_aim_point() -> Vector3:
 	return _aim_point if _is_aiming else Vector3.INF
 
 
+func get_level() -> int:
+	return Skills.get_level(Skills.SHOOTING)
+
+
+## True when the player carries the scope. One that lies in a safe does nothing.
+func has_scope() -> bool:
+	return GameState.count_item(SCOPE) > 0.0
+
+
+## True while the player looks through the scope.
+func is_scoped() -> bool:
+	return _is_aiming and _wants_scope and has_scope()
+
+
+func get_crate() -> CrateMenu:
+	return _crate
+
+
 func select(is_on: bool) -> void:
 	_is_selected = is_on and has_rifle()
 
@@ -131,7 +167,7 @@ func buy_pellets() -> bool:
 	if not GameState.is_finished(UNLOCK_MISSION):
 		EventBus.message_requested.emit(tr("PELLETS_NOT_YET"))
 		return false
-	var price := settings.tin_price_at_home if Cast.get_hero() == SELLER else settings.tin_price
+	var price := get_tin_price()
 	if not GameState.pay(price, tr("ITEM_PELLETS")):
 		EventBus.message_requested.emit(tr("PELLETS_TOO_EXPENSIVE") % DutchFormat.euros(price))
 		return false
@@ -141,13 +177,56 @@ func buy_pellets() -> bool:
 	return true
 
 
+## Somebody who lives at the crate pays less.
+func get_tin_price() -> float:
+	return settings.tin_price_at_home if Cast.get_hero() == SELLER else settings.tin_price
+
+
+func get_scope_price() -> float:
+	return settings.scope_price_at_home if Cast.get_hero() == SELLER else settings.scope_price
+
+
+func get_scope_offer() -> ScopeOffer:
+	if GameState.has_flag(SCOPE_FLAG):
+		return ScopeOffer.SOLD
+	return ScopeOffer.FOR_SALE if Skills.is_unlocked(Skills.SHOOTING, SCOPE) else ScopeOffer.LOCKED
+
+
+## The scope from the crate, sold once and only to a good shot.
+func buy_scope() -> bool:
+	var price := get_scope_price()
+	var offer := get_scope_offer()
+	if offer == ScopeOffer.LOCKED:
+		EventBus.message_requested.emit(tr("SCOPE_LOCKED") % Skills.get_unlock_level(Skills.SHOOTING, SCOPE))
+	elif offer == ScopeOffer.SOLD:
+		EventBus.message_requested.emit(tr("SCOPE_SOLD"))
+	elif not GameState.pay(price, tr("ITEM_SCOPE")):
+		EventBus.message_requested.emit(tr("SCOPE_TOO_EXPENSIVE") % DutchFormat.euros(price))
+	else:
+		GameState.set_flag(SCOPE_FLAG)
+		GameState.add_item(SCOPE)
+		EventBus.game_event.emit(&"bought", {"item": SCOPE, "count": 1, "euros": price})
+		EventBus.message_requested.emit(tr("SCOPE_BOUGHT") % DutchFormat.euros(price))
+		return true
+	return false
+
+
+## The menu of the crate at the home of the seller. Returns false while the crate is still closed.
+func open_crate() -> bool:
+	if not GameState.is_finished(UNLOCK_MISSION):
+		EventBus.message_requested.emit(tr("PELLETS_NOT_YET"))
+		return false
+	_crate.open()
+	return true
+
+
 func _is_allowed_here() -> bool:
 	return player.global_position.y < INDOOR_HEIGHT or (homes != null and homes.is_in_shop())
 
 
 func _on_game_event(event: StringName, _data: Dictionary) -> void:
 	if event == &"pellets_requested":
-		buy_pellets()
+		open_crate()
 
 
 func _on_inventory_changed(item: StringName, count: float) -> void:
@@ -168,6 +247,28 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif not _has_hinted:
 			_has_hinted = true
 			EventBus.message_requested.emit(tr("AIRGUN_AIM_FIRST"))
+	elif _is_aiming and has_scope():
+		var button := event as InputEventMouseButton
+		if event.is_action_pressed(SCOPE_ACTION):
+			_wants_scope = not _wants_scope
+		elif button != null and button.pressed and button.button_index == MOUSE_BUTTON_WHEEL_UP:
+			_wants_scope = true
+		elif button != null and button.pressed and button.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			_wants_scope = false
+
+
+## Until core/input_settings.gd knows the action.
+func _add_scope_action() -> void:
+	if InputMap.has_action(SCOPE_ACTION):
+		return
+	InputMap.add_action(SCOPE_ACTION)
+	var key := InputEventKey.new()
+	key.physical_keycode = KEY_Z
+	InputMap.action_add_event(SCOPE_ACTION, key)
+	var pad := InputEventJoypadButton.new()
+	pad.device = -1
+	pad.button_index = JOY_BUTTON_DPAD_UP
+	InputMap.action_add_event(SCOPE_ACTION, pad)
 
 
 func _may_use() -> bool:
@@ -202,6 +303,7 @@ func _physics_process(delta: float) -> void:
 	if _is_aiming:
 		if player.camera != null:
 			visual.rotation.y = lerp_angle(visual.rotation.y, player.camera.yaw, 1.0 - exp(-TURN_SPEED * delta))
+		_update_sway(delta)
 		shot = _look_along()
 		_aimed_at = shot.collider
 		_aim_point = shot.point
@@ -213,16 +315,35 @@ func _physics_process(delta: float) -> void:
 		_rifle.reset_physics_interpolation()
 	if shot == null:
 		return
-	_crosshair.show_state(shot.is_blocked, shot.target != null, 1.0 - _reload / settings.reload_seconds)
+	_crosshair.show_state(shot.is_blocked, shot.target != null, 1.0 - _reload / settings.get_reload_seconds(get_level()))
+	_crosshair.show_view(_get_sway_on_screen(), is_scoped())
 	if _wants_shot:
 		_wants_shot = false
 		_fire(shot)
 
 
+## The hands are never quite still. A better shot and a scope make the drift smaller.
+func _update_sway(delta: float) -> void:
+	_sway_time += delta * settings.sway_speed * TAU
+	var reach := deg_to_rad(settings.get_sway_degrees(get_level(), is_scoped()))
+	_sway = Vector2(sin(_sway_time), 0.6 * sin(_sway_time * 1.7 + 1.3)) * reach if player.camera != null else Vector2.ZERO
+
+
+## The same drift in pixels from the middle of the screen.
+func _get_sway_on_screen() -> Vector2:
+	if player.camera == null:
+		return Vector2.ZERO
+	var half := tan(deg_to_rad(_get_lens().fov) * 0.5)
+	return Vector2(tan(_sway.x), -tan(_sway.y)) / half * _crosshair.size.y * 0.5
+
+
 func _update_targets(delta: float) -> void:
 	var wanted := missions.get_spawn() if missions != null else {}
+	_is_practice = wanted.is_empty() and GameState.is_finished(UNLOCK_MISSION)
+	if _is_practice:
+		wanted = _get_practice()
 	_targets.update(wanted, delta)
-	var has_targets := not _targets.get_targets().is_empty()
+	var has_targets := not _targets.get_targets().is_empty() and not _is_practice
 	if has_targets and not _had_targets:
 		select(true)
 	if has_targets:
@@ -230,6 +351,16 @@ func _update_targets(delta: float) -> void:
 	else:
 		_has_missed_rifle = false
 	_had_targets = has_targets
+
+
+## The cans of the first lesson stay where they were, to practise on. Pellets are not handed out there.
+func _get_practice() -> Dictionary:
+	if _practice.is_empty() and missions != null and missions.book != null:
+		for step: Dictionary in (missions.book.by_id.get(UNLOCK_MISSION, {}) as Dictionary).get("steps", []):
+			if (step.get("spawn", {}) as Dictionary).get("kind", "") == "can":
+				_practice = step["spawn"]
+				break
+	return _practice
 
 
 ## A step with targets can always be finished: the pellets never run out there, and a rifle that was left in a
@@ -255,6 +386,9 @@ func _start_aiming() -> void:
 	_slow_data.sprint_speed = settings.aim_walk_speed
 	player.data = _slow_data
 	_crosshair.show()
+	if has_scope() and not _has_shown_scope:
+		_has_shown_scope = true
+		EventBus.message_requested.emit(tr("SCOPE_HELP"))
 	if player.camera != null:
 		_camera_length = player.camera.spring_length
 		_camera_fov = _get_lens().fov
@@ -282,8 +416,9 @@ func _process(delta: float) -> void:
 	var blend := 1.0 - exp(-settings.camera_speed * delta)
 	var shoulder := 0.0
 	if _is_aiming:
-		_camera_length = lerpf(_camera_length, settings.camera_distance, blend)
-		_camera_fov = lerpf(_camera_fov, settings.camera_fov, blend)
+		var scoped := is_scoped()
+		_camera_length = lerpf(_camera_length, settings.scope_camera_distance if scoped else settings.camera_distance, blend)
+		_camera_fov = lerpf(_camera_fov, settings.scope_fov if scoped else settings.camera_fov, blend)
 		player.camera.spring_length = _camera_length
 		lens.fov = _camera_fov
 		shoulder = _get_free_shoulder(lens)
@@ -311,7 +446,7 @@ func _look_along() -> Shot:
 	var direction := -(player.get_node("%Visual") as Node3D).global_basis.z
 	if player.camera != null:
 		var view := _get_lens().get_camera_transform()
-		direction = -view.basis.z
+		direction = (-view.basis.z + view.basis.x * tan(_sway.x) + view.basis.y * tan(_sway.y)).normalized()
 		# Whatever is behind the player does not count.
 		from = view.origin + direction * maxf((eye - view.origin).dot(direction), 0.0)
 	var length := _check_line(shot, from, from + direction * settings.shot_range)
@@ -374,7 +509,7 @@ func _fire(shot: Shot) -> void:
 		_play(_click)
 		EventBus.message_requested.emit(tr("AIRGUN_NO_PELLETS_AT_HOME" if Cast.get_hero() == SELLER else "AIRGUN_NO_PELLETS"))
 		return
-	_reload = settings.reload_seconds
+	_reload = settings.get_reload_seconds(get_level())
 	_play(_pop)
 	var muzzle := _rifle.global_transform * AirgunBuilder.MUZZLE
 	_show_tracer(muzzle, shot.point)
@@ -387,6 +522,8 @@ func _fire(shot: Shot) -> void:
 	shot.target.hit(shot.point - muzzle)
 	_play(_clink if shot.target is TinCan else _poof)
 	EventBus.game_event.emit(EVENT, {"target": shot.target.get_kind()})
+	var distance := shot.point.distance_to(player.global_position + Vector3.UP * EYE_HEIGHT)
+	Skills.add_xp(Skills.SHOOTING, settings.get_hit_xp(shot.target.get_kind(), distance))
 
 
 func _play(sound: AudioStreamPlayer) -> void:
