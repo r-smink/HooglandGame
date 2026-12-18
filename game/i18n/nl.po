@@ -2219,3 +2219,45 @@ msgstr "Kies met 1, 2 of 3, of met W en S en dan E"
 
 msgid "FEST_DANCE_STATUS"
 msgstr "Goed %d van %d nodig  -  mis %d van %d"
+
+msgid "ITEM_LSD_TAB"
+msgstr "LSD-zegel"
+
+msgid "JORRIT_TRIP_TITLE"
+msgstr "Tripgat"
+
+msgid "JORRIT_TRIP_STATUS"
+msgstr "Eruit: %d van %d  -  dieper: %d van %d"
+
+msgid "JORRIT_TRIP_HELP"
+msgstr "Druk snel de letter in het midden"
+
+msgid "JORRIT_TAB_SAFE"
+msgstr "Je hebt nog een LSD-zegel. Die kan veilig in de kluis bij je thuis."
+
+msgid "PROMPT_TRAILER_HITCH"
+msgstr "E - Aanhanger aanhaken"
+
+msgid "PROMPT_TRAILER_UNHITCH"
+msgstr "E - Aanhanger afhaken"
+
+msgid "PROMPT_TRAILER_LOAD"
+msgstr "E - Op de aanhanger"
+
+msgid "PROMPT_TRAILER_UNLOAD"
+msgstr "E - Van de aanhanger"
+
+msgid "TRAILER_ARRIVED"
+msgstr "Jorben heeft zijn aanhanger bij je thuis neergezet. Rij er achteruit tegenaan en druk op E om hem aan te haken."
+
+msgid "TRAILER_HITCHED"
+msgstr "De aanhanger zit vast."
+
+msgid "TRAILER_UNHITCHED"
+msgstr "De aanhanger staat los."
+
+msgid "TRAILER_FULL"
+msgstr "De aanhanger is vol."
+
+msgid "TRAILER_NO_ROOM"
+msgstr "Geen plek om af te laden."

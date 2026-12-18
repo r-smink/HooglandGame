@@ -7,6 +7,9 @@ Dutch in the JSON files. Texts in code and scenes use keys in `game/i18n/nl.po`.
 The friends of the owner are in the game at the owner's request. They are real people, two of them small children.
 - Always friendly and funny, never mean. Invent no private facts: nothing about health, debts, crime, drink, drugs,
   relationships, religion, work or looks beyond what is written here. Jokes are about the farm, the village, the weather.
+- Exception at the owner's request, for exactly these scenes: Jorrit's LSD evening (`jorrit_night_01`, see "Jorrit") and
+  the drinking evenings with Jorben (see "Jorben"). Warm and funny, never sad, sick, hurt or humiliating, no instructions
+  about real drug use, and the children are never there.
 - Hanna (preschooler) and Hugo (baby) are always at home near their parents and only have sweet, harmless scenes: a lost
   cuddly toy, cookies, looking at cows. Never in a vehicle, in danger, hurt, scared or alone. Never mention their age.
 - Friends, story people and children cannot be hit, shot or run over. They step aside.
@@ -415,3 +418,95 @@ The festival terrain and the two festival nights (`festival/`, numbers, places a
   texts in `festival/data/calm_down.json`), `dance` (four lanes, A S W D or arrows; `notes`, `bpm`, `window`, `misses`,
   `win_share`). All take `seed` and have public methods (`decide`, `choose`, `press`, `advance`) for tests.
 - **Events**: `kenn_escorted {person}`. The festival bar sends `drank {item, alcohol, shop: "dorpsfeest"}`.
+
+## Jorrit
+Jorrit's "blauw hartje" and his evening in the back garden (`jorrit/`, numbers in `jorrit/jorrit_evening.json`).
+- **Blauw hartje**: outside missions, a call or a message to Jorrit gets "Sorry, staat een blauw hartje in mijn agenda."
+  or a variant, `chance` 0.8 (4 of 5 times), also instead of his voicemail. Data in `phone/data/small_talk.json`
+  (`blue_heart.jorrit`: `chance`, `calls`, `voicemail`, `messages`). `PhoneCalls.has_blue_heart(person, is_mission_running)`
+  rolls `PhoneCalls.blue_heart_random` (a test gives it a seed). Handlers (call steps of a mission) are asked first, and
+  while any mission runs he never says no. Nobody calls himself, so the hero Jorrit never meets it.
+- **Mission** `jorrit_night_01` "Blauw hartje", chain `jorrit_night`, `missions/data/jorrit_night.json`. Requires
+  `story_06`, offered only from 20:00 to 02:00: `JorritEvening` (part `res://jorrit/jorrit_evening.gd`) takes it off its
+  chain outside those hours and when the hero is Jorrit. `--mission=jorrit_night_01` starts it at any hour. Start: a
+  message of Rosan (she never mentions drugs) and the door of `rodel`. Steps: go to `jorrit_garden`; talk with Jorrit, who
+  lies on his belly in the grass and marvels at it; `work` at `jorrit_stove` (put out the fire); talk: he gives two
+  LSD-zegels and the hero takes one; event `minigame_won` `trip_hole` at `jorrit_garden` (gift `lsd_tab` 1). 100 euros.
+  After it a message says the other zegel can go in the safe.
+- **Garden**: points `jorrit_garden` (lawn, yaw of the house) and `jorrit_stove`, about 14 m behind the door of `rodel`.
+  While the mission is offered or runs, `PeopleManager.set_place` puts Jorrit on the lawn (the visual is laid on its belly)
+  and Hanna and Hugo in their rooms inside (`home_rodel_kids_room`, `home_rodel_bedroom`): never in the garden or at the
+  door. The stove (`JorritStove`) has a light and a few flames until the work step is done, then it smokes a while.
+- **Item** `lsd_tab` ("LSD-zegel", key `ITEM_LSD_TAB`): no price, cannot be bought or eaten, can be stored in any safe.
+- **Game** `trip_hole`: a slow colourful spiral (`TripSwirl`, no flashing, still with reduced motion) and one letter at a
+  time from letters without a game action (C I J M N O U X Y), read as raw key events. A hit climbs a step out, a wrong
+  or slow letter slips a step back and pulls deeper. params `hits` (12), `misses` (5), `seconds` (2.2), `fastest` (1.3),
+  `speed_up`, `letters`, `seed`; public `press_key(keycode)` and `simulate(delta)`. It opens by itself when its step
+  starts; after a loss E at the garden tries again.
+
+## Jorben
+Jorben (`jorben`, nickname Norbert, `people/data/jorben.json`) is a real friend of the owner from Brabant: cheerful,
+loud and warm, with a little Brabant in his Dutch ("houdoe", "gezellig", "ge" and "gij"), never mocked. His home in
+Brabant is not on the map (`at` is a point that does not exist), so he is only in Hoogland while a visit is open or
+runs. He is never playable, so nobody stands in for him; in his missions only he and the hero speak.
+- **Chain `jorben`**, `missions/data/jorben.json`, four visits. Each starts with his message ("Ik kom eraan uit
+  Brabant, zuipen? ..."), then his car is parked near the bar and he waits beside it. Talking to him starts the visit.
+  Steps: go into the bar (`home_entered`), drink glasses with him, a talk about "de band met Brabant", walk out with
+  him (`goto` his spot outside), say goodbye at his car, and watch him drive off (an event step that ends when the car
+  is gone). `"pass_out": "finish"`: passing out in the bar still counts as the visit.
+
+| Visit | Opens after | Gone when finished first | Bar | Glasses | Reward |
+|---|---|---|---|---|---|
+| `jorben_01` | `rats_01` | `story_02` | Cafe de Noot | 3 | 50 |
+| `jorben_02` | `story_06` | `story_07` | De Faam | 4 | 60 |
+| `jorben_03` | `story_09` | `story_yusuf` | De Kolk | 4 | 75 |
+| `jorben_04` | `story_10` | `story_11` | Cafe de Noot | 5 | 100 |
+
+- **Part** `jorben/jorben_visits.gd` (`JorbenVisits`), numbers, points, messages and lines in `jorben/jorben_visits.json`,
+  the car in `jorben/jorben_car.gd` (`JorbenCar`, a mesh of a traffic car type with a collider while parked).
+- **Drinking**: the step is `{"type": "event", "event": "minigame_won", "match": {"game": "jorben_glass"}, "count": n}`.
+  Every `drank` with alcohol in the bar of the visit (`shop` is the bar id) makes the part send that event, so other
+  bars and drinks without alcohol do not count. A hero who is cut off (`Drunk.is_cut_off()`) gets the rest drunk by
+  Jorben, the step is then done. A hero with less than `treat_euros` gets topped up by Jorben at the start of the step.
+- **Where Jorben is**: `"jorben_at"` on a step moves him (`PeopleManager.set_place`) to the table in the bar or back to
+  his spot outside, but only when the hero is on the same side of the door, so he never vanishes in view.
+- **The drive**: at the drive step he gets in (the driver shows), and the car drives from its spot onto the nearest
+  lane in its direction and along the lanes towards the point `jorben_<bar>_away` (about 130 m, a slow start and a
+  drunken wobble, no collisions while driving, a time limit). When it is gone the part sends `minigame_won`
+  `{"game": "jorben_drive"}`. Without lanes it drives a straight line. Nobody gets hurt, Robert does not come.
+- **The missed-visit rule** is worked out from the finished missions only, so it holds after loading any save: a visit
+  is missed when its closing story mission is finished and the visit is not. The part then takes it out of the chain
+  (the next visit can follow), sets flag `jorben_missed` and Jorben sends a sad but funny message (once per visit, tag
+  `jorben_missed_<id>`; several missed at once after loading an old save give one message, the others are noted in
+  `GameState.extra["jorben_visits"]`).
+- **The trailer**: all four visits finished and no `jorben_missed` sets flag `jorben_trailer` and Jorben sends a message
+  that his trailer stands at the hero's home (tag `jorben_trailer`). The trailer itself is package "Aanhanger".
+- **Points** (after `door_esso`): `jorben_<bar>` (where he waits), `jorben_<bar>_car` (the car, on or beside the lane)
+  and `jorben_<bar>_away` (end of the drive, on a lane) for `noot`, `faam`, `kolk`.
+
+## Aanhanger
+The open trailer of Jorben (`trailer/`, part `trailer/trailer_owner.gd`, numbers in `trailer/data/trailer.tres`, a
+`TrailerData`). Flag `jorben_trailer` (set by the Jorben visits) makes it appear.
+- **Look**: a flat wooden bed on two wheels with mudguards, low rails, a folded ramp at the back, an A-shaped drawbar
+  with a coupling head on a stand. Boxes and cylinders only, two collision boxes on the layer VEHICLES.
+- **At home**: on the first free spot of `home_spots` (start space of the hero's home, turned like the scooter), never
+  within `spot_margin` of the car, any scooter spot or any bike spot. Message `TRAILER_ARRIVED` when the flag is set.
+  Blip `Trailer` on the map, hidden while the player drives the car that pulls it.
+- **Hitching**: a car (any `RaycastVehicle` with `type_id` car, also a taken traffic car) or the tractor with its tow
+  ball (just behind the middle of its rear) within `hitch_reach` of the coupling head, standing nearly still and
+  pointing away from the trailer. E from the driver's seat hitches without stepping out (the trailer takes the key
+  before the player); on foot E at the coupling head hitches a parked car. E at the coupling head on foot unhitches.
+- **Towing** is a kinematic follower, not a joint: every physics step the axle is pulled after the tow ball at the
+  length of the drawbar (a pivot at the ball), the bend is limited to `max_bend_degrees`, the wheels stand on the
+  ground found by two rays. Only a small drag (`drag_per_speed`) acts on the car, so the trailer can never flip, lift
+  or shake it. Reversing is simplified: the trailer is pushed straight and slowly turns after the car. When the car is
+  put somewhere else (travel, reset) the trailer jumps straight behind it.
+- **Loading**: every scooter (own, tuned, delivery), the bike and the broken scooter (`ScooterWreck`). Two slots: two
+  scooters, or a scooter and the bike. E behind the bed loads the nearest thing beside the trailer (within
+  `load_reach`); E while riding a scooter or the bike next to it puts it on at once. A thing on the bed leaves the
+  physics (`process_mode` disabled) and is put on its slot every step, after its owner has run. E beside a slot
+  unloads it onto the ground beside the trailer (or behind it). Owned or stolen does not matter. When its owner moves
+  it away (the bring-home zone, falling out of the world, the end of the delivery), it is no longer on the trailer.
+- **Saving**: `GameState.extra["trailer"]` = `{position, yaw, hitched, vehicle (node name), cargo: [{kind, name,
+  slot}]}`. After loading, the car is hitched again and the things are put back on the bed as soon as their owners
+  have put them down.

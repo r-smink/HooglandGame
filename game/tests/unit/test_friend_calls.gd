@@ -212,7 +212,7 @@ func test_first_phone_mission_sends_its_message_when_the_farm_is_reached() -> vo
 	for id: StringName in [&"story_01", &"story_bike", &"story_toetje", &"rats_01", &"story_02"]:
 		GameState.finished_missions[id] = true
 	_missions.call("_update_offers")
-	assert_eq(PhoneState.get_talks(), [&"esmee"] as Array[StringName])
+	assert_has(PhoneState.get_talks(), &"esmee")
 	assert_true(PhoneState.has_message("mission_phone_01"))
 
 

@@ -52,7 +52,7 @@ func test_all_missions_are_valid_for_every_hero() -> void:
 func test_phone_missions_follow_the_contract() -> void:
 	var book := MissionBook.load_all()
 	var people := PeopleManager.load_people()
-	assert_eq(book.by_id.size(), 113)
+	assert_eq(book.by_id.size(), 118)
 	assert_eq(book.chains["phone"].size(), 5)
 	assert_eq(book.chains["side"].size(), 32)
 	assert_eq(book.chains["story"].size(), 30)
@@ -86,8 +86,8 @@ func test_phone_missions_follow_the_contract() -> void:
 	with_message.sort()
 	assert_eq(with_call, ["kenn_04", "phone_01", "phone_02", "phone_03", "phone_04", "phone_05", "scooter_06", "side_14",
 		"side_19", "side_21", "side_26", "story_11"])
-	assert_eq(with_message, ["phone_01", "phone_02", "phone_03", "phone_04", "phone_05", "scooter_01", "scooter_02",
-		"scooter_03", "scooter_04", "scooter_05"])
+	assert_eq(with_message, ["jorben_01", "jorben_02", "jorben_03", "jorben_04", "jorrit_night_01", "phone_01", "phone_02",
+		"phone_03", "phone_04", "phone_05", "scooter_01", "scooter_02", "scooter_03", "scooter_04", "scooter_05"])
 	assert_eq(called, {"colin": 9, "roy": 2, "wouter": 3} as Dictionary[String, int])
 	# The phone matters early, in the middle and late.
 	var requires: Array = book.chains["phone"].map(func(mission: Dictionary) -> String: return mission["requires"][0])
@@ -127,7 +127,8 @@ func test_story_follows_the_contract() -> void:
 	assert_eq([epilogue["chain"], epilogue["requires"]], ["henk", ["story_fest2"]])
 	# Only finished story missions make the next one available.
 	for index in 5:
-		assert_eq(book.get_available().map(func(mission: Dictionary) -> String: return mission["id"]), [ids[index]])
+		var available_story := book.get_available().filter(func(mission: Dictionary) -> bool: return mission["chain"] == "story")
+		assert_eq(available_story.map(func(mission: Dictionary) -> String: return mission["id"]), [ids[index]])
 		GameState.finished_missions[StringName(ids[index])] = true
 
 
