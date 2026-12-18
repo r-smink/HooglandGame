@@ -2102,3 +2102,15 @@ msgstr "Camera"
 
 msgid "WHEEL_HELP"
 msgstr "Hulp"
+
+msgid "PROMPT_MINIGAME"
+msgstr "E - Begin"
+
+msgid "MINIGAME_AGAIN"
+msgstr "Net niet. Druk nog een keer op E om het opnieuw te proberen."
+
+msgid "MINIGAME_TIMING_TITLE"
+msgstr "Druk op E als het streepje in het groen staat"
+
+msgid "MINIGAME_TIMING_STATUS"
+msgstr "Raak %d van %d  -  mis %d van %d"

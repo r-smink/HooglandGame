@@ -17,6 +17,9 @@ const PARTS: PackedStringArray = [
 	"res://economy/fuel_stations.gd",
 	"res://navigation/navigation.gd",
 	"res://ui/action_wheel.gd",
+	"res://minigames/minigame_host.gd",
+	"res://festival/festival.gd",
+	"res://scooter/scooter_parts.gd",
 ]
 
 var player: Player = null
