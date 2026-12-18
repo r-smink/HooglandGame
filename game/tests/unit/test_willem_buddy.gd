@@ -123,7 +123,7 @@ func test_the_mate_brings_his_bike_to_the_shop() -> void:
 	for day in WillemBuddy.DATA.trainings_for_mate:
 		_train_a_day()
 	assert_true(WillemBuddy.wants_bike())
-	assert_eq(WillemBuddy.get_place(), WillemBuddy.Place.GYM, "The gym goes before the shop")
+	assert_eq(WillemBuddy.get_place(), WillemBuddy.Place.SHOP, "After the training of today he goes to the shop")
 	DayNight.skip_to(6.0)
 	DayNight.set_hour(12.0)
 	assert_eq(WillemBuddy.get_place(), WillemBuddy.Place.SHOP)

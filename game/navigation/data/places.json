@@ -1,0 +1,19 @@
+{
+	"kinds": {
+		"home": {"name": "PHONE_MAP_KIND_HOME", "color": "ffd040"},
+		"fuel": {"name": "PHONE_MAP_KIND_FUEL", "color": "e8483c"},
+		"shop": {"name": "PHONE_MAP_KIND_SHOP", "color": "58c466"},
+		"gym": {"name": "PHONE_MAP_KIND_GYM", "color": "4a9cf0"},
+		"bar": {"name": "PHONE_MAP_KIND_BAR", "color": "c77be0"},
+		"farm": {"name": "PHONE_MAP_KIND_FARM", "color": "c9954a"}
+	},
+	"shop_kinds": {
+		"gym_altis": "gym", "gym_hamseweg": "gym",
+		"faam": "bar", "kolk": "bar", "noot": "bar"
+	},
+	"places": [
+		{"id": "peut", "kind": "fuel", "point": "peut_pump", "name": "PHONE_MAP_PLACE_FUEL"},
+		{"id": "tankpunt", "kind": "fuel", "point": "tankpunt_pump", "name": "Tankpunt"},
+		{"id": "farm", "kind": "farm", "point": "farm_yard", "name": "PHONE_MAP_PLACE_FARM"}
+	]
+}

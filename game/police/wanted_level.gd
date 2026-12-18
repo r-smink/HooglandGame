@@ -28,6 +28,15 @@ func add_crime(kind: StringName) -> bool:
 	return true
 
 
+## Brings the level down to a lower one, never up. Returns whether it changed.
+func lower_to(target: int) -> bool:
+	if target < 0 or target >= level:
+		return false
+	level = target
+	heat = float(target)
+	return true
+
+
 func clear() -> void:
 	heat = 0.0
 	level = 0

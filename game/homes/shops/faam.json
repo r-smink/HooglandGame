@@ -1,6 +1,6 @@
 {
 	"faam": {
-		"door": "door_faam", "yaw": -61.9, "wall": 1.2, "sign": "De Faam", "color": "33373b", "shop": true,
+		"door": "door_faam", "yaw": -61.9, "wall": 1.2, "hours": [16, 3], "sign": "De Faam", "color": "33373b", "shop": true,
 		"plan": "res://homes/shops/faam_plan.gd", "till": 160, "apron": "2b2d31",
 		"texts": {"toilet": "Toiletten", "poster": "Vanavond\nlive muziek"},
 		"spots": {

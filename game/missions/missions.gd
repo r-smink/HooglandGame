@@ -10,6 +10,10 @@ const PICKUP_REACH: float = 2.0
 const PICKUP_REACH_DRIVING: float = 4.0
 const INDOOR_HEIGHT: float = 100.0
 const HEIGHT_TOLERANCE: float = 2.5
+## The action that takes the phone out, for the explanation of a call step.
+const PHONE_ACTION: StringName = &"phone"
+## Set when the game has explained once how to call somebody.
+const CALL_EXPLAINED_FLAG: StringName = &"call_explained"
 ## Where the player can make an event happen.
 const EVENT_PLACES: Dictionary[String, String] = {
 	"cow_milked": "meadow_cows", "grass_mown": "field_grass", "fuel_bought": "peut_pump", "bought": "supermarket_door",
@@ -22,6 +26,9 @@ const EVENT_PLACES: Dictionary[String, String] = {
 
 var book: MissionBook = null
 var run: MissionRun = null
+## Other systems that want to answer when somebody is talked to: `func(person: StringName) -> bool`. They are asked
+## after the step of a running mission and the fish sale, and before a new mission or chatter. True means: handled.
+var talk_handlers: Array[Callable] = []
 
 var _offers: Dictionary[String, MissionMarker] = {}
 var _offer_blips: Array[StringName] = []
@@ -37,6 +44,10 @@ var _was_wrong_vehicle: bool = false
 var _talk_position: Vector3 = Vector3.INF
 ## Missions that play with the two names of the hero, filled when needed.
 var _name_jokes: Dictionary[StringName, bool] = {}
+## Friends who came to a place after a call of the running mission.
+var _met: Array[StringName] = []
+## Friends of a mission that is over. They go home when the player is far enough not to see it.
+var _leaving: Array[StringName] = []
 
 @onready var hud: MissionHud = %MissionHud
 
@@ -58,6 +69,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_update_offer_blips()
+	_send_friends_home()
 	if run == null:
 		_update_fish_buyer()
 		return
@@ -108,6 +120,74 @@ func get_text(text: String, mission: Dictionary = {}) -> String:
 	return Cast.swap_names(text, hero_names, _has_name_joke(mission, hero_names))
 
 
+## Says lines that are not part of a mission: "who" is a role id, the text gets the names of who plays which role.
+## Does nothing and returns false while a mission is talking.
+func say_lines(lines: Array, then: Callable = Callable()) -> bool:
+	if _is_talking:
+		return false
+	var named: Array[Dictionary] = []
+	for line: Dictionary in lines:
+		named.append({"who": get_display_name(str(line["who"])), "text": get_text(str(line["text"]))})
+	hud.dialogue.say(named, then)
+	return true
+
+
+## Who the running mission wants the hero to call now, empty when it does not wait for a call.
+func get_wanted_call() -> StringName:
+	if run == null or run.get_type() != "call":
+		return &""
+	return StringName(str(run.get_step()["person"]))
+
+
+## The hero called somebody with the phone. True when the running mission waits for that call: the friend says
+## the lines of the step and the step is done. False leaves the call to whoever asked.
+func answer_call(person: StringName) -> bool:
+	if run == null or _is_talking or not run.wants_call(person):
+		return false
+	var step := run.get_step()
+	_say(step["lines"], _end_call.bind(step))
+	return true
+
+
+func _end_call(step: Dictionary) -> void:
+	if step.has("meet") and people != null:
+		var person := StringName(str(step["person"]))
+		people.set_place(person, step["meet"])
+		_leaving.erase(person)
+		if not _met.has(person):
+			_met.append(person)
+	run.advance()
+
+
+func _send_friends_home() -> void:
+	for person: StringName in _leaving.duplicate():
+		var at := people.get_person_position(person)
+		if not at.is_finite() or player.global_position.distance_to(at) > PeopleManager.REMOVE_DISTANCE:
+			people.clear_place(person)
+			_leaving.erase(person)
+
+
+## Tells once how calling works, the first time a mission asks for it.
+func _explain_call() -> void:
+	if GameState.has_flag(CALL_EXPLAINED_FLAG):
+		return
+	GameState.set_flag(CALL_EXPLAINED_FLAG)
+	var key := _get_phone_key()
+	EventBus.message_requested.emit(tr("CALL_EXPLAIN") if key.is_empty() else tr("CALL_EXPLAIN_KEY") % key)
+
+
+## The key that takes the phone out, empty when there is none.
+func _get_phone_key() -> String:
+	if not InputMap.has_action(PHONE_ACTION):
+		return ""
+	for event in InputMap.action_get_events(PHONE_ACTION):
+		var key := event as InputEventKey
+		if key != null:
+			var code := key.physical_keycode if key.physical_keycode != KEY_NONE else key.keycode
+			return OS.get_keycode_string(code)
+	return ""
+
+
 func _get_title(mission: Dictionary) -> String:
 	return get_text(str(mission["title"]), mission)
 
@@ -138,6 +218,7 @@ func _update_offers() -> void:
 		return
 	for mission in book.get_available():
 		var id := str(mission["id"])
+		_send_start_message(mission)
 		_offer_blips.append(StringName("offer_" + id))
 		var start: Dictionary = mission["start"]
 		if start.has("at"):
@@ -148,6 +229,15 @@ func _update_offers() -> void:
 			marker.global_position = at
 			marker.used.connect(start_mission.bind(mission))
 			_offers[id] = marker
+
+
+## A mission that starts with a message sends it once, when it can be started for the first time.
+func _send_start_message(mission: Dictionary) -> void:
+	var message := MissionBook.get_message(mission)
+	var tag := MissionBook.get_message_tag(mission)
+	if message.is_empty() or PhoneState.has_message(tag):
+		return
+	PhoneState.receive(StringName(str(message["from"])), get_text(str(message["text"]), mission), tag)
 
 
 func _update_offer_blips() -> void:
@@ -226,6 +316,10 @@ func _on_step_started(step: Dictionary) -> void:
 	var type := run.get_type()
 	if type == "talk":
 		_talk_position = player.global_position
+		return
+	if type == "call":
+		# The lines are the call itself. There is no place to go to: the phone is the goal.
+		_explain_call()
 		return
 	_show_goal(type)
 	if step.has("lines"):
@@ -423,11 +517,20 @@ func _on_person_talked(id: StringName) -> void:
 	if id == FishTrade.get_buyer() and _can_sell_fish():
 		_sell_fish()
 		return
+	for handler in talk_handlers:
+		if handler.call(id):
+			return
 	if run == null:
 		for mission in book.get_available():
 			if StringName(str(mission["start"].get("person", ""))) == id:
 				start_mission(mission)
 				return
+	# Willem asks the hero along to the gym, and talks about training instead of his chatter. A mission of his goes first.
+	var coach := WillemCoach.find(self)
+	if coach != null and coach.try_invite(id):
+		return
+	if coach != null and coach.try_talk(id):
+		return
 	hud.dialogue.say([{"who": people.get_display_name(id), "text": get_text(people.get_chatter(id))}], Callable())
 
 
@@ -481,6 +584,10 @@ func _end_run() -> void:
 	for item in _carried:
 		GameState.take_item(item, minf(_carried[item], GameState.count_item(item)))
 	_carried.clear()
+	for person in _met:
+		if not _leaving.has(person):
+			_leaving.append(person)
+	_met.clear()
 	run = null
 	_is_talking = false
 	_clear_goal()
@@ -569,4 +676,7 @@ func _get_goal_text() -> String:
 	var target := run.get_target()
 	if run.get_type() in ["collect", "race", "event"] and target > 1.0:
 		text += " (%d/%d)" % [floori(run.progress), roundi(target)]
+	elif run.get_type() == "call":
+		var key := _get_phone_key()
+		text += "  -  " + (tr("CALL_HINT") if key.is_empty() else tr("CALL_HINT_KEY") % key)
 	return text

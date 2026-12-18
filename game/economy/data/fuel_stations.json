@@ -1,0 +1,25 @@
+{
+  "stations": [
+    {
+      "id": "peut", "name": "Peut", "place": "Peut aan de Zevenhuizerstraat", "point": "peut_pump",
+      "built_in": true, "manned": true, "shop": "peut", "fuels": ["petrol", "diesel", "red_diesel"]
+    },
+    {
+      "id": "esso", "name": "Esso", "place": "Esso aan de Bunschoterstraat", "point": "esso_pump",
+      "manned": true, "shop": "esso", "fuels": ["petrol", "diesel"], "prices": {"petrol": 2.15, "diesel": 1.85},
+      "color": "3b4046", "canopy": [2.6, 0.0, 9.6, 11.0], "sign": [-1.4, 8.0],
+      "paving": [
+        [[-1.2, -8.0], [1.9, -8.0], [1.9, 8.0], [-1.2, 8.0]],
+        [[5.5, -9.0], [10.0, -9.0], [10.0, 9.0], [5.5, 9.0]]
+      ]
+    },
+    {
+      "id": "tankpunt", "name": "Tankpunt", "place": "Tankpunt aan de Bunschoterstraat", "point": "tankpunt_pump",
+      "manned": false, "terminal": true, "fuels": ["petrol", "diesel"], "prices": {"petrol": 1.99, "diesel": 1.69},
+      "color": "7a4a2a", "canopy": [-0.6, 0.0, 9.6, 10.0], "sign": [8.2, -9.0],
+      "paving": [
+        [[-6.5, -12.0], [1.9, -9.0], [1.9, 9.0], [-6.5, 12.0]]
+      ]
+    }
+  ]
+}

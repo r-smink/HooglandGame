@@ -1,6 +1,6 @@
 {
 	"ah": {
-		"door": [-25.19, 6.27], "yaw": 155.8, "wall": 1.2, "sign": "AH", "color": "2d5f9a", "shop": true,
+		"door": [-25.19, 6.27], "yaw": 155.8, "wall": 1.2, "hours": [8, 21], "sign": "AH", "color": "2d5f9a", "shop": true,
 		"plan": "res://homes/shops/ah_plan.gd",
 		"texts": {"service": "Servicebalie"},
 		"spots": {

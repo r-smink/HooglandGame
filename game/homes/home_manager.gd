@@ -4,6 +4,9 @@ extends Node3D
 ## Data is in homes.json: the door, the sign, the spots and the place to save the game, in meters from the
 ## entrance door, where -Z goes into the building.
 
+## The player used a door that is closed, see set_door_closed().
+signal door_tried(household: StringName)
+
 const FILE: String = "res://homes/homes.json"
 ## One JSON file per shop, in the same format, with "plan": the script that builds its interior.
 const SHOP_FOLDER: String = "res://homes/shops"
@@ -24,6 +27,15 @@ const FARM_SAFE: Array[float] = [-1195.56, 0.0, 754.3, -35.0]
 const VISITOR_OFFSET := Vector3(2.1, 0, -0.2)
 ## The car of the hero, in meters from the start: on the other side of the door than the visitor.
 const PARKING_OFFSET := Vector3(5.0, 0, -2.0)
+## Lamps with this meta keep their light when the interior goes dark.
+const KEEP_LIGHT: StringName = &"keep_light"
+const BASE_ENERGY: StringName = &"base_energy"
+const BASE_COLOR: StringName = &"base_color"
+## What screens, tubes and letters that give light themselves keep of it when the lamps are off.
+const DARK_GLOW: float = 0.16
+## The board beside a door that says open or closed: height above the ground, and from how far it is drawn.
+const SIGN_HEIGHT: float = 1.35
+const SIGN_RANGE: float = 70.0
 
 @export var player: Player
 @export var environment: Environment
@@ -44,6 +56,14 @@ var _since_update: float = INF
 var _outside_camera: Dictionary[String, float] = {}
 var _hidden_suns: Array[DirectionalLight3D] = []
 var _safe_menu: SafeMenu = null
+var _door_zones: Dictionary[StringName, Interactable] = {}
+## Household to the prompt of its closed door.
+var _closed_doors: Dictionary[StringName, String] = {}
+var _door_signs: Dictionary[StringName, Label3D] = {}
+var _lamp_share: float = 1.0
+var _ambient_share: float = 1.0
+var _dark_environment: Environment = null
+var _dark_glow: StandardMaterial3D = null
 
 @onready var _fade: ColorRect = %Fade
 ## The lamps cast no shadows, so Boone gets a soft spot below his feet.
@@ -165,6 +185,63 @@ func get_entrance(household: StringName) -> Vector3:
 ## True inside a shop, where the air rifle may be aimed.
 func is_in_shop() -> bool:
 	return is_inside() and _homes[_inside].get("shop", false)
+
+
+## True while the screen fades and the player is moved in or out.
+func is_moving() -> bool:
+	return _is_moving
+
+
+## The interior that is built now, or null. It is the one of the home the player is in, or of the nearest door.
+func get_interior() -> Node3D:
+	return _interior
+
+
+func get_interior_home() -> StringName:
+	return _interior_home
+
+
+## Closes the outside door of a home, or opens it again. A closed door shows `prompt`, already translated, and
+## sends door_tried instead of letting the player in. enter() and leave() always work.
+func set_door_closed(household: StringName, is_closed: bool, prompt: String = "") -> void:
+	if not _door_zones.has(household):
+		return
+	if is_closed:
+		_closed_doors[household] = prompt
+	else:
+		_closed_doors.erase(household)
+	_door_zones[household].prompt_key = prompt if is_closed else _get_door_prompt(household)
+
+
+func is_door_closed(household: StringName) -> bool:
+	return _closed_doors.has(household)
+
+
+## A small lit board beside a door, for "open" and "gesloten". An empty text takes it away.
+func set_door_sign(household: StringName, text: String, color: Color = Color.WHITE) -> void:
+	if not _door_zones.has(household):
+		return
+	if not _door_signs.has(household):
+		if text.is_empty():
+			return
+		_door_signs[household] = _create_door_sign(household)
+	var board := _door_signs[household]
+	board.visible = not text.is_empty()
+	if board.text != text:
+		board.text = text
+	board.modulate = color
+
+
+## Dims the interior the player is in: the share of the light of the lamps and of the room itself that is left,
+## 1.0 for normal. The window shows the sky of the hour. Normal again when the player leaves.
+func set_light(lamps: float, ambient: float) -> void:
+	_lamp_share = lamps
+	_ambient_share = ambient
+	_apply_light()
+
+
+func is_dark() -> bool:
+	return _lamp_share < 1.0 or _ambient_share < 1.0
 
 
 ## Opens the safe of a home, or of the farm with Safe.FARM.
@@ -400,6 +477,9 @@ func _update_inside() -> void:
 func _set_outside() -> void:
 	_inside = &""
 	_is_in_apartment = false
+	_lamp_share = 1.0
+	_ambient_share = 1.0
+	_apply_light()
 	_leave_look()
 
 
@@ -451,6 +531,50 @@ func _leave_look() -> void:
 	_outside_camera = {}
 
 
+func _apply_light() -> void:
+	if _interior != null:
+		for node in _interior.find_children("*", "Light3D", true, false):
+			var lamp := node as Light3D
+			if lamp.has_meta(KEEP_LIGHT):
+				continue
+			if not lamp.has_meta(BASE_ENERGY):
+				lamp.set_meta(BASE_ENERGY, lamp.light_energy)
+			lamp.light_energy = float(lamp.get_meta(BASE_ENERGY)) * _lamp_share
+		_apply_glow()
+	if not is_inside() or not is_instance_valid(player) or player.camera == null or environment == null:
+		return
+	var lens: Camera3D = player.camera.get_node("%Camera")
+	if not is_dark():
+		lens.environment = environment
+		return
+	if _dark_environment == null:
+		_dark_environment = environment.duplicate()
+	_dark_environment.ambient_light_energy = environment.ambient_light_energy * _ambient_share
+	_dark_environment.background_color = DayNight.get_sky_color()
+	lens.environment = _dark_environment
+
+
+## Everything that glows by itself is one surface of the mesh, plus the letters.
+func _apply_glow() -> void:
+	var share := lerpf(DARK_GLOW, 1.0, clampf(_lamp_share, 0.0, 1.0))
+	var visual := _interior.get_node_or_null("Mesh") as MeshInstance3D
+	if visual != null and visual.mesh != null:
+		for surface in visual.mesh.get_surface_count():
+			var material := visual.mesh.surface_get_material(surface)
+			if material == null or material.resource_path != HomeMesh.MATERIALS[HomeMesh.GLOW]:
+				continue
+			if _dark_glow == null:
+				_dark_glow = material.duplicate()
+			_dark_glow.albedo_color = Color(share, share, share)
+			visual.set_surface_override_material(surface, _dark_glow if share < 1.0 else null)
+	for node in _interior.find_children("*", "Label3D", true, false):
+		var text := node as Label3D
+		if not text.has_meta(BASE_COLOR):
+			text.set_meta(BASE_COLOR, text.modulate)
+		var color: Color = text.get_meta(BASE_COLOR)
+		text.modulate = Color(color.r * share, color.g * share, color.b * share, color.a)
+
+
 func _fade_to(alpha: float) -> void:
 	_fade.show()
 	var tween := create_tween()
@@ -471,11 +595,40 @@ func _add_outside_door(household: StringName) -> void:
 	for part in door.get_children():
 		if part is GeometryInstance3D:
 			(part as GeometryInstance3D).visibility_range_end = 220.0
-	var zone := _create_zone("PROMPT_ENTER_SHOP" if data.get("shop", false) else "PROMPT_ENTER_HOME", Vector3(1.6, 2.0, 1.2))
+	var zone := _create_zone(_get_door_prompt(household), Vector3(1.6, 2.0, 1.2))
 	zone.position = Vector3(0, 0, -0.2)
-	zone.interacted.connect(func(_who: Player) -> void: enter(household))
+	zone.interacted.connect(func(_who: Player) -> void: _use_door(household))
 	door.add_child(zone)
+	_door_zones[household] = zone
 	add_child(door)
+
+
+func _get_door_prompt(household: StringName) -> String:
+	return "PROMPT_ENTER_SHOP" if _homes[household].get("shop", false) else "PROMPT_ENTER_HOME"
+
+
+func _use_door(household: StringName) -> void:
+	if is_door_closed(household):
+		door_tried.emit(household)
+	else:
+		enter(household)
+
+
+## Hangs on the wall beside the door, on the side of the handle, and faces the street.
+func _create_door_sign(household: StringName) -> Label3D:
+	var data := _homes[household]
+	var width := 1.9 if data.get("shop", false) else 1.1
+	var board := Label3D.new()
+	board.name = "OpenSign"
+	board.position = Vector3(width * 0.5 + 0.85, SIGN_HEIGHT, 0.2 - float(data["wall"]))
+	board.pixel_size = 0.004
+	board.font_size = 48
+	board.outline_size = 14
+	board.outline_modulate = Color(0.05, 0.05, 0.06)
+	board.shaded = false
+	board.visibility_range_end = SIGN_RANGE
+	_door_zones[household].get_parent().add_child(board)
+	return board
 
 
 func _create_zone(prompt: String, size: Vector3) -> Interactable:

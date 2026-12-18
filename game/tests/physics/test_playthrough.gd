@@ -90,6 +90,8 @@ func _start_main() -> void:
 	_player = _main.get_node("%Player")
 	await wait_until(func() -> bool: return not _main.get("_is_travelling"), 60.0)
 	_missions = _main.get("_missions")
+	# Side activities that answer a talk first (chess, the salmon evening) would stop the robot. A player talks again.
+	_missions.talk_handlers.clear()
 	# The robot jumps around and takes cars: Robert looks the other way.
 	var police := _main.get_node_or_null("Police") as Police
 	if police != null:
@@ -290,12 +292,14 @@ func _do_step(run: MissionRun, id: String) -> void:
 		fail_test("%s: nobody knows where %s is" % [id, step["person"]])
 	if goal.is_finite():
 		_player.global_position = goal
-	elif run.get_type() not in ["pay", "event"]:
+	elif run.get_type() not in ["pay", "event", "call"]:
 		# An event can happen anywhere, the robot fakes it.
 		fail_test("%s: no goal position for step %s" % [id, step])
 	match run.get_type():
 		"talk":
 			EventBus.person_talked.emit(StringName(str(step["person"])))
+		"call":
+			PhoneCalls.call_person(StringName(str(step["person"])), null)
 		"work":
 			Input.action_press("interact")
 			# The real check, with a bigger step to save time.
@@ -374,6 +378,8 @@ func test_friends_are_at_home() -> void:
 	await wait_until(func() -> bool: return not _main.get("_is_travelling"), 60.0)
 	var homes: HomeManager = _main.get("_homes")
 	_missions = _main.get("_missions")
+	# Side activities that answer a talk first (chess, the salmon evening) would stop the robot. A player talks again.
+	_missions.talk_handlers.clear()
 	var friends: Array = JSON.parse_string(FileAccess.get_file_as_string("res://people/data/friends.json"))["people"]
 	assert_gt(friends.size(), 13)
 	var player: Player = _main.get_node("%Player")

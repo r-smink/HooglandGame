@@ -1,6 +1,6 @@
 {
 	"noot": {
-		"door": "door_noot", "yaw": -61.6, "wall": 1.2, "sign": "Cafe de Noot", "color": "2f4a36", "shop": true,
+		"door": "door_noot", "yaw": -61.6, "wall": 1.2, "hours": [15, 2], "sign": "Cafe de Noot", "color": "2f4a36", "shop": true,
 		"plan": "res://homes/shops/noot_plan.gd", "till": 110, "apron": "7a2e2e",
 		"texts": {"toilet": "WC", "regulars": "Stamtafel", "darts": "501"},
 		"spots": {

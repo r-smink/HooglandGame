@@ -107,7 +107,7 @@ The player is Boone (`who`: `boone`), a farmer. Fictional people use other ids, 
   `resprayed {vehicle, place, euros}`, `bike_repaired {euros}`. `vehicle_entered` also gives `bike`.
 - **Mission format additions**: `repeat` (again once per game day), `first_reward`, `again` (other texts and steps from the
   second time), reward `euros_per` with step field `tally`, step fields `gift`, `take` and event `at`. Chain `fishing`:
-  `fishing_01` (giver `happy_garden_owner`, repeatable) and `fishing_02` (gives the `spade`). 94 missions in total.
+  `fishing_01` (giver `happy_garden_owner`, repeatable) and `fishing_02` (gives the `spade`). 94 missions in total at that time, 99 since version 0.6.
 - **Skills data**: `core/data/skills.json` has `hint`, `perk`, `perks` and `unlocks` per skill. Actions `skills` (L), `scope` (Z or
   mouse wheel while aiming), `bike_bell` (B). The crate at Roy's opens a menu (pellets, scope: 75 euros, 40 for Roy, flag
   `scope_bought`). After `rats_01` the cans stay at Roy's as a practice range.
@@ -115,6 +115,71 @@ The player is Boone (`who`: `boone`), a farmer. Fictional people use other ids, 
   `get_paint_color`, or a material named `paint`. Roy's corner is point `garage_roy`.
 - **Water**: `game/fishing/data/water.json` is written by `game/fishing/tools/export_water.py`. Run it again when the map changes.
 - **Start options**: `--give=fishing_rod,corn:5`, `--skill=fishing:5`, `--train=<treadmill|bike|bench|bag>`.
+
+## Training with Willem, the phone and the night (version 0.6)
+The owner's overviews in Dutch are `docs/STORYLINE.md` (every mission and side quest) and `docs/PHONE_MISSIONS.md` (calls and messages).
+- **Date**: the game starts on 1 January 2027 (`start_year`, `start_month`, `start_day` in the day and night settings).
+  `DayNight.get_date()`, `get_date_text()`, `get_weekday()`, and the `_at(day)` variants. The clock shows "1 januari 2027 - 14:20".
+- **Parts**: `core/game_parts.gd` (`GameParts`, node `Parts`) creates every script in `PARTS` that exists and calls `setup(parts)`.
+  It hands out player, camera, hud, homes, people, missions, economy, police, traffic, streamer, vehicles and `phone`.
+  `buddy/buddy.gd` does the same for the three parts of Willem. A new system goes in one of these lists, not in `main.gd`.
+- **Training with Willem** (`buddy/willem_buddy.gd`, numbers in `buddy/data/willem_buddy.tres`): talk to `jurn` between 06:00 and
+  10:00 and he asks to train. He then waits at spot `buddy` of both gyms (`PeopleManager.set_place`, `clear_place`), and gym xp
+  counts 1.3 times that day. After 5 trainings he says "Maat" (flag `willem_mate`) and sends the hero to the bike shop, home
+  `blom` at `door_blom` (Zevenhuizerstraat 101). Arriving with the own bike within 30 m makes it electric (flag `bike_electric`).
+  Events `willem_invited`, `willem_trained`, `willem_mate`, `bike_made_electric`. Not available when the hero is Jurn.
+- **Electric bike**: `Bicycle.is_electric`, group Electric in `bicycle.tres`: 25 km/h pedalling, 36 sprinting, half the effort.
+  `BikeOwner.make_electric()`. Start option `--ebike`.
+- **Talk hooks**: `Missions.talk_handlers` is a list of `func(person) -> bool`, asked before a normal talk. `Missions.say_lines(lines, then)`.
+- **Phone** (`phone/phone.gd`, action `phone`: P, or share button or touchpad): the game goes on, the hero stands still because the
+  phone takes the key bindings of every game action. Escape or P closes, B or Backspace goes back. It refuses while paused, in a
+  dialogue, down or arrested, and for every callable in `Phone.blockers`. `Phone.notify(title, text, app)` shows a banner top right.
+  Numbers in `phone/data/phone.tres`. An app is a `PhoneApp` script listed in `Phone.APPS`.
+- **Phone state** (`PhoneState`, saved in `GameState.extra["phone"]`): `receive(contact, text, tag)`, `send`, `get_thread`,
+  `get_unread`, `has_message(tag)`, `call_person`, `has_app`, `install_app`, `set_waypoint`, `clear_waypoint`.
+  Events `phone_message`, `phone_sent`, `phone_called`, `phone_app_installed`, `phone_waypoint`.
+- **Apps**: `messages` (threads, quick answers from `phone/data/small_talk.json`), `contacts` (calling; `PhoneCalls.handlers`
+  are asked first, else small talk), `map`, `missions` (read only: running mission, offers per group, progress, waypoint buttons;
+  other quests can add themselves through `MissionsApp.quest_sources`), and after the chess game `rick_doors` and `rick_police`.
+- **Map and navigation** (`navigation/`): a waypoint is set in the map app and lives in PhoneState. `Navigation` searches a route
+  over the lane graph, draws it on the minimap and the phone map, shows the distance, reroutes off the line and clears the
+  waypoint within 9 m. Walkers and cyclists ignore one-way streets. Numbers in `navigation/data/navigation.tres`.
+  A shop appears on the map by itself; kinds and extra places are in `navigation/data/places.json`. `BlipStore` is the one
+  store of blips, id `waypoint` is taken.
+- **Calls in missions**: step `call` (table below). `if_hero` on any step gives other fields when that hero plays; it is required
+  on a call to a playable person. A mission can start with a message: `"start": {..., "message": {"from", "text",
+  "from_if_hero", "text_if_hero"}}`. `Missions.get_wanted_call()`, `answer_call(person)`. Flag `call_explained`.
+- **Chess with Rick** (`chess/`, numbers and lines in `chess/data/rick_chess.json`): after half of all missions Rick sends a
+  message and a blip `rick_chess` sits on his door. Talking to him opens the board (the tree is paused). Winning installs app
+  `rick`, sets flag `rick_chess_won` and pays 25 euros. Losing lets the hero try again at once, against a weaker Rick, over 4
+  levels. Events `chess_won {opponent, first}`, `chess_played {opponent, result}`. When the hero is Rick, Esmee plays.
+- **Opening hours** (`nightshop/`, numbers in `nightshop/data/night_shops.tres`): field `"hours": [open, close]` in a shop file,
+  close below open means after midnight, `[0, 24]` never closes; without the field the kind decides. Homes never close. While a
+  mission runs every place is open, and a place with a one-time mission to start stays open. `HomeManager.set_door_closed`,
+  `door_tried`, `set_door_sign`, `set_light`. `enter()` always works, so `--home=` works at night.
+- **Night shops**: with app `rick` a closed door opens with the phone. The alarm counts 30 s (26 in big shops) and is stopped
+  in app `rick_doors` with a timing game. Loot at the counter: 60% of the till, then 2 to 4 goods, once per shop per night.
+  The alarm going off is crime `burglary`. A quiet break-in is that crime only when Robert or a resident sees it.
+  Saved in `GameState.extra["night_shops"]`, a night runs from noon to noon.
+  Events `night_shop_opened`, `alarm_started`, `alarm_stopped`, `alarm_triggered`, `shop_burgled {shop, euros, items}`.
+- **Police additions**: crime `burglary` (heat 2.0, always seen). `Police.lower_wanted(level, reason)`, never below 1.
+  Events `police_crime`, `police_responding`, `police_spotted`, `police_lost_sight`, `police_searching`, `police_standing`,
+  `police_arrest`, `police_lowered`, `police_cleared`, all with `x` and `z` where a place applies.
+- **Scanner and hack** (`police/police_scanner.gd`, app `rick_police`): radio lines from `police/scanner_lines.json` on the HUD
+  and in a log, Robert on the minimap while nobody is wanted. From 2 stars the hack opens: a dot runs around rings, a press in
+  the opening opens a lock. Winning lowers the level to 1. Cooldown 120 s after a win, 40 s after a failure. Numbers in
+  PoliceData groups Scanner and Hack. Event `police_hack {won}`.
+- **Salmon evenings** (`kenn/`, numbers and lines in `kenn/salmon_evenings.json`): after `story_06` Kenn sends invitations to
+  smoke salmon in his back garden (point `kenn_garden`). After 5 good evenings flag `kenn_buys_fish` makes him a fish buyer
+  in `missions/fish_prices.json`. Events `salmon_smoked`, `kenn_buys_fish`. When the hero is Kenn, Alesha hosts and no buyer is added.
+- **Fuel stations** (`economy/data/fuel_stations.json`, `economy/fuel_stations.gd`): `peut` (in the main scene, red diesel),
+  `esso` (manned, shop `esso`, open 6 to 23, Bunschoterstraat 40) and `tankpunt` (unmanned, pay terminal, Bunschoterstraat 9).
+  Each has its own prices and look. Points `esso_pump`, `tankpunt_pump`, `door_esso`.
+- **Smoking** (`smoking/`, numbers in `smoking/data/smoking.json`): good `cigarettes` (pack of 20, 11 euros) at Peut and Esso.
+  Action `smoke` (K). Refused indoors, while driving, running, in a dialogue or near a child. Costs a little health, a
+  cough and short breath after too many. Event `smoked {}`, state in `GameState.extra["smoking"]`.
+- **Start options**: `--ebike`, `--phone`, `--phone=<app>`, `--phone=notice`, `--waypoint=x,z` (add `,map` to open the map),
+  `--scanner-demo=<2|3>`.
 
 ## Choosing a hero (`core/cast.gd`)
 At a new game the player chooses who to be: Boone, or a person with `"playable": true` in the people data: `jorrit`, `rick`, `wouter`, `jurn`, `kenn`, `colin`, `roy` and `mitch`.
@@ -157,7 +222,7 @@ its way, the village must stand together, and the Hooglandse Boerendag must beco
 ## Missions
 Files: `game/missions/data/<file>.json` with `{"missions": [...]}`. Chains are played in `order`, one at a time. Chains: `story`,
 `side` (32 missions, `side_01`..`side_32`), and one per household: `rodel`, `degraaf`, `smink_koop`, `tolsma`, `vanleeuwen`,
-`smink_bik`, `kenn`, `vastenburg`, and `rats`.
+`smink_bik`, `kenn`, `vastenburg`, `rats`, `fishing` and `phone` (5 missions, `phone_01`..`phone_05`, in `phone.json`).
 ```
 {"id": "side_01", "chain": "side", "order": 1, "title": "Kratje kwijt", "summary": "One sentence.",
  "requires": ["story_02"], "requires_flags": [],
@@ -180,6 +245,7 @@ Files: `game/missions/data/<file>.json` with `{"missions": [...]}`. Chains are p
 | `event` | `event`, `count` (1), `match`, `sum` | the event happened often enough. `sum` adds up that data field instead |
 | `pay` | `euros` | the amount is paid |
 | `race` | `points`, `seconds`, `vehicle`, `radius` (9) | all checkpoints are passed in time |
+| `call` | `person`, `lines`, `meet` | the hero calls that person through Contacten on the phone. `lines` is the call, `meet` a point where the friend then waits |
 A step may have `flags`, set when it is done, and `spawn`: `{"kind": "can" | "rat", "at": place, "points": [[x, z], ...]}` for the air rifle.
 A mission may have `own`: other `start`, `summary`, `intro`, `outro` or `steps` for when the hero is `start.person`. `boone` is then the hero. Every step has `text`, the goal on screen, and may have `lines` that are shown when it starts (for `talk`: the dialogue).
 

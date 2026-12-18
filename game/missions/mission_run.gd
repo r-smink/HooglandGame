@@ -60,6 +60,11 @@ func get_target() -> float:
 	return 1.0
 
 
+## True when the current step waits for a call to this person.
+func wants_call(person: StringName) -> bool:
+	return get_type() == "call" and StringName(str(get_step().get("person", ""))) == person
+
+
 func next_step() -> void:
 	for flag: String in get_step().get("flags", []):
 		GameState.set_flag(StringName(flag))

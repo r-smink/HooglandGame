@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NavigationSettings" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://navigation/navigation_settings.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+arrive_radius = 9.0
+leave_distance = 22.0
+leave_seconds = 1.5
+update_interval = 0.25
+retry_seconds = 4.0
+steps_per_frame = 500
+prepare_per_frame = 60
+backward_factor = 1.08
+off_road_factor = 1.6
+route_color = Color(0.25, 0.75, 1, 1)
+waypoint_color = Color(0.3, 0.8, 1, 1)
+marker_radius = 1.6

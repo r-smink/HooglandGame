@@ -1,6 +1,6 @@
 {
 	"gym_altis": {
-		"door": "door_gym_altis", "yaw": -68.6, "wall": 1.2, "sign": "Altis", "color": "2f7fc1", "accent": "f08a24",
+		"door": "door_gym_altis", "yaw": -68.6, "wall": 1.2, "hours": [6, 22], "sign": "Altis", "color": "2f7fc1", "accent": "f08a24",
 		"plan": "res://homes/shops/gym_altis_plan.gd",
 		"texts": {"desk": "Altis", "welcome": "Welkom, lekker bezig!", "hall": "Sportcentrum", "rule": "Handdoek mee, gewichten terug"},
 		"spots": {

@@ -26,6 +26,7 @@ var _supermarket: Shop:
 
 
 func _ready() -> void:
+	station.info = FuelStations.get_info(station.get_station_id())
 	station.player = player
 	station.vehicles = vehicles.duplicate()
 	counters.player = player
@@ -168,9 +169,21 @@ func _warn_about_fuel(vehicle: RaycastVehicle) -> void:
 	if player == null or player.vehicle != vehicle:
 		return
 	if vehicle.is_out_of_fuel():
-		EventBus.message_requested.emit(tr("FUEL_EMPTY"))
+		EventBus.message_requested.emit(_get_fuel_text("FUEL_EMPTY", vehicle.global_position))
 	elif vehicle.get_fuel_ratio() >= LOW_FUEL_RATIO:
 		_low_fuel_vehicle = null
 	elif _low_fuel_vehicle != vehicle:
 		_low_fuel_vehicle = vehicle
-		EventBus.message_requested.emit(tr("FUEL_LOW"))
+		EventBus.message_requested.emit(_get_fuel_text("FUEL_LOW", vehicle.global_position))
+
+
+## Names the nearest station that stands in the world. Near Peut the text is the one it always was.
+func _get_fuel_text(key: String, at: Vector3) -> String:
+	var nearest: FuelStation = station
+	for node in get_tree().get_nodes_in_group(FuelStation.GROUP):
+		var other := node as FuelStation
+		if other.global_position.distance_to(at) < nearest.global_position.distance_to(at):
+			nearest = other
+	if nearest.get_station_id() == FuelStation.DEFAULT_ID:
+		return tr(key)
+	return tr("STATION_" + key) % str(nearest.info.get("place", nearest.info.get("name", "")))

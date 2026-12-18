@@ -26,6 +26,71 @@ func test_all_missions_are_valid() -> void:
 				assert_true(book.by_id.has(StringName(required)), "%s requires %s" % [mission["id"], required])
 
 
+## Every hero plays every mission: nobody has to call himself or gets a message from himself. The versions
+## themselves are checked by find_mistakes(), on the data as it is written.
+func test_all_missions_are_valid_for_every_hero() -> void:
+	var people := PeopleManager.load_people()
+	var heroes: Array[StringName] = [Cast.BOONE]
+	for id in people:
+		if bool(people[id].get("playable", false)):
+			heroes.append(id)
+	assert_eq(heroes.size(), 9)
+	for hero in heroes:
+		var book := MissionBook.load_all()
+		book.use_own_versions(hero)
+		for id in book.by_id:
+			var mission := book.by_id[id]
+			assert_ne(str(MissionBook.get_message(mission).get("from", "")), String(hero), "%s as %s: message" % [id, hero])
+			for step: Dictionary in mission["steps"]:
+				assert_false(step.has(MissionBook.IF_HERO), "%s as %s: a version is chosen" % [id, hero])
+				if str(step["type"]) == "call":
+					assert_ne(str(step["person"]), String(hero), "%s as %s: call" % [id, hero])
+
+
+## The missions that need the phone, see docs/PHONE_MISSIONS.md.
+func test_phone_missions_follow_the_contract() -> void:
+	var book := MissionBook.load_all()
+	var people := PeopleManager.load_people()
+	assert_eq(book.by_id.size(), 99)
+	assert_eq(book.chains["phone"].size(), 5)
+	assert_eq(book.chains["side"].size(), 32)
+	var with_call: Array[String] = []
+	var with_message: Array[String] = []
+	var called: Dictionary[String, int] = {}
+	for id in book.by_id:
+		var mission := book.by_id[id]
+		var message := MissionBook.get_message(mission)
+		if not message.is_empty():
+			with_message.append(str(id))
+			assert_eq(str(people[StringName(str(message["from"]))].get("household", "")).is_empty(), false,
+					"%s: a friend writes" % id)
+		for step: Dictionary in mission["steps"]:
+			if str(step["type"]) != "call":
+				continue
+			if not with_call.has(str(id)):
+				with_call.append(str(id))
+			called[str(step["person"])] = called.get(str(step["person"]), 0) + 1
+			var helpers: Array = [step["person"]]
+			for hero: String in step.get(MissionBook.IF_HERO, {}):
+				helpers.append(step[MissionBook.IF_HERO][hero].get("person", step["person"]))
+			for helper: String in helpers:
+				var person := people[StringName(helper)]
+				assert_eq(str(person.get("kind", "adult")), "adult", "%s: %s can be called" % [id, helper])
+				assert_false(str(person.get("household", "")).is_empty(), "%s: %s is a friend" % [id, helper])
+				assert_ne(helper, "jurn" if step.has("meet") else "", "%s: Willem has his own places" % id)
+	with_call.sort()
+	with_message.sort()
+	assert_eq(with_call, ["kenn_04", "phone_01", "phone_02", "phone_03", "phone_04", "phone_05", "side_14", "side_19",
+		"side_21", "side_26", "story_11"])
+	assert_eq(with_message, ["phone_01", "phone_02", "phone_03", "phone_04", "phone_05"])
+	assert_eq(called, {"colin": 8, "roy": 2, "wouter": 3} as Dictionary[String, int])
+	# The phone matters early, in the middle and late.
+	var requires: Array = book.chains["phone"].map(func(mission: Dictionary) -> String: return mission["requires"][0])
+	assert_eq(requires, ["story_02", "story_06", "story_09", "story_12", "story_15"])
+	for mission: Dictionary in book.chains["phone"]:
+		assert_between(float(mission["reward"]["euros"]), 30.0, 150.0, str(mission["id"]))
+
+
 ## Teun, the stolen bike, the scooter of Ali, the rats of Roy, and only then the farm.
 func test_story_starts_in_the_order_of_the_owner() -> void:
 	var book := MissionBook.load_all()

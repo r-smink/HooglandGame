@@ -585,6 +585,42 @@
       {"type": "work", "text": "Start het aggregaat", "at": [-348, 769.1], "seconds": 5, "label": "Aggregaat starten", "radius": 3, "lines": [
         {"who": "boone", "text": "Daar gaan we. Een, twee, drie..."}
       ]},
+      {
+        "type": "call",
+        "person": "colin",
+        "text": "De slingers blijven donker. Bel Colin, die weet alles van lampjes",
+        "lines": [
+          {"who": "kenn", "text": "Het aggregaat bromt, maar de slingers doen niks. En ik had de knoop er nog zo netjes uitgehaald."},
+          {"who": "boone", "text": "Kale, jij hebt toch een hele kist met lampjes? Hier blijft alles donker. Wat nu?"},
+          {"who": "colin", "text": "Het eerste lampje. Het is altijd het eerste. Een kwartslag draaien en klaar."},
+          {"who": "boone", "text": "En als dat het niet is?"},
+          {"who": "colin", "text": "Dan is het de tweede. Maar zo ver ben ik in al die jaren nooit gekomen."}
+        ],
+        "if_hero": {
+          "colin": {
+            "person": "rick",
+            "text": "De slingers blijven donker. Bel Rick, die heeft er vast een mening over",
+            "lines": [
+              {"who": "kenn", "text": "Het aggregaat bromt, maar de slingers doen niks. En ik had de knoop er nog zo netjes uitgehaald."},
+              {"who": "boone", "text": "Pagga, hier blijven twee slingers donker. Wat zou jij doen?"},
+              {"who": "rick", "text": "Kijken. Daar ben ik goed in. En dan het eerste lampje een kwartslag draaien. Het is altijd het eerste."},
+              {"who": "boone", "text": "Hoe weet je dat?"},
+              {"who": "rick", "text": "Van kijken."}
+            ]
+          }
+        }
+      },
+      {
+        "type": "work",
+        "text": "Draai het eerste lampje een kwartslag",
+        "at": [-312.3, 751],
+        "seconds": 4,
+        "label": "Lampje vastdraaien",
+        "radius": 3,
+        "lines": [
+          {"who": "boone", "text": "Het eerste lampje. Een kwartslag... en daar gaat De Bik."}
+        ]
+      },
       {"type": "talk", "text": "Vraag Alesha of het mooi is", "person": "alesha", "lines": [
         {"who": "alesha", "text": "Kijk nou, de hele straat straalt!"},
         {"who": "kenn", "text": "Je kunt het vast zien vanuit Nieuwland."},

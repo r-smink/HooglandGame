@@ -1,0 +1,120 @@
+{
+	"unknown_place": "onbekend",
+	"crimes": {
+		"robbery": "een overval op een winkel",
+		"burglary": "een inbraak in een winkel, het alarm gaat af",
+		"car_theft": "een gestolen auto",
+		"assault": "een vechtpartij",
+		"hit_and_run": "een aanrijding waarbij de bestuurder doorreed",
+		"reckless": "roekeloos rijgedrag",
+		"officer": "een klap tegen een agent, namelijk tegen mij"
+	},
+	"crime": [
+		"M: Meldkamer voor Robert. Melding van {crime}. Locatie: {place}.",
+		"M: Robert, ik heb werk voor je. Het gaat om {crime}. Locatie: {place}.",
+		"M: Meldkamer hier. Er komt net {crime} binnen. Locatie: {place}.",
+		"M: Robert, leg je koffie even neer. Melding van {crime}. Locatie: {place}."
+	],
+	"crime_witness": [
+		"M: Meldkamer voor Robert. Een bewoner belt over {crime}. Locatie: {place}.",
+		"M: Robert, een getuige aan de lijn. Het gaat om {crime}. Locatie: {place}.",
+		"M: Iemand zag {crime} vanuit het raam en belde meteen. Locatie: {place}.",
+		"M: Robert, een oplettende buur meldt {crime}. Locatie: {place}."
+	],
+	"crime_seen": [
+		"R: Meldkamer, Robert hier. Ik zie het zelf gebeuren: {crime}. Locatie: {place}.",
+		"R: Meldkamer, noteer even mee. Ik sta er met mijn neus bovenop: {crime}. Locatie: {place}.",
+		"R: Robert voor meldkamer. Geen melding nodig, ik heb het zelf gezien: {crime}. Locatie: {place}."
+	],
+	"responding": [
+		"R: Robert hier, begrepen. Ik rij aan. Bestemming: {place}.",
+		"R: Ontvangen, meldkamer. Zwaailicht aan, ik ben onderweg. Bestemming: {place}.",
+		"R: Begrepen. Ik was toch net klaar met niets doen. Onderweg. Bestemming: {place}.",
+		"R: Ik ga erheen. Netjes binnen de regels, maar wel vlot. Bestemming: {place}."
+	],
+	"level_up": [
+		"R: Meldkamer, het wordt er niet beter op. Ik zet de verdachte op {level} sterren.",
+		"R: Robert hier. Er komt een feit bij. Dat maakt {level} sterren. Ik pak een nieuw formulier.",
+		"R: Noteer maar, meldkamer: {level} sterren. Mijn pen wordt er warm van."
+	],
+	"spotted": [
+		"R: Meldkamer, ik heb zicht op de verdachte. Locatie: {place}.",
+		"R: Robert hier. Ik zie de verdachte. Locatie: {place}. Ik blijf erachter.",
+		"R: Daar is de verdachte. Locatie: {place}. Ik vraag het zo netjes."
+	],
+	"lost_sight": [
+		"R: Meldkamer, ik ben de verdachte even kwijt. Laatst gezien: {place}.",
+		"R: Robert hier. Geen zicht meer. Laatst gezien: {place}. Ver kan dat niet zijn. Denk ik.",
+		"R: De verdachte is uit beeld. Laatst gezien: {place}. Ik knipper heus wel eens met mijn ogen."
+	],
+	"searching": [
+		"R: Ik rij een rondje door de buurt. Zoekgebied: {place} en omgeving.",
+		"R: Meldkamer, ik zoek de zijstraten af. Zoekgebied: {place} en omgeving.",
+		"R: Ik kijk hier even rond. Zoekgebied: {place}. Achter elke heg kan een verdachte zitten. Meestal zit er een merel."
+	],
+	"lost": [
+		["R: Meldkamer, de verdachte is weg. Ik sluit de zoektocht af.", "M: Begrepen, Robert. Volgende keer beter."],
+		["R: Robert hier. Niets meer te zien. Ik noteer: verdachte spoorloos, agent licht teleurgesteld.", "M: Genoteerd."],
+		["R: Ik geef het op, meldkamer. Voor nu. Ik heb een goed geheugen en een groot notitieboek.", "M: Begrepen. Meldkamer uit."]
+	],
+	"patrol": [
+		"R: Robert hier. Ik ga terug naar mijn gewone ronde.",
+		"R: Meldkamer, ik hervat de surveillance. Het dorp past weer even op zichzelf.",
+		"R: Terug op patrouille. Zwaailicht uit. Jammer, eigenlijk."
+	],
+	"arrest": [
+		["R: Meldkamer, verdachte staande gehouden. Ik schrijf de boete en zet de verdachte thuis af.", "M: Begrepen, Robert. Netjes."],
+		["R: Robert hier. Ik heb de verdachte. We praten het rustig uit en daarna rij ik naar het huisadres.", "M: Ontvangen."],
+		["R: Verdachte aangehouden. De verdachte werkt mee. Ik ook. Het wordt een kort formulier.", "M: Begrepen. Meldkamer uit."]
+	],
+	"respray": [
+		["R: Meldkamer, de auto die ik zoek zie ik nergens meer. Althans niet in die kleur.", "M: Begrepen. Dan sluiten we de melding."],
+		["R: Robert hier. Ik zocht een auto in een bepaalde kleur. Die kleur is op. Ik stop ermee.", "M: Genoteerd, Robert."]
+	],
+	"passed_out": [
+		["R: Meldkamer, de verdachte ligt op straat. Die heeft het al zwaar genoeg. Ik laat het hierbij.", "M: Begrepen, Robert."],
+		["R: Robert hier. De verdachte is onderuit gegaan. Daar hoeft geen boete meer bovenop.", "M: Akkoord. Meldkamer uit."]
+	],
+	"ended": [
+		"M: Robert, de melding is ingetrokken. Je mag terug naar je ronde.",
+		"M: Meldkamer voor Robert. De zaak is gesloten. Bedankt voor de moeite."
+	],
+	"hacked": [
+		["R: Meldkamer, mijn scherm zegt ineens dat het om een losgebroken geit ging.", "M: Dat staat hier ook, Robert. Vreemd.", "R: Ik zoek door. Maar wel een stuk rustiger."],
+		["R: Robert hier. Het dossier van de verdachte is zomaar twee pagina's korter geworden.", "M: Bij mij ook. Zal een update zijn.", "R: Een update. Op een doordeweekse dag. Goed, dan is het 1 ster."],
+		["R: Meldkamer, mijn computer beweert dat ik iemand zoek voor fietsen zonder bel.", "M: Dan zal het wel zo zijn, Robert.", "R: Ik vond het al zo veel zwaailicht voor een fietsbel."],
+		["R: Meldkamer, heb jij net iets aangepast? Het staat hier ineens op 1 ster.", "M: Ik heb nergens aangezeten.", "R: Dan klopt het vast. De computer heeft altijd gelijk. Zegt de computer."]
+	],
+	"hack_failed": [
+		"R: Meldkamer, mijn scherm flikkerde even. Zal de koffie wel zijn.",
+		"R: Robert hier. Iemand probeerde in ons systeem te komen. Het wachtwoord is gelukkig heel lang.",
+		"M: Robert, we zagen net een vreemde verbinding. Die is alweer weg.",
+		"R: Meldkamer, er stond net heel even een onbekende in mijn systeem. Ik heb streng gekeken. Die is weg."
+	],
+	"standing": [
+		"R: Robert hier. Ik sta even stil. Locatie: {place}. Met beleid.",
+		"R: Meldkamer, ik parkeer en stap uit. Locatie: {place}. Even de benen strekken.",
+		"R: Ik hou hier een oogje in het zeil. Locatie: {place}."
+	],
+	"position": [
+		"R: Robert voor meldkamer. Positie: {place}. Alles rustig.",
+		"R: Ik rij nu hier: {place}. Niets te melden. Dat meld ik bij dezen.",
+		"R: Meldkamer, positie: {place}. Het dorp gedraagt zich."
+	],
+	"filler": [
+		["R: Meldkamer, de koffie in mijn thermoskan is op.", "M: Sterkte, Robert."],
+		"R: Robert hier. Er zit een kat in een boom. Hij lijkt er zelf voor gekozen te hebben. Ik rij door.",
+		"R: Meldkamer, ik heb de rotonde gecontroleerd. Nog steeds rond.",
+		["R: Meldkamer, mooi weer voor een bekeuring. Zonder bekeuring is het ook mooi weer.", "M: Verstandig, Robert."],
+		"R: Robert voor meldkamer. Alles rustig. Precies zoals ik het graag heb.",
+		"R: Er staat een fiets tegen een lantaarnpaal. Dat mag. Ik heb het toch even nagekeken.",
+		["R: Meldkamer, hoe laat is het bij jullie?", "M: Net zo laat als bij jou, Robert.", "R: Dat dacht ik al. Bedankt."],
+		"R: Ik zag net een eend oversteken. Keurig over het zebrapad. Daar word ik blij van.",
+		["R: Meldkamer, ben je er nog?", "M: Altijd, Robert.", "R: Mooi. Ik ook."],
+		"R: Robert hier. Mijn ruitenwissers piepen. Geen spoed.",
+		"R: Ik heb mijn bonnenboekje op alfabet gelegd. Het is een rustige dienst.",
+		"R: Meldkamer, er vloog net een mug tegen de voorruit. Ik blijf professioneel.",
+		["R: Is er nog iets binnengekomen, meldkamer?", "M: Niets, Robert.", "R: Dat hoor ik graag. En ook weer niet."],
+		"R: Er waait een vuilniszak over straat. Ik beschouw hem niet als verdachte."
+	]
+}

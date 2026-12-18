@@ -41,6 +41,9 @@ func register_defaults() -> void:
 	_bind("skills", [_key(KEY_L), _button(JOY_BUTTON_RIGHT_STICK)])
 	_bind("bike_bell", [_key(KEY_B), _button(JOY_BUTTON_X)])
 	_bind("scope", [_key(KEY_Z), _button(JOY_BUTTON_DPAD_UP)])
+	# No standard controller button is left: the share button and the touchpad take the phone out.
+	_bind("phone", [_key(KEY_P), _button(JOY_BUTTON_MISC1), _button(JOY_BUTTON_TOUCHPAD)])
+	_bind("smoke", [_key(KEY_K)])
 
 
 func _bind(action: StringName, events: Array[InputEvent]) -> void:

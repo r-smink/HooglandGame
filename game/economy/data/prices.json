@@ -4,10 +4,11 @@
   "jerrycan_liters": 10.0,
   "goods": {
     "coffee": 2.50, "sausage_roll": 3.50, "bread": 2.80, "cheese": 6.00,
-    "flowers": 8.00, "cookies": {"price": 2.20, "health": 8, "stamina": 10}, "jerrycan": 15.00
+    "flowers": 8.00, "cookies": {"price": 2.20, "health": 8, "stamina": 10}, "jerrycan": 15.00,
+    "cigarettes": {"name": "Pakje sigaretten", "price": 11.00}
   },
   "shops": {
-    "peut": ["coffee", "sausage_roll", "cookies", "flowers", "jerrycan"],
+    "peut": ["coffee", "sausage_roll", "cookies", "flowers", "jerrycan", "cigarettes"],
     "supermarket": ["bread", "cheese", "coffee", "sausage_roll", "cookies", "flowers", "jerrycan"]
   },
   "food": ["coffee", "sausage_roll", "bread", "cheese"],
@@ -17,7 +18,8 @@
     "ah": {"till": 220, "apron": "2f8fd0"},
     "nettorama": {"till": 180, "apron": "d9a520"},
     "toetje": {"till": 90, "staff": "ali"},
-    "hamse": {"till": 80, "apron": "2a63ad"}
+    "hamse": {"till": 80, "apron": "2a63ad"},
+    "esso": {"apron": "3b4046"}
   },
   "default_till": 100,
   "default_apron": "4d6b48",

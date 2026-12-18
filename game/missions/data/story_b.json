@@ -58,9 +58,45 @@
 					"lines": [
 						{"who": "wouter", "text": "Ik zag je al aankomen. Je parkeert alsof er nog een maaier achter je hangt."},
 						{"who": "boone", "text": "Macht der gewoonte. Krijgsraad vanavond, in de schuur. Kom je?"},
-						{"who": "wouter", "text": "Natuurlijk. Ik bel Rick en Esmee, Roy en Michelle, Kenn en Alesha, en Colin en Cherly."},
+						{"who": "wouter", "text": "Natuurlijk. Ik bel Rick en Esmee, Roy en Michelle, en Kenn en Alesha. Colin moet jij zelf bellen."},
+						{"who": "wouter", "text": "Bij mij neemt hij niet meer op. Hij denkt dat ik weer over vis begin. En dat klopt."},
 						{"who": "wouter", "text": "En ik neem laarzen mee. Ik heb gehoord wat jouw erf met schoenen doet."}
-					]
+					],
+					"if_hero": {
+						"colin": {
+							"lines": [
+								{"who": "wouter", "text": "Ik zag je al aankomen. Je parkeert alsof er nog een maaier achter je hangt."},
+								{"who": "boone", "text": "Macht der gewoonte. Krijgsraad vanavond, in de schuur. Kom je?"},
+								{"who": "wouter", "text": "Natuurlijk. Ik bel Rick en Esmee, en Kenn en Alesha. Roy moet jij zelf bellen."},
+								{"who": "wouter", "text": "Bij mij neemt hij niet meer op. Hij denkt dat ik weer over vis begin. En dat klopt."},
+								{"who": "wouter", "text": "En ik neem laarzen mee. Ik heb gehoord wat jouw erf met schoenen doet."}
+							]
+						}
+					}
+				},
+				{
+					"type": "call",
+					"person": "colin",
+					"text": "Bel Colin en vraag hem en Cherly voor de krijgsraad",
+					"lines": [
+						{"who": "boone", "text": "Kale! Krijgsraad vanavond, bij mij in de schuur. Komen jullie?"},
+						{"who": "colin", "text": "Een krijgsraad? In een schuur? Daar zeg ik geen nee tegen. Wat moet ik meenemen?"},
+						{"who": "boone", "text": "Jezelf, Cherly en een goed humeur."},
+						{"who": "colin", "text": "Cherly neemt boerenkool mee, zegt ze. We hebben nog."},
+						{"who": "colin", "text": "Tot vanavond. Zet de trekker aan, dan hoor ik waar ik moet zijn."}
+					],
+					"if_hero": {
+						"colin": {
+							"person": "roy",
+							"text": "Bel Roy en vraag hem en Michelle voor de krijgsraad",
+							"lines": [
+								{"who": "boone", "text": "Ed! Krijgsraad vanavond, bij mij in de schuur. Komen jullie?"},
+								{"who": "roy", "text": "Ed komt. Roy ook. Moet er gesjouwd worden of is het echt alleen vergaderen?"},
+								{"who": "boone", "text": "Alleen vergaderen. Met koekjes."},
+								{"who": "roy", "text": "Dan neem ik Michelle mee, die kan vergaderen. Tot vanavond."}
+							]
+						}
+					}
 				},
 				{"type": "goto", "at": "farm_yard", "radius": 10, "text": "Rij terug naar de boerderij"},
 				{

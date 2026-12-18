@@ -1,0 +1,26 @@
+{
+	"esso": {
+		"door": "door_esso", "yaw": -85.4, "wall": 1.2, "sign": "Esso", "color": "3b4046", "shop": true, "till": 130,
+		"hours": [6, 23],
+		"plan": "res://homes/shops/esso_plan.gd",
+		"texts": {"counter": "Shop", "tobacco": "Rookwaren", "age": "18+  Legitimatie verplicht", "coffee": "Verse koffie",
+				"car": "Voor de auto", "cold": "Koud", "news": "Kranten", "can": "Jerrycans"},
+		"spots": {
+			"entrance": [0, 0, -1.3, 0], "counter": [1.55, 0, -4.2, -90], "cashier": [3.9, 0, -4.2, 90],
+			"coffee": [2.6, 0, -7.6, 0], "fridge": [-2.3, 0, -5.6, 90], "car": [-2.6, 0, -1.9, 90]
+		},
+		"goods": [
+			{"item": "coffee", "group": "Onderweg"},
+			{"item": "sausage_roll", "group": "Onderweg"},
+			{"item": "toastie", "name": "Tosti", "group": "Onderweg", "price": 3.5, "health": 20, "stamina": 18},
+			{"item": "soda_can", "name": "Blikje fris", "group": "Drinken en snoep", "price": 2.5, "health": 5, "stamina": 25},
+			{"item": "energy_drink", "name": "Energiedrank", "group": "Drinken en snoep", "price": 2.8, "health": 0, "stamina": 45},
+			{"item": "water", "name": "Flesje water", "group": "Drinken en snoep", "price": 1.8, "health": 5, "stamina": 20},
+			{"item": "chocolate", "name": "Reep chocolade", "group": "Drinken en snoep", "price": 1.9, "health": 5, "stamina": 18},
+			{"item": "cookies", "group": "Drinken en snoep"},
+			{"item": "flowers", "group": "Auto en meer"},
+			{"item": "jerrycan", "group": "Auto en meer"},
+			{"item": "cigarettes", "group": "Tabak"}
+		]
+	}
+}

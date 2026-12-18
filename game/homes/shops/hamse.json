@@ -1,6 +1,6 @@
 {
 	"hamse": {
-		"door": "door_hamse", "yaw": 137.7, "wall": 1.2, "sign": "Cafetaria De Hamse", "color": "2a63ad", "shop": true,
+		"door": "door_hamse", "yaw": 137.7, "wall": 1.2, "hours": [11, 23], "sign": "Cafetaria De Hamse", "color": "2a63ad", "shop": true,
 		"plan": "res://homes/shops/hamse_plan.gd",
 		"texts": {"ice": "IJS", "drinks": "Koud fris", "machine": "Geluksvogel", "counter": "De Hamse"},
 		"spots": {

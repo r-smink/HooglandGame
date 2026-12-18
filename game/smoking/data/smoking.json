@@ -1,0 +1,21 @@
+{
+  "pack_size": 20,
+  "seconds": 35.0,
+  "max_speed": 4.0,
+  "standing_speed": 0.4,
+  "calm_factor": 1.5,
+  "health_cost": 1.5,
+  "lowest_health": 1.0,
+  "recover_seconds": 240.0,
+  "cough_at": 2.5,
+  "cough_delay": 6.0,
+  "cough_stamina": 30.0,
+  "short_breath_seconds": 240.0,
+  "short_breath_drain": 1.4,
+  "drag_interval": 7.0,
+  "drag_seconds": 2.0,
+  "comment_distance": 5.0,
+  "comment_delay": 4.0,
+  "comment_lines": 5,
+  "child_distance": 10.0
+}

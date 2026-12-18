@@ -1,0 +1,340 @@
+{
+	"answer_seconds": [5.0, 11.0],
+	"choices": 4,
+	"ring_seconds": 2.4,
+	"night": [23.0, 7.0],
+	"no_answer_chance": 0.12,
+	"always_picks_up": ["colin"],
+	"first": ["colin"],
+	"streets": {
+		"rodel": "Sportlaan", "degraaf": "Hamseweg", "smink_koop": "De Koop", "tolsma": "Zuivelhof",
+		"vanleeuwen": "Waterschorpioen", "smink_bik": "De Bik", "kenn": "De Bik", "vastenburg": "De Koop"
+	},
+	"messages": [
+		{"id": "how", "text": "Hoe is het?", "answers": {
+			"general": [
+				"Prima! En met jou en de koeien?",
+				"Goed hoor. Hier is het rustig, op een trekker in de verte na. Jij zeker?",
+				"Kan niet beter. Nou ja, het kan altijd beter, maar ik klaag niet."],
+			"jorrit": ["Moin! Alles gut hier. De koffie loopt, dus het komt goed.", "Top. Ik ruik de mest tot hier, dus Hoogland draait nog."],
+			"wouter": ["Als een vis in het water. Blub.", "Goed! Het regent nog niet, dus eigenlijk een beetje droog voor een Vis."],
+			"rick": ["Pagga is er klaar voor. Dus goed!", "Hoogland City draait op volle toeren. En ik kijk toe."],
+			"jurn": ["Goed! Al drie keer de trap op en af geweest. Wie heeft er een sportschool nodig?"],
+			"colin": ["Kale hier. Alles lekker in Nieuwland. Bij jou ook, Boone?", "Goed! Het is hier warm en het fietspad ligt er nog."],
+			"roy": ["Ed zegt: prima. Roy zegt het ook. We zijn het eens.", "Gezellig hier op de Bik, zoals altijd."],
+			"kenn": ["Goed, makker! Valt er nog wat te tillen bij jou?"],
+			"mitch": ["Goed. Het is hier zo stil dat ik je bericht hoorde aankomen."],
+			"esmee": ["Goed hoor! Wat een luchten vandaag hè?"],
+			"lusanne": ["Goed! De planten hebben net water gehad. Dus het gaat zo regenen."]}},
+		{"id": "doing", "text": "Wat ben je aan het doen?", "answers": {
+			"general": [
+				"Niks bijzonders. Uit het raam kijken of jij al langs komt rijden.",
+				"Een beetje rommelen in huis. En jij? Koeien tellen?",
+				"Even zitten. Dat is ook een bezigheid."],
+			"jorrit": ["Koffie zetten. Kom je? Er is genoeg."],
+			"rosan": ["Koekjes bakken. Niet verder vertellen, anders staat het hele dorp hier."],
+			"wouter": ["Ik sta bij het raam. Ik zie de halve Hamseweg. Jouw trekker nog niet."],
+			"rick": ["Ik help iemand met kijken. Dat kan ik als de beste."],
+			"esmee": ["Dweilen. Dus kom de komende tien minuten niet binnen met die laarzen."],
+			"jurn": ["Ik sleutel aan een fiets. Het stuur zit nu aan de goede kant."],
+			"colin": ["Ik zoek een hoed. Die van jou staat mij volgens mij beter.", "Op de bank. Maar als je me nodig hebt, sta ik zo op."],
+			"cherly": ["Ik kijk naar de eendjes bij het water. Ze zwemmen keurig op een rij."],
+			"michelle": ["Thee zetten. Er is ook een kopje voor jou, als je snel bent."],
+			"kenn": ["Buiten klussen. Mooie dag ervoor. Nou ja, een dag ervoor."],
+			"alesha": ["Ik bedenk namen voor jouw koeien. Ik zit al bij de letter G."],
+			"mitch": ["De tuin opmeten. Er past nog steeds net geen koe in."],
+			"lusanne": ["De koekjes tellen. Het zijn er minder dan gisteren. Raar."]}},
+		{"id": "morning", "text": "Goedemorgen! Al wakker?", "hours": [6.0, 12.0], "answers": {
+			"general": [
+				"Goedemorgen! Ja hoor, al een tijdje. Jij bent er vast al uren uit.",
+				"Wakker is een groot woord. Maar mijn ogen zijn open.",
+				"Morgen! Jij bent vroeg. O nee, jij bent boer. Jij bent altijd vroeg."],
+			"jorrit": ["Moin moin! Al lang. De eerste koffie is op, de tweede loopt."],
+			"wouter": ["Blub. Dat betekent goedemorgen."],
+			"rick": ["Pagga is wakker en overal klaar voor. Behalve opstaan."],
+			"jurn": ["Al lang! Glas melk erbij en de dag kan beginnen."],
+			"colin": ["Kale is wakker. Scheelt een hoop tijd, geen haar om te kammen."],
+			"roy": ["Ed is wakker. Roy nog niet helemaal."],
+			"rosan": ["Goedemorgen! Hier is iedereen al lang op. Heel lang."]}},
+		{"id": "night", "text": "Slaap je al?", "hours": [22.0, 6.0], "answers": {
+			"general": [
+				"Nu niet meer. Maar het geeft niet hoor.",
+				"Bijna. Ik lag schaapjes te tellen. Of waren het koeien?",
+				"Nee. Jij ook niet, zie ik. Morgen weer vroeg melken toch?"],
+			"wouter": ["Vissen slapen met hun ogen open. Dus dat weet je nooit."],
+			"rick": ["Pagga slaapt nooit. Pagga rust uit met zijn ogen dicht."],
+			"colin": ["Ik was net weg. Maar voor jou word ik wakker, Boone.", "Nee hoor. Is er wat? Of kon je gewoon niet slapen?"],
+			"mitch": ["Nee. Het is hier zo stil dat ik mezelf hoor nadenken."],
+			"kenn": ["Bijna, makker. Morgen weer een dag om te klussen."],
+			"esmee": ["Bijna. Doe de koeien welterusten van mij."]}},
+		{"id": "bar", "text": "Zie ik je vanavond in De Noot?", "hours": [14.0, 23.0], "answers": {
+			"general": [
+				"Gezellig! Ik kom. Wie het laatst is, bestelt de bitterballen.",
+				"Vanavond? Ik ga mijn best doen. Hou een kruk vrij.",
+				"Leuk! Kom je met de trekker? Dan weet ik waar je staat."],
+			"jorrit": ["Jawohl! Ik ben erbij."],
+			"rick": ["Pagga is er klaar voor. Ik zit er eigenlijk al."],
+			"jurn": ["Ik kom op de fiets. Dan ben ik er eerder dan jij met die trekker."],
+			"colin": ["Helemaal vanuit Nieuwland? Voor jou wel. Ik pak het fietspad."],
+			"roy": ["Ed komt. Roy ook. Dat scheelt een kruk."],
+			"kenn": ["Ik ben erbij, makker. Als er krukken getild moeten worden, roep maar."],
+			"mitch": ["Ik kom. Als ik de Koop uit kom tenminste, het is een rondje."]}},
+		{"id": "weather", "text": "Volgens mij gaat het regenen. Mijn koeien liggen al.", "answers": {
+			"general": [
+				"Dan haal ik de was maar binnen. Jouw koeien hebben altijd gelijk.",
+				"Mooi, goed voor het gras. Dat zeg jij toch altijd?",
+				"Liggen ze niet gewoon lekker? Dat doe ik ook als het droog is."],
+			"wouter": ["Regen? Ideaal weer voor een Vis. Ik zet het raam alvast open."],
+			"esmee": ["Zonde. Ik wilde net gaan fietsen onder die mooie luchten."],
+			"jorrit": ["Regen op verse mest. Dan ruikt het pas echt naar Hoogland."],
+			"lusanne": ["Natuurlijk gaat het regenen. Ik heb net de planten water gegeven."],
+			"colin": ["Regen maakt mij niks uit. Geen kapsel dat in de war raakt."],
+			"michelle": ["Dan wordt het modder. En die neem jij dan weer mee naar binnen."],
+			"kenn": ["Jammer. Het was net zo'n mooie dag om buiten te klussen."]}},
+		{"id": "cows", "text": "Je krijgt de groeten van Bertha.", "answers": {
+			"general": [
+				"Doe haar de groeten terug! Wie is Bertha ook alweer? O ja, die koe.",
+				"Wat aardig van haar. Geef haar maar een extra pluk hooi van mij.",
+				"Zei ze dat echt? Of zei ze gewoon boe?"],
+			"rosan": ["Wat lief! Hier wordt elke dag gevraagd hoe het met jouw koeien gaat."],
+			"esmee": ["Doe de koeien de groeten terug van mij! Allemaal."],
+			"cherly": ["Leuk! Neem haar eens mee. Grapje. Of toch niet?"],
+			"alesha": ["Bertha! Mooie naam. Heten de anderen ook zo deftig?"],
+			"mitch": ["Zeg tegen Bertha dat de tuin bijna groot genoeg is."],
+			"rick": ["Zeg tegen Bertha dat Pagga binnenkort komt helpen. Met kijken."],
+			"jurn": ["Ik zwaai wel even vanaf de Zuivelhof. Ik kan haar bijna zien staan."]}},
+		{"id": "coffee", "text": "Zin in koffie op het erf?", "hours": [8.0, 17.0], "answers": {
+			"general": [
+				"Altijd. Zet maar vast. Ik neem geen laarzen mee, dus leg een plank neer.",
+				"Lekker! Is het koffie met uitzicht op de koeien?",
+				"Graag. Maar ik blijf bovenwinds van de mesthoop zitten."],
+			"jorrit": ["Koffie? Ik kom. Bij mij loopt hij ook al, dus dat wordt een dubbele."],
+			"esmee": ["Gezellig! Mag het ook thee zijn?"],
+			"jurn": ["Doe mij maar een glas melk. Ik woon niet voor niks op de Zuivelhof."],
+			"michelle": ["Ik heb liever thee. Maar ik kom wel kijken hoe jij koffie drinkt."],
+			"roy": ["Ed is onderweg. Moet er meteen hooi gesjouwd worden of is het echt alleen koffie?"],
+			"colin": ["Helemaal naar het erf? Vooruit. Zet de trekker aan, dan hoor ik waar ik moet zijn."]}},
+		{"id": "fries", "text": "Patatje halen bij 't Toetje?", "hours": [11.0, 21.0], "answers": {
+			"general": [
+				"Daar zeg ik geen nee tegen. Met of zonder?",
+				"Ja! Ik heb al trek sinds jij het typte.",
+				"Goed plan. Het beste plan van vandaag eigenlijk."],
+			"wouter": ["Patat ja. Geen kibbeling voor mij. Dat voelt als familie."],
+			"rick": ["Pagga is er klaar voor. Dit is waar ik klaar voor was!"],
+			"roy": ["Wat eet een boer als lunch? Patat dus. Weer wat geleerd."],
+			"kenn": ["Lekker, makker. Ik draag de zak wel."],
+			"cherly": ["Lekker! Al is er hier ook altijd wel iets lekkers in huis."]}},
+		{"id": "hay", "text": "Kom je helpen met hooi sjouwen?", "hours": [8.0, 19.0], "answers": {
+			"general": [
+				"Helpen? Ik kom vooral voor de gezelligheid. Maar ik til er ook wel een.",
+				"Hoeveel balen zijn het? Nee, zeg maar niks. Ik kom.",
+				"Als er daarna koffie is, ben ik er."],
+			"rick": ["Ik help met kijken. Daar ben ik het sterkst in."],
+			"roy": ["Hooi sjouwen? Je hoeft maar te roepen. Ed staat al bijna buiten."],
+			"kenn": ["Als er iets te tillen valt, ben ik erbij. Hoeveel tegelijk?"],
+			"esmee": ["Graag! Hooi ruikt zo lekker naar zomer."],
+			"colin": ["Kale komt eraan. Geen haar dat vol hooi komt te zitten, dus ik ben de aangewezen man."],
+			"jurn": ["Ik kom op de fiets. Passen er twee balen achterop, denk je?"]}},
+		{"id": "joke", "text": "Weet je waarom mijn koeien graag naar de radio luisteren? Voor de moe-ziek.", "answers": {
+			"general": [
+				"Die is zo slecht dat hij weer goed is.",
+				"Ik heb hem drie keer gelezen. Hij werd niet beter. Wel leuk.",
+				"Heb je die zelf bedacht in de stal? Dat dacht ik al."],
+			"wouter": ["Niet slecht. Maar ik mis een vis in die grap."],
+			"jorrit": ["Haha! Die vertel ik door. Met jouw naam erbij, voor de zekerheid."],
+			"rick": ["Pagga lacht. Hard. Zeg het tegen niemand."],
+			"lusanne": ["Ik moest zo lachen dat de kopjes ervan rinkelden. O nee, dat was een tractor."],
+			"alesha": ["Leuk! Heet er een van je koeien soms Melodie?"]}},
+
+		{"id": "colin_help", "text": "Kale, sta je klaar als ik hulp nodig heb?", "only": ["colin"], "answers": {
+			"colin": [
+				"Altijd. Bel maar, dan kom ik. Ik neem altijd op. Meestal.",
+				"Voor jou wel, Boone. Bel me maar, typen duurt mij te lang.",
+				"Kale staat klaar. Als het maar niks met kammen te maken heeft."]}},
+		{"id": "jurn_bike", "text": "Willem, mijn fiets piept weer.", "only": ["jurn"], "answers": {
+			"jurn": [
+				"Dat is de ketting. Of het spatbord. Of jij. Kom maar langs bij de fietsenhoek.",
+				"Een fiets die piept leeft nog. Breng hem maar, ik kijk ernaar.",
+				"Heb je weer door het weiland gefietst? Zeg maar niks. Kom maar langs."]}},
+		{"id": "wouter_fish", "text": "Vis, bijten ze vandaag?", "only": ["wouter"], "answers": {
+			"wouter": [
+				"Ik bijt nooit. De rest moet je zelf aan het water vragen.",
+				"Met mais vang je karper, zeggen ze. Mij vang je met patat.",
+				"Blub. Dat betekent ja. Of nee. Vissentaal is lastig."]}},
+		{"id": "roy_door", "text": "Ed, staat de deur open?", "only": ["roy"], "answers": {
+			"roy": [
+				"De deur van Ed staat altijd open. Die van Roy trouwens ook.",
+				"Loop maar door. Op de Bik is het altijd gezellig.",
+				"Open en al. Roep maar Ed of Roy, ik kijk bij allebei om."]}},
+		{"id": "jorrit_moin", "text": "Moin Duitser!", "only": ["jorrit"], "answers": {
+			"jorrit": [
+				"Moin moin! Zo hoort het.",
+				"Moin! Een keer is ook goed, maar twee keer is gezelliger.",
+				"Moin moin, Boone! Hoogland blijft het mooiste dorp van de wereld."]}},
+		{"id": "rick_ready", "text": "Pagga, waar ben je vandaag klaar voor?", "only": ["rick"], "answers": {
+			"rick": [
+				"Voor alles. Wat het is hoor ik later wel.",
+				"Maakt niet uit! Dat is het mooie eraan.",
+				"Voor toeteren op jouw trekker. Mag dat al?"]}},
+		{"id": "kenn_name", "text": "Is het vandaag Mark of Kenn?", "only": ["kenn"], "answers": {
+			"kenn": [
+				"Kies maar, makker. Ik luister naar allebei.",
+				"Vandaag Mark. Kenn had geen zin.",
+				"Maakt niet uit, als je maar roept wanneer er iets te tillen valt."]}},
+		{"id": "mitch_t", "text": "Miettch, hoeveel t's zijn het vandaag?", "only": ["mitch"], "answers": {
+			"mitch": [
+				"Twee. Eentje is reserve.",
+				"Nog steeds twee. Ik heb ze net geteld.",
+				"Twee t's en nul koeien. Aan dat tweede kun jij wat doen."]}},
+		{"id": "cookies", "text": "Zijn er nog koekjes?", "only": ["rosan", "lusanne"], "answers": {
+			"rosan": [
+				"Net uit de oven. Maar eerst voeten vegen.",
+				"Ja! Kom maar langs. En laat de polder buiten."],
+			"lusanne": [
+				"Er zijn koekjes. Er waren er meer, maar daar praten we niet over.",
+				"Nog een paar. Als je snel bent."]}},
+		{"id": "tea", "text": "Koffie of thee?", "only": ["esmee", "michelle"], "answers": {
+			"esmee": [
+				"Dat vraag ik altijd aan jou! Koffie dan maar. Of thee.",
+				"Thee. Maar pas op met je laarzen als je hem komt brengen."],
+			"michelle": [
+				"Thee. Die staat al klaar, dus je bent precies op tijd.",
+				"Thee, met een stuk brood als dat er nog is. Het is bijna op."]}},
+		{"id": "ducks", "text": "Hoe is het met de eendjes?", "only": ["cherly"], "answers": {
+			"cherly": [
+				"Goed! De hele familie zwom net voorbij.",
+				"Ze zijn er nog allemaal. Ik heb ze geteld, voor de zekerheid.",
+				"Heel goed. Ze kwaken dat jij ook eens moet komen kijken."]}},
+		{"id": "flowers", "text": "Er staan weer bloemen in de wei.", "only": ["alesha"], "answers": {
+			"alesha": [
+				"Mooi! Bewaar er een paar voor op mijn tafel.",
+				"Wat fijn. Als de koeien ze maar niet eerst vinden.",
+				"Daar word ik blij van. Ik zet de vaas alvast klaar."]}}
+	],
+	"calls": {
+		"general": [
+			[{"who": "friend", "text": "Hallo? Hé, wat leuk dat je belt!"},
+			 {"who": "boone", "text": "Ik wilde gewoon even horen hoe het is."},
+			 {"who": "friend", "text": "Goed hoor. Doe de koeien de groeten en kom gauw langs."}],
+			[{"who": "friend", "text": "Hé! Ik hoor een trekker op de achtergrond. Dan ben jij het."},
+			 {"who": "boone", "text": "Klopt. Ik bel zomaar even."},
+			 {"who": "friend", "text": "Gezellig. Rij voorzichtig en tot gauw!"}]
+		],
+		"jorrit": [
+			[{"who": "jorrit", "text": "Moin moin! Met Jorrit. Of Duitser, kies maar."},
+			 {"who": "boone", "text": "Moin! Ik bel zomaar even."},
+			 {"who": "jorrit", "text": "Mooi. Kom langs, de koffie loopt al."}],
+			[{"who": "jorrit", "text": "Moin! Start je trekker weer niet?"},
+			 {"who": "boone", "text": "Jawel. Ik wilde alleen even bellen."},
+			 {"who": "jorrit", "text": "Jammer. Ik had gezellig mee willen kijken."}]
+		],
+		"rosan": [
+			[{"who": "rosan", "text": "Hoi! Met Rosan. Sta je toevallig al voor de deur?"},
+			 {"who": "boone", "text": "Nee, ik bel gewoon even."},
+			 {"who": "rosan", "text": "Mooi. Dan heb je nog tijd om je voeten te vegen."}]
+		],
+		"wouter": [
+			[{"who": "wouter", "text": "Blub. Met Vis."},
+			 {"who": "boone", "text": "Ha Vis! Alles goed boven de supermarkt?"},
+			 {"who": "wouter", "text": "Als een vis in het water. Ik zie je trekker nog niet, dus kom eens langs."}],
+			[{"who": "wouter", "text": "Met Wouter. Regent het bij jou ook?"},
+			 {"who": "boone", "text": "Nee, het is droog."},
+			 {"who": "wouter", "text": "Jammer. Ideaal weer voor een Vis was het geweest."}]
+		],
+		"rick": [
+			[{"who": "rick", "text": "Pagga hier. Ik ben er klaar voor!"},
+			 {"who": "boone", "text": "Waarvoor dan?"},
+			 {"who": "rick", "text": "Maakt niet uit! Zeg het maar als je het weet."}],
+			[{"who": "rick", "text": "Hoogland City, met Pagga."},
+			 {"who": "boone", "text": "Ik bel zomaar even."},
+			 {"who": "rick", "text": "Top. Als je gaat maaien, kom ik helpen met kijken."}]
+		],
+		"esmee": [
+			[{"who": "esmee", "text": "Met Esmee! Gezellig. Koffie of thee?"},
+			 {"who": "boone", "text": "Dat gaat lastig door de telefoon."},
+			 {"who": "esmee", "text": "Dan kom je maar langs. Maar eerst je laarzen uit."}]
+		],
+		"jurn": [
+			[{"who": "jurn", "text": "Met Jurn. Zeg maar Willem hoor."},
+			 {"who": "boone", "text": "Ha Willem! Alles goed op de Zuivelhof?"},
+			 {"who": "jurn", "text": "Zeker. Ik ben net de trap op. En zo weer af. Zo blijf ik fit."}],
+			[{"who": "jurn", "text": "Willem hier. Piept je fiets?"},
+			 {"who": "boone", "text": "Nee, die rijdt prima."},
+			 {"who": "jurn", "text": "Dat hoor ik niet vaak van jou. Mooi zo!"}]
+		],
+		"colin": [
+			[{"who": "colin", "text": "Kale hier. Zeg het maar."},
+			 {"who": "boone", "text": "Niks aan de hand. Ik bel zomaar even."},
+			 {"who": "colin", "text": "Ook goed. Als er wel wat is, bel je weer. Ik neem altijd op."}],
+			[{"who": "colin", "text": "Met Colin. Moet ik komen helpen?"},
+			 {"who": "boone", "text": "Nu niet. Maar goed om te weten dat je klaarstaat."},
+			 {"who": "colin", "text": "Altijd. Nieuwland en Hoogland, daar zit alleen een fietspad tussen."}],
+			[{"who": "colin", "text": "Kale. Ik hoorde je trekker al, dus ik dacht al dat je zou bellen."},
+			 {"who": "boone", "text": "Ik zit niet eens op de trekker."},
+			 {"who": "colin", "text": "Dan was het een andere boer. Bel maar als je me nodig hebt."}]
+		],
+		"cherly": [
+			[{"who": "cherly", "text": "Hoi, met Cherly! Wat leuk dat je belt."},
+			 {"who": "boone", "text": "Ik wilde even horen hoe het is."},
+			 {"who": "cherly", "text": "Goed! De eendjes zwemmen net voorbij. Kom gauw eens kijken."}]
+		],
+		"roy": [
+			[{"who": "roy", "text": "Met Ed. Of Roy. Ik neem voor allebei op."},
+			 {"who": "boone", "text": "Handig. Ik bel zomaar even."},
+			 {"who": "roy", "text": "Gezellig. Moet er hooi gesjouwd worden, dan roep je maar."}],
+			[{"who": "roy", "text": "Ed hier! De deur staat al open."},
+			 {"who": "boone", "text": "Ik bel alleen maar."},
+			 {"who": "roy", "text": "Dan laat ik hem open voor de volgende keer."}]
+		],
+		"michelle": [
+			[{"who": "michelle", "text": "Met Michelle. Je belt precies op tijd, de thee is klaar."},
+			 {"who": "boone", "text": "Die haal ik niet meer warm."},
+			 {"who": "michelle", "text": "Dan zet ik straks nieuwe. Neem je brood mee als je langs de winkel komt?"}]
+		],
+		"kenn": [
+			[{"who": "kenn", "text": "Mark hier, makker. Of Kenn. Kies maar."},
+			 {"who": "boone", "text": "Ik bel zomaar even."},
+			 {"who": "kenn", "text": "Prima. Als er iets te tillen valt, weet je me te vinden."}],
+			[{"who": "kenn", "text": "Ha makker! Ik sta net buiten te klussen."},
+			 {"who": "boone", "text": "Dan stoor ik niet lang."},
+			 {"who": "kenn", "text": "Je stoort nooit. Rustig rijden op de Bik hè?"}]
+		],
+		"alesha": [
+			[{"who": "alesha", "text": "Hoi, met Alesha! Wat fijn om je te horen."},
+			 {"who": "boone", "text": "Ik bel zomaar even."},
+			 {"who": "alesha", "text": "Leuk. Zeg, hoe heten je koeien nu eigenlijk allemaal?"}]
+		],
+		"mitch": [
+			[{"who": "mitch", "text": "Miettch. Met twee keer een t."},
+			 {"who": "boone", "text": "Dat hoor je niet door de telefoon."},
+			 {"who": "mitch", "text": "Daarom zeg ik het erbij. Kom langs, de bank is nog vrij."}],
+			[{"who": "mitch", "text": "Hoor je dat? Helemaal niks. Zo stil is het hier."},
+			 {"who": "boone", "text": "Ik hoor jou wel."},
+			 {"who": "mitch", "text": "Ja, dat is het enige. En heel in de verte een tractor. Dat ben jij."}]
+		],
+		"lusanne": [
+			[{"who": "lusanne", "text": "Hoi, met Lusanne! Zit je op de tractor?"},
+			 {"who": "boone", "text": "Nee, hoezo?"},
+			 {"who": "lusanne", "text": "De kopjes rinkelen niet. Dan is het goed. Kom gauw langs, er zijn koekjes."}]
+		]
+	},
+	"voicemail": {
+		"general": [
+			"Dit is de voicemail. Ik neem nu even niet op. Spreek iets in, of kom gewoon langs.",
+			"Ik ben er even niet. Na de piep mag je iets zeggen. Piep."],
+		"jorrit": ["Moin moin, dit is de voicemail van Duitser. De koffie loopt, ik even niet. Spreek maar in."],
+		"rosan": ["Dit is de voicemail van Rosan. Spreek iets in, en veeg vast je voeten."],
+		"wouter": ["Blub. Dit is de voicemail van Vis. Ik zwem even ergens anders."],
+		"rick": ["Pagga hier. Nou ja, zijn voicemail. Die is er ook klaar voor. Spreek maar in!"],
+		"esmee": ["Dit is de voicemail van Esmee. Ik ben vast aan het dweilen. Spreek maar iets in."],
+		"jurn": ["Dit is de voicemail van Jurn. Zeg maar Willem. Ik ben de trap op, of de trap af."],
+		"colin": ["Dit is de voicemail van Kale. Raar, want ik neem altijd op. Probeer het nog een keer."],
+		"cherly": ["Dit is de voicemail van Cherly. Ik sta vast bij de eendjes. Spreek maar iets in!"],
+		"roy": ["Dit is de voicemail van Ed. En van Roy. Spreek maar in, we luisteren allebei."],
+		"michelle": ["Dit is de voicemail van Michelle. De thee trekt, ik bel je straks terug."],
+		"kenn": ["Mark hier, makker. Of Kenn. Geen van beiden kan nu opnemen. Spreek maar in."],
+		"alesha": ["Dit is de voicemail van Alesha. Spreek iets in. Het liefst de naam van een koe."],
+		"mitch": ["Miettch, met twee keer een t. Hij neemt niet op. Zijn reserve ook niet."],
+		"lusanne": ["Dit is de voicemail van Lusanne. Ik geef de planten water, dus het gaat zo regenen."]
+	}
+}

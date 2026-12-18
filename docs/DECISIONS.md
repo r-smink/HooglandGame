@@ -41,3 +41,14 @@
 | 39 | The spade comes from a fictional gardener at the allotments, the restaurant owner is fictional and shown as "Eigenaar" | No friend or real person is needed for these missions. |
 | 28 | The installer is our own C# program, built with the compiler that is part of Windows | No download or install needed. It is not signed, so Windows SmartScreen warns. |
 | 27 | Only fictional residents can be punched, never friends or children, and the air rifle only works on rats and cans | Friends are real people. |
+| 40 | The game starts on 1 January 2027 instead of "day 1" | Asked for by the user. |
+| 41 | Willem trains with the hero only when the hero is not Jurn himself; "came by bike" means the own bike within 30 m of the shop door | Willem is the nickname of Jurn. A radius is simpler than tracking the whole ride. |
+| 42 | The bike shop is a place to enter but not a shop with a counter; it carries its real name as plain text | Only Willem works there. The name was asked for by the user, no logo. |
+| 43 | Rick's app opens closed shops, plays the police radio and lowers the wanted level; Kenn invites for beer and smoked salmon; the hero can smoke | Asked for by the user, against the rule that friends get no invented facts about crime or drink. It stays light: no violence, an alarm that can go wrong, and smoking costs health. |
+| 44 | "Esso" is the real name of the manned station as plain text with neutral colours; the unmanned one has the made-up name "Tankpunt" | Asked for by the user. No logo. The name must go before the game is published. |
+| 45 | When the hero is the friend who must be called, another friend helps (`if_hero`); Esmee plays chess when the hero is Rick, Alesha hosts when the hero is Kenn | Nobody can call or visit themselves. |
+| 46 | The phone does not pause the game; it takes the key bindings of the game actions while it is out | Messages and the alarm must go on. No change to the player was needed. |
+| 47 | The chess board pauses the tree and the computer thinks spread over frames, without a thread | Same as the shop menus; no thread problems. |
+| 48 | While a mission runs every shop is open, and an unseen break-in is no crime | A mission may never become impossible. The police rules stay "seen or not". |
+| 49 | The item name of cigarettes is in `prices.json`, like the other goods, not in `nl.po` | Follows the existing goods. |
+| 50 | The navigation HUD uses canvas layer 2; a car facing the wrong way in a one-way street still gets a route | It must sit above the minimap, and no route is worse than a strange one. |

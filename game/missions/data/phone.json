@@ -1,0 +1,461 @@
+{
+ "missions": [
+  {
+   "id": "phone_01",
+   "chain": "phone",
+   "order": 1,
+   "title": "Het tikkende pakket",
+   "summary": "Op De Koop staat een pakket voor Boone. Het tikt, er zit een slotje op en niemand durft het open te maken.",
+   "requires": ["story_02"],
+   "start": {"person": "esmee", "message": {"from": "esmee", "text": "Boone, met Esmee. Er staat op De Koop een pakket voor 'Boer Boone'. Het tikt. Rick zegt dat het een wekker is, ik zeg een kuiken. Kom je het halen voor wij gaan wedden?"}},
+   "reward": {"euros": 55},
+   "intro": [
+    {"who": "esmee", "text": "Daar ben je. Het staat buiten, bij de stapel pallets. Ik wilde het niet binnen hebben."},
+    {"who": "boone", "text": "Omdat het tikt?"},
+    {"who": "esmee", "text": "Omdat het tikt, en omdat Rick er steeds zijn oor tegenaan legt."},
+    {"who": "rick", "text": "Het is een wekker. Of een heel stipte kip."}
+   ],
+   "outro": [
+    {"who": "boone", "text": "Een kookwekker. In de vorm van een koe. Met een kaartje: 'Zodat je weet wanneer het melktijd is.'"},
+    {"who": "boone", "text": "En een envelop: 'Startgeld, van ons allemaal. Niet in één keer aan diesel uitgeven.'"},
+    {"who": "boone", "text": "Hij loeit als hij afloopt. Bertha 7 kijkt nu heel raar naar het keukenraam."},
+    {"who": "Bertha 7", "text": "Boe."}
+   ],
+   "steps": [
+    {
+     "type": "collect",
+     "text": "Pak het tikkende pakket bij de pallets op De Koop",
+     "item": "ticking_parcel",
+     "label": "Tikkend pakket",
+     "at": [-337, 943]
+    },
+    {
+     "type": "call",
+     "person": "colin",
+     "text": "Er zit een cijferslot op en het handschrift is van Colin. Bel hem",
+     "lines": [
+      {"who": "boone", "text": "Kale, er staat hier een pakket met jouw hanenpoten erop. Het tikt en er zit een cijferslot op."},
+      {"who": "colin", "text": "Hij is er! Dat is je cadeau voor de boerderij. Niet schudden."},
+      {"who": "boone", "text": "Wat is de code?"},
+      {"who": "colin", "text": "Die heb ik op een briefje gezet. Dat briefje zit in het pakket. Dat bedenk ik nu ook."},
+      {"who": "boone", "text": "Kale."},
+      {"who": "colin", "text": "Probeer vier nullen. Ik durfde niks moeilijks te kiezen."}
+     ],
+     "if_hero": {
+      "colin": {
+       "person": "jorrit",
+       "text": "Er zit een cijferslot op en het handschrift is van Jorrit. Bel hem",
+       "lines": [
+        {"who": "boone", "text": "Duitser, er staat hier een pakket met jouw nette blokletters erop. Het tikt en er zit een cijferslot op."},
+        {"who": "jorrit", "text": "Moin! Dat is je cadeau voor de boerderij. Precies op tijd, zie ik."},
+        {"who": "boone", "text": "Wat is de code?"},
+        {"who": "jorrit", "text": "Een, twee, drie, vier. In die volgorde. Orde moet er zijn."}
+       ]
+      }
+     }
+    },
+    {
+     "type": "goto",
+     "text": "Breng het pakket naar de boerderij",
+     "at": "farm_yard",
+     "radius": 10,
+     "vehicle": "any",
+     "lines": [
+      {"who": "boone", "text": "Tik, tik, tik. Als dit een kuiken is, heeft het wel gevoel voor ritme."}
+     ]
+    },
+    {
+     "type": "work",
+     "text": "Draai het slotje open en maak het pakket open",
+     "at": "farm_house",
+     "seconds": 5,
+     "label": "Pakket openmaken",
+     "radius": 4
+    }
+   ]
+  },
+  {
+   "id": "phone_02",
+   "chain": "phone",
+   "order": 2,
+   "title": "Boomvlieger",
+   "summary": "De vlieger van Hanna hangt hoog in een boom bij de speeltuin. Daar is een lange ladder voor nodig, en een vriend die er een heeft.",
+   "requires": ["story_06"],
+   "start": {"person": "rosan", "message": {"from": "rosan", "text": "Boone, de vlieger van Hanna hangt in de boom bij de speeltuin aan het Imkerplantsoen. Hanna noemt hem nu boomvlieger en vindt het prima. Ik niet, er komt regen. Onze ladder is te kort. Help je?"}},
+   "reward": {"euros": 80},
+   "intro": [
+    {"who": "rosan", "text": "Fijn dat je er bent. Hij hangt in de hoogste boom van de speeltuin, natuurlijk."},
+    {"who": "hanna", "text": "Hij woont daar nu."},
+    {"who": "rosan", "text": "Hij woont daar tot het regent. Daarna is het een natte krant met een staart."},
+    {"who": "boone", "text": "Ik ga kijken. Hoe hoog is hoog?"},
+    {"who": "rosan", "text": "Hoger dan onze ladder. En die is gekocht voor de dakgoot."}
+   ],
+   "outro": [
+    {"who": "rosan", "text": "Hij is heel! En droog. Dank je, Boone."},
+    {"who": "hanna", "text": "Mag hij nu weer in de boom?"},
+    {"who": "rosan", "text": "Nee."},
+    {"who": "hanna", "text": "In een kleinere boom?"},
+    {"who": "boone", "text": "Ik weet een paaltje op het erf. Daar kan hij prima wonen."}
+   ],
+   "steps": [
+    {
+     "type": "goto",
+     "text": "Ga naar de speeltuin bij het Imkerplantsoen",
+     "at": [-45, 674],
+     "radius": 8
+    },
+    {
+     "type": "call",
+     "person": "colin",
+     "meet": [-30, 665],
+     "text": "Veel te hoog. Bel Colin, die heeft de langste ladder van Hoogland en omstreken",
+     "lines": [
+      {"who": "boone", "text": "Kale, heb jij die lange ladder nog? Er hangt een vlieger in een boom bij het Imkerplantsoen."},
+      {"who": "colin", "text": "De driedelige? Die ligt al op het dak van de auto. Ik wist dat deze dag zou komen."},
+      {"who": "boone", "text": "Je woont in Nieuwland. Dat is een eind."},
+      {"who": "colin", "text": "Voor een vlieger in nood rij ik om. Blijf staan waar je staat, ik kom eraan."}
+     ],
+     "if_hero": {
+      "colin": {
+       "person": "kenn",
+       "text": "Veel te hoog. Bel Kenn, die tilt overal een ladder naartoe",
+       "lines": [
+        {"who": "boone", "text": "Mark, heb jij een lange ladder? Er hangt een vlieger in een boom bij het Imkerplantsoen."},
+        {"who": "kenn", "text": "Een ladder tillen? Makker, ik sta al buiten. Hoe lang moet hij zijn?"},
+        {"who": "boone", "text": "Langer dan de boom."},
+        {"who": "kenn", "text": "Dan neem ik er twee mee. Blijf staan waar je staat, ik kom eraan."}
+       ]
+      }
+     }
+    },
+    {
+     "type": "talk",
+     "person": "colin",
+     "text": "Colin staat er al, met de ladder. Praat met hem",
+     "lines": [
+      {"who": "colin", "text": "Zo. Driedelig, uitgeschoven en zo goed als recht."},
+      {"who": "boone", "text": "Dat was snel."},
+      {"who": "colin", "text": "Ik hou hem vast, jij klimt. Iemand moet beneden blijven voor de aanwijzingen."},
+      {"who": "boone", "text": "Welke aanwijzingen?"},
+      {"who": "colin", "text": "Hoger. Dat is voorlopig de enige."}
+     ],
+     "if_hero": {
+      "colin": {
+       "person": "kenn",
+       "text": "Kenn staat er al, met de ladder. Praat met hem",
+       "lines": [
+        {"who": "kenn", "text": "Twee ladders, makker. Ik heb ze aan elkaar gebonden. Stevig."},
+        {"who": "boone", "text": "Dat was snel."},
+        {"who": "kenn", "text": "Ik hou hem vast, jij klimt. Vasthouden is ook tillen, maar dan stil."}
+       ]
+      }
+     }
+    },
+    {
+     "type": "work",
+     "text": "Klim de ladder op en maak de vlieger los",
+     "at": [-30, 665],
+     "seconds": 8,
+     "label": "Vlieger losmaken",
+     "radius": 4
+    },
+    {
+     "type": "collect",
+     "text": "De vlieger zeilt nog een stukje door. Raap hem op bij het water",
+     "item": "kite",
+     "label": "Vlieger",
+     "at": [4, 665],
+     "lines": [
+      {"who": "boone", "text": "Los! En daar gaat hij. Hij wil echt niet naar huis."}
+     ]
+    },
+    {
+     "type": "deliver",
+     "text": "Breng de vlieger naar de Sportlaan",
+     "item": "kite",
+     "count": 1,
+     "at": "door_rodel",
+     "radius": 5
+    }
+   ]
+  },
+  {
+   "id": "phone_03",
+   "chain": "phone",
+   "order": 3,
+   "title": "Karel ligt op het gras",
+   "summary": "Bij de plas op De Koop ligt een vis van een meter op het gras. Hij beweegt niet, en dat vindt Lusanne juist het enge.",
+   "requires": ["story_09"],
+   "start": {"person": "lusanne", "message": {"from": "lusanne", "text": "Boone! Er ligt een enorme vis op het gras bij de plas op De Koop. Hij beweegt niet en hij kijkt me aan. Mitch zegt dat ik hem moet aaien. Ik denk er niet aan. Kun jij kijken?"}},
+   "reward": {"euros": 95},
+   "intro": [
+    {"who": "lusanne", "text": "Hij ligt er nog. Ik heb net gekeken. Vanachter het gordijn."},
+    {"who": "mitch", "text": "Het is een vis van zeker een meter. Ik heb hem opgemeten. Vanaf hier, met mijn duim."},
+    {"who": "boone", "text": "En hij beweegt niet?"},
+    {"who": "lusanne", "text": "Geen vin. Dat vind ik dus het enge."}
+   ],
+   "outro": [
+    {"who": "lusanne", "text": "Van hout? Ik heb drie kwartier achter het gordijn gestaan voor een plank met ogen."},
+    {"who": "mitch", "text": "Een meter en vier centimeter, hoor ik net. Mijn duim zat er dus vier centimeter naast."},
+    {"who": "boone", "text": "Ik ga naar huis. Daar zijn de dieren tenminste echt."}
+   ],
+   "steps": [
+    {
+     "type": "goto",
+     "text": "Ga naar de plas bij De Koop",
+     "at": [-268.6, 1060.4],
+     "radius": 8,
+     "lines": [
+      {"who": "boone", "text": "Een meter vis op het gras. Ik ben voor minder mijn bed uit gekomen."}
+     ]
+    },
+    {
+     "type": "call",
+     "person": "wouter",
+     "meet": [-159, 799.7],
+     "text": "Hij is van hout. Bel Wouter, die weet alles van vis",
+     "lines": [
+      {"who": "boone", "text": "Vis, er ligt hier een karper van een meter bij de plas op De Koop. Van hout. Met een koperen plaatje."},
+      {"who": "wouter", "text": "Karel! Je hebt Karel gevonden! Wat staat er op het plaatje?"},
+      {"who": "boone", "text": "'Grootste vangst van Hoogland'. En daaronder zes keer dezelfde naam. Die van jou."},
+      {"who": "wouter", "text": "De wisseltrofee van de hengelclub. Hij wisselt niet zo vaak. De wind heeft hem van mijn balkon geblazen."},
+      {"who": "wouter", "text": "Breng hem naar de Hamseweg. Ik kom naar beneden. Dat doe ik niet voor iedereen."}
+     ],
+     "if_hero": {
+      "wouter": {
+       "person": "alesha",
+       "meet": [-312.3, 751],
+       "text": "Hij is van hout. Bel Alesha, die kent elke beker en elke prijs van het dorp",
+       "lines": [
+        {"who": "boone", "text": "Alesha, er ligt hier een houten karper van een meter bij de plas op De Koop. Met een koperen plaatje."},
+        {"who": "alesha", "text": "Dat is Karel! De wisseltrofee van de hengelclub. Ik zou hem poetsen voor het clubfeest en toen was hij weg van de vensterbank."},
+        {"who": "boone", "text": "De wind?"},
+        {"who": "alesha", "text": "De wind. Breng je hem naar De Bik? Ik kom naar buiten, dan hoef je niet met een vis door de gang."}
+       ]
+      }
+     }
+    },
+    {
+     "type": "collect",
+     "text": "Til Karel de houten karper op",
+     "item": "wooden_carp",
+     "label": "Karel de karper",
+     "at": [-268.6, 1060.4]
+    },
+    {
+     "type": "talk",
+     "person": "wouter",
+     "take": {"wooden_carp": 1},
+     "text": "Breng Karel naar Wouter, voor de supermarkt aan de Hamseweg",
+     "lines": [
+      {"who": "wouter", "text": "Karel! Geen schrammetje. Alleen een beetje gras in zijn bek, maar dat staat hem goed."},
+      {"who": "boone", "text": "Lusanne durfde de straat niet meer op."},
+      {"who": "wouter", "text": "Zeg maar dat hij nooit bijt. Hij is van eikenhout en van mij."}
+     ],
+     "if_hero": {
+      "wouter": {
+       "person": "alesha",
+       "text": "Breng Karel naar Alesha, aan het begin van De Bik",
+       "lines": [
+        {"who": "alesha", "text": "Karel! Geen schrammetje. Alleen een beetje gras in zijn bek."},
+        {"who": "boone", "text": "Lusanne durfde de straat niet meer op."},
+        {"who": "alesha", "text": "Zeg maar dat hij van eikenhout is. En dat hij na het poetsen nog strenger kijkt."}
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "phone_04",
+   "chain": "phone",
+   "order": 4,
+   "title": "De vogeltjesdans",
+   "summary": "Midden in de maïs gaat al een uur een telefoon af. Van wie is hij, en hoe komt hij daar?",
+   "requires": ["story_12"],
+   "start": {"at": "field_maize", "who": "boone", "message": {"from": "rick", "from_if_hero": "esmee", "text": "Boone, ik fietste net langs jouw maïs. Er gaat daar een telefoon af, midden in het veld. Het deuntje is de vogeltjesdans. Doe er iets aan, ik krijg hem niet meer uit mijn hoofd."}},
+   "reward": {"euros": 110},
+   "intro": [
+    {"who": "boone", "text": "Daar. Hoor. Ergens tussen de stengels."},
+    {"who": "boone", "text": "De vogeltjesdans. Mijn maïs heeft een betere smaak dan dat."}
+   ],
+   "outro": [
+    {"who": "boone", "text": "Stil. Eindelijk. Alleen nog de wind."},
+    {"who": "boone", "text": "Tie-die-die-die-die-die-die... O nee. Nu zit hij in mijn hoofd."}
+   ],
+   "steps": [
+    {
+     "type": "collect",
+     "text": "Zoek de telefoon tussen de maïs",
+     "item": "lost_phone",
+     "label": "Rinkelende telefoon",
+     "at": [-1305, 470]
+    },
+    {
+     "type": "call",
+     "person": "colin",
+     "meet": [-187, -1782],
+     "text": "Op het hoesje staat een waterjuffer. Dat is Nieuwland. Bel Colin, die kent daar iedereen",
+     "lines": [
+      {"who": "boone", "text": "Kale, ik heb een telefoon gevonden in mijn maïs. Geel hoesje, een sticker van een waterjuffer, en hij speelt de vogeltjesdans."},
+      {"who": "colin", "text": "De vogeltjesdans? Dat is buurman Ton, van de straat hierachter. Die is hem kwijt sinds zijn fietstocht langs jouw land."},
+      {"who": "boone", "text": "Hoe raakt iemand zijn telefoon kwijt midden in een maïsveld?"},
+      {"who": "colin", "text": "Hij wilde een foto van een kolf. Van heel dichtbij. Breng hem maar naar de Waterspin, ik wacht je buiten op."}
+     ],
+     "if_hero": {
+      "colin": {
+       "person": "cherly",
+       "text": "Op het hoesje staat een waterjuffer. Dat is Nieuwland. Bel Cherly, die kent daar iedereen",
+       "lines": [
+        {"who": "boone", "text": "Cherly, ik heb een telefoon gevonden in de maïs. Geel hoesje, een sticker van een waterjuffer, en hij speelt de vogeltjesdans."},
+        {"who": "cherly", "text": "De vogeltjesdans? Dat is buurman Ton, van de straat hierachter. Die is hem kwijt sinds zijn fietstocht langs de boerderij."},
+        {"who": "boone", "text": "Hoe raakt iemand zijn telefoon kwijt midden in een maïsveld?"},
+        {"who": "cherly", "text": "Hij wilde een foto van een kolf. Van heel dichtbij. Breng hem maar naar de Waterspin, ik wacht je buiten op."}
+       ]
+      }
+     }
+    },
+    {
+     "type": "goto",
+     "text": "Rij naar de Waterspin in Nieuwland",
+     "at": [-187, -1782],
+     "radius": 10,
+     "vehicle": "any",
+     "lines": [
+      {"who": "boone", "text": "Hij gaat weer af. Negen gemiste oproepen van 'Thuis'. Ton, er wordt naar je gezocht."}
+     ]
+    },
+    {
+     "type": "talk",
+     "person": "colin",
+     "take": {"lost_phone": 1},
+     "text": "Geef de telefoon aan Colin",
+     "lines": [
+      {"who": "colin", "text": "Daar is hij. En hij doet het nog, hoor ik. Helaas."},
+      {"who": "boone", "text": "Zeg tegen Ton dat er een maïskolf in zijn foto's staat. Van heel dichtbij. Je ziet vooral zijn duim."},
+      {"who": "colin", "text": "Dat wordt zijn nieuwe achtergrond. Hier, van Ton. Hij had vindersloon beloofd."}
+     ],
+     "if_hero": {
+      "colin": {
+       "person": "cherly",
+       "text": "Geef de telefoon aan Cherly",
+       "lines": [
+        {"who": "cherly", "text": "Daar is hij. En hij doet het nog, hoor ik. Helaas."},
+        {"who": "boone", "text": "Zeg tegen Ton dat er een maïskolf in zijn foto's staat. Van heel dichtbij. Je ziet vooral zijn duim."},
+        {"who": "cherly", "text": "Dat wordt zijn nieuwe achtergrond. Hier, van Ton. Hij had vindersloon beloofd."}
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "phone_05",
+   "chain": "phone",
+   "order": 5,
+   "title": "Bel een vriend",
+   "summary": "Dorpsquiz bij De Noot. Team De Bertha's mist iemand die alles weet, of iemand die weet wie hij moet bellen.",
+   "requires": ["story_15"],
+   "start": {"at": [-81.6, 863], "who": "Quizmaster Henk", "message": {"from": "kenn", "from_if_hero": "alesha", "text": "Boone, dorpsquiz bij De Noot en ons team mist iemand. Teamnaam: De Bertha's. Jij weet alles van koeien, wij de rest. Ongeveer. Kom je? We staan buiten op de stoep."}},
+   "reward": {"euros": 150},
+   "intro": [
+    {"who": "Quizmaster Henk", "text": "Welkom bij de Grote Hooglandse Dorpsquiz! Drie vragen, en elk team mag drie keer de joker inzetten: bel een vriend."},
+    {"who": "kenn", "text": "Daar is hij! Boone, ik heb het potlood al geslepen. Twee keer."},
+    {"who": "alesha", "text": "We staan laatste. Maar er is ook nog geen vraag gesteld."},
+    {"who": "Quizmaster Henk", "text": "Bellen mag alleen hier buiten, op de stoep. Vraag een!"}
+   ],
+   "outro": [
+    {"who": "Quizmaster Henk", "text": "Drie vragen, drie goed. De Bertha's winnen de Dorpsquiz! Al hebben ze meer gebeld dan gequizt."},
+    {"who": "kenn", "text": "Ik zei toch dat hij alles wist. Van mensen die alles weten."},
+    {"who": "alesha", "text": "De prijs is de pot en een rookworst. De worst is al op. Die lag te dicht bij het potlood."},
+    {"who": "boone", "text": "Dan neem ik de pot. En de volgende keer bel ik weer."}
+   ],
+   "steps": [
+    {
+     "type": "call",
+     "person": "colin",
+     "text": "Vraag 1: hoe heet boerenkool in het Engels? Bel Colin",
+     "lines": [
+      {"who": "boone", "text": "Kale, snel. Dorpsquiz. Hoe heet boerenkool in het Engels?"},
+      {"who": "colin", "text": "Meen je dit? Kale. K, A, L, E. Daar heet ik naar. Of het naar mij, daar zijn we nog niet uit."},
+      {"who": "boone", "text": "Dus het antwoord is jouw bijnaam."},
+      {"who": "colin", "text": "Eindelijk heeft hij nut. Schrijf het wel met een hoofdletter."}
+     ],
+     "if_hero": {
+      "colin": {
+       "person": "cherly",
+       "text": "Vraag 1: hoe heet boerenkool in het Engels? Bel Cherly",
+       "lines": [
+        {"who": "boone", "text": "Cherly, snel. Dorpsquiz. Hoe heet boerenkool in het Engels?"},
+        {"who": "cherly", "text": "Dat vraag jij? Kale. K, A, L, E."},
+        {"who": "boone", "text": "Dat is waar ook."},
+        {"who": "cherly", "text": "Schrijf het met een hoofdletter. Zo hoort dat bij ons thuis."}
+       ]
+      }
+     }
+    },
+    {
+     "type": "call",
+     "person": "roy",
+     "text": "Vraag 2: hoeveel takten heeft een tweetaktmotor? Bel Roy",
+     "lines": [
+      {"who": "Quizmaster Henk", "text": "Goed! Vraag twee, voor de techneuten. Hoeveel takten heeft een tweetaktmotor?"},
+      {"who": "boone", "text": "Ed, dorpsquiz. Hoeveel takten heeft een tweetaktmotor?"},
+      {"who": "roy", "text": "Twee."},
+      {"who": "boone", "text": "Zeker weten? Het klinkt als een strikvraag."},
+      {"who": "roy", "text": "Boone. Het is een tweetakt. Volgende vraag, en neem dan een moeilijke."}
+     ],
+     "if_hero": {
+      "roy": {
+       "person": "michelle",
+       "text": "Vraag 2: hoeveel takten heeft een tweetaktmotor? Bel Michelle",
+       "lines": [
+        {"who": "Quizmaster Henk", "text": "Goed! Vraag twee, voor de techneuten. Hoeveel takten heeft een tweetaktmotor?"},
+        {"who": "boone", "text": "Michelle, dorpsquiz. Hoeveel takten heeft een tweetaktmotor?"},
+        {"who": "michelle", "text": "Is dit een raadsel? Daar ben ik goed in. Twee."},
+        {"who": "boone", "text": "Zeker weten?"},
+        {"who": "michelle", "text": "Het staat in de naam. Mijn boodschappenlijst is moeilijker."}
+       ]
+      }
+     }
+    },
+    {
+     "type": "call",
+     "person": "wouter",
+     "text": "Vraag 3: wat is de grootste zoetwatervis van Nederland? Bel Wouter",
+     "lines": [
+      {"who": "Quizmaster Henk", "text": "Ook goed! De laatste. Wat is de grootste zoetwatervis van Nederland?"},
+      {"who": "boone", "text": "Vis, laatste vraag. Wat is de grootste zoetwatervis van Nederland?"},
+      {"who": "wouter", "text": "De meerval. Die wordt wel twee meter. Schrijf er even bij dat de mijne groter was."},
+      {"who": "boone", "text": "Wanneer heb jij een meerval gevangen?"},
+      {"who": "wouter", "text": "Bijna. Het was een fietsband. Maar wel een hele grote."}
+     ],
+     "if_hero": {
+      "wouter": {
+       "person": "jurn",
+       "text": "Vraag 3: wat is de grootste zoetwatervis van Nederland? Bel Jurn",
+       "lines": [
+        {"who": "Quizmaster Henk", "text": "Ook goed! De laatste. Wat is de grootste zoetwatervis van Nederland?"},
+        {"who": "boone", "text": "Willem, laatste vraag. Wat is de grootste zoetwatervis van Nederland?"},
+        {"who": "jurn", "text": "De meerval. Twee meter. Dat is langer dan mijn fiets."},
+        {"who": "boone", "text": "Hoe weet jij dat nou?"},
+        {"who": "jurn", "text": "Er hangt er een op een poster in de fietsenhoek. Vraag me niet waarom."}
+       ]
+      }
+     }
+    },
+    {
+     "type": "work",
+     "text": "Vul het formulier in en lever het in bij de quizmaster",
+     "at": [-81.6, 863],
+     "seconds": 5,
+     "label": "Formulier invullen",
+     "radius": 4,
+     "lines": [
+      {"who": "boone", "text": "Kale, twee en meerval. Het lijkt wel een boodschappenlijst van Michelle."}
+     ]
+    }
+   ]
+  }
+ ]
+}

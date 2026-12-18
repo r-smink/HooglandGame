@@ -17,6 +17,7 @@ extends RefCounted
 ## --skill=<levels>    set levels of activities: fishing:5
 ## --place=<number>     start at this place of world.json
 ## --drive              drive the car first, for use with the other options
+## Read by their own parts: --ebike, --phone[=<app>|notice], --waypoint=x,z[,map], --scanner-demo=<2|3>
 
 var smoke_test: bool = false
 var benchmark: bool = false

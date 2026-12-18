@@ -1,5 +1,8 @@
 {
 	"buyer": "happy_garden_owner",
 	"euros_per_kilo": {"carp": 4.0, "bream": 2.5, "roach": 3.0, "pike": 9.0},
-	"usual_kilos": {"carp": 3.0, "bream": 1.2, "roach": 0.2, "pike": 4.0}
+	"usual_kilos": {"carp": 3.0, "bream": 1.2, "roach": 0.2, "pike": 4.0},
+	"buyers": {
+		"kenn": {"flag": "kenn_buys_fish", "euros_per_kilo": {"carp": 3.5, "bream": 4.0, "roach": 4.5, "pike": 7.5}}
+	}
 }

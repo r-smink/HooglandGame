@@ -1,0 +1,155 @@
+{
+	"host": "kenn",
+	"host_when_hero": "alesha",
+	"point": "kenn_garden",
+	"start_after": "story_06",
+	"first_chance": 1.0,
+	"chance": 0.5,
+	"gap_days": 2,
+	"chance_after": 0.3,
+	"gap_days_after": 4,
+	"invite_from": 13.0,
+	"invite_until": 16.5,
+	"evening_from": 17.0,
+	"evening_until": 23.0,
+	"good_from": 0.55,
+	"great_from": 0.8,
+	"evenings_for_fish": 5,
+	"unlock_message": "Even voor de duidelijkheid: vis die je zelf vangt, koop ik van je. Brasem en voorn het liefst, die zijn gerookt het lekkerst.",
+	"beer_item": "beer",
+	"beer_glasses": 1.0,
+	"health": 30.0,
+	"stamina": 40.0,
+	"clock_seconds": 120.0,
+	"result_seconds": 6.0,
+	"props_distance": 150.0,
+	"game": {
+		"seconds": 50.0,
+		"grace": 2.0,
+		"start_heat": 0.54,
+		"band_low": 0.42,
+		"band_high": 0.66,
+		"cool_rate": 0.03,
+		"wood_push": 0.14,
+		"wood_pause": 0.5,
+		"burn_rate": 0.09,
+		"most_fuel": 0.5,
+		"flap_rate": 0.13,
+		"gust_every": [5.0, 9.0],
+		"gust_seconds": [2.0, 3.5],
+		"gust_push": 0.06,
+		"turn_at": 0.55,
+		"turn_window": 2.5,
+		"turn_notice": 4.0,
+		"heat_weight": 0.75,
+		"turn_weight": 0.25,
+		"stray_turn_points": 0.4
+	},
+	"hosts": {
+		"kenn": {
+			"invites": [
+				"De rookkast staat klaar en de zalm ligt in de pekel. Kom je vanavond roken in de achtertuin? Er staat een biertje koud. Tussen {from} en {until} uur.",
+				"Makker! Vanavond zalm roken bij mij achter. Jij let op het vuur, ik op de kroonkurken. Vanaf {from} uur.",
+				"Ik heb zalm, hout en een kratje. Alleen jij ontbreekt nog. Vanavond in de achtertuin, vanaf {from} uur?",
+				"Mark hier. Of Kenn. De zalm maakt het niet uit. Kom je vanavond roken? Achterom, de poort is open. Tot {until} uur brandt het vuur.",
+				"Het is rookweer, zegt mijn neus. Vanavond zalm en een biertje in de tuin, vanaf {from} uur. Ben je erbij?",
+				"De buren ruiken het straks toch al, dus kom maar gewoon mee-eten. Vanavond zalm roken bij mij achter, vanaf {from} uur."
+			],
+			"missed": [
+				"Jammer dat je er niet was! De zalm was prima, zei de zalm. Volgende keer ben je erbij.",
+				"Geen probleem hoor. Ik heb jouw portie voor je opgegeten. Volgende keer rook je mee.",
+				"De rookkast is weer koud. Jammer, volgende keer beter, makker."
+			],
+			"intro": [
+				[
+					{"who": "kenn", "text": "Daar is de rookmeester! De zalm hangt erin, het vuur is van jou."},
+					{"who": "boone", "text": "Wat moet ik doen?"},
+					{"who": "kenn", "text": "Wijzer in het groen houden en de zalm één keer keren als het zover is. Ik houd het bier in de gaten."}
+				],
+				[
+					{"who": "kenn", "text": "Mooi dat je er bent. Ik heb het vuur aangestoken, verder durf ik niet."},
+					{"who": "kenn", "text": "Hout erbij als hij zakt, klep open als hij te heet wordt. En vergeet de zalm niet te keren."}
+				],
+				[
+					{"who": "kenn", "text": "Achterom gevonden? Knap. De meeste mensen staan een kwartier voor de verkeerde poort."},
+					{"who": "kenn", "text": "Jij het vuur, ik de stoelen. Wijzer in het groen, dan komt het goed."}
+				]
+			],
+			"cheers": [
+				[{"who": "kenn", "text": "Hier, een koud biertje. Proost, op de zalm."}, {"who": "boone", "text": "Proost!"}],
+				[{"who": "kenn", "text": "Ga zitten, de zalm moet even rusten. Wij ook. Proost!"}],
+				[{"who": "kenn", "text": "Eentje uit het kratje, dat hoort erbij. Proost, makker."}, {"who": "boone", "text": "Op de rookkast."}]
+			],
+			"great": [
+				"Dit is de beste zalm van De Bik. En ik heb verstand van De Bik.",
+				"Goudbruin en sappig. Als je zo doorgaat, noem ik de rookkast naar jou.",
+				"Proef dit eens. Nee wacht, ik proef eerst. Ja. Perfect.",
+				"Zo hoort het. De kat van de buren zit al drie kwartier op de schutting te staren."
+			],
+			"fine": [
+				"Prima zalm. Geen prijswinnaar, maar het bord gaat leeg.",
+				"Lekker hoor. Een tikje ongelijk, maar dat noemen we ambachtelijk.",
+				"Goed gedaan. Volgende keer nog iets strakker op de wijzer en we beginnen een viskraam."
+			],
+			"burnt": [
+				"Tja. Dit is geen zalm meer, dit is een aanmaakblokje. Geeft niks, we lachen erom.",
+				"Mooi zwart. Past wel bij mijn tuinset. Volgende keer de klep iets eerder open.",
+				"Als je er genoeg saus op doet, is het bijna vis. Volgende keer beter, makker."
+			],
+			"cold": [
+				"Hij is nog een beetje aan het zwemmen. Het vuur moet wel aan blijven, makker.",
+				"Lauwe zalm. We noemen het sushi en we zeggen er verder niks over.",
+				"De rook was vandaag op vakantie. Geeft niks, volgende keer stoken we hem op."
+			],
+			"unlock": [
+				{"who": "kenn", "text": "Weet je wat ik denk? Jij snapt vis."},
+				{"who": "kenn", "text": "Als je zelf iets vangt, breng het maar hier. Ik koop het van je en hang het in de rook."},
+				{"who": "boone", "text": "Ook brasem?"},
+				{"who": "kenn", "text": "Juist brasem. En voorn. Gerookt is alles feest."}
+			]
+		},
+		"alesha": {
+			"invites": [
+				"Zullen we vanavond roken? De zalm ligt klaar en ik zet de stoelen buiten. Vanaf {from} uur in de tuin.",
+				"Het is mooi weer voor de rookkast. Vanavond zalm in onze tuin? Ik ben er vanaf {from} uur.",
+				"Ik heb zalm gehaald. Jij het vuur, ik de tafel. Vanavond tussen {from} en {until} uur?"
+			],
+			"missed": [
+				"Jammer, de rookkast bleef koud vanavond. Volgende keer samen.",
+				"Geeft niks hoor. Volgende keer roken we gewoon weer."
+			],
+			"intro": [
+				[
+					{"who": "alesha", "text": "Daar ben je. De zalm hangt erin, het vuur is van jou."},
+					{"who": "boone", "text": "Komt goed."},
+					{"who": "alesha", "text": "Wijzer in het groen en één keer keren. Ik zet de glazen klaar."}
+				],
+				[
+					{"who": "alesha", "text": "Ik heb de tafel gedekt. Nu jij nog met het vuur."},
+					{"who": "alesha", "text": "Hout erbij als hij zakt, klep open als hij te heet wordt."}
+				]
+			],
+			"cheers": [
+				[{"who": "alesha", "text": "Kom zitten. Proost, op onze tuin."}, {"who": "boone", "text": "Proost!"}],
+				[{"who": "alesha", "text": "Eentje bij de zalm, dat hoort erbij. Proost."}]
+			],
+			"great": [
+				"Heerlijk! Dit is je beste tot nu toe.",
+				"Zo lekker. Hier mag je de buren jaloers mee maken."
+			],
+			"fine": [
+				"Lekker hoor. Het bord gaat gewoon leeg.",
+				"Prima zalm. Volgende keer nog iets mooier van kleur."
+			],
+			"burnt": [
+				"Oei, die is wel erg bruin geworden. Ik pak de saus, jij de moed.",
+				"Zwart staat je goed, maar de zalm niet. Volgende keer beter."
+			],
+			"cold": [
+				"Hij is nog een beetje koud van binnen. We bakken hem even na en zeggen niks.",
+				"De rook deed vandaag niet mee. Geeft niks, volgende keer beter."
+			],
+			"unlock": []
+		}
+	}
+}

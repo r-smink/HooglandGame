@@ -222,6 +222,31 @@
      "lines": [{"who": "Machinist Bram", "text": "Ha, de cavalerie! Voorzichtig, elke druppel is een meter."}]
     },
     {
+     "type": "call",
+     "person": "roy",
+     "text": "De motor hoest alleen maar. Bel Roy, die weet alles van motoren",
+     "lines": [
+      {"who": "Machinist Bram", "text": "Vol tot de rand en hij doet niks. Hij hoest alleen."},
+      {"who": "boone", "text": "Ed, ik sta bij een diesel die leeg is gereden. Hij is weer vol, maar hij hoest alleen. Wat nu?"},
+      {"who": "roy", "text": "Ontluchten. Zoek het handpompje op het filter en pomp tot hij zucht. Niet eerder ophouden."},
+      {"who": "boone", "text": "Tot hij zucht?"},
+      {"who": "roy", "text": "Je hoort het vanzelf. Het klinkt als een koe die gaat liggen."}
+     ],
+     "if_hero": {
+      "roy": {
+       "person": "kenn",
+       "text": "De motor hoest alleen maar. Bel Kenn, die klust aan alles",
+       "lines": [
+        {"who": "Machinist Bram", "text": "Vol tot de rand en hij doet niks. Hij hoest alleen."},
+        {"who": "boone", "text": "Mark, ik sta bij een diesel die leeg is gereden. Hij is weer vol, maar hij hoest alleen. Wat nu?"},
+        {"who": "kenn", "text": "Ontluchten, makker. Handpompje op het filter en pompen tot hij zucht. Zal ik komen tillen?"},
+        {"who": "boone", "text": "Er valt hier niks te tillen."},
+        {"who": "kenn", "text": "Jammer. Pompen dan maar."}
+       ]
+      }
+     }
+    },
+    {
      "type": "work",
      "text": "Ontlucht de motor van Bram",
      "at": [-2110, -1208],
@@ -372,13 +397,36 @@
      ]
     },
     {
+     "type": "call",
+     "person": "colin",
+     "text": "Bel Colin: wat is 'zandkasteel' in het Engels?",
+     "lines": [
+      {"who": "boone", "text": "Kale, jullie zijn in Nieuwland zo internationaal. Wat is 'zandkasteel' in het Engels?"},
+      {"who": "colin", "text": "Sandcastle. Aan elkaar. Waarom?"},
+      {"who": "boone", "text": "Er staat hier een Engelsman die een kasteel zoekt in Vliegerveld."},
+      {"who": "colin", "text": "Dan bouw je er toch een voor hem? En neem koekjes mee. Die heten daar biscuits, dan voelt hij zich thuis."}
+     ],
+     "if_hero": {
+      "colin": {
+       "person": "cherly",
+       "text": "Bel Cherly: wat is 'zandkasteel' in het Engels?",
+       "lines": [
+        {"who": "boone", "text": "Cherly, snelle vraag. Wat is 'zandkasteel' in het Engels?"},
+        {"who": "cherly", "text": "Sandcastle. Waar ben jij nou weer mee bezig?"},
+        {"who": "boone", "text": "Er staat hier een Engelsman die een kasteel zoekt in Vliegerveld."},
+        {"who": "cherly", "text": "Bouw er dan een voor hem. En neem koekjes mee. Die heten daar biscuits, dan voelt hij zich thuis."}
+       ]
+      }
+     }
+    },
+    {
      "type": "event",
      "text": "Koop twee pakken koekjes bij Peut of in de supermarkt",
      "event": "bought",
      "match": {"item": "cookies"},
      "sum": "count",
      "count": 2,
-     "lines": [{"who": "boone", "text": "Eerst koekjes. Niemand bouwt een kasteel op een lege maag."}]
+     "lines": [{"who": "boone", "text": "Eerst biscuits. Niemand bouwt een kasteel op een lege maag."}]
     },
     {
      "type": "deliver",
@@ -847,12 +895,37 @@
      "radius": 4
     },
     {
+     "type": "call",
+     "person": "wouter",
+     "text": "Waar houdt de weg op? Bel Wouter, die kent elk stukje oever",
+     "lines": [
+      {"who": "boone", "text": "De andere klomp. Met een briefje: 'Bijna. Waar de weg ophoudt, begint het pas.'"},
+      {"who": "boone", "text": "Vis, jij kent het water. Waar houdt bij de Eem een weg zomaar op?"},
+      {"who": "wouter", "text": "Achter de Weerhorsterweg. Daar stopt het asfalt en begint het riet. Mijn beste stek, dus niet verder vertellen."},
+      {"who": "boone", "text": "Ik kom alleen graven."},
+      {"who": "wouter", "text": "Graven? Naast mijn stek? Doe het zachtjes. De brasems slapen licht."}
+     ],
+     "if_hero": {
+      "wouter": {
+       "person": "esmee",
+       "text": "Waar houdt de weg op? Bel Esmee, die fietst overal langs",
+       "lines": [
+        {"who": "boone", "text": "De andere klomp. Met een briefje: 'Bijna. Waar de weg ophoudt, begint het pas.'"},
+        {"who": "boone", "text": "Esmee, jij fietst overal. Waar houdt bij de Eem een weg zomaar op?"},
+        {"who": "esmee", "text": "Achter de Weerhorsterweg! Daar stopt het asfalt en begint het riet. Mooie luchten daar. Waarom?"},
+        {"who": "boone", "text": "Ik zoek een schat."},
+        {"who": "esmee", "text": "Dan zit je goed. Ik vond er ooit een fietsbel."}
+       ]
+      }
+     }
+    },
+    {
      "type": "goto",
      "text": "Zoek de plek achter de Weerhorsterweg, vlak voor de Eem",
      "at": [-1150, 1560],
      "radius": 8,
      "vehicle": "any",
-     "lines": [{"who": "boone", "text": "De andere klomp. 'Bijna. Waar de weg ophoudt, begint het pas.'"}]
+     "lines": [{"who": "boone", "text": "Hier stopt het asfalt en begint het riet. Zachtjes doen, de brasems slapen."}]
     },
     {
      "type": "work",

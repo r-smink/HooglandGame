@@ -14,6 +14,16 @@ static func get_buyer() -> StringName:
 	return StringName(str(_get_data().get("buyer", "")))
 
 
+## Somebody else who buys fish at other prices, for example a friend. See "buyers" in the price file.
+static func is_extra_buyer(buyer: StringName) -> bool:
+	return (_get_data().get("buyers", {}) as Dictionary).has(String(buyer))
+
+
+## The flag that makes an extra buyer take fish. Empty when there is none.
+static func get_buyer_flag(buyer: StringName) -> StringName:
+	return StringName(str(_get_buyer_data(buyer).get("flag", "")))
+
+
 static func get_kinds() -> Array[StringName]:
 	var kinds: Array[StringName] = []
 	for fish: String in _get_data().get("euros_per_kilo", {}):
@@ -21,8 +31,13 @@ static func get_kinds() -> Array[StringName]:
 	return kinds
 
 
-static func get_price(fish: StringName) -> float:
-	return float((_get_data().get("euros_per_kilo", {}) as Dictionary).get(String(fish), 0.0))
+## Euros per kilo. Without a buyer, or with the usual one, the usual price. An extra buyer has own prices.
+static func get_price(fish: StringName, buyer: StringName = &"") -> float:
+	var prices: Dictionary = _get_data().get("euros_per_kilo", {})
+	var own: Variant = _get_buyer_data(buyer).get("euros_per_kilo")
+	if own is Dictionary and (own as Dictionary).has(String(fish)):
+		return float((own as Dictionary)[String(fish)])
+	return float(prices.get(String(fish), 0.0))
 
 
 ## Call this for every fish_caught event.
@@ -50,22 +65,22 @@ static func get_kilos(fish: StringName) -> float:
 	return kilos
 
 
-static func get_worth() -> float:
+static func get_worth(buyer: StringName = &"") -> float:
 	var euros := 0.0
 	for fish in get_kinds():
-		euros += snappedf(get_kilos(fish) * get_price(fish), 0.01)
+		euros += snappedf(get_kilos(fish) * get_price(fish, buyer), 0.01)
 	return euros
 
 
-## Sells every fish in the pockets. Returns {"kilos": float, "euros": float}.
-static func sell_all() -> Dictionary:
+## Sells every fish in the pockets, at the prices of the buyer. Returns {"kilos": float, "euros": float}.
+static func sell_all(buyer: StringName = &"") -> Dictionary:
 	var sale := {"kilos": 0.0, "euros": 0.0}
 	for fish in get_kinds():
 		var count := GameState.count_item(fish)
 		if count <= 0.0:
 			continue
 		var kilos := get_kilos(fish)
-		var euros := snappedf(kilos * get_price(fish), 0.01)
+		var euros := snappedf(kilos * get_price(fish, buyer), 0.01)
 		GameState.take_item(fish, count)
 		(GameState.extra.get(CATCH_KEY, {}) as Dictionary).erase(String(fish))
 		GameState.earn(euros, TranslationServer.translate("FISH_SALE_REASON"))
@@ -73,6 +88,11 @@ static func sell_all() -> Dictionary:
 		sale["kilos"] += kilos
 		sale["euros"] += euros
 	return sale
+
+
+static func _get_buyer_data(buyer: StringName) -> Dictionary:
+	var found: Variant = (_get_data().get("buyers", {}) as Dictionary).get(String(buyer))
+	return found if found is Dictionary else {}
 
 
 static func _get_data() -> Dictionary:

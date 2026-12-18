@@ -77,6 +77,18 @@ Not tested by a person: the siren and all other sounds, an arrest on the scooter
 - The hero choice shows the nickname first with the name small below.
 - Not played by hand: all of the above. No sound in the gyms and for drinking. Boone's arms hang while digging.
 
+## Training with Willem, the phone and the night, version 0.6.0: built, waits for the user's test (2026-12-18)
+- The date starts on 1 January 2027.
+- Willem asks to train between 06:00 and 10:00, waits in the gym and makes training 1.3 times faster. After 5 times the bike shop at the Zevenhuizerstraat makes the bike electric.
+- A phone (P) with messages, contacts and calling, a map with navigation to a waypoint, and a missions app.
+- 99 missions: 5 new ones that start with a message, and 13 calls to a friend in 11 missions (Colin 8, Wouter 3, Roy 2). Overviews for the owner: `docs/STORYLINE.md` and `docs/PHONE_MISSIONS.md`.
+- Chess against Rick after half of the missions. Winning gives his apps: shops at night with an alarm to switch off, the police radio, and a hack that lowers the wanted level to 1 star.
+- Shops have opening hours and a board at the door.
+- Kenn invites for smoked salmon; after 5 good evenings he buys fish.
+- Cigarettes at Peut and at a second, manned station; a third, unmanned station without a shop.
+- Not played by hand: all of the above. The numbers (alarm time, hack, chess strength, salmon) are first guesses.
+- Known gaps: at night the cashier is hidden but still has a collider, and a robbery with the air rifle still works in a dark shop. A controller needs a share button or touchpad for the phone and cannot reach the buttons under the map. Chess has no sound. The service lanes of the two new stations are not known to traffic or navigation.
+
 ## Next
 Feedback from the user on the map, then finish M3.
 

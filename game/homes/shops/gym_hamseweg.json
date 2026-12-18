@@ -1,6 +1,6 @@
 {
 	"gym_hamseweg": {
-		"door": "door_gym_hamseweg", "yaw": 131.0, "wall": 1.2, "sign": "Gym", "color": "2b2d31", "accent": "e0a021",
+		"door": "door_gym_hamseweg", "yaw": 131.0, "wall": 1.2, "hours": [6, 23], "sign": "Gym", "color": "2b2d31", "accent": "e0a021",
 		"plan": "res://homes/shops/gym_hamseweg_plan.gd",
 		"texts": {"up": "Gym boven", "market": "Bouwmarkt", "market_door": "Ingang om de hoek", "desk": "Gym",
 				"wall": "Eerst zweten, dan eten", "view": "Bouwmarkt"},

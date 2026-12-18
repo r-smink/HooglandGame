@@ -305,3 +305,55 @@ func test_respray_in_front_of_robert_changes_nothing() -> void:
 	assert_true(_police.respray(car))
 	assert_eq(_police.get_level(), 0)
 	assert_false(_police.is_watching(), "Nothing left to watch")
+
+
+func test_burglary_counts_like_a_robbery() -> void:
+	var data := _get_data()
+	assert_eq(data.heat[&"burglary"], data.heat[&"robbery"])
+	EventBus.crime_committed.emit(&"burglary", Vector3(3, 300, 0))
+	assert_eq(_police.get_level(), 2, "The alarm is the witness")
+
+
+func test_wanted_level_can_be_lowered_but_not_ended() -> void:
+	var wanted := WantedLevel.new(_get_data())
+	assert_false(wanted.lower_to(1), "Nothing to lower")
+	wanted.add_crime(&"robbery")
+	wanted.update(2.0)
+	wanted.add_crime(&"assault")
+	assert_eq(wanted.level, 3)
+	assert_false(wanted.lower_to(3))
+	assert_true(wanted.lower_to(1))
+	assert_eq(wanted.level, 1)
+	assert_eq(wanted.heat, 1.0)
+	wanted.update(600.0)
+	assert_eq(wanted.level, 1, "A star is still not forgotten")
+	EventBus.crime_committed.emit(&"robbery", Vector3.ZERO)
+	assert_false(_police.lower_wanted(0), "Never to zero, that is clear_wanted")
+	assert_false(_police.lower_wanted(2))
+	assert_true(_police.lower_wanted(1))
+	assert_eq(_police.get_level(), 1)
+	assert_eq(_levels, [2, 1] as Array[int])
+
+
+func test_radio_events_tell_what_happens() -> void:
+	var events: Array = []
+	var listen := func(event: StringName, info: Dictionary) -> void:
+		if String(event).begins_with("police_"):
+			events.append([event, info])
+	EventBus.game_event.connect(listen)
+	EventBus.crime_committed.emit(&"robbery", Vector3(3, 300, 7))
+	assert_eq(events.size(), 2)
+	assert_eq(events[0][0], Police.EVENT_CRIME)
+	assert_eq(events[0][1], {"kind": "robbery", "x": 3.0, "z": 7.0, "witness": "always", "from": 0, "level": 2})
+	assert_eq(events[1][0], Police.EVENT_RESPONDING)
+	assert_eq(events[1][1], {"x": 3.0, "z": 7.0, "level": 2})
+	events.clear()
+	_police.lower_wanted(1, &"hack")
+	assert_eq(events, [[Police.EVENT_LOWERED, {"from": 2, "level": 1, "reason": "hack"}]])
+	events.clear()
+	_police._lose()
+	assert_eq(events, [[Police.EVENT_CLEARED, {"from": 1, "reason": "lost"}]])
+	events.clear()
+	_police.clear_wanted()
+	assert_eq(events.size(), 0, "Nothing to clear, nothing to tell")
+	EventBus.game_event.disconnect(listen)

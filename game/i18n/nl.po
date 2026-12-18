@@ -31,6 +31,8 @@ msgstr ""
 "G - Iets eten\n"
 "Tab - Lijst met missies\n"
 "L - Niveaus\n"
+"P - Telefoon\n"
+"K - Sigaret opsteken\n"
 "Backspace - Missie stoppen\n"
 "V - Camera-afstand\n"
 "F1 - Ga naar een plek\n"
@@ -621,23 +623,353 @@ msgstr "Een rij verplaatst één stuk, geld gaat per 10 euro. Alles verplaatst a
 msgid "SAFE_PUT_IN"
 msgstr "In de kluis gelegd: %s"
 
+msgid "PHONE_HINT_TITLE"
+msgstr "Telefoon"
+
+msgid "PHONE_HINT"
+msgstr "Druk op %s om je telefoon te pakken."
+
+msgid "PHONE_APP_INSTALLED_TITLE"
+msgstr "Nieuwe app"
+
+msgid "PHONE_APP_INSTALLED"
+msgstr "%s staat nu op je telefoon."
+
+msgid "PHONE_BACK"
+msgstr "Terug"
+
+msgid "PHONE_HOME"
+msgstr "Beginscherm"
+
 msgid "SAFE_TAKEN_OUT"
 msgstr "Uit de kluis gepakt: %s"
+
+msgid "PHONE_MSG_TITLE"
+msgstr "Berichten"
+
+msgid "PHONE_MSG_EMPTY"
+msgstr "Nog geen berichten. Stuur een vriend eens wat!"
+
+msgid "PHONE_MSG_NEW"
+msgstr "Nieuw bericht"
+
+msgid "PHONE_MSG_WRITE"
+msgstr "Schrijf een bericht"
+
+msgid "PHONE_MSG_CANCEL"
+msgstr "Toch niet"
+
+msgid "PHONE_MSG_TYPING"
+msgstr "%s typt..."
+
+msgid "PHONE_MSG_ME"
+msgstr "Jij: %s"
+
+msgid "PHONE_MSG_YESTERDAY"
+msgstr "gisteren"
+
+msgid "PHONE_CALL_TITLE"
+msgstr "Contacten"
+
+msgid "PHONE_CALL_MESSAGE"
+msgstr "Bericht"
+
+msgid "PHONE_CALL_CALL"
+msgstr "Bel"
+
+msgid "PHONE_CALL_CALLING"
+msgstr "%s wordt gebeld..."
 
 msgid "SAFE_LOCKED"
 msgstr "Dat heb je nodig voor je missie."
 
+msgid "NAV_ARRIVED"
+msgstr "Je bent er."
+
+msgid "NAV_METERS"
+msgstr "%d m"
+
+msgid "NAV_KILOMETERS"
+msgstr "%s km"
+
+msgid "PHONE_MAP_TITLE"
+msgstr "Kaart"
+
+msgid "PHONE_MAP_PLACES"
+msgstr "Plekken"
+
+msgid "PHONE_MAP_CENTER"
+msgstr "Ik"
+
+msgid "PHONE_MAP_HINT"
+msgstr "Tik op de kaart of kies een plek voor een waypoint."
+
+msgid "PHONE_MAP_ROUTE"
+msgstr "Route: nog %s"
+
+msgid "PHONE_MAP_STRAIGHT"
+msgstr "Waypoint: %s hemelsbreed"
+
+msgid "PHONE_MAP_WAYPOINT"
+msgstr "Waypoint gezet."
+
+msgid "PHONE_MAP_NAV_ON"
+msgstr "Navigatie: aan"
+
+msgid "PHONE_MAP_NAV_OFF"
+msgstr "Navigatie: uit"
+
+msgid "PHONE_MAP_CLEAR"
+msgstr "Wis waypoint"
+
+msgid "PHONE_MAP_PLACE_HOME"
+msgstr "Thuis"
+
+msgid "PHONE_MAP_PLACE_GOAL"
+msgstr "Missiedoel"
+
+msgid "PHONE_MAP_PLACE_FUEL"
+msgstr "Peut"
+
+msgid "PHONE_MAP_PLACE_FARM"
+msgstr "Boerderij"
+
+msgid "PHONE_MAP_KIND_HOME"
+msgstr "Thuis"
+
+msgid "PHONE_MAP_KIND_FUEL"
+msgstr "Tanken"
+
+msgid "PHONE_MAP_KIND_SHOP"
+msgstr "Winkel"
+
+msgid "PHONE_MAP_KIND_GYM"
+msgstr "Sport"
+
+msgid "PHONE_MAP_KIND_BAR"
+msgstr "Cafe"
+
+msgid "PHONE_MAP_KIND_FARM"
+msgstr "Boerderij"
+
 msgid "SAFE_MISSION"
 msgstr "(missie)"
 
+msgid "PHONE_MIS_TITLE"
+msgstr "Missies"
+
+msgid "PHONE_MIS_RUNNING"
+msgstr "Nu bezig"
+
+msgid "PHONE_MIS_NONE_RUNNING"
+msgstr "Je bent nu niet met een missie bezig."
+
+msgid "PHONE_MIS_AVAILABLE"
+msgstr "Te doen"
+
+msgid "PHONE_MIS_NONE_AVAILABLE"
+msgstr "Er is nu niets nieuws te doen. Maak eerst je missie af."
+
+msgid "PHONE_MIS_GROUP_STORY"
+msgstr "Verhaal"
+
+msgid "PHONE_MIS_GROUP_SIDE"
+msgstr "Klusjes in het dorp"
+
+msgid "PHONE_MIS_GROUP_FRIENDS"
+msgstr "Vrienden"
+
+msgid "PHONE_MIS_PROGRESS"
+msgstr "Voortgang"
+
+msgid "PHONE_MIS_CHAIN_STORY"
+msgstr "Verhaal"
+
+msgid "PHONE_MIS_CHAIN_SIDE"
+msgstr "Klusjes in het dorp"
+
+msgid "PHONE_MIS_CHAIN_RATS"
+msgstr "Ratten"
+
+msgid "PHONE_MIS_CHAIN_FISHING"
+msgstr "Vissen"
+
+msgid "PHONE_MIS_CHAIN_PHONE"
+msgstr "Telefoontjes"
+
+msgid "PHONE_MIS_CHAPTER"
+msgstr "Hoofdstuk %d van %d: %s (verhaalmissie %d van %d)"
+
+msgid "PHONE_MIS_CHAPTER_1"
+msgstr "Welkom in Hoogland"
+
+msgid "PHONE_MIS_CHAPTER_2"
+msgstr "Boer worden"
+
+msgid "PHONE_MIS_CHAPTER_3"
+msgstr "Grijpstaal"
+
+msgid "PHONE_MIS_CHAPTER_4"
+msgstr "Samen sterk"
+
+msgid "PHONE_MIS_CHAPTER_5"
+msgstr "De Boerendag"
+
+msgid "PHONE_MIS_STORY_DONE"
+msgstr "Het verhaal is uitgespeeld. Hoogland-West is gered!"
+
+msgid "PHONE_MIS_TOTAL"
+msgstr "Klaar: %d van %d missies"
+
+msgid "PHONE_MIS_TIME_LEFT"
+msgstr "Tijd over: %s"
+
+msgid "PHONE_MIS_REWARD"
+msgstr "Beloning: %s"
+
+msgid "PHONE_MIS_REWARD_PER"
+msgstr "%s per %s"
+
+msgid "PHONE_MIS_UNIT_KILOS"
+msgstr "kilo"
+
+msgid "PHONE_MIS_WAYPOINT"
+msgstr "Zet waypoint"
+
+msgid "PHONE_MIS_WAYPOINT_SET"
+msgstr "Waypoint gezet"
+
+msgid "PHONE_MIS_NO_PLACE"
+msgstr "Geen vaste plek"
+
 msgid "CLOCK_TEXT"
-msgstr "Dag %d - %02d:%02d"
+msgstr "%s - %02d:%02d"
+
+msgid "DATE_TEXT"
+msgstr "%d %s %d"
+
+msgid "MONTH_1"
+msgstr "januari"
+
+msgid "MONTH_2"
+msgstr "februari"
+
+msgid "MONTH_3"
+msgstr "maart"
+
+msgid "MONTH_4"
+msgstr "april"
+
+msgid "MONTH_5"
+msgstr "mei"
+
+msgid "MONTH_6"
+msgstr "juni"
+
+msgid "MONTH_7"
+msgstr "juli"
+
+msgid "MONTH_8"
+msgstr "augustus"
+
+msgid "MONTH_9"
+msgstr "september"
+
+msgid "MONTH_10"
+msgstr "oktober"
+
+msgid "MONTH_11"
+msgstr "november"
+
+msgid "MONTH_12"
+msgstr "december"
 
 msgid "PROMPT_GREET_ROBERT"
 msgstr "E - Robert groeten"
 
+msgid "CALL_HINT"
+msgstr "pak je telefoon en bel via Contacten"
+
+msgid "CALL_HINT_KEY"
+msgstr "pak je telefoon (%s) en bel via Contacten"
+
+msgid "CALL_EXPLAIN"
+msgstr "Bellen: pak je telefoon, open Contacten, kies de naam en druk op Bellen."
+
+msgid "CALL_EXPLAIN_KEY"
+msgstr "Bellen: pak je telefoon met %s, open Contacten, kies de naam en druk op Bellen."
+
 msgid "POLICE_SEEN"
 msgstr "Iemand heeft je gezien. Robert komt eraan."
+
+msgid "CHESS_TITLE"
+msgstr "Schaken tegen %s"
+
+msgid "CHESS_YOUR_TURN"
+msgstr "Jij bent aan zet"
+
+msgid "CHESS_THINKING"
+msgstr "%s denkt na..."
+
+msgid "CHESS_CHECK"
+msgstr "Schaak!"
+
+msgid "CHESS_UNDO"
+msgstr "Zet terug (%d)"
+
+msgid "CHESS_GIVE_UP"
+msgstr "Opgeven"
+
+msgid "CHESS_GIVE_UP_SURE"
+msgstr "Zeker weten? Nog een keer"
+
+msgid "CHESS_PROMOTE"
+msgstr "Kies een stuk"
+
+msgid "CHESS_HELP"
+msgstr "Muis, of pijltjes en Enter. Z: zet terug. Esc: stuk loslaten of opgeven."
+
+msgid "CHESS_WON"
+msgstr "Gewonnen!"
+
+msgid "CHESS_LOST"
+msgstr "Verloren"
+
+msgid "CHESS_DRAW"
+msgstr "Remise"
+
+msgid "CHESS_GAVE_UP"
+msgstr "Opgegeven"
+
+msgid "CHESS_RESULT_MATE"
+msgstr "Schaakmat"
+
+msgid "CHESS_RESULT_STALEMATE"
+msgstr "Pat: er is geen zet meer mogelijk"
+
+msgid "CHESS_RESULT_REPETITION"
+msgstr "Drie keer dezelfde stelling"
+
+msgid "CHESS_RESULT_FIFTY"
+msgstr "50 zetten zonder slag of pionzet"
+
+msgid "CHESS_RESULT_MATERIAL"
+msgstr "Te weinig stukken om mat te zetten"
+
+msgid "CHESS_RESULT_GAVE_UP"
+msgstr "Het bord blijft staan voor de volgende keer"
+
+msgid "CHESS_CONTINUE"
+msgstr "Enter of klik: verder"
+
+msgid "CHESS_CONTINUE_OR_UNDO"
+msgstr "Enter of klik: verder. Z: laatste zet terug"
+
+msgid "CHESS_APPS"
+msgstr "Er staan nieuwe apps op je telefoon."
+
+msgid "CHESS_REWARD"
+msgstr "Gewonnen met schaken"
 
 msgid "POLICE_LOST"
 msgstr "Robert is je kwijt. Voor nu."
@@ -1182,6 +1514,138 @@ msgstr "Genoeg voor vandaag."
 msgid "GYM_DAY_DONE"
 msgstr "Je spieren zijn op voor vandaag. Kom morgen terug."
 
+msgid "GYM_WITH_WILLEM"
+msgstr "Met Willem: x%s"
+
+msgid "WILLEM_INVITE_1_A"
+msgstr "Goeiemorgen Boone! Ik ga zo naar de sportschool. Ga je mee trainen?"
+
+msgid "WILLEM_INVITE_1_B"
+msgstr "Doe ik. Ik kom eraan."
+
+msgid "WILLEM_INVITE_1_C"
+msgstr "Mooi. Ik sta er al als jij aankomt. Met mij erbij gaat het een stuk harder, let maar op."
+
+msgid "WILLEM_INVITE_2_A"
+msgstr "Jij bent er vroeg bij. Ik wilde net gaan trainen in de sportschool. Zin om mee te gaan?"
+
+msgid "WILLEM_INVITE_2_B"
+msgstr "Altijd. Waar spreken we af?"
+
+msgid "WILLEM_INVITE_2_C"
+msgstr "Maakt niet uit welke sportschool je pakt, ik sta er. Ik tel jouw herhalingen, jij de mijne niet."
+
+msgid "WILLEM_INVITE_3_A"
+msgstr "Morgen! Trap op, trap af is leuk, maar vandaag pak ik de gewichten. Train je mee?"
+
+msgid "WILLEM_INVITE_3_B"
+msgstr "Vooruit, ik ga mee."
+
+msgid "WILLEM_INVITE_3_C"
+msgstr "Kijk, dat hoor ik graag. Tot zo in de sportschool."
+
+msgid "WILLEM_INVITE_MATE_1_A"
+msgstr "Morgen Maat! Zelfde recept als altijd: sportschool, zweten, klaar. Ga je mee?"
+
+msgid "WILLEM_INVITE_MATE_1_B"
+msgstr "Tuurlijk. Ik kom eraan."
+
+msgid "WILLEM_INVITE_MATE_1_C"
+msgstr "Zo ken ik je weer, Maat. Tot zo."
+
+msgid "WILLEM_INVITE_MATE_2_A"
+msgstr "Daar is mijn Maat. Ik sta op het punt om te gaan trainen. Jij ook, toch?"
+
+msgid "WILLEM_INVITE_MATE_2_B"
+msgstr "Je kent me. Ik ben er zo."
+
+msgid "WILLEM_INVITE_MATE_2_C"
+msgstr "Mooi zo, Maat. Wie het laatst binnen is zet de gewichten terug."
+
+msgid "WILLEM_COACH_1"
+msgstr "Rug recht, kin omhoog. En blijven ademen, dat vergeten ze altijd."
+
+msgid "WILLEM_COACH_2"
+msgstr "Pak maar een toestel, ik kijk mee. Met zijn tweeën gaat het harder dan alleen."
+
+msgid "WILLEM_COACH_3"
+msgstr "Niet naar de klok kijken. Die loopt hier toch langzamer dan buiten."
+
+msgid "WILLEM_COACH_4"
+msgstr "Nog eentje. En dan nog eentje. Zo werkt dat hier."
+
+msgid "WILLEM_COACH_5"
+msgstr "Rustig opbouwen. Die spieren komen vanzelf, de spierpijn ook."
+
+msgid "WILLEM_COACH_6"
+msgstr "Ik sta hier de hele dag, dus een smoes heb je niet."
+
+msgid "WILLEM_COACH_MATE_1"
+msgstr "Kom op Maat, die laatste doe je voor mij."
+
+msgid "WILLEM_COACH_MATE_2"
+msgstr "Zo Maat, laat maar zien wat je in huis hebt."
+
+msgid "WILLEM_COACH_MATE_3"
+msgstr "Mooi tempo, Maat. Op de fiets krijg je hulp, hier moet je het zelf doen."
+
+msgid "WILLEM_COACH_MATE_4"
+msgstr "Niet smokkelen, Maat. Ik zie alles."
+
+msgid "WILLEM_SHOP_1"
+msgstr "Niet vergeten, Maat: kom op de fiets naar fietsenwinkel Blom Hoogland, Zevenhuizerstraat 101. Ik heb een plan met die fiets."
+
+msgid "WILLEM_SHOP_2"
+msgstr "Zevenhuizerstraat 101, Maat. Fietsenwinkel Blom Hoogland. En kom op de fiets, anders valt er weinig te sleutelen."
+
+msgid "WILLEM_SHOP_3"
+msgstr "Die fiets van jou kan beter, Maat. Rijd ermee naar Blom Hoogland op de Zevenhuizerstraat, dan laat ik zien wat ik bedoel."
+
+msgid "WILLEM_SHOP_4"
+msgstr "Wat het plan is? Kom maar fietsend naar Blom Hoogland, Maat. Zevenhuizerstraat 101. Dan zie je het vanzelf."
+
+msgid "WILLEM_TRAINED_1"
+msgstr "Kijk, dat ging lekker. Morgenochtend weer?"
+
+msgid "WILLEM_TRAINED_2"
+msgstr "Netjes gedaan. Je stond minder te hijgen dan ik had verwacht."
+
+msgid "WILLEM_TRAINED_3"
+msgstr "Zo, die zit erin. Samen trainen is toch het halve werk."
+
+msgid "WILLEM_TRAINED_4"
+msgstr "Goed bezig. Als je zo doorgaat moet ik zelf ook weer serieus gaan trainen."
+
+msgid "WILLEM_TRAINED_5"
+msgstr "Mooi werk. Drink wat water, en dan mag je van mij nog een rondje."
+
+msgid "WILLEM_TRAINED_6"
+msgstr "Dat was een goeie. Kom morgenochtend maar weer langs, dan gaan we verder."
+
+msgid "WILLEM_TRAINED_MATE_1"
+msgstr "Lekker gewerkt, Maat. Morgen weer?"
+
+msgid "WILLEM_TRAINED_MATE_2"
+msgstr "Zo Maat, die telt. Je wordt nog eens sterker dan ik."
+
+msgid "WILLEM_TRAINED_MATE_3"
+msgstr "Netjes, Maat. Ik zeg het niet vaak, maar dat zag er goed uit."
+
+msgid "WILLEM_MATE_1"
+msgstr "Zo vaak samen gezweet en je komt nog steeds opdagen. Weet je wat jij bent, Boone? Jij bent mijn Maat."
+
+msgid "WILLEM_MATE_2"
+msgstr "Maat. Dat klinkt goed."
+
+msgid "WILLEM_MATE_3"
+msgstr "En voor een Maat doe ik wat terug. Kom langs bij fietsenwinkel Blom Hoogland, op de Zevenhuizerstraat 101."
+
+msgid "WILLEM_MATE_4"
+msgstr "Wel op de fiets komen, Maat. Ik heb een plan met die fiets van jou."
+
+msgid "WILLEM_MATE_5"
+msgstr "Op de fiets naar Blom Hoogland, Zevenhuizerstraat 101. Ik kom eraan."
+
 msgid "GYM_TOO_TIRED"
 msgstr "Je bent te moe om te trainen. Rust eerst even uit."
 
@@ -1215,6 +1679,9 @@ msgstr "Krak! Je ketting ligt eraf. Trappen helpt niet meer."
 msgid "BIKE_REPAIR_HINT"
 msgstr "Willem op het Zuivelhof maakt hem."
 
+msgid "EBIKE_HINT"
+msgstr "Elektrische fiets: de motor helpt zodra je trapt. Je gaat harder en trappen kost minder energie."
+
 msgid "BIKE_REPAIR_HINT_OWN"
 msgstr "Thuis maak je hem zelf."
 
@@ -1230,11 +1697,263 @@ msgstr "E - Fiets zelf maken"
 msgid "BIKE_REPAIR_NO_MONEY"
 msgstr "Willem: \"Dat wordt %d euro. Kom maar terug als je het hebt, ik loop niet weg.\""
 
+msgid "NIGHT_SIGN_OPEN"
+msgstr "OPEN"
+
+msgid "NIGHT_SIGN_CLOSED"
+msgstr "GESLOTEN"
+
+msgid "NIGHT_PROMPT_CLOSED"
+msgstr "Gesloten - open om %s"
+
+msgid "NIGHT_PROMPT_PHONE"
+msgstr "E - Openen met de telefoon"
+
+msgid "NIGHT_PROMPT_LOCKED"
+msgstr "Gesloten - het alarm is afgegaan, vannacht kom je er niet meer in"
+
+msgid "NIGHT_CLOSING_SOON"
+msgstr "We sluiten om %s. Rustig aan, je hebt nog even."
+
+msgid "NIGHT_CLOSING_NOW"
+msgstr "We gaan sluiten. Bedankt en tot morgen!"
+
+msgid "NIGHT_MORNING"
+msgstr "De lichten gaan aan: de zaak is weer open. Je bent gewoon de eerste klant."
+
+msgid "NIGHT_PROMPT_TILL"
+msgstr "E vasthouden - Kassa leeghalen"
+
+msgid "NIGHT_PROMPT_GOODS"
+msgstr "E vasthouden - Wat spullen meenemen"
+
+msgid "NIGHT_PROMPT_EMPTY"
+msgstr "Hier valt vannacht niets meer te halen"
+
+msgid "NIGHT_HOLD_TILL"
+msgstr "Kassa leeghalen..."
+
+msgid "NIGHT_HOLD_GOODS"
+msgstr "Spullen pakken..."
+
+msgid "NIGHT_TILL_REASON"
+msgstr "Nachtkassa %s"
+
+msgid "NIGHT_TILL_TAKEN"
+msgstr "De kassa is leeg: %s. Het wisselgeld voor morgen was er al."
+
+msgid "NIGHT_GOODS_TAKEN"
+msgstr "Meegenomen: %s."
+
+msgid "NIGHT_APP_TITLE"
+msgstr "Sleutelbos"
+
+msgid "NIGHT_APP_STOP"
+msgstr "STOP"
+
+msgid "NIGHT_APP_IDLE"
+msgstr "Geen alarm actief. Houd de telefoon 's nachts bij de deur van een gesloten zaak en hij gaat open."
+
+msgid "NIGHT_APP_OFF_LIST"
+msgstr "Alarm uit vannacht: %d"
+
+msgid "NIGHT_APP_LOCKED_LIST"
+msgstr "Op slot na alarm: %d"
+
+msgid "ALARM_STARTED"
+msgstr "Het alarm telt af. Zet het uit met de Sleutelbos-app."
+
+msgid "ALARM_OFF"
+msgstr "Alarm uit. Het is doodstil in de zaak."
+
+msgid "ALARM_TRIGGERED"
+msgstr "Het alarm gaat af! De kassa zit op slot, wegwezen."
+
+msgid "ALARM_COUNTDOWN"
+msgstr "ALARM  %d"
+
+msgid "ALARM_RINGING"
+msgstr "ALARM!"
+
+msgid "ALARM_HINT_APP"
+msgstr "Zet het uit met de Sleutelbos-app"
+
+msgid "ALARM_HINT_LEAVE"
+msgstr "Iedereen weet het nu. Wegwezen!"
+
+msgid "ALARM_PROMPT_APP"
+msgstr "E - Alarm uitzetten met de telefoon"
+
+msgid "ALARM_PROMPT_LOCKED"
+msgstr "De kassa zit op slot"
+
+msgid "ALARM_APP_TITLE"
+msgstr "Alarm uitzetten"
+
+msgid "ALARM_APP_ROUND"
+msgstr "Stop de streep in het groene vak - %d van %d"
+
+msgid "ALARM_APP_MISS"
+msgstr "Mis kost %d seconden"
+
+msgid "ALARM_APP_OFF"
+msgstr "Alarm uit"
+
+msgid "ALARM_APP_OFF_TEXT"
+msgstr "Netjes. Rick zou trots zijn."
+
+msgid "ALARM_APP_LATE"
+msgstr "Te laat"
+
+msgid "ALARM_APP_LATE_TEXT"
+msgstr "Het alarm gaat af. Wegwezen!"
+
 msgid "BIKE_REPAIR_START"
 msgstr "Willem zet je fiets op de standaard en gaat aan de slag."
 
+msgid "SCANNER_TITLE"
+msgstr "Scanner"
+
+msgid "SCANNER_HEADER"
+msgstr "Politiekanaal Hoogland"
+
+msgid "SCANNER_CONTROL"
+msgstr "Meldkamer"
+
+msgid "SCANNER_EMPTY"
+msgstr "Nog niets gehoord. Het is rustig op het kanaal."
+
+msgid "SCANNER_FREE"
+msgstr "Niemand wordt gezocht."
+
+msgid "SCANNER_WANTED"
+msgstr "Je wordt gezocht: %d van 3 sterren"
+
+msgid "SCANNER_SOUND_ON"
+msgstr "Meldingen in beeld: aan"
+
+msgid "SCANNER_SOUND_OFF"
+msgstr "Meldingen in beeld: uit"
+
+msgid "HACK_BUTTON"
+msgstr "Hack het politiesysteem"
+
+msgid "HACK_NEED_STARS"
+msgstr "Hacken kan vanaf %d sterren."
+
+msgid "HACK_READY"
+msgstr "Lukt het, dan blijft er 1 ster over."
+
+msgid "HACK_COOLDOWN"
+msgstr "Het systeem let op. Nog %d s wachten."
+
+msgid "HACK_TITLE"
+msgstr "Politiesysteem"
+
+msgid "HACK_TRACE"
+msgstr "TRACE"
+
+msgid "HACK_SECONDS"
+msgstr "%d s"
+
+msgid "HACK_HELP"
+msgstr "Druk als de stip in de opening staat."
+
+msgid "HACK_KEYS"
+msgstr "Enter, spatie, klik of knop A"
+
+msgid "HACK_HIT"
+msgstr "Open!"
+
+msgid "HACK_MISS"
+msgstr "Mis! Trace +%d s"
+
+msgid "HACK_WON_TITLE"
+msgstr "Gelukt"
+
+msgid "HACK_WON_TEXT"
+msgstr "Je staat nog maar op 1 ster."
+
+msgid "HACK_LOST_TITLE"
+msgstr "Getraceerd"
+
+msgid "HACK_LOST_TEXT"
+msgstr "Verbinding verbroken. Er is niets veranderd."
+
+msgid "HACK_CONTINUE"
+msgstr "Druk om terug te gaan."
+
 msgid "BIKE_REPAIR_FETCHING"
 msgstr "Willem haalt je fiets op en gaat aan de slag."
+
+msgid "SALMON_PROMPT_SMOKE"
+msgstr "E - Zalm roken"
+
+msgid "SALMON_TITLE"
+msgstr "Zalm roken"
+
+msgid "SALMON_HELP"
+msgstr "Spatie: hout erbij   Shift: klep open   E: zalm keren"
+
+msgid "SALMON_HEAT_GOOD"
+msgstr "Mooie rook"
+
+msgid "SALMON_HEAT_HOT"
+msgstr "Te heet: klep open"
+
+msgid "SALMON_HEAT_COLD"
+msgstr "Te koud: hout erbij"
+
+msgid "SALMON_WIND_UP"
+msgstr "Windvlaag: het vuur laait op"
+
+msgid "SALMON_WIND_DOWN"
+msgstr "Windvlaag: het vuur zakt in"
+
+msgid "SALMON_FLAP_OPEN"
+msgstr "Klep open"
+
+msgid "SALMON_TURN_WAIT"
+msgstr "De zalm rookt"
+
+msgid "SALMON_TURN_SOON"
+msgstr "Over %d tellen keren"
+
+msgid "SALMON_TURN_NOW"
+msgstr "Nu de zalm keren!"
+
+msgid "SALMON_TURN_DONE"
+msgstr "De zalm is gekeerd"
+
+msgid "SALMON_TURN_MISSED"
+msgstr "Keren kan nog, maar het is laat"
+
+msgid "SALMON_RESULT_GREAT"
+msgstr "Topzalm!"
+
+msgid "SALMON_RESULT_FINE"
+msgstr "Lekkere zalm"
+
+msgid "SALMON_RESULT_BURNT"
+msgstr "Aangebrand"
+
+msgid "SALMON_RESULT_COLD"
+msgstr "Niet gaar"
+
+msgid "SALMON_EFFECT"
+msgstr "Een biertje en een bord zalm: je bent weer op krachten."
+
+msgid "SALMON_COUNT"
+msgstr "Goede avonden: %d van %d"
+
+msgid "SALMON_COUNT_FREE"
+msgstr "Goede avonden: %d"
+
+msgid "KENN_BUYS_FISH"
+msgstr "%s koopt voortaan de vis die je vangt. Voor brasem en voorn betaalt hij extra."
+
+msgid "KENN_FISH_SOLD"
+msgstr "Verkocht aan %s: %s kilo vis voor %s."
 
 msgid "BIKE_REPAIR_OWN_START"
 msgstr "Je pakt je gereedschap erbij."
@@ -1247,6 +1966,72 @@ msgstr "Fietsenhoek Willem"
 
 msgid "BIKE_WILLEM_1"
 msgstr "Willem: \"Zo, hij rijdt weer. Stoepranden zijn om naar te kijken, niet om tegenaan te rijden.\""
+
+msgid "STATION_FUEL_LOW"
+msgstr "Je tank is bijna leeg. Tank bij %s."
+
+msgid "STATION_FUEL_EMPTY"
+msgstr "De tank is leeg. Stapvoets kom je nog wel bij %s."
+
+msgid "STATION_UNMANNED"
+msgstr "Onbemand"
+
+msgid "STATION_PAY_HERE"
+msgstr "Pinnen"
+
+msgid "SMOKE_NONE"
+msgstr "Je hebt geen sigaretten. Een pakje koop je bij Peut of bij de Esso."
+
+msgid "SMOKE_INDOORS"
+msgstr "Binnen roken? Dat was vroeger."
+
+msgid "SMOKE_DRIVING"
+msgstr "Niet achter het stuur."
+
+msgid "SMOKE_BUSY"
+msgstr "Nu even niet."
+
+msgid "SMOKE_MOVING"
+msgstr "Sta eerst even stil, of loop rustig."
+
+msgid "SMOKE_CHILD"
+msgstr "Niet waar de kinderen bij zijn."
+
+msgid "SMOKE_LIT"
+msgstr "Je steekt er een op. Nog %d in het pakje."
+
+msgid "SMOKE_LIT_LAST"
+msgstr "Je steekt de laatste op. Het pakje is leeg."
+
+msgid "SMOKE_STOPPED"
+msgstr "Je maakt de peuk uit."
+
+msgid "SMOKE_DONE"
+msgstr "Peuk op."
+
+msgid "SMOKE_COUGH"
+msgstr "Kuch, kuch. Dat waren er te veel achter elkaar. Je bent voorlopig kortademig."
+
+msgid "SMOKE_BREATH_BACK"
+msgstr "Je hebt weer lucht."
+
+msgid "SMOKE_HUD"
+msgstr "Sigaret aan  -  nog %d over  -  %s: uitmaken"
+
+msgid "SMOKE_COMMENT_1"
+msgstr "Moet dat nou net hier?"
+
+msgid "SMOKE_COMMENT_2"
+msgstr "Blaas je even de andere kant op?"
+
+msgid "SMOKE_COMMENT_3"
+msgstr "Daar ga je niet harder van lopen, hoor."
+
+msgid "SMOKE_COMMENT_4"
+msgstr "Ik zeg niks. Ik hoest alleen even."
+
+msgid "SMOKE_COMMENT_5"
+msgstr "Elf euro per pakje. Daar koop ik een zak voer voor."
 
 msgid "BIKE_WILLEM_2"
 msgstr "Willem: \"Klaar! De bel doet het ook nog. Gebruik hem eens, dan hoef ik minder te repareren.\""
@@ -1268,3 +2053,24 @@ msgstr "Willem: \"Hij loopt weer als een zonnetje. De ketting heb ik gesmeerd, v
 
 msgid "BIKE_WILLEM_8"
 msgstr "Willem: \"Zo. En nu rechtuit fietsen, dat scheelt mij een hoop werk.\""
+
+msgid "BLOM_GREET"
+msgstr "Ha, Maat! Je bent er, en nog op de fiets ook. Mooi, want die heb ik nodig."
+
+msgid "BLOM_PLAN"
+msgstr "Ik zet er een motor en een accu op. Blijf jij maar even staan en kom nergens aan."
+
+msgid "BLOM_WORKING"
+msgstr "Willem rijdt je fiets de werkplaats in en pakt zijn gereedschap."
+
+msgid "BLOM_DONE"
+msgstr "Zo, Maat, hij is elektrisch. Je gaat een stuk harder en je wordt er minder moe van. Trappen moet je nog wel zelf."
+
+msgid "BLOM_DONE_REPAIRED"
+msgstr "Wat er kapot aan was heb ik meteen gemaakt. Stoepranden zijn nog steeds om naar te kijken."
+
+msgid "BLOM_DONE_FREE"
+msgstr "Hij staat voor de deur. Kost je niks: samen zweten telt bij mij ook als betalen."
+
+msgid "BLOM_NO_BIKE"
+msgstr "Op de fiets, Maat, zei ik toch. Zonder fiets heb ik niks om aan te sleutelen. Zet hem voor de deur en kom dan binnen."

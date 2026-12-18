@@ -1,0 +1,202 @@
+{
+	"invite_share": 0.5,
+	"household": "smink_koop",
+	"blip_color": "e8c547",
+	"reward_euros": 25,
+	"clock_minutes": 45,
+	"again_seconds": 25,
+	"think_seconds": [0.7, 1.8],
+	"search_budget_msec": 4,
+	"undos": 5,
+	"comment_chance": 0.6,
+	"comment_seconds": 6,
+	"losing_balance": 500,
+	"levels": [
+		{"depth": 2, "mistake_chance": 0.3, "mistake_margin": 120, "blunder_chance": 0.08},
+		{"depth": 2, "mistake_chance": 0.45, "mistake_margin": 200, "blunder_chance": 0.18},
+		{"depth": 1, "mistake_chance": 0.35, "mistake_margin": 150, "blunder_chance": 0.15},
+		{"depth": 1, "mistake_chance": 0.5, "mistake_margin": 300, "blunder_chance": 0.35}
+	],
+	"opponents": {
+		"rick": {
+			"invite": "Boone! Kom eens langs op De Koop. Ik heb iets voor je telefoon, daar ga je van smullen. Maar eerst een potje schaken. Pagga wacht.",
+			"start": [
+				{"who": "rick", "text": "Daar is ie! Ga zitten, het bord staat klaar."},
+				{"who": "boone", "text": "Je had iets voor mijn telefoon, zei je?"},
+				{"who": "rick", "text": "Eerst winnen, dan praten. Jij bent wit, jij mag beginnen."}
+			],
+			"again": [
+				{"who": "rick", "text": "Terug voor revanche? Mooi zo. Ik doe het dit keer met een half oog dicht."}
+			],
+			"win": [
+				{"who": "rick", "text": "Hahaha! Schaakmat. Door een boer nog wel. Netjes hoor."},
+				{"who": "rick", "text": "Afspraak is afspraak. Geef je telefoon eens."},
+				{"who": "boone", "text": "Wat ga je ermee doen?"},
+				{"who": "rick", "text": "Even knutselen. Niet kijken... tik, tik, vegen... klaar. Alsjeblieft."},
+				{"who": "rick", "text": "Drie dingetjes. Met het eerste kom je 's nachts ergens binnen waar de deur op slot zit, en het alarm houdt netjes zijn mond."},
+				{"who": "rick", "text": "Met het tweede luister je mee met de portofoon van Robert. Handig om te weten waar hij uithangt."},
+				{"who": "rick", "text": "En het derde is een spelletje. Als je dat wint, is Robert het meeste van wat je hebt uitgespookt alweer vergeten."},
+				{"who": "boone", "text": "En als iemand vraagt hoe ik daaraan kom?"},
+				{"who": "rick", "text": "Welke apps? Ik heb alleen je scherm schoongeveegd. Van mij heb je niks. Knipoog."},
+				{"who": "rick", "text": "En zin in nog een potje? Spreek me gewoon twee keer achter elkaar aan."}
+			],
+			"loss": [
+				{"who": "rick", "text": "Schaakmat! Pagga blijft kampioen van De Koop."},
+				{"who": "boone", "text": "Ik wil revanche."},
+				{"who": "rick", "text": "Altijd. Kom maar terug, dan speel ik wat liever."}
+			],
+			"draw": [
+				{"who": "rick", "text": "Remise. Een halve overwinning voor ons allebei, maar een halve app bestaat niet."},
+				{"who": "rick", "text": "Kom terug voor een hele. Ik doe rustig aan."}
+			],
+			"gave_up": [
+				{"who": "rick", "text": "Opgeven? Het bord bijt niet, Boone."},
+				{"who": "rick", "text": "Kom gerust terug. Dan doe ik het wat kalmer aan."}
+			],
+			"fun_start": [
+				{"who": "rick", "text": "Nog een potje? Voor de eer dan. Jij bent weer wit."}
+			],
+			"fun_win": [
+				{"who": "rick", "text": "Weer gewonnen. Ik ga stiekem oefenen."}
+			],
+			"fun_loss": [
+				{"who": "rick", "text": "Zo. De eer van Pagga is gered."}
+			],
+			"fun_draw": [
+				{"who": "rick", "text": "Remise. Niemand wint, niemand huilt."}
+			],
+			"fun_gave_up": [
+				{"who": "rick", "text": "Al klaar? Prima. Het bord blijft staan."}
+			],
+			"comments": {
+				"opening": [
+					"Jij bent wit, jij begint. Rustig aan, ik heb de hele dag.",
+					"Pagga is er klaar voor. Kom maar op!",
+					"Eerlijk spelen he. Ik let op."
+				],
+				"takes": [
+					"Die is van mij. Dank je wel!",
+					"Hap. Lekker stuk.",
+					"Zag je die niet aankomen? Ik ook niet, eerlijk gezegd.",
+					"Die zet ik bij mijn verzameling."
+				],
+				"loses_piece": [
+					"Hé! Die had ik nog nodig.",
+					"Au. Dat was mijn lievelingsstuk.",
+					"Die mocht je hebben. Zogenaamd.",
+					"Dat deed ik expres. Denk ik."
+				],
+				"check": [
+					"Schaak! Pas op je koning.",
+					"Schaak. Zeg niet dat ik niks zei."
+				],
+				"in_check": [
+					"Schaak? Tegen mij? Brutaal.",
+					"Rustig, rustig. Mijn koning wandelt gewoon even weg."
+				],
+				"losing": [
+					"Dit gaat niet helemaal volgens plan.",
+					"Ik laat je winnen. Dat heet gastvrijheid.",
+					"Hoogland City, jongen. Hier verlies je met stijl."
+				],
+				"wins": [
+					"Schaakmat! Pagga blijft kampioen.",
+					"En dat was hem. Goed geprobeerd!"
+				],
+				"loses": [
+					"Schaakmat? Echt? Netjes gedaan!",
+					"Verloren van een boer. Dat vertel ik aan niemand."
+				],
+				"draw": [
+					"Remise. Niemand wint, niemand huilt."
+				],
+				"undo": [
+					"Terugzetten mag. Ik heb niks gezien.",
+					"Doe maar over. Pagga is niet de moeilijkste."
+				]
+			}
+		},
+		"esmee": {
+			"invite": "Hé! Die apps die je zelf in elkaar hebt geknutseld staan nog op mijn tablet. Wil je ze op je telefoon? Dan moet je eerst van mij winnen met schaken. Ik ben thuis op De Koop.",
+			"start": [
+				{"who": "esmee", "text": "Daar ben je. Het bord staat klaar en de thee ook."},
+				{"who": "boone", "text": "En mijn apps?"},
+				{"who": "esmee", "text": "Eerst winnen. Jij bent wit, jij begint."}
+			],
+			"again": [
+				{"who": "esmee", "text": "Nog een poging? Gezellig. Ik speel deze keer wat liever."}
+			],
+			"win": [
+				{"who": "esmee", "text": "Schaakmat. Goed gespeeld! Geef je telefoon maar even."},
+				{"who": "esmee", "text": "Zo, ze staan erop. Eentje voor deuren die 's nachts op slot zitten, en het alarm blijft stil."},
+				{"who": "esmee", "text": "Eentje om mee te luisteren met de portofoon van Robert. En dat spelletje waardoor Robert het meeste weer vergeet."},
+				{"who": "boone", "text": "Van wie heb ik ze ook alweer?"},
+				{"who": "esmee", "text": "Van niemand. Ik heb ze nooit gezien."},
+				{"who": "esmee", "text": "Nog eens schaken? Spreek me gewoon twee keer achter elkaar aan."}
+			],
+			"loss": [
+				{"who": "esmee", "text": "Schaakmat! De apps blijven nog even bij mij."},
+				{"who": "esmee", "text": "Kom gerust terug, dan doe ik rustiger aan."}
+			],
+			"draw": [
+				{"who": "esmee", "text": "Remise. Dat is net niet genoeg. Kom terug voor een hele overwinning."}
+			],
+			"gave_up": [
+				{"who": "esmee", "text": "Opgeven? Jammer. Kom terug als je er weer zin in hebt."}
+			],
+			"fun_start": [
+				{"who": "esmee", "text": "Nog een potje? Leuk. Jij bent wit."}
+			],
+			"fun_win": [
+				{"who": "esmee", "text": "Je wordt er steeds beter in!"}
+			],
+			"fun_loss": [
+				{"who": "esmee", "text": "Deze was voor mij. Thee?"}
+			],
+			"fun_draw": [
+				{"who": "esmee", "text": "Remise. Eerlijk gedeeld."}
+			],
+			"fun_gave_up": [
+				{"who": "esmee", "text": "Prima, een andere keer verder."}
+			],
+			"comments": {
+				"opening": [
+					"Jij begint. Neem de tijd.",
+					"Koffie of thee erbij?"
+				],
+				"takes": [
+					"Die neem ik even mee.",
+					"Dank je wel, die kon ik gebruiken."
+				],
+				"loses_piece": [
+					"O, die zag ik niet.",
+					"Netjes. Die was van mij."
+				],
+				"check": [
+					"Schaak! Pas op.",
+					"Schaak. Let op je koning."
+				],
+				"in_check": [
+					"Schaak? Dan ga ik maar een stukje opzij.",
+					"Goed gezien."
+				],
+				"losing": [
+					"Dit gaat de verkeerde kant op voor mij.",
+					"Je speelt goed vandaag."
+				],
+				"wins": [
+					"Schaakmat! Goed gespeeld hoor."
+				],
+				"loses": [
+					"Schaakmat. Knap gedaan!"
+				],
+				"draw": [
+					"Remise. Eerlijk gedeeld."
+				],
+				"undo": [
+					"Zet maar terug, dat mag van mij."
+				]
+			}
+		}
+	}
+}

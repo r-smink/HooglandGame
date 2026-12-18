@@ -1,6 +1,6 @@
 {
 	"toetje": {
-		"door": "door_toetje", "yaw": 72.0, "wall": 1.2, "sign": "'t Toetje", "color": "c8452f", "shop": true,
+		"door": "door_toetje", "yaw": 72.0, "wall": 1.2, "hours": [11, 22], "sign": "'t Toetje", "color": "c8452f", "shop": true,
 		"plan": "res://homes/shops/toetje_plan.gd",
 		"texts": {"snack_wall": "Uit de muur", "drinks": "Koud fris"},
 		"spots": {

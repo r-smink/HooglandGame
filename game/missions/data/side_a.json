@@ -879,12 +879,35 @@
      "lines": [{"who": "boone", "text": "Een golfbaan. Zonde van al dat goede gras."}]
     },
     {
+     "type": "call",
+     "person": "colin",
+     "text": "Raadsel twee is te moeilijk. Bel Colin als hulplijn",
+     "lines": [
+      {"who": "boone", "text": "Kale, ik zet je in als hulplijn. Raadsel twee: 'haar klokje luidt zacht, want alleen de koeien luisteren'."},
+      {"who": "colin", "text": "Een klokje voor koeien? Dat is de kapel van Coelhorst, ver in de polder. Daar fiets ik langs als ik verdwaald ben."},
+      {"who": "boone", "text": "Dat is een heel eind van Nieuwland."},
+      {"who": "colin", "text": "Ik verdwaal grondig. Succes, en doe de koeien de groeten."}
+     ],
+     "if_hero": {
+      "colin": {
+       "person": "jorrit",
+       "text": "Raadsel twee is te moeilijk. Bel Jorrit als hulplijn",
+       "lines": [
+        {"who": "boone", "text": "Duitser, ik zet je in als hulplijn. Raadsel twee: 'haar klokje luidt zacht, want alleen de koeien luisteren'."},
+        {"who": "jorrit", "text": "Moin! Een klokje in de polder: de kapel van Coelhorst. Die luidt stipt om twaalf uur. Ik zet er mijn horloge op gelijk."},
+        {"who": "boone", "text": "Hoor jij die dan op de Sportlaan?"},
+        {"who": "jorrit", "text": "Nee. Maar ik weet dat hij het doet. Dat is genoeg."}
+       ]
+      }
+     }
+    },
+    {
      "type": "goto",
      "text": "Raadsel twee: een heel klein kerkje, ver van het dorp in de polder",
      "at": [-1910, 357],
      "radius": 10,
      "vehicle": "car",
-     "lines": [{"who": "va_harm", "text": "Raadsel twee: haar klokje luidt zacht, want alleen de koeien luisteren."}]
+     "lines": [{"who": "boone", "text": "De kapel van Coelhorst dus. Alleen de koeien luisteren, en straks ik."}]
     },
     {
      "type": "collect",

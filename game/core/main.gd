@@ -204,6 +204,20 @@ func _add_gameplay() -> void:
 	var drunk: Drunk = preload("res://drunk/drunk.tscn").instantiate()
 	drunk.player = _player
 	add_child(drunk)
+	var parts := GameParts.new()
+	parts.name = "Parts"
+	parts.player = _player
+	parts.camera = _camera
+	parts.hud = _hud
+	parts.homes = _homes
+	parts.people = people
+	parts.missions = _missions
+	parts.economy = _economy
+	parts.police = police
+	parts.traffic = traffic
+	parts.streamer = _world.streamer
+	parts.vehicles = _vehicles
+	add_child(parts)
 
 
 func _on_new_game_requested() -> void:

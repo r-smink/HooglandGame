@@ -8,9 +8,13 @@ const STANDING_SPEED: float = 0.5
 const FULL_MARGIN: float = 0.01
 const RED_HINT_KEY: String = "red_diesel_hint"
 const BLIP_COLOR: Color = Color(0.25, 0.75, 0.5)
+const GROUP: StringName = &"fuel_stations"
+const DEFAULT_ID: StringName = &"peut"
 
 var player: Player
 var vehicles: Array[RaycastVehicle] = []
+## What data/fuel_stations.json says about this station: its id, name, fuels and prices. Empty is Peut as it always was.
+var info: Dictionary = {}
 
 var _sale: FuelSale = null
 var _vehicle: RaycastVehicle = null
@@ -22,11 +26,19 @@ var _drive_prompt: String = ""
 @onready var _pumps: Array[Interactable] = [%PumpNorth, %PumpSouth]
 
 
+## Makes this the station of `station_info`. Call it before the station enters the tree, so the model is built for it.
+func setup(station_info: Dictionary) -> void:
+	info = station_info
+	name = "Station" + String(get_station_id()).to_pascal_case()
+	(get_node("Model") as FuelStationModel).settings = station_info
+
+
 func _ready() -> void:
+	add_to_group(GROUP)
 	for pump in _pumps:
 		pump.interacted.connect(_on_pump_used.bind(pump))
 	EventBus.player_exited_vehicle.connect(_on_player_exited)
-	EventBus.blip_changed.emit.call_deferred(&"peut", global_position, BLIP_COLOR)
+	EventBus.blip_changed.emit.call_deferred(get_station_id(), global_position, BLIP_COLOR)
 
 
 func _exit_tree() -> void:
@@ -35,6 +47,19 @@ func _exit_tree() -> void:
 
 func is_filling() -> bool:
 	return _sale != null
+
+
+func get_station_id() -> StringName:
+	return StringName(str(info.get("id", DEFAULT_ID)))
+
+
+## The price of a liter here. A station may ask its own price, else the price list counts.
+func get_fuel_price(fuel: StringName) -> float:
+	return FuelStations.get_price(info, fuel)
+
+
+func sells(fuel: StringName) -> bool:
+	return FuelStations.sells(info, fuel)
 
 
 ## The nearest parked vehicle at this pump, one that can take fuel before one that is full.
@@ -66,6 +91,8 @@ func _physics_process(delta: float) -> void:
 func _on_pump_used(_user: Player, pump: Interactable) -> void:
 	if _sale != null:
 		return
+	# A station that rested because nobody was near works again.
+	set_physics_process(true)
 	var vehicle := find_vehicle(pump.global_position)
 	if _wants_jerrycan(vehicle):
 		_fill_jerrycan()
@@ -95,7 +122,7 @@ func _start(vehicle: RaycastVehicle, action: StringName) -> void:
 	_vehicle = vehicle
 	_action = action
 	var fuel := _choose_fuel(vehicle)
-	_sale = FuelSale.new(fuel, PriceList.get_fuel_price(fuel))
+	_sale = FuelSale.new(fuel, get_fuel_price(fuel))
 
 
 func _fill(delta: float) -> void:
@@ -138,9 +165,9 @@ func _wants_jerrycan(vehicle: RaycastVehicle) -> bool:
 
 
 func _fill_jerrycan() -> void:
-	var fuel := &"red_diesel" if GameState.has_flag(&"red_diesel") else &"diesel"
+	var fuel := &"red_diesel" if _may_sell_red() else &"diesel"
 	var liters := PriceList.get_jerrycan_liters()
-	var euros := liters * PriceList.get_fuel_price(fuel)
+	var euros := liters * get_fuel_price(fuel)
 	if not GameState.pay(euros, tr("JERRYCAN_REASON")):
 		EventBus.message_requested.emit(tr("JERRYCAN_TOO_EXPENSIVE") % DutchFormat.euros(euros))
 		return
@@ -158,14 +185,19 @@ func _send_event(fuel: StringName, liters: float, euros: float, vehicle: StringN
 
 ## Told once, until the pump may sell red diesel.
 func _show_red_hint() -> void:
-	if GameState.has_flag(&"red_diesel") or GameState.extra.has(RED_HINT_KEY):
+	if not sells(&"red_diesel") or GameState.has_flag(&"red_diesel") or GameState.extra.has(RED_HINT_KEY):
 		return
 	GameState.extra[RED_HINT_KEY] = true
 	EventBus.message_requested.emit(tr("PUMP_RED_HINT"))
 
 
 func _choose_fuel(vehicle: RaycastVehicle) -> StringName:
-	return FuelSale.choose_fuel(vehicle.data, GameState.has_flag(&"red_diesel"))
+	return FuelSale.choose_fuel(vehicle.data, _may_sell_red())
+
+
+## Red diesel is old stock of Peut. The other stations do not have it.
+func _may_sell_red() -> bool:
+	return GameState.has_flag(&"red_diesel") and sells(&"red_diesel")
 
 
 func _get_room(vehicle: RaycastVehicle) -> float:

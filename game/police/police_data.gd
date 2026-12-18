@@ -5,9 +5,10 @@ extends Resource
 @export_group("Wanted level")
 ## Heat per crime. Every full point is a star.
 @export var heat: Dictionary[StringName, float] = {
-	&"reckless": 0.5, &"car_theft": 1.0, &"assault": 1.0, &"hit_and_run": 1.5, &"robbery": 2.0, &"officer": 1.0}
-## Crimes that somebody always sees: the cashier, the other driver, Robert himself.
-@export var always_seen: Array[StringName] = [&"robbery", &"reckless", &"officer"]
+	&"reckless": 0.5, &"car_theft": 1.0, &"assault": 1.0, &"hit_and_run": 1.5, &"robbery": 2.0, &"burglary": 2.0,
+	&"officer": 1.0}
+## Crimes that somebody always sees: the cashier, the alarm of a shop, the other driver, Robert himself.
+@export var always_seen: Array[StringName] = [&"robbery", &"burglary", &"reckless", &"officer"]
 ## The same kind of crime within this time is the same crime.
 @export var repeat_seconds: float = 1.0
 ## Heat below one star that is forgotten per second.
@@ -68,3 +69,39 @@ extends Resource
 ## Somebody who hides indoors where Robert saw it is found after this time.
 @export var indoor_distance: float = 12.0
 @export var indoor_seconds: float = 4.0
+
+@export_group("Scanner")
+## Seconds between two lines on the radio, so an exchange reads as a talk.
+@export var scanner_gap_seconds: float = 2.6
+## A new line stays on the screen for this long.
+@export var scanner_show_seconds: float = 6.0
+## Robert does not report the same kind of thing again within this time.
+@export var scanner_repeat_seconds: float = 25.0
+## Seconds between two calm lines while he is on patrol, shortest and longest.
+@export var scanner_filler_seconds: Vector2 = Vector2(75.0, 170.0)
+## One in this many calm lines tells in which street he is.
+@export var scanner_position_every: int = 3
+## Lines that the app keeps.
+@export var scanner_log_size: int = 40
+## Seconds between two updates of Robert on the minimap.
+@export var scanner_blip_seconds: float = 0.5
+
+@export_group("Hack")
+## The hack works from this wanted level and brings it down to the other one.
+@export var hack_min_level: int = 2
+@export var hack_target_level: int = 1
+## Seconds before the next try, after a hack that worked and after one that failed.
+@export var hack_cooldown_seconds: float = 120.0
+@export var hack_fail_cooldown_seconds: float = 40.0
+## Locks to open, per wanted level.
+@export var hack_locks: PackedInt32Array = [5, 6, 8]
+## Turns per second of the dot on the first lock, and how much faster every next lock is.
+@export var hack_turns_per_second: PackedFloat32Array = [0.42, 0.5, 0.6]
+@export var hack_speed_gain: float = 0.07
+## Share of the ring that is open.
+@export var hack_gap_share: PackedFloat32Array = [0.17, 0.14, 0.11]
+## Seconds until the trace is complete, and what a press beside the opening costs.
+@export var hack_trace_seconds: PackedFloat32Array = [26.0, 24.0, 22.0]
+@export var hack_miss_seconds: PackedFloat32Array = [2.0, 2.0, 3.0]
+## Seconds that an opened lock is shown before the next one starts.
+@export var hack_pause_seconds: float = 0.5

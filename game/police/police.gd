@@ -31,6 +31,25 @@ const QUIET_KIND: int = 4
 const ROAM_SECONDS: float = 20.0
 ## Robert still knows a vehicle that he saw this many seconds ago, whatever its colour.
 const RESPRAY_MEMORY: float = 5.0
+## What goes over the radio of Robert, sent through EventBus.game_event. Positions are "x" and "z" in meters.
+## A crime that counts: {"kind", "x", "z", "witness": "robert", "resident" or "always", "from", "level"}.
+const EVENT_CRIME: StringName = &"police_crime"
+## Robert starts driving to a report: {"x", "z", "level"}.
+const EVENT_RESPONDING: StringName = &"police_responding"
+## He sees the suspect (again): {"x", "z"}.
+const EVENT_SPOTTED: StringName = &"police_spotted"
+## He lost sight of the suspect: {"x", "z"} of where he saw the suspect last.
+const EVENT_LOST_SIGHT: StringName = &"police_lost_sight"
+## He looks around where he saw the suspect last: {"x", "z"}.
+const EVENT_SEARCHING: StringName = &"police_searching"
+## He parks on patrol and gets out: {"x", "z"}.
+const EVENT_STANDING: StringName = &"police_standing"
+## The talk of an arrest starts: {"level"}.
+const EVENT_ARREST: StringName = &"police_arrest"
+## The wanted level went down but did not end: {"from", "level", "reason"}.
+const EVENT_LOWERED: StringName = &"police_lowered"
+## The wanted level ended: {"from", "reason": "lost", "arrest", "respray", "passed_out" or "other"}.
+const EVENT_CLEARED: StringName = &"police_cleared"
 
 @export var player: Player
 ## The list of main.gd, with the cars that the player took from the traffic.
@@ -85,6 +104,12 @@ var _since_shout: float = 0.0
 var _goes_back: bool = false
 var _line_left: float = 0.0
 var _has_blip: bool = false
+## Who saw the last crime that was checked: robert, resident or always.
+var _witness: StringName = &""
+## What was said over the radio in this chase, so it is said once.
+var _said_spotted: bool = false
+var _said_lost_sight: bool = false
+var _said_searching: bool = false
 
 @onready var officer: Officer = %Officer
 @onready var _stars: WantedStars = %Stars
@@ -153,13 +178,33 @@ func respray(vehicle: RaycastVehicle) -> bool:
 		if wanted.level > 0:
 			_known_vehicle = vehicle
 		return false
-	clear_wanted()
+	clear_wanted(&"respray")
 	return true
 
 
-## Takes all stars away, without an arrest.
-func clear_wanted() -> void:
+## Brings the wanted level down to a lower level that is at least 1, for example after a hack. Robert keeps looking,
+## with the patience of the new level. Returns false when nothing changed: the level is not higher, or he is arresting.
+func lower_wanted(level: int, reason: StringName = &"other") -> bool:
+	var from := wanted.level
+	if _is_arresting or level < 1 or not wanted.lower_to(level):
+		return false
+	# Not lost right away because the lower level has less patience.
+	_unseen = minf(_unseen, data.blink_seconds)
+	_catch = 0.0
+	if car != null:
+		car.hurry = level
+	_apply_level()
+	EventBus.game_event.emit(EVENT_LOWERED, {"from": from, "level": level, "reason": String(reason)})
+	return true
+
+
+## Takes all stars away, without an arrest. The reason is told over the radio, see EVENT_CLEARED.
+func clear_wanted(reason: StringName = &"other") -> void:
+	var from := wanted.level
 	wanted.clear()
+	_said_spotted = false
+	_said_lost_sight = false
+	_said_searching = false
 	_loot = 0.0
 	_unseen = 0.0
 	_since_seen = INF
@@ -177,6 +222,8 @@ func clear_wanted() -> void:
 			car.clear_goal()
 	if mode == Mode.HUNT:
 		mode = Mode.PATROL
+	if from > 0:
+		EventBus.game_event.emit(EVENT_CLEARED, {"from": from, "reason": String(reason)})
 
 
 func _physics_process(delta: float) -> void:
@@ -236,6 +283,7 @@ func _on_crime(kind: StringName, at: Vector3) -> void:
 		return
 	if is_excused.is_valid() and is_excused.call(kind):
 		return
+	var from := wanted.level
 	if not _is_witnessed(kind, at) or not wanted.add_crime(kind):
 		return
 	# The till is paid out just before the cashier calls.
@@ -243,6 +291,8 @@ func _on_crime(kind: StringName, at: Vector3) -> void:
 		_loot += _last_gain
 		_last_gain = 0.0
 	_report(at)
+	EventBus.game_event.emit(EVENT_CRIME, {"kind": String(kind), "x": _last_seen.x, "z": _last_seen.z,
+			"witness": String(_witness), "from": from, "level": wanted.level})
 	_apply_level()
 
 
@@ -273,16 +323,20 @@ func _apply_level() -> void:
 		_since_shout = SHOUT_INTERVAL * 0.5
 		EventBus.message_requested.emit(tr("POLICE_SEEN"))
 		_come_closer()
+		EventBus.game_event.emit(EVENT_RESPONDING, _get_place(_last_seen, {"level": level}))
 
 
 func _is_witnessed(kind: StringName, at: Vector3) -> bool:
+	_witness = &"always"
 	if kind in data.always_seen:
 		return true
 	# The driver who was just put out of the car.
 	if kind == &"car_theft" and Engine.get_physics_frames() - _driver_left_frame <= 1:
 		return true
+	_witness = &"robert"
 	if _has_view(at):
 		return true
+	_witness = &"resident"
 	var street := get_tree().get_first_node_in_group(WITNESS_GROUP)
 	return street != null and bool(street.call("has_witness", at, data.witness_distance))
 
@@ -303,17 +357,20 @@ func _on_money_changed(_euros: float, change: float, _reason: String) -> void:
 func _on_officer_punched() -> void:
 	if _is_arresting:
 		return
+	var from := wanted.level
 	var counts := _grace <= 0.0 and wanted.add_crime(&"officer")
 	officer.say(_pick("punched" if counts else "punched_again"))
 	if counts:
 		_report(player.global_position)
+		EventBus.game_event.emit(EVENT_CRIME, {"kind": "officer", "x": _last_seen.x, "z": _last_seen.z,
+				"witness": "robert", "from": from, "level": wanted.level})
 		_apply_level()
 
 
 ## Who lies in the street has trouble enough.
 func _on_passed_out() -> void:
 	if wanted.level > 0 and not _is_arresting:
-		clear_wanted()
+		clear_wanted(&"passed_out")
 
 
 # --- Sight ----------------------------------------------------------------------------------
@@ -348,6 +405,11 @@ func _update_sight(delta: float) -> void:
 		_last_seen = player.global_position
 		_last_velocity = _get_player_velocity()
 		_known_vehicle = player.vehicle
+		_said_lost_sight = false
+		_said_searching = false
+		if not _said_spotted:
+			_said_spotted = true
+			EventBus.game_event.emit(EVENT_SPOTTED, _get_place(_last_seen))
 		return
 	if not _has_arrived:
 		if _flat_distance(get_robert_position(), _last_seen) < 40.0:
@@ -361,10 +423,14 @@ func _update_sight(delta: float) -> void:
 	_unseen += delta
 	if _unseen > data.lose_seconds[wanted.level - 1]:
 		_lose()
+	elif _unseen > data.blink_seconds and not _said_lost_sight:
+		_said_lost_sight = true
+		_said_spotted = false
+		EventBus.game_event.emit(EVENT_LOST_SIGHT, _get_place(_last_seen))
 
 
 func _lose() -> void:
-	clear_wanted()
+	clear_wanted(&"lost")
 	EventBus.message_requested.emit(tr("POLICE_LOST"))
 
 
@@ -388,6 +454,14 @@ func _get_player_velocity() -> Vector3:
 
 static func _flat_distance(a: Vector3, b: Vector3) -> float:
 	return Vector2(a.x - b.x, a.z - b.z).length()
+
+
+## A place for an event of the radio, with whatever else has to be told.
+static func _get_place(at: Vector3, info: Dictionary = {}) -> Dictionary:
+	if at.is_finite():
+		info["x"] = at.x
+		info["z"] = at.z
+	return info
 
 
 # --- Patrol ---------------------------------------------------------------------------------
@@ -458,6 +532,7 @@ func _on_car_arrived() -> void:
 		mode = Mode.STAND
 		_stand_left = randf_range(data.stand_seconds.x, data.stand_seconds.y)
 		car.stand(true)
+		EventBus.game_event.emit(EVENT_STANDING, _get_place(car.global_position))
 
 
 func _stand(delta: float) -> void:
@@ -558,6 +633,9 @@ func _hunt_by_car(target: Vector3, delta: float) -> void:
 	if not _sees and _has_arrived and at_goal:
 		# Looks around in the neighborhood.
 		car.clear_goal()
+		if not _said_searching:
+			_said_searching = true
+			EventBus.game_event.emit(EVENT_SEARCHING, _get_place(_last_seen))
 		return
 	var heading := Vector2.ZERO
 	if _sees and player.is_driving() and _last_velocity.length() > 2.0:
@@ -689,6 +767,7 @@ func _arrest(is_indoors: bool) -> void:
 	_is_arresting = true
 	_catch = 0.0
 	var level := wanted.level
+	EventBus.game_event.emit(EVENT_ARREST, {"level": level})
 	if car != null:
 		car.halt = true
 		car.set_siren(false)
@@ -734,7 +813,7 @@ func _arrest(is_indoors: bool) -> void:
 			await _go_to(home)
 		_drive_off(home.origin)
 		EventBus.message_requested.emit(tr("POLICE_HOME"))
-	clear_wanted()
+	clear_wanted(&"arrest")
 	_grace = data.grace_seconds
 	arrested.emit(level, bill["fine"])
 	await _fade_to(0.0)

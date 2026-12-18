@@ -1,6 +1,6 @@
 {
 	"happy_garden": {
-		"door": "door_happy_garden", "yaw": -47.0, "wall": 1.2, "sign": "Happy Garden", "color": "a8261c", "shop": true,
+		"door": "door_happy_garden", "yaw": -47.0, "wall": 1.2, "hours": [12, 22], "sign": "Happy Garden", "color": "a8261c", "shop": true,
 		"till": 170, "apron": "a8261c",
 		"plan": "res://homes/shops/happy_garden_plan.gd",
 		"texts": {"upstairs": "Restaurant en afhalen boven", "takeaway": "Afhalen", "reserved": "Gereserveerd"},

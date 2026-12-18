@@ -1,6 +1,6 @@
 {
 	"nettorama": {
-		"door": "door_nettorama", "yaw": -74.6, "wall": 1.2, "sign": "Nettorama", "color": "d3322a", "shop": true,
+		"door": "door_nettorama", "yaw": -74.6, "wall": 1.2, "hours": [8, 20], "sign": "Nettorama", "color": "d3322a", "shop": true,
 		"plan": "res://homes/shops/nettorama_plan.gd",
 		"spots": {
 			"entrance": [0, 0, -1.8, 0], "counter": [1.25, 0, -3.5, -90], "cashier": [3.55, 0, -3.5, 90],

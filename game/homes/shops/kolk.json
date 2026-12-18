@@ -1,6 +1,6 @@
 {
 	"kolk": {
-		"door": "door_kolk", "yaw": 36.6, "wall": 1.2, "sign": "De Kolk", "color": "2a5ea8", "shop": true,
+		"door": "door_kolk", "yaw": 36.6, "wall": 1.2, "hours": [14, 1], "sign": "De Kolk", "color": "2a5ea8", "shop": true,
 		"plan": "res://homes/shops/kolk_plan.gd", "till": 80, "apron": "2a5ea8",
 		"texts": {"toilet": "Toiletten", "score": "THUIS 2 - 1 UIT", "board": "Mededelingen", "champions": "Kampioen!"},
 		"spots": {
