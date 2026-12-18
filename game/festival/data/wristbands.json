@@ -1,0 +1,44 @@
+{
+	"visitors": 8,
+	"mistakes": 2,
+	"problem_share": 0.5,
+	"min_age": 18,
+	"rules": "Binnen mag: een paars bandje, 18 jaar of ouder en geen eigen drank.",
+	"bands": [
+		{"id": "purple", "text": "paars bandje", "ok": true},
+		{"id": "none", "text": "geen bandje", "ok": false, "why": "Geen bandje, geen feest."},
+		{"id": "old", "text": "oud bandje van vorig jaar", "ok": false, "why": "Dat bandje is van vorig jaar."},
+		{"id": "paper", "text": "zelfgemaakt bandje van papier", "ok": false, "why": "Dat bandje is met stift gekleurd."},
+		{"id": "yellow", "text": "geel bandje van de kermis", "ok": false, "why": "Dat is een bandje van de kermis."}
+	],
+	"drinks": [
+		{"text": "niks", "ok": true},
+		{"text": "blikje bier in de binnenzak", "ok": false},
+		{"text": "fles wijn onder de arm", "ok": false},
+		{"text": "thermoskan met 'thee'", "ok": false},
+		{"text": "krat bier op een steekwagentje", "ok": false}
+	],
+	"drink_why": "Eigen drank mag niet naar binnen.",
+	"young_why": "Nog geen 18.",
+	"names": ["Sanne", "Bas", "Ingrid", "Ruben", "Fleur", "Gert", "Nadia", "Joost", "Mirjam", "Kees", "Lotte", "Daan",
+		"Femke", "Rob", "Yvonne", "Sem", "Tessa", "Wim", "Anouk", "Jasper"],
+	"lines": [
+		"Ik kom alleen even voor de muziek.",
+		"Is dit de rij voor de poffertjes?",
+		"Mijn buurman staat al binnen, die houdt een plekje vrij.",
+		"Ik heb dit hele jaar op dit feest gewacht.",
+		"Speelt die band van vorig jaar weer?",
+		"Mooi hesje! Staat je goed.",
+		"Ik ben er alleen voor de gezelligheid, echt.",
+		"Mijn oma komt straks ook, die is sneller dan ik.",
+		"Is het hier binnen ook zo koud?",
+		"Ik heb mijn dansschoenen aan, kijk."
+	],
+	"good_pass": "Goed. Veel plezier binnen!",
+	"good_stop": "Goed gezien.",
+	"bad_pass": "Die had je moeten tegenhouden.",
+	"bad_stop": "Die mocht gewoon naar binnen.",
+	"warning": "Robert: Kijk even goed, hè. Nog eentje fout en ik doe de poort zelf.",
+	"win": "Robert: Netjes. Iedereen binnen die binnen mag.",
+	"lose": "Robert: Laat mij maar even. Kijk nog eens hoe het moet."
+}

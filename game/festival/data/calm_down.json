@@ -1,0 +1,133 @@
+{
+	"max_tension": 3,
+	"guard_names": {"jurn": "Willem", "colin": "Colin"},
+	"cases": {
+		"beer": {
+			"title": "Ruzie om een biertje",
+			"intro": ["Man met pet: Hij gooide mijn biertje om!", "Man in oranje shirt: Het stond op de rand van de tafel! Op de RAND!"],
+			"stages": [
+				{"prompt": "Ze staan neus aan neus. Wat zeg je?", "choices": [
+					{"text": "Heren, rustig. Vertel eens, wat is er gebeurd?", "good": true,
+						"reply": ["Man met pet: Nou... ik stond hier, en toen kwam zijn elleboog."]},
+					{"text": "Wie begon er?", "good": false, "reply": ["Allebei: HIJ!"]},
+					{"text": "Het is maar een biertje, toch?", "good": false,
+						"reply": ["Man met pet: MAAR een biertje? Het was een vers biertje!"]}
+				]},
+				{"prompt": "De man met pet kijkt nog steeds boos naar zijn lege glas.", "choices": [
+					{"text": "Zonde van dat biertje, daar heb je gelijk in.", "good": true,
+						"reply": ["Man met pet: Precies. Dank je. Eindelijk iemand die het snapt."]},
+					{"text": "Jij zet je glas ook altijd op de rand.", "good": false,
+						"reply": ["Man in oranje shirt: Zie je wel! Zelfs de beveiliging zegt het!"]},
+					{"text": "Zal ik er even iemand bij halen?", "good": false,
+						"reply": ["Man in oranje shirt: Ga je nou klikken? Om een biertje?"]}
+				]},
+				{"prompt": "Ze zijn al wat rustiger. Nu nog een oplossing.", "choices": [
+					{"text": "Ik regel een rondje van de zaak bij de bar. Voor jullie allebei.", "good": true,
+						"reply": ["Allebei: ... Nou. Dat is eigenlijk heel aardig."]},
+					{"text": "Jullie drinken vanavond allebei water.", "good": false,
+						"reply": ["Man in oranje shirt: Water? Op het Dorpsfeest?"]},
+					{"text": "Wie het eerst bij de bar is, krijgt een nieuwe.", "good": false,
+						"reply": ["Ze sprinten allebei weg en botsen tegen elkaar op. Weer een biertje om."]}
+				]}
+			],
+			"win": ["Man met pet: Proost, buurman.", "Man in oranje shirt: Proost. En sorry van je biertje."],
+			"lose": ["Het wordt alleen maar erger. Robert komt er even bij staan, en dan is het ineens stil. Dat kan soepeler."]
+		},
+		"pole": {
+			"title": "Iemand in de tentpaal",
+			"intro": ["Iemand is in de paal van de grote tent geklommen en zwaait naar de hele zaal.",
+				"{guard}: Ik hou de ladder vast. Praat jij?"],
+			"stages": [
+				{"prompt": "Hij hangt twee meter boven de grond en zingt mee met de band.", "choices": [
+					{"text": "Hé! Mooi uitzicht daarboven?", "good": true,
+						"reply": ["Klimmer: Je ziet alles! Ik zie zelfs de poffertjeskraam!"]},
+					{"text": "NU naar beneden!", "good": false, "reply": ["Klimmer: Nee! Ik ga nog hoger! Kijk maar!"]},
+					{"text": "Ik klim wel even naar je toe.", "good": false,
+						"reply": ["{guard}: Jij? In die paal? Dan heb ik straks twee man aan de ladder."]}
+				]},
+				{"prompt": "Hij kijkt naar beneden en twijfelt.", "choices": [
+					{"text": "{guard} houdt de ladder vast. Kom maar rustig, tree voor tree.", "good": true,
+						"reply": ["Klimmer: Hou je hem echt vast?", "{guard}: Met twee handen."]},
+					{"text": "Spring maar, wij vangen je.", "good": false, "reply": ["{guard}: Niemand springt. Niemand vangt."]},
+					{"text": "Als je valt, is het je eigen schuld.", "good": false,
+						"reply": ["Klimmer: Dan blijf ik hier wel. Het is hier best gezellig."]}
+				]},
+				{"prompt": "Hij zet zijn voet op de eerste tree.", "choices": [
+					{"text": "Beneden staat je biertje nog. En zo begint de polonaise.", "good": true,
+						"reply": ["Klimmer: De polonaise? Daar MOET ik bij zijn."]},
+					{"text": "Schiet eens op, ik heb nog meer te doen.", "good": false,
+						"reply": ["Klimmer: Dan ga ik toch weer even zitten."]},
+					{"text": "Daarboven is eigenlijk het mooiste plekje.", "good": false, "reply": ["Klimmer: Hè ja! Vind ik ook!"]}
+				]}
+			],
+			"win": ["Klimmer: Bedankt, man. En jij ook, met die ladder.", "{guard}: Graag gedaan. Niet nog een keer, hè."],
+			"lose": ["Hij klimt nog een stukje hoger en wil niet meer naar beneden. Dat had soepeler gekund."]
+		},
+		"fence": {
+			"title": "Over het hek",
+			"intro": ["Aan de achterkant probeert een groepje over de dranghekken te klimmen. Eentje zit er al half bovenop."],
+			"stages": [
+				{"prompt": "Ze kijken je betrapt aan.", "choices": [
+					{"text": "Goedenavond! Zoeken jullie de ingang?", "good": true,
+						"reply": ["Groepje: Eh... ja? Ja! De ingang. Die zochten we."]},
+					{"text": "Betrapt! Wegwezen!", "good": false,
+						"reply": ["Ze rennen tien meter weg, en komen dan langzaam weer terug."]},
+					{"text": "Mooi hek, hè? Huurhek. Tweehonderd euro per stuk.", "good": false,
+						"reply": ["Groepje: Oh. Dan pakken we hem wel voorzichtig vast."]}
+				]},
+				{"prompt": "Die bovenop het hek zit, kan niet meer vooruit of achteruit.", "choices": [
+					{"text": "Kom maar terug aan deze kant, ik hou het hek even stil.", "good": true,
+						"reply": ["Hekklimmer: Dank je. Mijn broek bleef hangen."]},
+					{"text": "Spring maar aan de binnenkant, dan zien we het wel.", "good": false,
+						"reply": ["Groepje: Wij ook dan! Ze maken zich klaar om te klimmen."]},
+					{"text": "Blijf daar maar zitten tot het feest voorbij is.", "good": false,
+						"reply": ["Hekklimmer: Tot morgenochtend? Dan wil ik wel een kussen."]}
+				]},
+				{"prompt": "Ze staan weer met zijn allen in het gras. Nu nog naar binnen.", "choices": [
+					{"text": "Bij de poort zijn nog bandjes, en de rij is kort. Loop maar mee.", "good": true,
+						"reply": ["Groepje: Kort? Echt? Waarom klimmen we dan eigenlijk?"]},
+					{"text": "Volgend jaar beter je best doen.", "good": false,
+						"reply": ["Groepje: Volgend jaar? We zijn er nu toch!"]},
+					{"text": "Probeer het anders even bij het andere hek.", "good": false,
+						"reply": ["Groepje: Goed idee! Ze lopen naar het volgende hek."]}
+				]}
+			],
+			"win": ["Groepje: Bedankt! Tot binnen!", "Ze lopen keurig achter elkaar naar de poort."],
+			"lose": ["Het groepje verspreidt zich over drie hekken tegelijk. Robert stuurt ze om. Dat kan beter."]
+		},
+		"signs": {
+			"title": "Het mooiste wijkbord",
+			"intro": ["Twee buren hebben elk een zelfgemaakt bord bij zich: Hoogland en Nieuwland.",
+				"Buurman uit Hoogland: Ons bord is het mooiste! Met handgeschilderde koeien!",
+				"Buurvrouw uit Nieuwland: Het onze glimt in het donker!"],
+			"stages": [
+				{"prompt": "Ze houden hun bord steeds hoger op. Achter hen ziet niemand de band meer.", "choices": [
+					{"text": "Wat een werk zit hierin! Wie heeft dit gemaakt?", "good": true,
+						"reply": ["Allebei: Ik! Zelf! Drie avonden!"]},
+					{"text": "Dat van Hoogland is mooier, sorry.", "good": false,
+						"reply": ["Buurvrouw uit Nieuwland: Wat?! Dat zeg je alleen omdat we in Hoogland zijn!"]},
+					{"text": "Borden mogen niet mee naar binnen.", "good": false,
+						"reply": ["Allebei: Hoezo niet? Het staat nergens!"]}
+				]},
+				{"prompt": "Ze kijken elkaar nog steeds niet aan.", "choices": [
+					{"text": "Jullie hebben allebei drie avonden geschilderd. Dat is toch mooi?", "good": true,
+						"reply": ["Buurman uit Hoogland: ... Die glimverf is eigenlijk wel slim."]},
+					{"text": "Laat het publiek maar stemmen.", "good": false,
+						"reply": ["De halve tent begint te roepen. Nog meer gedoe."]},
+					{"text": "Zet ze anders allebei even achter de bar.", "good": false,
+						"reply": ["Buurvrouw uit Nieuwland: Achter de BAR? Daar ziet niemand ze!"]}
+				]},
+				{"prompt": "Ze lachen al een beetje.", "choices": [
+					{"text": "Kom, samen op de foto, met allebei de borden.", "good": true,
+						"reply": ["Klik.", "Buurman uit Hoogland: Stuur je hem door?", "Buurvrouw uit Nieuwland: Die gaat in de groepsapp."]},
+					{"text": "Volgend jaar maakt de gemeente één bord voor iedereen.", "good": false,
+						"reply": ["Allebei: Van de GEMEENTE?"]},
+					{"text": "Wie het eerst naar huis gaat, heeft verloren.", "good": false,
+						"reply": ["Ze gaan allebei op een bank zitten. Niemand gaat meer weg."]}
+				]}
+			],
+			"win": ["Buurman uit Hoogland: Volgend jaar maken we er samen een.", "Buurvrouw uit Nieuwland: Met koeien die glimmen."],
+			"lose": ["De borden gaan steeds hoger. Uiteindelijk ziet niemand de band meer. Dat kan beter."]
+		}
+	}
+}

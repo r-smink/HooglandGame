@@ -1,0 +1,169 @@
+{
+	"build_distance": 150.0,
+	"remove_factor": 1.2,
+	"update_interval": 0.25,
+	"missions": ["story_fest1", "story_fest2"],
+	"duty_mission": "story_fest1",
+	"party_mission": "story_fest2",
+	"night_hour": 20.0,
+	"night_from": 19.0,
+	"night_until": 2.0,
+	"drank_reason": "FEST_DRANK_ON_DUTY",
+	"passed_out_reason": "MISSION_PASSED_OUT",
+	"dancer": "kenn",
+	"taxi": "alesha",
+	"guard": "jurn",
+	"stand_ins": {
+		"kenn": {"kenn": "mitch", "alesha": "lusanne"},
+		"jurn": {"jurn": "colin"}
+	},
+	"people": {
+		"story_fest1": {
+			"robert": [650.0, 458.5, 0.0],
+			"jurn": "follow",
+			"kenn": "dance",
+			"alesha": [602.0, 485.5, -90.0],
+			"henk": [655.0, 492.0, 0.0],
+			"st_teun": [640.5, 485.0, 0.0],
+			"st_bep": [638.5, 485.0, 0.0],
+			"yusuf": [656.0, 485.0, 0.0],
+			"st_diederik": [664.0, 479.0, -90.0],
+			"ali": [632.0, 532.5, 0.0]
+		},
+		"story_fest2": {
+			"robert": [650.0, 458.5, 0.0],
+			"kenn": "dance",
+			"henk": [654.6, 478.0, -30.0],
+			"st_teun": [640.5, 485.0, 0.0],
+			"st_bep": [638.5, 485.0, 0.0],
+			"yusuf": [642.5, 485.0, 0.0],
+			"st_diederik": [664.0, 479.0, -90.0],
+			"ali": [632.0, 532.5, 0.0],
+			"alesha": [653.2, 478.6, 20.0],
+			"jorrit": [644.6, 478.3, 0.0],
+			"wouter": [646.3, 478.4, 0.0],
+			"rick": [649.8, 478.4, 0.0],
+			"jurn": [651.5, 478.3, 0.0],
+			"colin": [645.2, 473.7, 180.0],
+			"roy": [647.1, 473.6, 180.0],
+			"mitch": [649.0, 473.6, 180.0],
+			"lusanne": [650.9, 473.7, 180.0]
+		}
+	},
+	"step_places": {
+		"story_fest2": {"8": {"henk": [646.0, 508.6, 0.0]}}
+	},
+	"escort": {
+		"follow_distance": 1.6,
+		"walk_speed": 2.4,
+		"catch_up_speed": 4.2,
+		"wobble_width": 0.5,
+		"wobble_speed": 1.8,
+		"keep_close": 2.6,
+		"drift_chance": 0.18,
+		"drift_seconds": 2.4,
+		"drift_speed": 1.3,
+		"wait_distance": 14.0,
+		"exit_radius": 3.0,
+		"trail_step": 0.6,
+		"shout_every": 7.0,
+		"seed": 29
+	},
+	"follow": {
+		"follow_distance": 2.4,
+		"walk_speed": 3.0,
+		"catch_up_speed": 6.5,
+		"wobble_width": 0.0,
+		"wobble_speed": 0.0,
+		"keep_close": 100.0,
+		"drift_chance": 0.0,
+		"drift_seconds": 0.0,
+		"drift_speed": 0.0,
+		"wait_distance": 60.0,
+		"exit_radius": 0.0,
+		"trail_step": 0.8,
+		"shout_every": 0.0,
+		"seed": 3
+	},
+	"table_dance": {
+		"bob_height": 0.1,
+		"bob_speed": 7.0,
+		"turn_degrees": 40.0,
+		"turn_speed": 2.3,
+		"wave_every": 3.5
+	},
+	"bar": {
+		"item": "beer",
+		"price": 3.0,
+		"alcohol": 1.0
+	},
+	"crowd": {
+		"count": 12,
+		"animate_distance": 45.0,
+		"spots": [
+			[-12.0, -6.0, 0.0], [-10.5, -6.3, 160.0], [8.0, -6.0, 20.0], [9.6, -5.8, 200.0],
+			[18.5, -20.0, -90.0], [18.6, -18.6, -110.0], [-3.0, 12.0, 180.0], [2.5, 13.0, 180.0],
+			[6.0, 11.0, 200.0], [-7.0, 11.5, 150.0], [-14.0, -26.0, 0.0], [12.0, -27.0, 30.0],
+			[-26.0, 36.0, 180.0], [-12.0, 40.0, 180.0]
+		],
+		"tops": ["c0392b", "2e86c1", "f1c40f", "27ae60", "8e44ad", "e67e22", "ecf0f1", "34495e", "d35400", "16a085"],
+		"bottoms": ["2c3e50", "34495e", "5d6d7e", "1b2631", "6e2c00"],
+		"skins": ["f1c27d", "e0ac69", "c68642", "8d5524", "ffdbac", "e3b08a"],
+		"hairs": ["2c1b10", "5a4030", "a97843", "d9b36c", "7f7f7f", "1a1a1a"]
+	},
+	"incidents": {
+		"beer": [[17.0, -15.0, -60.0, "fist"], [18.3, -13.8, 120.0, "fist"]],
+		"pole": [[-4.5, 13.2, 0.0, "climb"]],
+		"fence": [[-2.0, 58.5, 0.0, "wave"], [0.0, 59.0, 0.0, "talk"], [2.2, 58.6, 0.0, "wave"]],
+		"signs": [[0.0, -10.5, 90.0, "sign_hoogland"], [3.6, -10.5, -90.0, "sign_nieuwland"]]
+	},
+	"signs": {
+		"gate": "Dorpsfeest Hoogland",
+		"exit": "Uitgang",
+		"bar": "Bar",
+		"stage": "Dorpsfeest Hoogland",
+		"container": "Feestverhuur Hoogland",
+		"truck_ali": "Catering 't Toetje",
+		"truck_2": "Poffertjes van de Brink",
+		"truck_3": "Friet en Zo",
+		"sign_hoogland": "Hoogland",
+		"sign_nieuwland": "Nieuwland",
+		"storm_sign": "Dorpsfeest"
+	},
+	"kenn_shouts": [
+		"Nog eentje! Eentje maar! Voor de gezelligheid!",
+		"Ik ben de koning van het Dorpsfeest!",
+		"Wacht, ik moet nog iedereen gedag zeggen!",
+		"Hé! Dit nummer! Dit is MIJN nummer!",
+		"Weet je wat het is? Ik hou gewoon van iedereen.",
+		"Die tafel was echt een goede tafel. Stevig ook."
+	],
+	"kenn_shouts_if_hero": [
+		"Nog eentje! Eentje maar! Voor de gezelligheid!",
+		"Ik ben de koning van het Dorpsfeest!",
+		"Hé! Dit nummer! Dit is MIJN nummer!",
+		"Weet je wat het is? Ik hou gewoon van iedereen."
+	],
+	"credits": {
+		"sunrise_hour": 6.0,
+		"seconds": 34.0,
+		"lines": [
+			["title", "Dorpsfeest Hoogland"],
+			["text", "Hoogland-West blijft Hoogland-West."],
+			["gap", ""],
+			["head", "Met"],
+			["text", "Jorrit, Wouter, Rick, Willem, Colin, Roy, Kenn en Mitch"],
+			["text", "Boer Henk en ome Teun"],
+			["text", "Bep, Sjaan, Yusuf en Ali"],
+			["text", "Robert, de enige agent van Hoogland"],
+			["text", "en Diederik, in een geleend boerenoverhemd"],
+			["gap", ""],
+			["head", "Met dank aan"],
+			["text", "iedereen die een tent opzette, een hek droeg of een rondje gaf"],
+			["text", "Feestverhuur Hoogland"],
+			["gap", ""],
+			["title", "Proost op West!"]
+		],
+		"passed_out_line": ["henk", "Je hebt het verdiend. Water staat op het aanrecht."]
+	}
+}

@@ -1,0 +1,16 @@
+{
+	"notes": 24,
+	"bpm": 116.0,
+	"lead_in": 2.0,
+	"window": 0.2,
+	"misses": 7,
+	"win_share": 0.7,
+	"double_chance": 0.15,
+	"rest_chance": 0.2,
+	"fall_seconds": 1.6,
+	"title": "Dansen in de grote tent",
+	"cheers": ["Lekker!", "Ja!", "Kijk hem gaan!", "Mooi zo!"],
+	"stumbles": ["Oeps.", "Bijna!", "Linkervoet, rechtervoet..."],
+	"win": "Vanaf de tafel klinkt het: DAT is dansen!",
+	"lose": "De band neemt even pauze. Nog een keer?"
+}
