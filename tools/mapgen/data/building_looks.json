@@ -1,12 +1,13 @@
 {
- "about": "Looks of single buildings, taken from the street photos in reference/mapillary_* (reference only). Read by mapgen/buildings.py. id is the 3D BAG id without NL.IMBAG.Pand., every other field is optional: wall (brick, plaster, wood, panels, metal), wall_color, roof (tiles, thatch), roof_color, flat_color, frames (light, dark), shop_front (dark, light: color of the sign band, no text), front (compass heading of the shop front), windows (false for a closed wall), row (true: also for the touching buildings of the same year that have no entry). Colors are a name from colors or #rrggbb. address, photos and confidence are notes.",
+ "about": "Looks of single buildings, taken from the street photos in reference/ (reference only). Read by mapgen/buildings.py. id is the 3D BAG id without NL.IMBAG.Pand., every other field is optional: wall (brick, plaster, wood, panels, metal), wall_color, roof (tiles, thatch), roof_color, flat_color, frames (light, dark), shop_front (dark, light: color of the sign band, no text), front (compass heading of the shop front), windows (false for a closed wall), row (true: also for the touching buildings of the same year that have no entry). Colors are a name from colors or #rrggbb. address, photos and confidence are notes.",
  "colors": {
   "white_plaster": "#d8d4c8", "cream_plaster": "#d6c9a0", "yellow_plaster": "#d9b95a", "grey_plaster": "#c4c4be",
   "white_panels": "#d4d6d6", "brick_brown": "#7a5038", "brick_dark_brown": "#5e3d2e", "brick_red_brown": "#7d4030",
   "brick_red": "#8e4a34", "brick_orange": "#96553a", "brick_salmon": "#b98d6a", "brick_buff": "#a88c5e",
   "brick_yellow": "#b39a68", "brick_ochre": "#a47f4c", "brick_cream": "#c9b68c", "brick_sand": "#a08c6e",
   "brick_beige": "#a89a84", "brick_grey": "#9a8f80", "brick_taupe": "#85705c", "tiles_dark": "#3c3c40",
-  "tiles_anthracite": "#2c2d30", "tiles_red_brown": "#7a4230", "tiles_orange": "#a8522f", "thatch": "#5c4e3e",
+  "tiles_anthracite": "#2c2d30", "tiles_red_brown": "#7a4230", "tiles_orange": "#a8522f", "brick_russet": "#74493a",
+  "brick_dark_red": "#6b3a32", "tiles_slate": "#474a50", "tiles_grey_brown": "#5a5048", "thatch": "#5c4e3e",
   "thatch_new": "#776648"
  },
  "buildings": [
@@ -73,6 +74,21 @@
   {"id": "0307100000345093", "address": "Zevenhuizerstraat 132-132A", "wall": "brick", "wall_color": "brick_ochre", "roof_color": "tiles_dark", "photos": "zevenhuizerstraat/n01_noordeind_b", "confidence": "medium"},
   {"id": "0307100000364669", "address": "Zevenhuizerstraat 134", "wall": "brick", "wall_color": "brick_ochre", "roof_color": "tiles_dark", "photos": "zevenhuizerstraat/n01_noordeind_b", "confidence": "medium"},
   {"id": "0307100000377699", "address": "Zevenhuizerstraat 136", "row": true, "wall": "brick", "wall_color": "brick_red_brown", "roof_color": "tiles_orange", "photos": "zevenhuizerstraat/n02_kruising_noord", "confidence": "medium"},
-  {"id": "0307100000325267", "address": "Zevenhuizerstraat 151 (restaurant)", "wall": "plaster", "wall_color": "yellow_plaster", "roof_color": "tiles_orange", "photos": "zevenhuizerstraat/n02_kruising_noord", "confidence": "high"}
+  {"id": "0307100000325267", "address": "Zevenhuizerstraat 151 (restaurant)", "wall": "plaster", "wall_color": "yellow_plaster", "roof_color": "tiles_orange", "photos": "zevenhuizerstraat/n02_kruising_noord", "confidence": "high"},
+  {"id": "0307100000316115", "address": "Kerklaan 22 (church)", "wall": "brick", "wall_color": "brick_russet", "roof_color": "tiles_slate", "windows": false, "photos": "kerk", "confidence": "high"},
+  {"id": "0307100000522053", "address": "Kerklaan 7", "wall": "brick", "wall_color": "brick_taupe", "roof_color": "tiles_dark", "photos": "kerklaan-2", "confidence": "medium"},
+  {"id": "0307100000331366", "address": "Kerklaan 4A-6A", "wall": "brick", "wall_color": "brick_brown", "shop_front": "light", "front": 10, "photos": "kerklaan-2", "confidence": "medium"},
+  {"id": "0307100000368416", "address": "Kerklaan 11", "wall": "brick", "wall_color": "brick_red_brown", "roof_color": "tiles_anthracite", "photos": "kerklaan-1", "confidence": "medium"},
+  {"id": "0307100000357328", "address": "Kerklaan 9", "wall": "brick", "wall_color": "brick_red_brown", "roof_color": "tiles_anthracite", "photos": "kerklaan-1", "confidence": "medium"},
+  {"id": "0307100000372859", "address": "De Bik 27A-27", "row": true, "wall": "brick", "wall_color": "brick_buff", "roof_color": "tiles_grey_brown", "frames": "dark", "photos": "de-bik-roy (number on the wall)", "confidence": "high"},
+  {"id": "0307100000563718", "address": "De Bik 25B-25A", "row": true, "wall": "brick", "wall_color": "brick_dark_red", "roof_color": "tiles_anthracite", "photos": "de-bik-roy", "confidence": "medium"},
+  {"id": "0307100000318810", "address": "De Bik 1C-3", "row": true, "wall": "brick", "wall_color": "brick_red_brown", "roof_color": "tiles_grey_brown", "photos": "de-bik-kenn", "confidence": "high"},
+  {"id": "0307100000314296", "address": "De Bik 1B-1A", "row": true, "wall": "plaster", "wall_color": "white_plaster", "roof_color": "tiles_dark", "photos": "de-bik-kenn", "confidence": "medium"},
+  {"id": "0307100000376726", "address": "Sportlaan 2", "wall": "plaster", "wall_color": "white_plaster", "roof_color": "tiles_dark", "frames": "dark", "photos": "sportlaan-2-jorrit (number on the wall)", "confidence": "high"},
+  {"id": "0307100000333099", "address": "Sportlaan 4-6", "row": true, "wall": "brick", "wall_color": "brick_grey", "roof_color": "tiles_dark", "photos": "sportlaan-2-jorrit", "confidence": "high"},
+  {"id": "0307100000375562", "address": "Sportlaan 15 (sports hall)", "wall": "brick", "wall_color": "brick_brown", "windows": false, "photos": "sportlaan-2-jorrit", "confidence": "medium"},
+  {"id": "0307100000377759", "address": "Hamseweg 5 (bar below flats)", "wall": "brick", "wall_color": "brick_sand", "roof_color": "tiles_dark", "shop_front": "dark", "front": 242, "photos": "de-faam", "confidence": "high"},
+  {"id": "0307100000323634", "address": "Hamseweg 7", "wall": "brick", "wall_color": "brick_sand", "roof_color": "tiles_dark", "shop_front": "dark", "front": 242, "photos": "de-faam", "confidence": "medium"},
+  {"id": "0307100000354771", "address": "Hamseweg 9", "wall": "brick", "wall_color": "brick_sand", "roof_color": "tiles_dark", "shop_front": "dark", "front": 242, "photos": "de-faam", "confidence": "medium"}
  ]
 }

@@ -21,3 +21,8 @@ Thumbs.db
 
 # Generated world, made by tools/build_world.ps1
 /game/world/generated/
+
+# Screenshots of street views from the owner: reference only, never in the repo or the game
+reference/*.png
+!reference/plattegrond.png
+reference/*.avif

@@ -33,5 +33,6 @@
 | 31 | A robbery is aiming at the till, nobody can be shot | Keeps the tone light. The air rifle only fires at rats and cans. |
 | 32 | The scooter stands on four hidden wheels and never falls | Stable and fun on a keyboard. What you see has two wheels and leans. |
 | 33 | Building looks may come from street photos (Mapillary, CC-BY-SA) as reference only | No photo is part of the game. Google Street View is not used: its terms forbid making content from it. |
+| 34 | Building looks live in `tools/mapgen/data/building_looks.json`, keyed by BAG id; without an entry the year-based pick stays | Shop fronts get a plain band without text. The owner's own street view screenshots in `reference/` are reference only and are not in git or in the game. |
 | 28 | The installer is our own C# program, built with the compiler that is part of Windows | No download or install needed. It is not signed, so Windows SmartScreen warns. |
 | 27 | Only fictional residents can be punched, never friends or children, and the air rifle only works on rats and cans | Friends are real people. |
