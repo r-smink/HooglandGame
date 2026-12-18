@@ -31,20 +31,29 @@ func test_every_hero_starts_at_the_own_front_door() -> void:
 		assert_eq(start.origin.y, 0.0, "%s starts outside" % hero)
 		assert_false(starts.has(start.origin), hero)
 		starts[start.origin] = true
-		if hero != Cast.BOONE:
-			var household := HomeManager.get_household(hero)
-			assert_eq(String(household), str(people[hero]["household"]))
-			var door := HomeManager.get_door(HomeManager.load_homes()[household])
-			assert_lt(start.origin.distance_to(door.origin), 2.0, hero)
-			assert_gt((-start.basis.z).dot(door.basis.z), 0.99, "%s looks away from the house" % hero)
-			assert_gt(start.origin.distance_to(HomeManager.get_visitor_place(household).origin), 1.5, hero)
+		var household := HomeManager.get_household(hero)
+		assert_eq(String(household), str(people[hero]["household"]))
+		var door := HomeManager.get_door(HomeManager.load_homes()[household])
+		assert_lt(start.origin.distance_to(door.origin), 2.0, hero)
+		assert_gt((-start.basis.z).dot(door.basis.z), 0.99, "%s looks away from the house" % hero)
+		assert_gt(start.origin.distance_to(HomeManager.get_visitor_place(household).origin), 1.5, hero)
+		assert_gt(start.origin.distance_to(WorldPoints.resolve("farm_house").origin), 100.0, "%s does not live on the farm" % hero)
 
 
-func test_boone_and_strangers_start_at_the_farm() -> void:
+func test_boone_and_strangers_live_at_the_home_of_the_default_hero() -> void:
+	var home := HomeManager.get_home_start(Cast.DEFAULT_HERO).origin
+	for hero: StringName in [&"boone", &"", &"nobody", &"gerard", &"henk"]:
+		assert_eq(HomeManager.get_household(hero), &"rodel", hero)
+		assert_eq(HomeManager.get_home_start(hero).origin, home, hero)
+
+
+func test_the_farm_of_henk_keeps_its_save_point_and_safe() -> void:
 	var farm := WorldPoints.resolve("farm_house").origin
-	for hero: StringName in [&"boone", &"", &"nobody", &"gerard"]:
-		assert_eq(HomeManager.get_household(hero), &"", hero)
-		assert_eq(HomeManager.get_home_start(hero).origin, farm, hero)
+	var save_point := Vector3(HomeManager.FARM_SAVE_POINT[0], 0.0, HomeManager.FARM_SAVE_POINT[2])
+	var safe := Vector3(HomeManager.FARM_SAFE[0], 0.0, HomeManager.FARM_SAFE[2])
+	assert_lt(save_point.distance_to(farm), 20.0)
+	assert_lt(safe.distance_to(save_point), 2.0)
+	assert_eq(Safe.FARM, &"farm")
 
 
 func test_spots_are_known_before_interiors_exist() -> void:

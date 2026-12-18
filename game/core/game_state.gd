@@ -3,10 +3,12 @@ extends Node
 
 const START_EUROS: float = 50.0
 
-## Person id of the character the player chose, see Cast. Kept in extra, so old saves are Boone.
+## Person id of the friend the player chose, see Cast. Kept in extra. Without a choice, and in old saves of the time
+## when Boone could be played, it is Cast.DEFAULT_HERO.
 var hero: StringName:
 	get:
-		return StringName(str(extra.get("hero", "boone")))
+		var id := StringName(str(extra.get("hero", "")))
+		return Cast.DEFAULT_HERO if id.is_empty() or id == Cast.BOONE else id
 	set(value):
 		extra["hero"] = String(value)
 
@@ -105,7 +107,14 @@ func from_dictionary(data: Dictionary) -> void:
 	var saved_extra: Dictionary = data.get("extra", {})
 	for key: String in saved_extra:
 		extra[key] = saved_extra[key]
+	_migrate_hero()
 	EventBus.money_changed.emit(get_euros(), 0.0, "")
+
+
+## Boone is no hero any more: a game saved as Boone goes on with the default hero, and is saved like that.
+func _migrate_hero() -> void:
+	if str(extra.get("hero", "")) == String(Cast.BOONE):
+		extra["hero"] = String(Cast.DEFAULT_HERO)
 
 
 func _change(cents: int, reason: String) -> void:

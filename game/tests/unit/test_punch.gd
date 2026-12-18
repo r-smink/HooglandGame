@@ -156,8 +156,10 @@ func test_not_while_something_else_uses_the_button() -> void:
 
 
 func test_arms_in_turn_for_every_body() -> void:
-	for hero: StringName in [&"boone", &"jorrit"]:
-		_player.set_hero(hero, {"height": 1.84})
+	# The plain body of the scene, and the body of a friend.
+	for look: Dictionary in [{}, {"height": 1.84}]:
+		var hero := "plain" if look.is_empty() else "jorrit"
+		_player.set_hero(&"jorrit", look)
 		await wait_physics_frames(40)
 		var arms: Array[Node3D] = []
 		for side: String in ["Right", "Left"]:

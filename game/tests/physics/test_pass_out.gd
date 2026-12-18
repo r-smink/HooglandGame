@@ -49,30 +49,35 @@ func _get_distance(at: Vector3) -> float:
 	return Vector2(_player.global_position.x - at.x, _player.global_position.z - at.z).length()
 
 
-func test_boone_wakes_up_at_the_farm() -> void:
-	if not await _start(&"boone"):
+## Boone is no hero any more: such a game goes on as the default hero, who wakes up at his own home.
+func test_a_game_of_boone_wakes_up_at_the_home_of_the_default_hero() -> void:
+	if not await _start(Cast.BOONE):
 		return
-	var farm := WorldPoints.resolve(&"farm_house").origin
+	assert_eq(GameState.hero, Cast.DEFAULT_HERO)
+	var home := HomeManager.get_home_start(Cast.DEFAULT_HERO).origin
 	var mission := _missions.book.by_id[&"story_01"]
 	_missions.start_mission(mission)
 	assert_not_null(_missions.run)
 	assert_true(_missions.hud.dialogue.visible)
 	await _pass_out()
-	assert_lt(_get_distance(farm), 3.0)
+	assert_lt(_get_distance(home), 3.0)
 	assert_null(_missions.run, "The mission is over")
 	assert_false(_missions.hud.dialogue.visible)
 	assert_true(_missions.book.get_available().has(mission), "And can be done again")
 	assert_eq(GameState.get_euros(), 45.0)
 
-	# In a moving car. It stays behind.
+	# In a moving car on the farm of Henk, far from home. The car stays behind.
 	var car: RaycastVehicle = _main.get_node("%Hatchback")
-	var at := car.global_position
-	assert_gt(at.distance_to(farm), 100.0)
+	var at := WorldPoints.resolve(&"farm_house").origin
+	assert_gt(at.distance_to(home), 100.0)
 	await _main.call("_travel", Transform3D(Basis.IDENTITY, at))
+	car.teleport(Transform3D(Basis.IDENTITY, at + Vector3(4.0, 0.3, 0.0)))
+	await wait_seconds(0.5)
+	at = car.global_position
 	_player.enter_vehicle(car)
 	assert_true(_player.is_driving())
 	await _pass_out()
-	assert_lt(_get_distance(farm), 3.0)
+	assert_lt(_get_distance(home), 3.0)
 	assert_lt(car.global_position.distance_to(at), 30.0)
 	assert_false(car.has_driver)
 

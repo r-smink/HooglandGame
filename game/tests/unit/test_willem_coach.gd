@@ -124,12 +124,12 @@ func test_willem_asks_the_hero_along_in_the_morning() -> void:
 	watch_signals(_coach)
 	_talk()
 	assert_true(_missions.is_talking())
-	assert_eq(_shown[0], ["Willem", tr("WILLEM_INVITE_1_A")])
+	assert_eq(_shown[0], ["Willem", _missions.get_text(tr("WILLEM_INVITE_1_A"))])
 	assert_string_contains(_shown[0][1], "trainen")
 	assert_false(WillemBuddy.is_invited(), "He goes when the talk is over")
 	_skip_talk()
 	assert_eq(_shown.size(), 3)
-	assert_eq(_shown[1][0], "Boone", "The hero says yes")
+	assert_eq(_shown[1][0], _missions.get_display_name("boone"), "The hero says yes")
 	assert_eq(_shown[2][0], "Willem")
 	assert_true(WillemBuddy.is_invited())
 	assert_signal_emit_count(_coach, "said", 1)
@@ -159,7 +159,7 @@ func test_no_invite_later_in_the_day() -> void:
 		_skip_talk()
 		assert_false(WillemBuddy.is_invited(), "hour %.1f" % hour)
 		assert_eq(_shown.size(), 1, "His own chatter")
-		assert_has(_people.get_person(WILLEM)["chatter"], _shown[0][1])
+		assert_has((_people.get_person(WILLEM)["chatter"] as Array).map(func(line: String) -> String: return _missions.get_text(line)), _shown[0][1])
 
 
 func test_an_invite_that_is_cut_off_comes_back() -> void:
@@ -269,7 +269,7 @@ func test_the_fifth_training_makes_the_hero_his_mate() -> void:
 	_skip_talk()
 	assert_eq(_shown.size(), WillemCoach.MATE_SPEECH.size())
 	assert_eq(_shown[0][0], "Willem")
-	assert_eq(_shown[1][0], "Boone")
+	assert_eq(_shown[1][0], _missions.get_display_name("boone"))
 	var speech := " ".join(_texts())
 	for part: String in ["Maat", "Blom Hoogland", "Zevenhuizerstraat 101", "op de fiets", "plan"]:
 		assert_string_contains(speech, part)
@@ -319,4 +319,4 @@ func test_the_mate_speech_waits_for_a_mission_that_talks() -> void:
 	_missions.hud.dialogue.call("_next")
 	await wait_process_frames(3)
 	assert_false(_coach.is_waiting())
-	assert_eq(_shown[1], ["Willem", tr("WILLEM_MATE_1")])
+	assert_eq(_shown[1], ["Willem", _missions.get_text(tr("WILLEM_MATE_1"))])

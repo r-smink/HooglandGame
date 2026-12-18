@@ -9,6 +9,7 @@ signal passed_out
 const EXIT_DIRECTIONS: Array[Vector3] = [Vector3.LEFT, Vector3.RIGHT, Vector3.BACK, Vector3.FORWARD]
 const EXIT_MARGIN: float = 0.55
 const EXIT_DROP_CHECK: float = 2.0
+## The plain body of the scenes (the farmer model), for a player who has no hero with a look yet.
 const BOONE_SCENE: PackedScene = preload("res://characters/boone.tscn")
 const PERSON_SCENE: PackedScene = preload("res://people/person_visual.tscn")
 ## The shape, reach and camera in the scenes fit this height in meters.
@@ -47,7 +48,8 @@ var _time_since_floor: float = 0.0
 var _time_since_jump_press: float = INF
 var _current_interactable: Interactable = null
 var _current_prompt: String = ""
-var _hero: StringName = Cast.BOONE
+## Empty until set_hero(): the player then keeps the plain body of the scene.
+var _hero: StringName = &""
 var _look: Dictionary = {}
 var _is_restored: bool = false
 var _shown_health: float = -1.0
@@ -57,7 +59,7 @@ var _down_seconds: float = 0.0
 var _lying: float = 0.0
 
 @onready var _visual: Node3D = %Visual
-## Boone himself, or the PersonVisual of another hero.
+## The PersonVisual of the hero, or the plain body of the scene.
 @onready var _body: Boone = %Boone
 @onready var _shape: CollisionShape3D = %Shape
 @onready var _reach: Area3D = %Reach
@@ -72,11 +74,11 @@ func _ready() -> void:
 	_punch.data = data
 	EventBus.player_hurt.connect(_on_hurt)
 	EventBus.effort_spent.connect(_on_effort_spent)
-	if _hero != Cast.BOONE:
+	if not _hero.is_empty():
 		_change_body()
 
 
-## Gives the player the body of a hero. look comes from the people data and is not used for Boone.
+## Gives the player the body of a hero. look comes from the people data; without one the body stays plain.
 func set_hero(id: StringName, look: Dictionary) -> void:
 	_hero = id
 	_look = look
@@ -88,7 +90,7 @@ func _change_body() -> void:
 	_visual.remove_child(_body)
 	_body.queue_free()
 	var height := BOONE_HEIGHT
-	if _hero == Cast.BOONE:
+	if _look.is_empty():
 		_body = BOONE_SCENE.instantiate()
 	else:
 		var person: PersonVisual = PERSON_SCENE.instantiate()

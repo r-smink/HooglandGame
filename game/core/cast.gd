@@ -1,12 +1,21 @@
 class_name Cast
 extends RefCounted
-## Who plays which role. The chosen hero becomes the farmer, and Boone takes the place of the hero.
-## Mission data keeps using the role ids: "boone" is always the player.
+## Who plays which role. The hero is one of the playable friends and lives at their own address. Henk, the farmer,
+## takes the place of the hero in the hero's own role. Mission data keeps using the role ids: "boone" is always the
+## player, and the word "Boone" in a text from the data is the name of the hero.
 
+## Role id of the player in mission data. Never a person and never the hero.
 const BOONE: StringName = &"boone"
-const BOONE_NAME: String = "Boone"
-## Second name of Boone, for texts that play with the two names of somebody ("Roy is ook Ed").
-const BOONE_NICKNAME: String = "Boontje"
+## The word for the player in texts from the data. It becomes the name of the hero.
+const PLAYER_WORD: String = "Boone"
+## The farmer, a person in people/data/boone.json. He can never be played.
+const HENK: StringName = &"henk"
+## The hero when nobody chose one: in tests, automated runs and old saves of Boone.
+const DEFAULT_HERO: StringName = &"jorrit"
+## Name of who stands in for the own role of the hero: Henk.
+const BOONE_NAME: String = "Henk"
+## Second name of Henk, for texts that play with the two names of somebody ("Roy is ook Ed").
+const BOONE_NICKNAME: String = "Henkie"
 ## \b does not know letters with accents.
 const WORD_START: String = "(?<![\\p{L}\\p{M}\\p{N}_])"
 const WORD_END: String = "(?![\\p{L}\\p{M}\\p{N}_])"
@@ -18,21 +27,27 @@ static func get_hero() -> StringName:
 	return GameState.hero
 
 
-## True when Boone stands in for somebody else.
+## True when Henk stands in for the hero. Always, because the hero is never the player role itself.
 static func is_swapped() -> bool:
 	return GameState.hero != BOONE
 
 
-## Who is seen and named for a role: the hero for "boone", Boone for the role of the hero.
+## Who is seen and named for a role: the hero for "boone", Henk for the role of the hero.
 static func get_actor(role: StringName) -> StringName:
 	if role == BOONE:
 		return GameState.hero
-	return BOONE if role == GameState.hero else role
+	return HENK if role == GameState.hero else role
 
 
-## Swaps the names in a text, also as "Boones" or "Boonedag". hero_names are the name on screen and the other name
-## of the hero, the first one replaces "Boone". With keep_two_names the first one becomes the nickname of Boone,
-## which also happens in a text that uses both names.
+## True for a role that Henk plays in the place of the hero, not for Henk at his farm.
+static func is_stand_in(role: StringName) -> bool:
+	return role != HENK and get_actor(role) == HENK
+
+
+## Swaps the names in a text: "Boone" (also as "Boones" or "Boonedag") becomes the hero, and the names of the hero
+## become Henk. hero_names are the name on screen and the other name of the hero, the first one replaces "Boone".
+## With keep_two_names the first one becomes the nickname of Henk, which also happens in a text that uses both names.
+## "Henk" in a text stays Henk.
 static func swap_names(text: String, hero_names: PackedStringArray, keep_two_names: bool = false) -> String:
 	if not is_swapped() or hero_names.is_empty():
 		return text
@@ -63,7 +78,7 @@ static func uses_two_names(text: String, hero_names: PackedStringArray) -> bool:
 	return used.size() > 1
 
 
-## "Boones", "Cherly's", "Vis'".
+## "Henks", "Cherly's", "Vis'".
 static func get_possessive(person_name: String) -> String:
 	var end := person_name.right(1).to_lower()
 	if end in ["s", "x", "z"]:
@@ -83,7 +98,7 @@ static func _get_pattern(hero_names: PackedStringArray) -> RegEx:
 		var owner := "['\u2019]?s" + WORD_END
 		var word_end := "(?=%s|%s)" % [owner, WORD_END]
 		_patterns[key] = RegEx.create_from_string("%s(?:(?<boone>%s)(?:%s|(?=\\p{Ll}{2}))|(?<other>%s)%s)(?<owner>%s)?" % [
-			WORD_START, BOONE_NAME, word_end, "|".join(others.map(_escape)), word_end, owner])
+			WORD_START, PLAYER_WORD, word_end, "|".join(others.map(_escape)), word_end, owner])
 	return _patterns[key]
 
 

@@ -3,8 +3,10 @@ extends Node3D
 ## Knows everybody in people/data and places the people near the player.
 
 const FOLDER: String = "res://people/data"
-## The farmer, for when he plays the role of the hero. Not a person of his own.
-const FARMER_FILE: String = "res://people/data/boone.json"
+## What Henk brings along when he stands in for the hero: his body, his names and his lines at the door.
+const STAND_IN_KEYS: Array[String] = ["name", "nickname", "kind", "model", "look", "gait", "holds"]
+## The lines of Henk when he stands in for the hero, instead of his chatter at the farm.
+const VISIT_CHATTER_KEY: String = "visit_chatter"
 ## Who has walked their path, in GameState.extra.
 const WALKED_KEY: String = "walked_paths"
 const EYE_SHARE: float = 0.9
@@ -16,9 +18,10 @@ const UPDATE_INTERVAL: float = 0.25
 const MAX_CREATED_PER_UPDATE: int = 4
 
 @export var player: Player
+## The mission system, to know when Henk is wanted at the door of the hero. Found through its group when not set.
+var missions: Missions = null
 
 var _people: Dictionary[StringName, Dictionary] = load_people()
-var _farmer: Dictionary = _load_json(FARMER_FILE).get("farmer", {})
 var _present: Dictionary[StringName, Person] = {}
 ## Where somebody is for now instead of the usual place, by id: what WorldPoints.resolve() accepts.
 var _places: Dictionary[StringName, Variant] = {}
@@ -62,7 +65,7 @@ func get_ids() -> Array[StringName]:
 	return _people.keys()
 
 
-## Who can be chosen as the hero, besides Boone.
+## Who can be chosen as the hero. Henk, the farmer, is not.
 func get_playable() -> Array[StringName]:
 	var playable: Array[StringName] = []
 	for id in _people:
@@ -71,7 +74,7 @@ func get_playable() -> Array[StringName]:
 	return playable
 
 
-## Returns the data of the role itself, also when Boone plays it. Empty when the id is unknown.
+## Returns the data of the role itself, also when Henk plays it. Empty when the id is unknown.
 func get_person(id: StringName) -> Dictionary:
 	return _people.get(id, {})
 
@@ -88,7 +91,7 @@ func get_hero_names() -> PackedStringArray:
 
 
 func _get_names(actor: StringName) -> PackedStringArray:
-	var person := _farmer if actor == Cast.BOONE else get_person(actor)
+	var person := get_person(actor)
 	var names := PackedStringArray()
 	for key: String in ["nickname", "name"]:
 		var text := str(person.get(key, ""))
@@ -97,19 +100,74 @@ func _get_names(actor: StringName) -> PackedStringArray:
 	return names
 
 
-## The data of a role with the body and the lines of who plays it.
+## The data of a role with the body and the lines of who plays it. The role of the hero keeps its id, home and
+## place, and gets the body, the names and the visitor lines of Henk.
 func _get_cast_data(id: StringName) -> Dictionary:
 	var person := get_person(id)
-	if Cast.get_actor(id) == id or person.is_empty():
+	var actor := get_person(Cast.get_actor(id))
+	if Cast.get_actor(id) == id or person.is_empty() or actor.is_empty():
 		return person
-	return person.merged(_farmer, true)
+	var data := person.duplicate()
+	for key in STAND_IN_KEYS:
+		data.erase(key)
+		if actor.has(key):
+			data[key] = actor[key]
+	data["chatter"] = actor.get(VISIT_CHATTER_KEY, actor.get("chatter", []))
+	return data
 
 
-## True when the flags and finished missions put somebody in the world.
+## True when the flags and finished missions put somebody in the world. Henk only comes to the door of the hero
+## when a mission needs him there, see is_stand_in_needed().
 func is_around(id: StringName) -> bool:
+	if Cast.is_stand_in(id) and not is_stand_in_needed():
+		return false
+	return _is_in_story(id)
+
+
+func _is_in_story(id: StringName) -> bool:
 	var person := get_person(id)
 	return ((not person.has("appears_with") or _has_happened(person["appears_with"]))
 			and not (person.has("disappears_with") and _has_happened(person["disappears_with"])))
+
+
+## True when a mission needs the own role of the hero, which Henk then plays at the door of the hero: the running
+## mission has that role in it, or without a running mission one that can be started begins with that role.
+## Without the mission system (menus, tests) Henk is always welcome there.
+func is_stand_in_needed() -> bool:
+	var system := _find_missions()
+	if system == null or system.book == null:
+		return true
+	var role := Cast.get_hero()
+	if system.run != null:
+		return _has_role(system.run.mission, role)
+	for mission in system.book.get_available():
+		if StringName(str(mission["start"].get("person", ""))) == role and not MissionBook.is_own(mission):
+			return true
+	return false
+
+
+func _find_missions() -> Missions:
+	if missions != null or not is_inside_tree():
+		return missions
+	return get_tree().get_first_node_in_group(Missions.GROUP) as Missions
+
+
+## True when a mission starts with the role, talks to it or lets it speak.
+static func _has_role(mission: Dictionary, role: StringName) -> bool:
+	if MissionBook.is_own(mission):
+		return false
+	var start: Dictionary = mission.get("start", {})
+	if StringName(str(start.get("person", ""))) == role:
+		return true
+	var lines: Array = mission.get("intro", []) + mission.get("outro", [])
+	for step: Dictionary in mission.get("steps", []):
+		if StringName(str(step.get("person", ""))) == role:
+			return true
+		lines.append_array(step.get("lines", []))
+	for line: Variant in lines:
+		if line is Dictionary and StringName(str((line as Dictionary).get("who", ""))) == role:
+			return true
+	return false
 
 
 static func _has_happened(flag_or_mission: Variant) -> bool:
@@ -182,12 +240,12 @@ func _move(id: StringName) -> void:
 
 
 ## The place of somebody, or the end of the path that was walked before. The hero lives at home,
-## so Boone in that role is a visitor who waits next to the front door.
+## so Henk in that role is a visitor who waits next to the front door.
 func _resolve(id: StringName) -> Transform3D:
 	if is_moved(id):
 		return WorldPoints.resolve(_places[id])
 	var person := get_person(id)
-	if Cast.get_actor(id) != id:
+	if Cast.is_stand_in(id):
 		var place := HomeManager.get_visitor_place(StringName(str(person.get("household", ""))))
 		if place.origin.is_finite():
 			return place
@@ -227,14 +285,23 @@ func update_present() -> void:
 	var created := 0
 	for id in _people:
 		if _present.has(id):
-			if _present[id].global_position.distance_to(center) > REMOVE_DISTANCE or not is_around(id):
+			# Henk at the door only leaves when the player is gone, not in the middle of a goodbye.
+			if _present[id].global_position.distance_to(center) > REMOVE_DISTANCE or not _is_in_story(id):
 				_present[id].queue_free()
 				_present.erase(id)
-		elif created < MAX_CREATED_PER_UPDATE and is_around(id):
+		elif created < MAX_CREATED_PER_UPDATE and is_around(id) and not _is_elsewhere(id):
 			var at := _resolve(id)
 			if at.origin.is_finite() and at.origin.distance_to(center) < CREATE_DISTANCE:
 				_create(id, at)
 				created += 1
+
+
+## Henk is one man: while he is in the world at the farm, he is not also at the door of the hero, and the other
+## way around. The farm and the homes lie far apart, so the player never sees him leave.
+func _is_elsewhere(id: StringName) -> bool:
+	if id == Cast.HENK:
+		return _present.has(Cast.get_hero()) and Cast.is_stand_in(Cast.get_hero())
+	return Cast.is_stand_in(id) and _present.has(Cast.HENK)
 
 
 func _create(id: StringName, at: Transform3D) -> void:
@@ -254,7 +321,7 @@ func _create(id: StringName, at: Transform3D) -> void:
 		else:
 			var walked: Array = GameState.extra.get_or_add(WALKED_KEY, [])
 			walked.append(String(id))
-	var hero: Dictionary = _farmer if Cast.get_hero() == Cast.BOONE else get_person(Cast.get_hero())
+	var hero := get_person(Cast.get_hero())
 	person.player_eyes = PersonVisual.get_height(hero.get("look", {}), "adult") * EYE_SHARE
 	person.setup(data, at, get_display_name(id))
 	for vehicle in _vehicles:

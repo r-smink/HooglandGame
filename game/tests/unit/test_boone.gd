@@ -1,5 +1,5 @@
 extends GutTest
-## Checks the size, the cost and the animation of the farmer.
+## Checks the size, the cost and the animation of the farmer model, the body of Henk.
 
 const BOONE: PackedScene = preload("res://characters/boone.tscn")
 const STEP: float = 1.0 / 60.0

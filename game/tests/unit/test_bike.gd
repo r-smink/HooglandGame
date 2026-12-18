@@ -4,7 +4,7 @@ extends GutTest
 
 const TICKS: int = 60
 const HERO: StringName = &"jorrit"
-const HEROES: Array[StringName] = [&"boone", &"jorrit", &"rick", &"wouter", &"jurn", &"kenn", &"colin", &"roy", &"mitch"]
+const HEROES: Array[StringName] = [&"jorrit", &"rick", &"wouter", &"jurn", &"kenn", &"colin", &"roy", &"mitch"]
 
 var _player: Player
 var _owner: BikeOwner
@@ -16,7 +16,7 @@ var _blips: Dictionary[StringName, Vector3] = {}
 
 func before_each() -> void:
 	GameState.reset()
-	# The farm lies outside the ground of this test, the Sportlaan and the Zuivelhof do not.
+	# The Waterschorpioen lies outside the ground of this test, the Sportlaan and the Zuivelhof do not.
 	GameState.hero = HERO
 	_entered.clear()
 	_messages.clear()
@@ -270,12 +270,14 @@ func test_sprinting_with_the_sprint_key_empties_the_stamina() -> void:
 	assert_gt(_player.stamina.get_ratio(), 0.5)
 
 
-func test_boone_rides_as_himself_with_the_feet_on_the_pedals() -> void:
+func test_a_rider_without_a_look_rides_with_the_plain_body_and_the_feet_on_the_pedals() -> void:
 	var bike: Bicycle = (load("res://vehicles/bicycle.tscn") as PackedScene).instantiate()
 	bike.position = Vector3(30, 0.3, 900)
 	bike.reads_input = false
 	add_child_autofree(bike)
-	bike.seat_rider(Cast.BOONE, {})
+	bike.seat_rider(&"jorrit", {})
+	assert_true(bike.get_node("%Lean").get_child(-1) is PersonVisual, "the look of the hero comes from the people data")
+	bike.seat_rider(&"nobody", {})
 	var rider: Node = bike.get_node("%Lean").get_child(-1)
 	assert_true(rider is Boone and not rider is PersonVisual)
 	bike.has_driver = true
@@ -353,11 +355,11 @@ func test_a_bike_that_fell_out_of_the_world_comes_home() -> void:
 
 
 func test_the_bike_waits_in_the_air_until_the_ground_is_loaded() -> void:
-	# The farm of Boone lies outside the ground of this test.
-	await _become(Cast.BOONE)
-	var farm := HomeManager.get_home_start(Cast.BOONE).origin
+	# The home of Colin lies outside the ground of this test.
+	await _become(&"colin")
+	var home := HomeManager.get_home_start(&"colin").origin
 	assert_true(_owner.bike.freeze)
-	assert_lt(_get_flat_distance(_owner.bike.global_position, farm), 10.0)
+	assert_lt(_get_flat_distance(_owner.bike.global_position, home), 10.0)
 	assert_almost_eq(_owner.bike.global_position.y, 0.25, 0.01, "It does not fall")
 	assert_false(_owner.bike.is_damaged())
 

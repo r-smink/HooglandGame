@@ -126,10 +126,13 @@ func _on_player_exited(left: RaycastVehicle) -> void:
 		remove_rider()
 
 
-## Puts the body of a hero on the saddle. look comes from the people data and is not used for Boone.
+## Puts the body of a hero on the saddle. look comes from the people data; when it is empty the look of the hero
+## is read from there, and somebody without any look rides with the plain body of the scenes.
 func seat_rider(hero: StringName, look: Dictionary) -> void:
 	remove_rider()
-	if hero == Cast.BOONE or look.is_empty():
+	if look.is_empty():
+		look = HeroSelect.get_look(hero, PeopleManager.load_people())
+	if look.is_empty():
 		_rider = BOONE_SCENE.instantiate()
 	else:
 		var person: PersonVisual = PERSON_SCENE.instantiate()

@@ -45,7 +45,8 @@ func after_all() -> void:
 
 func test_every_friend_is_present() -> void:
 	for id in FRIENDS:
-		assert_eq(_people.get_display_name(StringName(id)), FRIENDS[id])
+		var shown := "Henk" if StringName(id) == GameState.hero else FRIENDS[id]
+		assert_eq(_people.get_display_name(StringName(id)), shown, "%s, Henk plays the own role of the hero" % id)
 	assert_eq(_people.get_person(&"hanna")["kind"], "child")
 	assert_eq(_people.get_person(&"hugo")["kind"], "baby")
 
@@ -555,39 +556,113 @@ func test_somebody_who_was_moved_does_not_walk_home() -> void:
 	assert_true(_people._has_walked(&"test"))
 
 
-func test_a_place_from_outside_goes_before_the_visit_of_boone() -> void:
+func test_a_place_from_outside_goes_before_the_visit_of_henk() -> void:
 	GameState.hero = &"jorrit"
 	_people.set_place(&"jorrit", [4200, 4300])
 	assert_eq(_people.get_person_position(&"jorrit"), Vector3(4200, 0, 4300))
 	_player.global_position = Vector3(4203, 0, 4300)
 	_people.update_present()
-	assert_eq((_people.get_present(&"jorrit").get_node("NameLabel") as Label3D).text, "Boone", "still played by Boone")
+	assert_eq((_people.get_present(&"jorrit").get_node("NameLabel") as Label3D).text, "Henk", "still played by Henk")
 	_people.clear_place(&"jorrit")
 	assert_eq(_people.get_person_position(&"jorrit"), HomeManager.get_visitor_place(&"rodel").origin)
 
 
-# --- The hero -------------------------------------------------------------------------------
+# --- Henk and the hero ----------------------------------------------------------------------
 
-func test_boone_visits_the_home_of_the_hero() -> void:
+func test_henk_is_the_farmer_and_never_playable() -> void:
+	var henk := _people.get_person(Cast.HENK)
+	assert_eq(henk["name"], "Henk")
+	assert_eq(henk["model"], "boone", "the model of Boone")
+	assert_almost_eq(float(henk["look"]["height"]), 1.85, 0.001, "as tall as Boone was")
+	assert_false(henk.get("playable", false), "never the hero")
+	assert_does_not_have(_people.get_playable(), Cast.HENK)
+	assert_eq(_people.get_display_name(Cast.HENK), "Henk")
+	assert_eq((henk["chatter"] as Array).size(), 5)
+	for line: String in henk["chatter"] + henk["visit_chatter"]:
+		assert_false(line.contains("Boone"), line)
+	var at := _people.get_person_position(Cast.HENK)
+	var farm := WorldPoints.resolve("farm_yard").origin
+	assert_lt(Vector2(at.x - farm.x, at.z - farm.z).length(), 10.0, "on the farm")
+	assert_gt(Vector2(at.x - farm.x, at.z - farm.z).length(), 3.0, "not on the spot where the work is done")
+
+
+func test_henk_can_be_talked_to_at_the_farm() -> void:
+	var at := _people.get_person_position(Cast.HENK)
+	_player.global_position = at + Vector3(3, 0, 0)
+	_people.update_present()
+	var henk := _people.get_present(Cast.HENK)
+	assert_not_null(henk)
+	assert_eq((henk.get_node("NameLabel") as Label3D).text, "Henk")
+	assert_false(henk.has_node("Visual/Hips/Spine/Head/Hair"), "the model of the farmer")
+	assert_eq(_people.get_chatter(Cast.HENK), _people.get_person(Cast.HENK)["chatter"][0], "his lines of the farm")
+	watch_signals(EventBus)
+	(henk.get_node("%Talk") as Interactable).interact(_player)
+	assert_signal_emitted_with_parameters(EventBus, "person_talked", [Cast.HENK])
+
+
+func test_henk_visits_the_home_of_the_hero() -> void:
 	GameState.hero = &"jorrit"
 	var place := HomeManager.get_visitor_place(&"rodel")
 	assert_eq(_people.get_person_position(&"jorrit"), place.origin, "known from far away")
 	_player.global_position = place * Vector3(3, 0, 0)
 	_people.update_present()
-	var boone := _people.get_present(&"jorrit")
-	assert_eq(boone.person_id, &"jorrit", "missions find him by the role")
-	assert_eq((boone.get_node("NameLabel") as Label3D).text, "Boone")
-	assert_false(boone.has_node("Visual/Hips/Spine/Head/Hair"), "the model of the farmer")
+	var henk := _people.get_present(&"jorrit")
+	assert_eq(henk.person_id, &"jorrit", "missions find him by the role")
+	assert_eq((henk.get_node("NameLabel") as Label3D).text, "Henk")
+	assert_false(henk.has_node("Visual/Hips/Spine/Head/Hair"), "the model of the farmer")
+	assert_has(_people.get_person(Cast.HENK)["visit_chatter"], _people.get_chatter(&"jorrit"), "visitor lines")
 	watch_signals(EventBus)
-	(boone.get_node("%Talk") as Interactable).interact(_player)
+	(henk.get_node("%Talk") as Interactable).interact(_player)
 	assert_signal_emitted_with_parameters(EventBus, "person_talked", [&"jorrit"])
 	await wait_physics_frames(120)
-	assert_gt((-boone.global_basis.z).dot(place.basis.x), 0.95, "looks at the player")
+	assert_gt((-henk.global_basis.z).dot(place.basis.x), 0.95, "looks at the player")
 	assert_eq(_people.get_person(&"jorrit")["name"], "Jorrit", "the role keeps its data")
-	assert_eq(_people.get_person_position(&"jorrit"), boone.global_position)
+	assert_eq(_people.get_person_position(&"jorrit"), henk.global_position)
 
 
-func test_boone_stands_outside_and_next_to_the_door() -> void:
+func test_henk_is_only_once_in_the_world() -> void:
+	GameState.hero = &"jorrit"
+	var door := HomeManager.get_visitor_place(&"rodel").origin
+	# The farm next to the house, for this test.
+	_people._people[Cast.HENK] = _people.get_person(Cast.HENK).merged({"at": [door.x + 6.0, door.z]}, true)
+	_player.global_position = door + Vector3(3, 0, 0)
+	_people.update_present()
+	_people.update_present()
+	var at_door := _people.get_present(&"jorrit") != null
+	var at_farm := _people.get_present(Cast.HENK) != null
+	assert_true(at_door != at_farm, "one of the two")
+
+
+func test_henk_comes_to_the_door_only_when_a_mission_needs_him() -> void:
+	GameState.hero = &"jorrit"
+	var missions: Missions = autofree(Missions.new())
+	_people.missions = missions
+	missions.book = MissionBook.new()
+	missions.book.add([_mission("m_door", "jorrit")])
+	assert_true(_people.is_stand_in_needed(), "a mission of the role of the hero can start")
+	assert_true(_people.is_around(&"jorrit"))
+	assert_true(_people.is_around(Cast.HENK))
+	GameState.finished_missions[&"m_door"] = true
+	assert_false(_people.is_stand_in_needed(), "nothing to ask")
+	assert_false(_people.is_around(&"jorrit"))
+	assert_true(_people.is_around(Cast.HENK), "at the farm he always is")
+	missions.run = MissionRun.new(_mission("m_talk", "rosan", "jorrit"))
+	assert_true(_people.is_stand_in_needed(), "a running mission talks to the role")
+	missions.run = MissionRun.new(_mission("m_other", "rosan"))
+	assert_false(_people.is_stand_in_needed())
+	missions.run = null
+	_people.missions = null
+
+
+func _mission(id: String, giver: String, talk_to: String = "") -> Dictionary:
+	var steps: Array = [{"type": "goto", "at": [0, 0], "text": "Ga"}]
+	if not talk_to.is_empty():
+		steps.append({"type": "talk", "person": talk_to, "text": "Praat", "lines": []})
+	return {"id": id, "chain": "test_" + id, "order": 1, "title": id, "start": {"person": giver},
+		"intro": [], "outro": [], "steps": steps}
+
+
+func test_henk_stands_outside_and_next_to_the_door() -> void:
 	for hero in PLAYABLE:
 		GameState.hero = hero
 		var household := StringName(str(_people.get_person(hero)["household"]))
@@ -604,13 +679,16 @@ func test_boone_stands_outside_and_next_to_the_door() -> void:
 
 
 func test_names_and_lines_of_the_hero() -> void:
-	assert_eq(_people.get_display_name(&"boone"), "Boone")
-	assert_eq(_people.get_hero_names(), PackedStringArray(["Boone"]))
+	assert_eq(_people.get_display_name(&"boone"), "Duitser", "the default hero")
+	assert_eq(_people.get_display_name(&"jorrit"), "Henk")
+	assert_eq(_people.get_hero_names(), PackedStringArray(["Duitser", "Jorrit"]))
 	var own := _people.get_chatter(&"jurn")
 	GameState.hero = &"jurn"
 	assert_eq(_people.get_display_name(&"boone"), "Willem")
-	assert_eq(_people.get_display_name(&"jurn"), "Boone")
+	assert_eq(_people.get_display_name(&"jurn"), "Henk")
+	assert_eq(_people.get_display_name(&"jorrit"), "Duitser")
 	assert_eq(_people.get_display_name(&"rosan"), "Rosan")
+	assert_eq(_people.get_display_name(Cast.HENK), "Henk")
 	assert_eq(_people.get_hero_names(), PackedStringArray(["Willem", "Jurn"]))
 	var lines: Dictionary[String, bool] = {}
 	for i in 5:
@@ -625,6 +703,7 @@ func test_only_the_chosen_friends_can_be_the_hero() -> void:
 	var people := PeopleManager.load_people()
 	assert_false(people.has(&"boone"))
 	assert_false(_people.get_ids().has(&"boone"))
+	assert_true(people.has(Cast.HENK))
 	var playable := _people.get_playable()
 	assert_eq(playable.size(), PLAYABLE.size())
 	for id in PLAYABLE:

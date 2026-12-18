@@ -120,7 +120,7 @@ func test_the_data_is_complete() -> void:
 			assert_false((own["comments"][kind] as Array).is_empty(), "%s comments on %s" % [id, kind])
 	var text := JSON.stringify(data)
 	assert_false(text.contains("\u2013") or text.contains("\u2014"), "No long dashes")
-	# Esmee talks to a hero who is Rick: his names would be swapped for those of Boone.
+	# Esmee talks to a hero who is Rick: his names would be swapped for those of Henk.
 	var esmee := JSON.stringify(data["opponents"]["esmee"])
 	assert_false(esmee.contains("Rick") or esmee.contains("Pagga"))
 
@@ -292,7 +292,7 @@ func test_esmee_plays_when_the_hero_is_rick() -> void:
 	assert_true(_quest.check_invite())
 	assert_eq(PhoneState.get_thread(ESMEE).size(), 1)
 	assert_eq(PhoneState.get_thread(RICK).size(), 0)
-	assert_false(_quest.try_talk(RICK), "That is Boone in his house")
+	assert_false(_quest.try_talk(RICK), "That is Henk at the door of the house")
 	assert_true(_quest.try_talk(ESMEE))
 	assert_eq(_shown[0][0], "Esmee")
 	_skip_talk()

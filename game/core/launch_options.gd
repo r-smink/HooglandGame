@@ -8,7 +8,8 @@ extends RefCounted
 ## --home=<household>    start inside a home, add /<spot> for a place in it
 ## --mission=<id>        start with this mission
 ## --tractor             use the tractor for --drive
-## --hero=<id>          play a new game as this person, without the choice. A saved game keeps its own hero
+## --hero=<id>          play a new game as this friend, without the choice. A saved game keeps its own hero.
+##                      Without it an automated run plays as Cast.DEFAULT_HERO (jorrit)
 ## --select             show the choice, also in an automated run. --hero picks who is in front
 ## --walk               run forward first, for use with the other options
 ## --benchmark          measure the frame rate without vsync and quit

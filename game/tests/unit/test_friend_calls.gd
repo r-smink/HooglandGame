@@ -169,6 +169,7 @@ func test_handler_is_gone_with_the_part() -> void:
 
 
 func test_message_start_arrives_once() -> void:
+	# "Boone" in the data is the hero: the default hero Jorrit, by his nickname.
 	var message := {"from": "kevin", "text": "Boone, kom je even?"}
 	var book := MissionBook.new()
 	book.add([_make_mission([{"type": "goto", "at": [900.0, 900.0], "text": "Ga"}],
@@ -181,7 +182,7 @@ func test_message_start_arrives_once() -> void:
 	_missions.call("_update_offers")
 	assert_true(PhoneState.has_message(MissionBook.get_message_tag(book.by_id[&"t"])))
 	assert_signal_emitted_with_parameters(EventBus, "game_event",
-			[PhoneState.EVENT_MESSAGE, {"contact": "kevin", "text": "Boone, kom je even?", "tag": "mission_t"}])
+			[PhoneState.EVENT_MESSAGE, {"contact": "kevin", "text": "Duitser, kom je even?", "tag": "mission_t"}])
 	assert_eq(PhoneState.get_unread(&"kevin"), 1)
 	_missions.call("_update_offers")
 	_missions.start_mission(book.by_id[&"t"])
@@ -220,7 +221,7 @@ func test_hero_calls_somebody_else_instead_of_himself() -> void:
 		"lines": [{"who": "jorrit", "text": "Moin."}]}}})
 	var later := {"type": "talk", "person": "colin", "text": "Praat met Colin",
 		"if_hero": {"colin": {"person": "jorrit", "text": "Praat met Jorrit"}}}
-	for hero: StringName in [&"boone", &"roy", &"colin"]:
+	for hero: StringName in [&"mitch", &"roy", &"colin"]:
 		var book := MissionBook.new()
 		book.add([_make_mission([step.duplicate(true), later.duplicate(true)])])
 		book.use_own_versions(hero)
@@ -236,7 +237,7 @@ func test_hero_calls_somebody_else_instead_of_himself() -> void:
 
 func test_hero_never_gets_a_message_from_himself() -> void:
 	var start := {"at": "centrum", "message": {"from": "rick", "from_if_hero": "esmee", "text": "Kom!", "text_if_hero": "Kom nou!"}}
-	for hero: StringName in [&"boone", &"rick"]:
+	for hero: StringName in [&"mitch", &"rick"]:
 		var book := MissionBook.new()
 		book.add([_make_mission([{"type": "goto", "at": "centrum", "text": "Ga"}], start.duplicate(true))])
 		book.use_own_versions(hero)

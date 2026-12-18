@@ -55,7 +55,9 @@ func after_each() -> void:
 
 func test_the_friends_are_the_adults() -> void:
 	var contacts := ContactsApp.get_contacts()
-	assert_eq(contacts.size(), 14)
+	# The 14 adult friends without the hero, who is the default hero Jorrit here.
+	assert_eq(contacts.size(), 13)
+	assert_does_not_have(contacts, Cast.DEFAULT_HERO)
 	assert_eq(contacts[0], &"colin", "The friend who helps most is on top")
 	var people := PeopleManager.load_people()
 	for contact in contacts:
@@ -64,7 +66,7 @@ func test_the_friends_are_the_adults() -> void:
 	for child: StringName in [&"hanna", &"hugo"]:
 		assert_does_not_have(contacts, child)
 		assert_false(ContactsApp.is_contact(child))
-	for stranger: StringName in [&"ali", &"robert", &"boone", &""]:
+	for stranger: StringName in [&"ali", &"robert", &"boone", &"henk", &""]:
 		assert_false(ContactsApp.is_contact(stranger), String(stranger))
 
 

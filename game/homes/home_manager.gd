@@ -18,8 +18,10 @@ const UNLOAD_DISTANCE: float = 80.0
 const UPDATE_INTERVAL: float = 0.3
 const FADE_SECONDS: float = 0.25
 const BLOCKS: Array[StringName] = [&"degraaf", &"tolsma", &"supermarket"]
-## Home of Boone. He has no interior, so his notebook stands against the front of the house: x, y, z, yaw.
-const FARM_POINT: StringName = &"farm_house"
+## Where a hero without any home would start. Never with valid data.
+const FALLBACK_POINT: StringName = &"farm_house"
+## The farm of Henk has no interior, so the notebook to save the game stands against the front of the house:
+## x, y, z, yaw. The hero may save and keep things there too.
 const FARM_SAVE_POINT: Array[float] = [-1196.08, 0.0, 753.94, -35.0]
 ## His safe stands beside it.
 const FARM_SAFE: Array[float] = [-1195.56, 0.0, 754.3, -35.0]
@@ -66,7 +68,7 @@ var _dark_environment: Environment = null
 var _dark_glow: StandardMaterial3D = null
 
 @onready var _fade: ColorRect = %Fade
-## The lamps cast no shadows, so Boone gets a soft spot below his feet.
+## The lamps cast no shadows, so the player gets a soft spot below the feet.
 @onready var _shadow: MeshInstance3D = %Shadow
 
 
@@ -84,19 +86,22 @@ static func load_homes() -> Dictionary[StringName, Dictionary]:
 	return result
 
 
-## Household of a hero, empty for Boone, whose home is the farm.
+## Household of a hero. The hero always lives at an own address: somebody without one (an unknown id, or "boone"
+## of an old save) gets the home of Cast.DEFAULT_HERO. The farm belongs to Henk and is nobody's home.
 static func get_household(hero: StringName) -> StringName:
-	if hero == Cast.BOONE:
-		return &""
-	var person: Dictionary = PeopleManager.load_people().get(hero, {})
-	return StringName(str(person.get("household", "")))
+	var people := PeopleManager.load_people()
+	var household := StringName(str((people.get(hero, {}) as Dictionary).get("household", "")))
+	if household.is_empty():
+		household = StringName(str((people.get(Cast.DEFAULT_HERO, {}) as Dictionary).get("household", "")))
+	return household
 
 
 ## Where a hero starts and wakes up: outside, on foot, at the own front door and looking away from the house.
+## Only with broken data, when even the default hero has no home, it is the yard of the farm.
 static func get_home_start(hero: StringName) -> Transform3D:
 	var home: Dictionary = load_homes().get(get_household(hero), {})
 	if home.is_empty():
-		return WorldPoints.resolve(FARM_POINT)
+		return WorldPoints.resolve(FALLBACK_POINT)
 	return get_door(home).rotated_local(Vector3.UP, PI)
 
 
@@ -307,7 +312,7 @@ func _process(delta: float) -> void:
 		return
 	_shadow.global_position = player.get_global_transform_interpolated().origin + Vector3.UP * 0.035
 	if player.camera != null:
-		# In a corner the camera can end up in Boone's head.
+		# In a corner the camera can end up in the head of the player.
 		var visual: Node3D = player.get_node("%Visual")
 		visual.visible = player.camera.get_hit_length() > 0.7
 

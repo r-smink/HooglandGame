@@ -113,7 +113,7 @@ func test_missions_as_roy() -> void:
 	await _play_as(&"roy")
 
 
-## Plays the missions that have the hero in them, with Boone in that place, and checks every name on screen.
+## Plays the missions that have the hero in them, with Henk in that place, and checks every name on screen.
 func _play_as(hero: StringName) -> void:
 	if not FileAccess.file_exists("res://world/generated/world.json"):
 		pass_test("No generated world")
@@ -122,11 +122,11 @@ func _play_as(hero: StringName) -> void:
 	await _start_main()
 	var people := _missions.people
 	var names := people.get_hero_names()
-	assert_false(names.has("Boone"), "The hero has an own name")
-	assert_eq(people.get_display_name(hero), "Boone")
+	assert_false(names.has("Boone") or names.has("Henk"), "The hero has an own name")
+	assert_eq(people.get_display_name(hero), "Henk")
 	var home := _missions.homes.get_entrance(StringName(str(people.get_person(hero)["household"])))
 	var at := people.get_person_position(hero)
-	assert_lt(Vector2(at.x - home.x, at.z - home.z).length(), 20.0, "Boone is at the home of the hero")
+	assert_lt(Vector2(at.x - home.x, at.z - home.z).length(), 20.0, "Henk is at the home of the hero")
 	_missions.hud.dialogue.line_shown.connect(func(who: String, text: String) -> void:
 		_shown.append(PackedStringArray([who, text])))
 	var played := 0
@@ -140,7 +140,7 @@ func _play_as(hero: StringName) -> void:
 		_shown.clear()
 		for earlier: String in mission.get("requires", []):
 			GameState.finished_missions[StringName(earlier)] = true
-		# The giver is Boone now, talking to him still starts the missions of the hero.
+		# The giver is Henk now, talking to him still starts the missions of the hero.
 		var is_next := _missions.book.get_available().has(mission)
 		var start: Dictionary = _get_version(mission)["start"]
 		started_by_talking += int(is_next and StringName(str(start.get("person", ""))) == hero)
@@ -152,7 +152,7 @@ func _play_as(hero: StringName) -> void:
 			_check_dialogue(mission, hero, names)
 		played += 1
 	assert_gt(played, 5)
-	assert_gt(started_by_talking, 0, "Boone gives a mission in the place of the hero")
+	assert_gt(started_by_talking, 0, "Henk gives a mission in the place of the hero")
 	gut.p("Played %d missions as %s" % [played, names[0]])
 
 
@@ -167,12 +167,12 @@ func _get_version(mission: Dictionary) -> Dictionary:
 	return mission.merged(mission["own"], true) if _is_own(mission) else mission
 
 
-## Boone has no part in these.
+## Henk does not stand in for the hero in these, and "Boone" is never on screen.
 func _check_own_dialogue(mission: Dictionary) -> void:
 	assert_eq(_shown.size(), _get_lines(_get_version(mission)).size(), "%s: all lines are shown" % mission["id"])
 	for line in _shown:
 		assert_ne(line[0], "Boone", str(mission["id"]))
-		assert_eq(_count(line[1], ["Boone", "Boontje"]), 0, line[1])
+		assert_eq(_count(line[1], ["Boone"]), 0, line[1])
 
 
 func _has_hero(mission: Dictionary, hero: StringName, names: PackedStringArray) -> bool:
@@ -201,13 +201,16 @@ func _check_dialogue(mission: Dictionary, hero: StringName, names: PackedStringA
 		if who == "boone":
 			assert_eq(_shown[index][0], names[0], str(mission["id"]))
 		elif StringName(who) == hero:
-			assert_eq(_shown[index][0], "Boone", str(mission["id"]))
+			assert_eq(_shown[index][0], "Henk", str(mission["id"]))
 		_check_label(str(lines[index]["text"]), _shown[index][1], names)
 
 
-## Where the data says Boone the screen says the hero, and the other way around.
+## Where the data says Boone the screen says the hero, where it says the hero the screen says Henk, and Henk in the
+## data stays Henk. "Boone" is never on screen.
 func _check_label(source: String, shown: String, names: PackedStringArray) -> void:
-	if _count(shown, names) != _count(source, ["Boone"]) or _count(shown, ["Boone", "Boontje"]) != _count(source, names):
+	var henk := _count(source, names) + _count(source, ["Henk", "Henkie"])
+	if _count(shown, names) != _count(source, ["Boone"]) or _count(shown, ["Henk", "Henkie"]) != henk \
+			or _count(shown, ["Boone"]) > 0:
 		fail_test("Wrong names in '%s', from '%s'" % [shown, source])
 
 

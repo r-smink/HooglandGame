@@ -285,10 +285,10 @@ msgid "HERO_TITLE"
 msgstr "Wie ben jij?"
 
 msgid "HERO_IS_BOONE"
-msgstr "Boone is de boer. Iedereen in Hoogland blijft gewoon zichzelf."
+msgstr "Henk is de boer. Iedereen in Hoogland blijft gewoon zichzelf."
 
 msgid "HERO_TRADE"
-msgstr "Jij bent {hero}: je woont in je eigen huis en runt de boerderij. Boone komt langs met jouw missies."
+msgstr "Jij bent {hero}: je woont in je eigen huis en helpt Boer Henk op zijn boerderij. In jouw eigen missies neemt Henk jouw plek in."
 
 msgid "HERO_START"
 msgstr "Spelen als %s"
@@ -796,16 +796,16 @@ msgid "PHONE_MIS_CHAPTER_1"
 msgstr "Welkom in Hoogland"
 
 msgid "PHONE_MIS_CHAPTER_2"
-msgstr "Boer worden"
+msgstr "Boer Henk"
 
 msgid "PHONE_MIS_CHAPTER_3"
-msgstr "Grijpstaal"
+msgstr "De gladde Diederik"
 
 msgid "PHONE_MIS_CHAPTER_4"
 msgstr "Samen sterk"
 
 msgid "PHONE_MIS_CHAPTER_5"
-msgstr "De Boerendag"
+msgstr "De raad beslist"
 
 msgid "PHONE_MIS_STORY_DONE"
 msgstr "Het verhaal is uitgespeeld. Hoogland-West is gered!"
@@ -2114,3 +2114,108 @@ msgstr "Druk op E als het streepje in het groen staat"
 
 msgid "MINIGAME_TIMING_STATUS"
 msgstr "Raak %d van %d  -  mis %d van %d"
+
+msgid "PHONE_MIS_CHAPTER_6"
+msgstr "Dorpsfeest Hoogland"
+
+msgid "HERO_TRADE_HENK"
+msgstr "Jij bent {hero} en je woont gewoon in je eigen huis. Boer Henk heeft de boerderij aan de Droevendalsesteeg en kan jouw hulp goed gebruiken."
+
+msgid "PROMPT_SCOOTER_INSPECT"
+msgstr "E - Bekijk de scooter"
+
+msgid "PHONE_MIS_CHAIN_SCOOTER"
+msgstr "Scooter van Ali"
+
+msgid "SCOOTER_PLUG_TITLE"
+msgstr "Draai de bougie vast: druk op E als de pijl in het groen staat. Rood is te vast."
+
+msgid "SCOOTER_BELT_TITLE"
+msgstr "Leg de riem om de poelies: druk de pijltjes in deze volgorde"
+
+msgid "SCOOTER_BELT_STATUS"
+msgstr "Teruggeschoten %d van %d"
+
+msgid "SCOOTER_CARB_TITLE"
+msgstr "Kies de aansluiting met links en rechts, E sluit het slangetje aan"
+
+msgid "SCOOTER_CARB_STATUS"
+msgstr "Nog %d s  -  %d van %d aangesloten"
+
+msgid "SCOOTER_EXHAUST_TITLE"
+msgstr "Draai de bouten kruislings vast met de pijltjes: na een bout eerst de overkant"
+
+msgid "SCOOTER_EXHAUST_STATUS"
+msgstr "Ronde %d van %d  -  scheef %d van %d"
+
+msgid "SCOOTER_TYRE_TITLE"
+msgstr "Pomp met E, klaar met spatie. Tussen de groene streepjes, niet te hard"
+
+msgid "SCOOTER_TYRE_SOFT"
+msgstr "Nog te zacht. Pomp nog wat bij."
+
+msgid "SCOOTER_TUNE_TITLE"
+msgstr "Draai aan het stelschroefje met links en rechts en hou de naald in het groen"
+
+msgid "SCOOTER_TUNE_STATUS"
+msgstr "Nog %d s  -  goed gelopen %d van %d s"
+
+msgid "SCOOTER_TUNE_GOOD"
+msgstr "Hoor je dat? Zo klinkt een tevreden scooter."
+
+msgid "SCOOTER_TUNE_HIGH"
+msgstr "Rustig! Hij gilt als een grasmaaier."
+
+msgid "SCOOTER_TUNE_LOW"
+msgstr "Hij valt bijna in slaap. Iets meer."
+
+msgid "FEST_DRANK_ON_DUTY"
+msgstr "Robert ruikt het. Geen alcohol tijdens je dienst."
+
+msgid "FEST_PROMPT_BAR"
+msgstr "E - Biertje bestellen"
+
+msgid "FEST_BAR_REASON"
+msgstr "Biertje op het Dorpsfeest"
+
+msgid "FEST_BAR_SERVED"
+msgstr "Een biertje van de tap. Proost!"
+
+msgid "FEST_BAR_ENOUGH"
+msgstr "De bar schenkt je niks meer. Er staat water op de toog."
+
+msgid "FEST_BAR_NO_MONEY"
+msgstr "Niet genoeg geld voor een biertje."
+
+msgid "FEST_TAXI"
+msgstr "%s zet %s in de bakfiets. Op naar huis!"
+
+msgid "FEST_WRISTBAND_TITLE"
+msgstr "Polsbandjes controleren"
+
+msgid "FEST_WRISTBAND_AGE"
+msgstr "Leeftijd: %d"
+
+msgid "FEST_WRISTBAND_BAND"
+msgstr "Bandje: %s"
+
+msgid "FEST_WRISTBAND_DRINK"
+msgstr "Bij zich: %s"
+
+msgid "FEST_WRISTBAND_PASS"
+msgstr "A - Doorlaten"
+
+msgid "FEST_WRISTBAND_STOP"
+msgstr "D - Tegenhouden"
+
+msgid "FEST_WRISTBAND_STATUS"
+msgstr "Bezoeker %d van %d  -  fout %d van %d"
+
+msgid "FEST_CALM_TENSION"
+msgstr "Spanning"
+
+msgid "FEST_CALM_HELP"
+msgstr "Kies met 1, 2 of 3, of met W en S en dan E"
+
+msgid "FEST_DANCE_STATUS"
+msgstr "Goed %d van %d nodig  -  mis %d van %d"

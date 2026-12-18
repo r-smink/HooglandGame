@@ -25,7 +25,8 @@ The friends of the owner are in the game at the owner's request. They are real p
 | smink_bik | `roy` (Roy, Ed), `michelle` (Michelle) | De Bik, `door_smink_bik` |
 | kenn | `kenn` (Kenn, Mark), `alesha` (Alesha) | De Bik, `door_kenn` |
 | vastenburg | `mitch` (Mitch, Miettch), `lusanne` (Lusanne) | De Koop, `door_vastenburg` |
-The player is Boone (`who`: `boone`), a farmer. Fictional people use other ids, in their own file in `people/data/`.
+The player is one of the eight playable friends; in mission data the player is the role `boone` (`who`: `boone`).
+The farmer is Boer Henk (`henk`, fictional, `people/data/boone.json`), never playable. Fictional people use other ids, in their own file in `people/data/`.
 
 ## Life on the street
 - **Residents** (`street/`): fictional adults without names who walk on the pavements. The player can punch them: cartoonish,
@@ -59,9 +60,14 @@ The player is Boone (`who`: `boone`), a farmer. Fictional people use other ids, 
   A new game starts at 9.0. Systems that need the hour without waiting read that value.
 - **Air rifle**: the player only owns it after the rats mission (`rats_01`, story mission 4). Pellets are the item `pellets`,
   sold only at Roy's home. Without pellets it does not fire, but it can still be aimed.
-- **Scooter**: reward of `story_toetje` (story mission 3), flag `scooter`. From then on it stands at the hero's home.
+- **Scooter**: `story_toetje` (story mission 3) gives Ali's broken scooter (flag `scooter_wreck`). The chain `scooter`
+  repairs it and its last mission sets flag `scooter`: from then on a working scooter stands at the hero's home. See "Scooter van Ali".
 - **Safe**: every home has one. Items and money can be put in and taken out, saved in `GameState.extra["safe"]`.
-- **Story order**: 23 missions: 1 `story_01`, 2 `story_bike`, 3 `story_toetje`, 4 `rats_01`, then `story_02` to `story_20`.
+- **Story order**: 30 missions, each requires the one before: `story_01`, `story_bike`, `story_toetje`, `rats_01`,
+  `story_02` to `story_08`, `story_letter`, `story_09`, `story_yusuf`, `story_10`, `story_11`, `story_12`, `story_permit`,
+  `story_13`, `story_14`, `story_wind`, `story_15`, `story_16`, `story_17`, `story_council`, `story_18`, `story_19`,
+  `story_20`, `story_fest1`, `story_fest2`. The epilogue `henk_kiplekker` (chain `henk`) comes after `story_fest2`.
+  The table with givers is in `docs/STORY_V2_BUILD.md`.
   The chain `rats` only holds `rats_02`. A step may have `"give": {"pellets": 50}` (items lent for the step) and `vehicle`
   accepts `scooter` or any vehicle type id.
 - **Pellets**: a tin of 50 costs 12 euros at the crate in Roy's hall (`ammo_crate` in `homes.json`), 6 when Roy is the hero.
@@ -69,7 +75,7 @@ The player is Boone (`who`: `boone`), a farmer. Fictional people use other ids, 
 - **Shops**: optional fields `till`, `apron`, `staff` (a person id instead of a fictional cashier) and `group` on a good.
   Event `shop_robbed` (`shop`, `euros`). The old food (bread, cheese, coffee, sausage roll) keeps its fixed effect from
   the `food` list in `prices.json`. Ali is in `people/data/toetje.json`.
-- **Scooter**: `vehicle_entered` has `vehicle: scooter`; saved in `GameState.extra["scooter"]`.
+- **Scooter**: `vehicle_entered` has `vehicle: scooter`; the working scooter is saved in `GameState.extra["scooter"]`. The broken one is not a vehicle.
 - **Police**: scene `police/police.tscn`. Crimes: `reckless` (also running a red light), `car_theft`, `assault`, `hit_and_run`,
   `robbery`, `officer`. `Police.is_excused` lets a caller switch crimes off, as the test robot does.
 - **Traffic lights**: `Traffic.is_red_for(position, direction)` and the signal `Traffic.ran_red_light(position)`.
@@ -187,12 +193,22 @@ The owner's overviews in Dutch are `docs/STORYLINE.md` (every mission and side q
   `--scanner-demo=<2|3>`.
 
 ## Choosing a hero (`core/cast.gd`)
-At a new game the player chooses who to be: Boone, or a person with `"playable": true` in the people data: `jorrit`, `rick`, `wouter`, `jurn`, `kenn`, `colin`, `roy` and `mitch`.
-The chosen person becomes the farmer. The hero keeps living at their own address: start, saving and waking up happen there. Boone plays the hero's role in
-missions as a visitor, outside at the hero's front door. A mission with a field `own` is done by the giver without Boone.
+At a new game the player chooses one of the eight friends with `"playable": true` in the people data: `jorrit`, `rick`,
+`wouter`, `jurn`, `kenn`, `colin`, `roy` and `mitch`. Boone is not a choice any more. The hero lives at their own address:
+start, saving and waking up happen there. The farm at the Droevendalsesteeg belongs to Boer Henk (`henk`), the nephew of
+ome Teun; it keeps its safe (`farm`) and its save point, which the hero may use.
+- When nobody chose (tests, automated runs, no `--hero`), the hero is `Cast.DEFAULT_HERO` = `jorrit`. A saved game whose
+  hero is `boone` (or that has no hero) goes on as `jorrit` with its progress: `GameState` migrates it on load.
 - Mission data does not change. `boone` is the role of the player, `jorrit` is the role of the giver at the Sportlaan.
-- `Cast.get_actor(role)` gives who is seen and named. `Cast.swap_names(text, hero_names)` swaps names inside texts.
-- A mission with both names of the hero in one line gives Boone the nickname Boontje.
+  The word "Boone" in a text from the data is the hero; write the farmer literally as "Henk".
+- Henk stands on the farm, a few meters from `farm_yard`, and can be talked to and be `start.person` of missions.
+- Henk plays the own role of the hero as a visitor, outside next to the front door of the hero, but only while a mission
+  needs that role (one that can start with it, or the running mission has it in it). Henk is one man: he is never in the
+  world at the farm and at the door at the same time. At the door he says his `visit_chatter` lines.
+- A mission with a field `own` is done by the giver without Henk.
+- `Cast.get_actor(role)` gives who is seen and named. `Cast.swap_names(text, hero_names)` swaps names inside texts:
+  "Boone" becomes the hero, the names of the hero become "Henk", and "Henk" stays Henk.
+- A mission with both names of the hero in one line gives Henk the nickname Henkie.
 - `GameState.hero` is the choice, saved in `extra`. It only changes at a new game, before the main scene loads its managers.
 
 ## The stolen bike (`story_bike`, second story mission)
@@ -213,16 +229,33 @@ Optional fields of a person:
 | `path` | `[[x, z], ...]`, walked once after appearing, the person stays at the end |
 | `holds` | prop in the right hand, `res://props/<name>.tscn`, for example `keys` |
 
-## Story outline (21 missions, chain `story`)
-Boone takes over the run-down farm of his fictional uncle Teun at the Droevendalsesteeg. The fictional company Grijpstaal
-Vastgoed, led by the smooth Diederik van Grijpstaal, wants to cover Hoogland-West with distribution halls. The farm must pay
-its way, the village must stand together, and the Hooglandse Boerendag must become a success.
-- `story_bike` is played after `story_01`.
-- Missions 1-10 (`story_01`..`story_10`): arriving, learning walking, driving, tractor, fuel, milking, mowing and selling,
-  meeting the friends, first trouble with Grijpstaal. `story_10` sets flag `red_diesel`: the pump of Peut may sell red
-  diesel to Boone's tractor from then on ("oude voorraad voor echte boeren").
-- Missions 11-20 (`story_11`..`story_20`): the friends team up, harvest of maize and grain, collecting signatures and
-  evidence, sabotage that is solved peacefully, the Boerendag, the finale and a happy ending.
+## Story outline (30 missions, chain `story`)
+Boer Henk (`henk`), the fictional nephew of ome Teun, takes over the run-down farm at the Droevendalsesteeg. He can do
+everything except ask for help, so Teun asks the hero, one of the eight friends, to help him. Diederik (`st_diederik`), a
+fictional member of the Amersfoort city council, wants his plan "Groen en Rust in West" on Hoogland-West: wind turbines
+and an Islamic cemetery, decided over everybody's heads, and he tries to stop the Dorpsfeest Hoogland because the old
+Dorpsbriefje keeps West farmland only as long as the village holds its festival every year. Nobody in the game is against
+a cemetery or against Muslims: Yusuf (`yusuf`, fictional chairman of a mosque association in Nieuwland) was never asked
+either and becomes an ally. The ending finds a dignified place for the cemetery together with him, beside an existing
+cemetery, and puts the turbines by the industrial area. The festival is a weekend in a big tent on the field by Park
+Schothorst-Noord (points `fest_*`).
+- Chapter 1 (1-4, `story_01` to `rats_01`): Teun's bench and letter, Gerard's bike, Ali's deliveries (reward: the broken
+  scooter, flag `scooter_wreck`), Roy's rats.
+- Chapter 2 (5-9, `story_02` to `story_06`): bringing Henk the keys, the yard, fuel, milking and mowing, the orange posts
+  of "Plan West, kavel 7". Farm money goes to the hero ("Jij doet het werk, jij krijgt de centen").
+- Chapter 3 (10-15): Diederik's model at the cooperative, the rumour flyers, the search for the Dorpsbriefje (only a
+  photocopy, `story_letter`), lights and pallets, coffee with Yusuf and Bep (`story_yusuf`), red diesel (`story_10` sets
+  flag `red_diesel`).
+- Chapter 4 (16-23): the war council, the harvest, the festival permit (`story_permit`, the desk at point
+  `story_city_hall`), painting signs, signatures, the wind measurement with Mitch (`story_wind`), the forgotten river, and
+  Floris (`floris`), the city hall intern who turned the signs.
+- Chapter 5 (24-28): Annie against the electric tractor, speaking at the council (`story_council`), the storm
+  (`story_18` sets flag `fest_storm` on its first step), building the festival terrain (`story_19`, flag `fest_built`)
+  and the cookie tin under Teun's bench (`story_20`): the original names Diederik's grandfather Klaas, Plan West is dropped.
+- Chapter 6 (29-30): `story_fest1`, the hero is a guard with Willem and Robert and drinks nothing; `story_fest2`, the hero
+  is a guest, toasts and dances, Henk gives a speech (flag `west_saved`). See "Dorpsfeest".
+- When the hero is the friend a step needs, `if_hero` swaps in somebody else: Kenn on the table becomes Mitch (and
+  Lusanne takes him home), the second guard Willem becomes Colin, and nobody toasts with himself.
 
 ## Missions
 Files: `game/missions/data/<file>.json` with `{"missions": [...]}`. Chains are played in `order`, one at a time. Chains: `story`,
@@ -306,3 +339,79 @@ Doors are `Interactable` zones that move the player.
 From `tools/mapgen`, with `.venv/Scripts/python -X utf8 -m mapgen.locate`: `street "Kerklaan"`, `address "Kerklaan" 12`, `near x z radius`, `check x z`.
 Every coordinate in the data must be `free`. Goals for the car must be at most 12 m from a road (`radius` 5 to 10).
 Do not add real addresses of other people to the data, only positions along the road.
+
+## Scooter van Ali
+Chain `scooter`, 6 missions in `missions/data/scooter.json`. Code in `scooter/` (`ScooterOwner`, `ScooterWreck`,
+`ScooterParts`), texts and parts in `scooter/data/scooter_parts.json`, games in `minigames/games/scooter_*.gd`.
+- **Flags**: `scooter_wreck` (reward of `story_toetje`): the broken 180cc scooter stands in the hero's garden.
+  `scooter_part_<n>` (n 1 to 5): part fitted. `scooter` (reward of `scooter_06`): the working, tuned scooter
+  (`vehicles/data/scooter_tuned.tres`, faster than `scooter.tres`). An old save with only `scooter` keeps the old
+  working scooter and never sees the wreck or the chain (`scooter_01` requires flag `scooter_wreck`).
+- **The wreck** (`ScooterWreck`) is not a vehicle. E ("Bekijk de scooter") shows the checklist of the five parts, fitted or
+  missing, and when all are fitted the hint "Loopt, maar slecht. Iemand die er verstand van heeft moet hem afstellen."
+  Every part shows: plug cap, belt cover, carburettor, a new black exhaust instead of the rusty one, the front wheel
+  instead of a crate. E on the wreck is off while a mission step plays a game at it.
+- **Points**: runtime `hero_scooter` (the spot of the scooter) and `scooter_helper` (beside it), registered by
+  `ScooterOwner` with `WorldPoints.register`. points.json holds both at the default hero's garden as a fallback, so the
+  mission data can be checked without a running game. `scooter_kraailandhof` (the seller) and `scooter_scrapyard`
+  (Radiumweg, Isselt) are fixed.
+- **Missions 1 to 5** start with a message from Colin (`start.message`). Steps: `collect` the part, `deliver` it at
+  `hero_scooter`, then an event step `minigame_won` with `minigame` at `hero_scooter`. Reward 60 to 90 euros and the part flag.
+
+| Order | Id | Requires | Part (item) | Where | Game |
+|---|---|---|---|---|---|
+| 1 | `scooter_01` | `story_02`, flag `scooter_wreck` | `scooter_plug` | Colin at home (`door_vanleeuwen`) | `scooter_plug` |
+| 2 | `scooter_02` | `story_06` | `scooter_belt` | seller's door on the Kraailandhof | `scooter_belt` |
+| 3 | `scooter_03` | `story_10` | `scooter_carb` | scrapyard in Isselt | `scooter_carb` |
+| 4 | `scooter_04` | `story_13` | `scooter_exhaust` | Roy's shed on De Bik (talk to Roy first) | `scooter_exhaust` |
+| 5 | `scooter_05` | `story_14` | `scooter_tyre` | Colin at home | `scooter_tyre` |
+| 6 | `scooter_06` | `story_16` | none | the helper comes to `scooter_helper` | `scooter_tune` |
+
+- **Mission 6** has no message. It starts at `hero_scooter` (marker at the scooter, listed in the Missions app), and
+  `ScooterParts` is a `PhoneCalls` handler: calling the helper in Contacten while it can be played starts it and answers the
+  call at once. Steps: `call` (meet `scooter_helper`), `talk` with the helper, the tuning game. Reward 100 euros and flag `scooter`.
+- **Colin as hero**: Roy is the helper (`helper_if_hero` in the parts file): messages, the call, the talk and the comments of
+  the tuning game. Missions 1 and 5 have an `own` version with Roy (part from Roy's shed); in mission 4 Roy sends the hero to
+  his own garage (`door_vanleeuwen`). **Roy as hero**: Michelle tells him the exhaust is in his own shed.
+- **Games** (params in the mission step, all take `seed`; logic has public methods for tests):
+  `scooter_plug` (timing bar on a dial; the red part after the green is too tight and loses at once; `tight`),
+  `scooter_belt` (arrow keys in order; `keys`, `seconds`, `misses`), `scooter_carb` (hose colour to the right port; `hoses`,
+  `seconds`, `penalty`), `scooter_exhaust` (bolts crosswise, the opposite one next; `rounds`, `misses`), `scooter_tyre`
+  (E pumps, space is done, between `low` and `high`, `burst` pops; `start`, `stroke`, `leak`), `scooter_tune` (left and
+  right turn the screw, keep the needle in a drifting green band for `hold` seconds within `seconds`; `helper`, `band`,
+  `drift`, `turn_speed`, `wobble`).
+
+## Dorpsfeest
+The festival terrain and the two festival nights (`festival/`, numbers, places and lines in `festival/data/festival.json`).
+- **Terrain** (`festival/festival_grounds.gd`, part `festival/festival.gd`): on the open grass of the park Vliegerveld by
+  Park Schothorst-Noord, around `fest_field` (646, 491). Fenced area x 608 to 684, z 456 to 548. Built from boxes, cones
+  and MultiMeshes (one draw call per colour for plain boxes), only while the player is within 150 m, removed at 180 m.
+  Three looks by flag: nothing before `fest_storm`; with `fest_storm` the blown-down tent, broken poles, fallen fences
+  and planks; with `fest_built` the whole festival. Colliders are boxes on the layer PROPS.
+- **Layout** (x east, z south of `fest_field`): entrance gate with red and white chequered towers and a red banner in the
+  north fence (`fest_gate`), exit gate in the west fence (`fest_exit`, the cargo bike of Alesha waits outside), the purple
+  tent with four peaks and flags (x -18 to 18, z 5 to 23, door in the north, `fest_tent` just inside), the stage at the
+  back of the tent (`fest_stage` in front of it), the striped tent in the west, the white bar tent in the north east
+  (`fest_bar` at the counter; the beer tap is 6 m further north so its E never meets a mission game), 24 picnic tables
+  in four rows between gate and tent (`fest_tables` beside the table where Kenn dances), party tents, three food trucks
+  and two containers along the south fence (`fest_back_fence` behind the tent). Sign texts are fictional and in the data.
+- **Bar**: E at the tap buys a beer (3 euros) and sends `drank`. No more when `Drunk.is_cut_off()`.
+- **Night 1** (`story_fest1`): at the start the clock goes to 20:00 unless it is between 19:00 and 02:00. People from
+  `people.story_fest1` take their places (`PeopleManager.set_place`); `"dance"` puts somebody on the table, `"follow"`
+  makes him walk along with the hero. The hero wears a yellow vest (`FestivalVest`, boxes on the chest bone, sized from
+  the torso mesh). Any `drank` with alcohol fails the mission with `FEST_DRANK_ON_DUTY`. Each `calm_down` step shows its
+  people (`incidents` in the data). The step with `"escort": <person>` makes that person follow the hero over the path
+  the hero walked, wobbling, and now and then turning back to the tables; within `keep_close` meters he stays on course,
+  further than `wait_distance` he waits. At the point `at` of the step the festival sends
+  `EventBus.game_event("kenn_escorted", {"person": id})` and the taxi person takes him to the cargo bike.
+- **Night 2** (`story_fest2`): the same, with all friends but the hero at the friends' table, and dancing allowed.
+  Passing out fails a mission in `Missions`; for this mission the festival then finishes it anyway (reward, flags,
+  `mission_finished`). After `mission_finished` of `story_fest2` the clock skips to sunrise and short credits roll
+  (`FestivalCredits`), with a line of Henk after passing out.
+- **Stand-ins** (`stand_ins`): Kenn as hero: Mitch dances and Lusanne takes him home. Jurn as hero: Colin is the guard.
+- **Games**: `wristbands` (visitors one by one, A or left lets through, D or right stops; inside may a purple band, 18+,
+  no own drink; `visitors`, `mistakes`, Robert warns before the last allowed mistake), `calm_down` (`case`: `beer`,
+  `pole`, `fence`, `signs`; three parts with three choices, a wrong one raises the tension, `tension` wrong ones lose;
+  texts in `festival/data/calm_down.json`), `dance` (four lanes, A S W D or arrows; `notes`, `bpm`, `window`, `misses`,
+  `win_share`). All take `seed` and have public methods (`decide`, `choose`, `press`, `advance`) for tests.
+- **Events**: `kenn_escorted {person}`. The festival bar sends `drank {item, alcohol, shop: "dorpsfeest"}`.

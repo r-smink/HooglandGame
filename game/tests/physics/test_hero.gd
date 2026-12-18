@@ -44,9 +44,9 @@ func _get_capsule() -> CollisionShape3D:
 	return _player.get_node("Shape")
 
 
-func test_boone_keeps_his_own_body() -> void:
+func test_a_hero_without_a_look_keeps_the_plain_body() -> void:
 	_root.add_child(_player)
-	_player.set_hero(&"boone", {})
+	_player.set_hero(&"jorrit", {})
 	assert_false(_get_body() is PersonVisual)
 	assert_almost_eq((_get_capsule().shape as CapsuleShape3D).height, 1.8, 0.001)
 	assert_almost_eq(_camera.foot_height, 1.65, 0.001)
@@ -57,14 +57,14 @@ func test_hero_before_and_after_entering_the_tree() -> void:
 	_root.add_child(_player)
 	assert_true(_get_body() is PersonVisual)
 	assert_almost_eq((_get_capsule().shape as CapsuleShape3D).height, 1.8 * 1.72 / 1.85, 0.01)
-	_player.set_hero(&"boone", {})
+	_player.set_hero(&"rosan", {})
 	assert_false(_get_body() is PersonVisual)
 	assert_almost_eq(_camera.foot_height, 1.65, 0.001)
 	_player.set_hero(&"jorrit", _get_look(1.84))
 	assert_true(_get_body() is PersonVisual)
 
 
-func test_small_and_tall_heroes_move_like_boone() -> void:
+func test_small_and_tall_heroes_move_like_the_plain_body() -> void:
 	_root.add_child(_player)
 	for height: float in [1.3, 1.6, 2.0]:
 		_player.set_hero(&"somebody", _get_look(height))

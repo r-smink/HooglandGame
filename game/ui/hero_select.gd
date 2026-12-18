@@ -5,9 +5,9 @@ extends CanvasLayer
 
 signal chosen(hero: StringName)
 
-const BOONE_SCENE: PackedScene = preload("res://characters/boone.tscn")
 const PERSON_SCENE: PackedScene = preload("res://people/person_visual.tscn")
-const COLUMNS: int = 3
+## Two rows of four friends.
+const COLUMNS: int = 4
 const BUTTON_SIZE := Vector2(300, 64)
 ## Radians per second.
 const TURN_SPEED: float = 0.45
@@ -20,7 +20,7 @@ const SUB_NAME_SIZE: int = 15
 var _people: Dictionary[StringName, Dictionary] = {}
 var _buttons: Dictionary[StringName, Button] = {}
 var _current: StringName = &""
-var _figure: Boone = null
+var _figure: PersonVisual = null
 
 @onready var _background: Control = %Background
 @onready var _margin: Control = %Margin
@@ -39,23 +39,23 @@ static func is_needed(options: LaunchOptions, can_save: bool, is_continued: bool
 	return options.select or (can_save and options.hero.is_empty())
 
 
-## Boone and every playable adult, in the order of the people data.
+## Every playable adult, in the order of the people data. Henk, the farmer, is never one of them.
 static func get_choices(people: Dictionary[StringName, Dictionary]) -> Array[StringName]:
-	var choices: Array[StringName] = [Cast.BOONE]
+	var choices: Array[StringName] = []
 	for id in people:
 		if people[id].get("playable", false) == true and str(people[id].get("kind", "adult")) == "adult":
 			choices.append(id)
 	return choices
 
 
-## The hero itself, or Boone when nobody with this id can be played.
+## The hero itself, or Cast.DEFAULT_HERO when nobody with this id can be played (also "boone" of old saves).
 static func get_valid_hero(hero: StringName, people: Dictionary[StringName, Dictionary]) -> StringName:
-	return hero if hero in get_choices(people) else Cast.BOONE
+	return hero if hero in get_choices(people) else Cast.DEFAULT_HERO
 
 
-## The look of a hero for Player.set_hero(), empty for Boone.
+## The look of a hero for Player.set_hero(), empty for an unknown id.
 static func get_look(hero: StringName, people: Dictionary[StringName, Dictionary]) -> Dictionary:
-	if hero == Cast.BOONE or not people.has(hero):
+	if not people.has(hero):
 		return {}
 	return people[hero].get("look", {})
 
@@ -69,8 +69,8 @@ func _ready() -> void:
 	hide()
 
 
-## Shows the screen with this hero in front.
-func open(people: Dictionary[StringName, Dictionary], first: StringName = Cast.BOONE) -> void:
+## Shows the screen with this hero in front, or the default hero when first cannot be chosen.
+func open(people: Dictionary[StringName, Dictionary], first: StringName = Cast.DEFAULT_HERO) -> void:
 	_people = people
 	var group := ButtonGroup.new()
 	for id in get_choices(people):
@@ -87,7 +87,11 @@ func open(people: Dictionary[StringName, Dictionary], first: StringName = Cast.B
 	show()
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	_buttons[get_valid_hero(first, people)].grab_focus()
+	first = get_valid_hero(first, people)
+	if not _buttons.has(first) and not _buttons.is_empty():
+		first = _buttons.keys()[0]
+	if _buttons.has(first):
+		_buttons[first].grab_focus()
 
 
 func get_current() -> StringName:
@@ -103,10 +107,7 @@ func show_hero(id: StringName) -> void:
 	var nickname := str(_get_data(id).get("nickname", ""))
 	_name.text = hero_name if nickname.is_empty() else nickname
 	_real_name.text = "" if nickname.is_empty() else hero_name
-	if id == Cast.BOONE:
-		_trade.text = tr("HERO_IS_BOONE")
-	else:
-		_trade.text = tr("HERO_TRADE").format({"hero": hero_name})
+	_trade.text = tr("HERO_TRADE_HENK").format({"hero": hero_name})
 	_start.text = tr("HERO_START") % hero_name
 	# From the start button, up goes back to the chosen name.
 	_start.focus_neighbor_top = _start.get_path_to(_buttons[id])
@@ -144,18 +145,14 @@ func _get_data(id: StringName) -> Dictionary:
 
 
 func _get_name(id: StringName) -> String:
-	return "Boone" if id == Cast.BOONE else str(_get_data(id).get("name", id))
+	return str(_get_data(id).get("name", id))
 
 
 func _show_figure(id: StringName) -> void:
 	if _figure != null:
 		_figure.queue_free()
-	if id == Cast.BOONE:
-		_figure = BOONE_SCENE.instantiate()
-	else:
-		var person: PersonVisual = PERSON_SCENE.instantiate()
-		person.setup(get_look(id, _people))
-		_figure = person
+	_figure = PERSON_SCENE.instantiate()
+	_figure.setup(get_look(id, _people))
 	_pivot.rotation.y = FIRST_YAW
 	_pivot.add_child(_figure)
 
@@ -164,11 +161,7 @@ func _process(delta: float) -> void:
 	if _figure == null:
 		return
 	_pivot.rotate_y(TURN_SPEED * delta)
-	var person := _figure as PersonVisual
-	if person != null:
-		person.animate(0.0, delta)
-	else:
-		_figure.update_motion(0.0, 0.0, true, delta)
+	_figure.animate(0.0, delta)
 
 
 ## The pause menu must stay closed, closing it would start the game.

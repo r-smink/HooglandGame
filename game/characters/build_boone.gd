@@ -1,5 +1,6 @@
 extends SceneTree
-## Generates boone.tscn and its meshes. Run after changing the model:
+## Generates boone.tscn, the body of Henk the farmer (and the plain body of the player), and its meshes.
+## Run after changing the model:
 ## godot --headless --path game -s res://characters/build_boone.gd
 
 const FOLDER: String = "res://characters"
@@ -26,6 +27,6 @@ func _init() -> void:
 	scene.pack(boone)
 	if ResourceSaver.save(scene, FOLDER + "/boone.tscn") != OK:
 		push_error("Cannot save the scene")
-	print("Boone: %.0f triangles" % (indices / 3.0))
+	print("Farmer model (Henk): %.0f triangles" % (indices / 3.0))
 	boone.free()
 	quit()

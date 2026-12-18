@@ -102,7 +102,7 @@ func _choose_hero(options: LaunchOptions) -> void:
 		var screen: HeroSelect = HERO_SELECT.instantiate()
 		# The last child gets the input first.
 		add_child(screen)
-		screen.open(people, options.hero if not options.hero.is_empty() else Cast.BOONE)
+		screen.open(people, options.hero if not options.hero.is_empty() else Cast.DEFAULT_HERO)
 		GameState.hero = await screen.chosen
 		screen.queue_free()
 	elif _is_new_game and not options.hero.is_empty():
@@ -253,7 +253,7 @@ func _enter_world(options: LaunchOptions) -> void:
 	var place := Transform3D(Basis(Vector3.UP, start.yaw), start.position)
 	if has_point:
 		place = WorldPoints.resolve(options.point)
-	# Boone starts in the village: he only gets the farm in the first mission.
+	# The hero starts at their own home in the village, the farm belongs to Henk.
 	var starts_at_home := _is_new_game and not has_point and options.place == 0 and Cast.is_swapped()
 	if starts_at_home:
 		place = HomeManager.get_home_start(GameState.hero)
